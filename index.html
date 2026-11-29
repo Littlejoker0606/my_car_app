@@ -293,7 +293,7 @@
   .cal-board-card { background: var(--cloud-cream-pure); border-radius: 30px; padding: 18px 14px 14px; box-shadow: 0 10px 26px rgba(13,27,42,0.07); border: 1px solid rgba(13,27,42,0.06); margin-bottom: 14px; }
   .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 800; color: var(--brushed-pewter); margin-bottom: 12px; }
   .cal-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 9px; column-gap: 4px; justify-items: center; }
-  .cal-day-cell { width: 40px; height: 42px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 800; color: var(--plum-noir-dark); background: rgba(65,90,119,0.09); cursor: pointer; position: relative; transition: all 0.18s; }
+  .cal-day-cell { width: 42px; height: 45px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding-bottom: 5px; font-size: 12px; font-weight: 800; color: var(--plum-noir-dark); background: rgba(65,90,119,0.09); cursor: pointer; position: relative; transition: all 0.18s; }
   .cal-day-cell.muted { background: transparent; color: rgba(65,90,119,0.32); pointer-events: none; }
   .cal-day-cell.today-ring { background: var(--cloud-cream-pure); border: 1.8px solid var(--plum-noir-dark); }
   .cal-day-cell.has-diary { background: var(--muted-jade); color: var(--cloud-cream); font-weight: 800; }
@@ -307,9 +307,12 @@
   .cal-day-cell.selected { background: var(--plum-noir-dark) !important; color: var(--cloud-cream) !important; transform: scale(1.06); box-shadow: 0 4px 10px rgba(13,27,42,0.25); }
   .cal-day-cell.selected.has-unread-diary { border: 1.8px solid var(--unread-terra) !important; }
   .cal-day-cell.selected.has-unread-diary::after { content: '未'; background: var(--unread-terra); color: var(--cloud-cream-pure); }
-  .cal-ev-dots { display: flex; gap: 2.5px; height: 5px; align-items: center; justify-content: center; }
-  .cal-ev-dot { width: 4.5px; height: 4.5px; border-radius: 50%; }
+  .cal-ev-dots { display: flex; gap: 3px; height: 6px; align-items: center; justify-content: center; }
+  .cal-ev-dot { width: 5.5px; height: 5.5px; border-radius: 50%; flex-shrink: 0; }
+  .cal-ev-dot.on-dark, .cal-ev-ribbon.on-dark { box-shadow: 0 0 0 1.2px rgba(250, 249, 240, 0.92); }
   .cal-ev-span-bar { width: 14px; height: 3.5px; border-radius: 99px; }
+  .cal-ev-ribbon-wrap { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; pointer-events: none; }
+  .cal-ev-ribbon { height: 3.5px; border-radius: 99px; }
 
   .cal-legend-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(13,27,42,0.1); font-size: 10px; font-weight: 800; color: var(--brushed-pewter); }
   .cal-legend-item { display: flex; align-items: center; gap: 4px; }
@@ -2789,20 +2792,44 @@ function renderCalendarTab() {
     const occ = getEventOccurrencesForDate(fullStr);
     const allDayEvs = occ.allDayList;
     const timedEvs = occ.timedList;
-    const multiDayEv = allDayEvs.find(e => e._spanTag) || timedEvs.find(e => e._spanTag);
+    const allOccEvs = allDayEvs.concat(timedEvs);
+    const spanEvs = allOccEvs.filter(e => !!e._spanTag);
+    const singleEvs = allOccEvs.filter(e => !e._spanTag);
+    const isGreenBg = hasDiary && !hasUnread && !isSel;
 
-    let indicatorHtml = '<div class="cal-ev-dots"></div>';
-    if (multiDayEv) {
-      const st = getEventCategoryStyle(multiDayEv.category);
-      indicatorHtml = `<div class="cal-ev-dots"><span class="cal-ev-span-bar" style="background:${isSel ? '#FAF9F0' : st.dot};"></span></div>`;
-    } else if (allDayEvs.length + timedEvs.length > 0) {
-      const dots = [];
-      allDayEvs.concat(timedEvs).forEach(ev => {
-        const dotCol = getEventCategoryStyle(ev.category).dot;
-        if (!dots.includes(dotCol) && dots.length < 3) dots.push(dotCol);
-      });
-      indicatorHtml = `<div class="cal-ev-dots">${dots.map(col => `<span class="cal-ev-dot" style="background:${isSel ? '#FAF9F0' : col};"></span>`).join('')}</div>`;
-    }
+    const resolveIndicator = (rawDot) => {
+      const useCream = (isGreenBg || isSel) && String(rawDot || '').toUpperCase() === '#778D7A';
+      const color = useCream ? '#FAF9F0' : rawDot;
+      const ringCls = ((isGreenBg || isSel) && !useCream) ? ' on-dark' : '';
+      return { color, ringCls };
+    };
+
+    // 上層：單日行程色點（最多 3 顆不同分類）
+    const singleDots = [];
+    singleEvs.forEach(ev => {
+      const dotCol = getEventCategoryStyle(ev.category).dot;
+      if (!singleDots.includes(dotCol) && singleDots.length < 3) singleDots.push(dotCol);
+    });
+    const dotsHtml = singleDots.length > 0
+      ? `<div class="cal-ev-dots">${singleDots.map(col => {
+          const r = resolveIndicator(col);
+          return `<span class="cal-ev-dot${r.ringCls}" style="background:${r.color};"></span>`;
+        }).join('')}</div>`
+      : '<div class="cal-ev-dots"></div>';
+
+    // 底邊：跨日／休假專屬色條（最多並排 2 段）
+    const spanColors = [];
+    spanEvs.forEach(ev => {
+      const dotCol = getEventCategoryStyle(ev.category).dot;
+      if (!spanColors.includes(dotCol) && spanColors.length < 2) spanColors.push(dotCol);
+    });
+    const ribbonW = spanColors.length > 1 ? 10 : 20;
+    const ribbonHtml = spanColors.length > 0
+      ? `<div class="cal-ev-ribbon-wrap">${spanColors.map(col => {
+          const r = resolveIndicator(col);
+          return `<span class="cal-ev-ribbon${r.ringCls}" style="width:${ribbonW}px;background:${r.color};"></span>`;
+        }).join('')}</div>`
+      : '';
 
     let stateCls = '';
     if (hasUnread) stateCls = 'has-unread-diary';
@@ -2816,7 +2843,7 @@ function renderCalendarTab() {
       isSel ? 'selected' : ''
     ].filter(Boolean).join(' ');
 
-    cellsHtml.push(`<div class="${cls}" onclick="selectCalendarDate('${fullStr}')"><span>${d}</span>${indicatorHtml}</div>`);
+    cellsHtml.push(`<div class="${cls}" onclick="selectCalendarDate('${fullStr}')"><span>${d}</span>${dotsHtml}${ribbonHtml}</div>`);
   }
   const remain = (7 - ((startOffset + daysInMonth) % 7)) % 7;
   for (let n = 1; n <= remain; n++) {
