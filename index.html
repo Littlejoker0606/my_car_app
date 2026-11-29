@@ -292,8 +292,8 @@
   .cal-month-arrow { cursor: pointer; padding: 0 4px; font-size: 15px; user-select: none; }
   .cal-board-card { background: var(--cloud-cream-pure); border-radius: 30px; padding: 18px 14px 14px; box-shadow: 0 10px 26px rgba(13,27,42,0.07); border: 1px solid rgba(13,27,42,0.06); margin-bottom: 14px; }
   .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 800; color: var(--brushed-pewter); margin-bottom: 12px; }
-  .cal-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 10px; column-gap: 4px; justify-items: center; }
-  .cal-day-cell { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--plum-noir-dark); background: rgba(65,90,119,0.1); cursor: pointer; position: relative; transition: all 0.18s; }
+  .cal-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 9px; column-gap: 4px; justify-items: center; }
+  .cal-day-cell { width: 40px; height: 42px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 800; color: var(--plum-noir-dark); background: rgba(65,90,119,0.09); cursor: pointer; position: relative; transition: all 0.18s; }
   .cal-day-cell.muted { background: transparent; color: rgba(65,90,119,0.32); pointer-events: none; }
   .cal-day-cell.today-ring { background: var(--cloud-cream-pure); border: 1.8px solid var(--plum-noir-dark); }
   .cal-day-cell.has-diary { background: var(--muted-jade); color: var(--cloud-cream); font-weight: 800; }
@@ -307,6 +307,9 @@
   .cal-day-cell.selected { background: var(--plum-noir-dark) !important; color: var(--cloud-cream) !important; transform: scale(1.06); box-shadow: 0 4px 10px rgba(13,27,42,0.25); }
   .cal-day-cell.selected.has-unread-diary { border: 1.8px solid var(--unread-terra) !important; }
   .cal-day-cell.selected.has-unread-diary::after { content: '未'; background: var(--unread-terra); color: var(--cloud-cream-pure); }
+  .cal-ev-dots { display: flex; gap: 2.5px; height: 5px; align-items: center; justify-content: center; }
+  .cal-ev-dot { width: 4.5px; height: 4.5px; border-radius: 50%; }
+  .cal-ev-span-bar { width: 14px; height: 3.5px; border-radius: 99px; }
 
   .cal-legend-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(13,27,42,0.1); font-size: 10px; font-weight: 800; color: var(--brushed-pewter); }
   .cal-legend-item { display: flex; align-items: center; gap: 4px; }
@@ -337,6 +340,228 @@
   .cal-day-sub { font-size: 11px; font-weight: 700; color: var(--brushed-pewter); margin-top: 3px; }
   .cal-count-text { font-size: 13px; font-weight: 700; color: var(--brushed-pewter); text-align: center; }
   .cal-viewall-pill { background: var(--plum-noir); color: var(--cloud-cream); padding: 6px 13px; border-radius: 16px; font-size: 11px; font-weight: 800; cursor: pointer; }
+
+  /* ====== 加大日期卡片 ＋ 毛玻璃 24H 時間段行事曆系統 ====== */
+  .cal-day-hero-card {
+    background: linear-gradient(180deg, #FAF9F0 0%, #F4F1DE 100%);
+    border-radius: 28px;
+    border: 1.5px solid rgba(13, 27, 42, 0.08);
+    box-shadow: 0 12px 30px rgba(13, 27, 42, 0.08);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .cal-day-hero-header {
+    background: linear-gradient(135deg, #D4C4A8 0%, #E7DCC8 100%);
+    padding: 15px 15px 13px;
+    border-bottom: 1px solid rgba(13, 27, 42, 0.08);
+  }
+  .cal-hero-top { display: flex; align-items: center; gap: 12px; }
+  .cal-day-badge {
+    width: 56px; height: 56px; border-radius: 18px;
+    background: var(--plum-noir-dark); color: var(--cloud-cream);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: 0 6px 14px rgba(13, 27, 42, 0.22);
+  }
+  .cal-day-badge-mon { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; opacity: 0.78; line-height: 1; }
+  .cal-day-badge-num { font-size: 26px; font-weight: 900; line-height: 1.05; margin-top: 2px; }
+  .cal-hero-info { flex: 1; min-width: 0; }
+  .cal-hero-eyebrow { font-size: 10px; font-weight: 800; color: var(--brushed-pewter); letter-spacing: 0.5px; }
+  .cal-hero-date-title { font-size: 15px; font-weight: 900; color: var(--plum-noir-dark); margin-top: 2px; }
+  .cal-hero-stats { font-size: 11px; font-weight: 800; color: var(--brushed-pewter); margin-top: 3px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .cal-hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .cal-hero-btn-primary {
+    border: none; border-radius: 16px; padding: 9px 10px;
+    background: var(--plum-noir-dark); color: var(--cloud-cream);
+    font-size: 12px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    box-shadow: 0 5px 12px rgba(13, 27, 42, 0.2); transition: transform 0.14s;
+  }
+  .cal-hero-btn-primary:active { transform: scale(0.96); }
+  .cal-hero-btn-glass {
+    border-radius: 16px; padding: 9px 10px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(250, 249, 240, 0.58) 100%);
+    backdrop-filter: blur(14px) saturate(180%); -webkit-backdrop-filter: blur(14px) saturate(180%);
+    border: 1.2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 10px rgba(13, 27, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    color: var(--plum-noir-dark); font-size: 12px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.14s;
+  }
+  .cal-hero-btn-glass:active { transform: scale(0.96); }
+
+  .cal-seg-bar {
+    display: flex; gap: 4px; padding: 3px; border-radius: 16px; margin-top: 11px;
+    background: rgba(250, 249, 240, 0.58);
+    backdrop-filter: blur(14px) saturate(175%); -webkit-backdrop-filter: blur(14px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.76);
+  }
+  .cal-seg-btn {
+    flex: 1; border: none; background: transparent; color: var(--plum-noir);
+    font-size: 12px; font-weight: 800; padding: 7px 8px; border-radius: 13px;
+    cursor: pointer; transition: all 0.18s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .cal-seg-btn.active {
+    background: var(--plum-noir-dark); color: var(--cloud-cream);
+    box-shadow: 0 3px 9px rgba(13, 27, 42, 0.22);
+  }
+  .cal-seg-unread-pill {
+    background: var(--unread-terra); color: var(--cloud-cream-pure);
+    font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 99px;
+  }
+
+  .cal-allday-strip {
+    padding: 9px 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    background: linear-gradient(135deg, rgba(212, 196, 168, 0.28) 0%, rgba(250, 249, 240, 0.45) 100%);
+    border-bottom: 1px solid rgba(13, 27, 42, 0.08);
+  }
+  .cal-allday-label { font-size: 10px; font-weight: 900; color: var(--brushed-pewter); margin-right: 2px; }
+  .cal-allday-chip {
+    backdrop-filter: blur(16px) saturate(185%); -webkit-backdrop-filter: blur(16px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.78); border-left-width: 3.5px;
+    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    border-radius: 13px; padding: 4px 10px; font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  }
+  .cal-span-tag {
+    font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.65);
+  }
+
+  .cal-timeline-hint {
+    padding: 7px 14px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 10.5px; font-weight: 800; color: var(--brushed-pewter);
+    background: rgba(65, 90, 119, 0.05); border-bottom: 1px solid rgba(13, 27, 42, 0.06);
+  }
+  .cal-timeline-scroll {
+    max-height: 440px; overflow-y: auto; position: relative;
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    background:
+      radial-gradient(circle at 82% 16%, rgba(212, 196, 168, 0.30) 0%, transparent 46%),
+      radial-gradient(circle at 18% 55%, rgba(119, 141, 122, 0.16) 0%, transparent 48%),
+      radial-gradient(circle at 78% 85%, rgba(65, 90, 119, 0.14) 0%, transparent 46%),
+      #FAF9F0;
+    scrollbar-width: thin;
+  }
+  .cal-timeline-canvas { position: relative; padding-bottom: 14px; }
+  .cal-hour-row { height: 52px; display: flex; align-items: flex-start; position: relative; }
+  .cal-hour-label {
+    width: 48px; flex-shrink: 0; text-align: right; padding-right: 8px;
+    font-size: 10px; font-weight: 800; color: var(--brushed-pewter);
+    transform: translateY(-6px); font-variant-numeric: tabular-nums; user-select: none;
+  }
+  .cal-hour-slot {
+    flex: 1; height: 100%; border-top: 1px solid rgba(65, 90, 119, 0.14);
+    position: relative; cursor: pointer; transition: background 0.12s;
+  }
+  .cal-hour-slot::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 50%;
+    border-top: 1px dashed rgba(65, 90, 119, 0.09); pointer-events: none;
+  }
+  .cal-hour-slot:active { background: rgba(212, 196, 168, 0.32); }
+  .cal-events-layer { position: absolute; top: 0; left: 52px; right: 10px; bottom: 0; pointer-events: none; }
+  .cal-glass-event {
+    position: absolute; border-radius: 16px; padding: 6px 9px; cursor: pointer; pointer-events: auto;
+    overflow: hidden;
+    backdrop-filter: blur(18px) saturate(190%); -webkit-backdrop-filter: blur(18px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.74); border-left-width: 4px;
+    box-shadow: 0 8px 20px rgba(13, 27, 42, 0.11), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    transition: transform 0.14s, box-shadow 0.14s;
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  .cal-glass-event:active { transform: scale(0.98); }
+  .cal-ev-title { font-size: 11.5px; font-weight: 900; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-ev-meta { font-size: 9.5px; font-weight: 800; opacity: 0.86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .cal-now-line {
+    position: absolute; left: 44px; right: 8px; height: 2px;
+    background: var(--unread-terra); z-index: 12; pointer-events: none;
+    display: flex; align-items: center;
+  }
+  .cal-now-line::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--unread-terra); margin-left: -4px;
+    box-shadow: 0 0 0 3px rgba(184, 82, 72, 0.24);
+  }
+
+  /* 日記分頁內部：上方毛玻璃事件清單 ＋ 下方當日日記 */
+  .cal-diary-panel {
+    padding: 14px 12px 14px;
+    background:
+      radial-gradient(circle at 84% 12%, rgba(212, 196, 168, 0.26) 0%, transparent 45%),
+      var(--cloud-cream);
+  }
+  .cal-sub-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 4px 8px; font-size: 12px; font-weight: 900; color: var(--plum-noir-dark);
+  }
+  .cal-sub-count { font-size: 10.5px; font-weight: 800; color: var(--brushed-pewter); }
+  .cal-agenda-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .cal-glass-agenda-card {
+    backdrop-filter: blur(18px) saturate(185%); -webkit-backdrop-filter: blur(18px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.78); border-left-width: 4px;
+    box-shadow: 0 6px 18px rgba(13, 27, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    border-radius: 18px; padding: 9px 11px;
+    display: flex; align-items: center; gap: 10px; cursor: pointer; transition: transform 0.14s;
+  }
+  .cal-glass-agenda-card:active { transform: scale(0.985); }
+  .cal-agenda-time { width: 54px; flex-shrink: 0; text-align: center; }
+  .cal-agenda-t1 { font-size: 11px; font-weight: 900; line-height: 1.2; }
+  .cal-agenda-t2 { font-size: 9.5px; font-weight: 700; opacity: 0.75; margin-top: 1px; }
+  .cal-agenda-info { flex: 1; min-width: 0; }
+  .cal-agenda-title { font-size: 12.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-agenda-meta { font-size: 10px; font-weight: 800; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .cal-empty-mini {
+    padding: 13px; border-radius: 18px; text-align: center;
+    font-size: 11.5px; font-weight: 800; color: var(--brushed-pewter);
+    background: rgba(250, 249, 240, 0.72); border: 1.5px dashed rgba(65, 90, 119, 0.24);
+    margin-bottom: 14px;
+  }
+  .cal-diary-divider { border-top: 1px dashed rgba(13, 27, 42, 0.15); padding-top: 12px; }
+
+  /* 毛玻璃新增／編輯行事曆彈窗 */
+  .event-modal-panel {
+    width: 100%; max-width: 390px; max-height: 88vh; overflow-y: auto;
+    background: linear-gradient(155deg, rgba(250, 249, 240, 0.90) 0%, rgba(244, 241, 222, 0.84) 100%);
+    backdrop-filter: blur(26px) saturate(195%); -webkit-backdrop-filter: blur(26px) saturate(195%);
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    border-radius: 28px; padding: 18px 16px 16px;
+    box-shadow: 0 24px 50px rgba(13, 27, 42, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    color: var(--plum-noir-dark);
+  }
+  .event-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .event-modal-close {
+    width: 32px; height: 32px; border-radius: 50%; border: none;
+    background: rgba(13, 27, 42, 0.1); color: var(--plum-noir-dark);
+    font-size: 14px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ev-allday-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border-radius: 15px; margin-bottom: 10px;
+    background: rgba(212, 196, 168, 0.34); font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .ev-allday-row input { width: 18px; height: 18px; accent-color: var(--plum-noir-dark); cursor: pointer; }
+  .ev-dur-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .ev-dur-chip {
+    border: none; border-radius: 99px; padding: 4px 10px;
+    background: rgba(65, 90, 119, 0.13); color: var(--plum-noir-dark);
+    font-size: 10.5px; font-weight: 800; cursor: pointer;
+  }
+  .ev-dur-chip:active { background: var(--plum-noir-dark); color: var(--cloud-cream); }
+  .holst-select-wrap.ev-glass-select .holst-select-trigger {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(250, 249, 240, 0.56) 100%);
+    backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1.5px solid rgba(255, 255, 255, 0.84);
+    box-shadow: 0 4px 10px rgba(13, 27, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(13, 27, 42, 0.11);
+  }
+  .holst-select-wrap.ev-glass-select .holst-select-menu { z-index: 2300; max-height: 190px; }
+  .holst-select-wrap.holst-menu-up .holst-select-menu { top: auto; bottom: calc(100% + 6px); }
+  .ev-custom-cat-row { display: none; gap: 6px; margin-top: 7px; }
+  .ev-custom-cat-row.show { display: flex; }
+  .ev-custom-cat-btn {
+    border: none; border-radius: 14px; padding: 0 14px; flex-shrink: 0;
+    background: var(--brushed-pewter); color: var(--cloud-cream-pure);
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
 
   .banff-diary-card { background: var(--cloud-cream-pure); border-radius: 26px; padding: 11px; margin-bottom: 16px; box-shadow: 0 10px 28px rgba(13,27,42,0.1); border: 1.5px solid rgba(13,27,42,0.07); transition: border-color 0.2s, box-shadow 0.2s; }
   .banff-diary-card.is-unread { border: 1.8px solid rgba(184, 82, 72, 0.55); box-shadow: 0 10px 26px rgba(132, 56, 48, 0.12); }
@@ -518,6 +743,94 @@
   <div class="diary-modal-card" id="diaryViewModalContent"></div>
 </div>
 
+<!-- 毛玻璃新增／編輯行事曆事件彈窗 -->
+<div class="modal-overlay" id="eventModal" style="z-index: 2100;" onclick="if(event.target===this)closeEventModal()">
+  <div class="event-modal-panel">
+    <div class="event-modal-head">
+      <h3 id="eventModalTitle" style="margin:0;font-size:16px;font-weight:900;">🗓️ 新增行事曆事件</h3>
+      <button type="button" class="event-modal-close" onclick="closeEventModal()">✕</button>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">行程標題</label>
+      <input type="text" class="f-input" id="ev_title" placeholder="例：🏖️ 工作特休 / 🚗 模型店取車 / ☕ 約會">
+    </div>
+
+    <div class="f-grid-2 f-group">
+      <div>
+        <label class="f-label">開始日期</label>
+        <input type="date" class="f-input" id="ev_startDate" style="padding:8px 10px;font-size:12px;" onchange="onEvStartDateChange()">
+      </div>
+      <div>
+        <label class="f-label">結束日期（可跨日）</label>
+        <input type="date" class="f-input" id="ev_endDate" style="padding:8px 10px;font-size:12px;">
+      </div>
+    </div>
+
+    <label class="ev-allday-row">
+      <span>☀️ 全天事件（工作休假／多日旅遊適用）</span>
+      <input type="checkbox" id="ev_allDay" onchange="toggleEvAllDayFields()">
+    </label>
+
+    <div id="evTimeFieldsWrap" class="f-group">
+      <div class="f-grid-2">
+        <div>
+          <label class="f-label">開始時間</label>
+          <div class="holst-select-wrap ev-glass-select" id="evStartTimeWrap">
+            <div class="holst-select-trigger" onclick="toggleHolstSelect('evStartTimeWrap')">
+              <span id="evStartTimeText">14:00</span>
+              <span class="holst-select-arrow">▾</span>
+            </div>
+            <div class="holst-select-menu" id="evStartTimeMenu"></div>
+          </div>
+        </div>
+        <div>
+          <label class="f-label">結束時間</label>
+          <div class="holst-select-wrap ev-glass-select" id="evEndTimeWrap">
+            <div class="holst-select-trigger" onclick="toggleHolstSelect('evEndTimeWrap')">
+              <span id="evEndTimeText">15:00</span>
+              <span class="holst-select-arrow">▾</span>
+            </div>
+            <div class="holst-select-menu" id="evEndTimeMenu" style="right:0;left:auto;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ev-dur-row">
+        <span style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);">快速時長：</span>
+        <button type="button" class="ev-dur-chip" onclick="applyEvQuickDuration(30)">+30分</button>
+        <button type="button" class="ev-dur-chip" onclick="applyEvQuickDuration(60)">+1小時</button>
+        <button type="button" class="ev-dur-chip" onclick="applyEvQuickDuration(120)">+2小時</button>
+        <button type="button" class="ev-dur-chip" onclick="applyEvQuickDuration(180)">+3小時</button>
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">分類色標（支援自訂新增）</label>
+      <div class="holst-select-wrap ev-glass-select holst-menu-up" id="evCatSelectWrap">
+        <div class="holst-select-trigger" onclick="toggleHolstSelect('evCatSelectWrap')">
+          <span id="evCatSelectText" style="display:inline-flex;align-items:center;gap:6px;"></span>
+          <span class="holst-select-arrow">▾</span>
+        </div>
+        <div class="holst-select-menu" id="evCatSelectMenu"></div>
+      </div>
+      <div class="ev-custom-cat-row" id="evCustomCatRow">
+        <input type="text" class="f-input" id="evCustomCatInput" placeholder="輸入新分類，例：🏖️ 工作／休假" style="padding:8px 10px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddCustomEventCategory();}">
+        <button type="button" class="ev-custom-cat-btn" onclick="confirmAddCustomEventCategory()">新增</button>
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">地點 / 備註（選填）</label>
+      <input type="text" class="f-input" id="ev_location" placeholder="例：已排特休 / 三創 6F / 記得帶訂金單">
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button type="button" id="evDeleteBtn" class="submit-pill-btn" style="display:none;width:auto;padding:0 16px;height:44px;font-size:13px;margin-bottom:0;background:var(--unread-terra);" onclick="askDeleteCalendarEvent()">刪除</button>
+      <button type="button" class="submit-pill-btn" style="flex:1;height:44px;font-size:13.5px;margin-bottom:0;" onclick="saveCalendarEvent()">✓ 儲存行程並同步雲端</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="cloudModal" onclick="if(event.target===this)closeCloudModal()">
   <div class="modal-panel">
     <h3 style="margin:0 0 8px;font-size:16px;">☁️ 雲端伺服器網址設定</h3>
@@ -677,6 +990,9 @@ let items = loadSavedItems();
 let diaries = JSON.parse(localStorage.getItem('my_couple_diaries') || '[]');
 let diaryDrafts = JSON.parse(localStorage.getItem('my_diary_drafts_v1') || '[]');
 let readDiaryMap = JSON.parse(localStorage.getItem('my_read_diary_map_v1') || '{}');
+const DEFAULT_EVENT_CATEGORIES = ['💑 兩人一起', '👦 帥氣實實', '👧 可愛寶寶', '📦 取貨／提醒'];
+let events = JSON.parse(localStorage.getItem('my_couple_events_v1') || '[]');
+let eventCategories = JSON.parse(localStorage.getItem('my_event_categories_v1') || 'null') || DEFAULT_EVENT_CATEGORIES.slice();
 let cloudBrands = JSON.parse(localStorage.getItem('my_cloud_brands') || 'null') || DEFAULT_BRANDS;
 let dollBrands = JSON.parse(localStorage.getItem('my_doll_brands') || '[]');
 let gasUrl = localStorage.getItem('my_gas_url') || DEFAULT_GAS_URL;
@@ -699,6 +1015,12 @@ const nowDate = new Date();
 let calYear = nowDate.getFullYear();
 let calMonth = nowDate.getMonth() + 1;
 let selectedCalDate = getLocalTodayStr();
+let calDaySubTab = 'timeline';
+let calTimelineShouldAutoScroll = true;
+let editingEventId = null;
+let modalEvStartTime = '14:00';
+let modalEvEndTime = '15:00';
+let modalEvCategory = DEFAULT_EVENT_CATEGORIES[0];
 let editingDiaryId = null;
 let editingDraftId = null;
 let tempDiaryPhotos = [];
@@ -731,6 +1053,10 @@ window.addEventListener('popstate', function() {
   if (document.getElementById('confirmModal').classList.contains('open')) {
     pendingConfirmAction = null;
     document.getElementById('confirmModal').classList.remove('open');
+    return;
+  }
+  if (document.getElementById('eventModal').classList.contains('open')) {
+    closeEventModal();
     return;
   }
   if (document.getElementById('diaryViewModal').classList.contains('open')) {
@@ -983,14 +1309,18 @@ function updateDockUnreadBadge() {
   }
 }
 
-function jumpToCalendarDate(dateStr) {
+function jumpToCalendarDate(dateStr, targetSubTab) {
   if (!dateStr) return;
   selectedCalDate = dateStr;
+  if (targetSubTab === 'diary' || targetSubTab === 'timeline') {
+    calDaySubTab = targetSubTab;
+  }
   const parts = dateStr.split('/');
   if (parts.length >= 2) {
     calYear = Number(parts[0]) || calYear;
     calMonth = Number(parts[1]) || calMonth;
   }
+  calTimelineShouldAutoScroll = (calDaySubTab === 'timeline');
   renderScreen();
 }
 
@@ -1238,6 +1568,8 @@ function saveLocal() {
     localStorage.setItem('trantor_left_items', JSON.stringify(items));
     localStorage.removeItem('trantor_left_items_v2'); // 清除舊版重複備份，騰出空間給草稿箱
     localStorage.setItem('my_couple_diaries', JSON.stringify(diaries));
+    localStorage.setItem('my_couple_events_v1', JSON.stringify(events));
+    localStorage.setItem('my_event_categories_v1', JSON.stringify(eventCategories));
     localStorage.setItem('my_cloud_brands', JSON.stringify(cloudBrands));
     localStorage.setItem('my_doll_brands', JSON.stringify(dollBrands));
   } catch (e) {}
@@ -1253,6 +1585,10 @@ function switchTab(tab, fromPopState = false) {
     editingDiaryId = null;
     editingDraftId = null;
     tempDiaryPhotos = [];
+  }
+
+  if (tab === 'calendar' && activeTab !== 'calendar') {
+    calTimelineShouldAutoScroll = true;
   }
 
   const prevTab = activeTab;
@@ -1905,9 +2241,511 @@ function renderAllTab() {
   `;
 }
 
+// ====== 雙人時間段／跨日行事曆與毛玻璃分類引擎 ======
+const EVENT_AUTO_GLASS_PALETTE = [
+  { glass: 'rgba(107, 91, 149, 0.24)', border: '#6B5B95', text: '#2D214A', dot: '#6B5B95' },
+  { glass: 'rgba(91, 132, 145, 0.24)', border: '#5B8491', text: '#1C363F', dot: '#5B8491' },
+  { glass: 'rgba(138, 121, 93, 0.26)', border: '#8A795D', text: '#3B3122', dot: '#8A795D' },
+  { glass: 'rgba(155, 107, 108, 0.25)', border: '#9B6B6C', text: '#4A2526', dot: '#9B6B6C' },
+  { glass: 'rgba(109, 138, 131, 0.26)', border: '#567A71', text: '#1D332E', dot: '#567A71' },
+  { glass: 'rgba(166, 127, 94, 0.26)', border: '#A67F5E', text: '#47301C', dot: '#A67F5E' }
+];
+
+const EVENT_FIXED_STYLES = {
+  '💑 兩人一起':   { glass: 'rgba(119, 141, 122, 0.28)', border: '#5A735E', text: '#1D3020', dot: '#778D7A' },
+  '👦 帥氣實實':   { glass: 'rgba(65, 90, 119, 0.24)',   border: '#415A77', text: '#132438', dot: '#415A77' },
+  '👧 可愛寶寶':   { glass: 'rgba(184, 82, 72, 0.23)',   border: '#B85248', text: '#5E201A', dot: '#B85248' },
+  '📦 取貨／提醒': { glass: 'rgba(212, 196, 168, 0.46)', border: '#9E8B6C', text: '#3B2F1D', dot: '#B09872' }
+};
+
+function escJsAttr(str) {
+  return escHtml(String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+}
+
+function getAllEventCategories() {
+  const seen = {};
+  const list = [];
+  const pushOne = (c) => {
+    const s = String(c || '').trim();
+    if (!s || seen[s]) return;
+    seen[s] = true;
+    list.push(s);
+  };
+  DEFAULT_EVENT_CATEGORIES.forEach(pushOne);
+  if (Array.isArray(eventCategories)) eventCategories.forEach(pushOne);
+  if (Array.isArray(events)) events.forEach(ev => pushOne(ev && ev.category));
+  return list;
+}
+
+function getEventCategoryStyle(catName) {
+  const key = String(catName || '').trim() || DEFAULT_EVENT_CATEGORIES[0];
+  if (EVENT_FIXED_STYLES[key]) return EVENT_FIXED_STYLES[key];
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) {
+    hash = ((hash << 5) - hash) + key.charCodeAt(i);
+    hash |= 0;
+  }
+  return EVENT_AUTO_GLASS_PALETTE[Math.abs(hash) % EVENT_AUTO_GLASS_PALETTE.length];
+}
+
+function normEvDate(str) {
+  const s = String(str || '').trim().replace(/-/g, '/');
+  const m = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if (!m) return s;
+  return `${m[1]}/${String(m[2]).padStart(2, '0')}/${String(m[3]).padStart(2, '0')}`;
+}
+
+function slashToDashDate(str) {
+  return normEvDate(str).replace(/\//g, '-');
+}
+
+function evDateToMs(slashStr) {
+  const parts = normEvDate(slashStr).split('/').map(Number);
+  if (parts.length < 3) return 0;
+  return new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+}
+
+function evDiffDays(d1, d2) {
+  return Math.round((evDateToMs(d2) - evDateToMs(d1)) / 86400000);
+}
+
+function evTimeToMins(hhmm) {
+  const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{1,2})$/);
+  if (!m) return 9 * 60;
+  return Number(m[1]) * 60 + Number(m[2]);
+}
+
+function evMinsToTime(total) {
+  if (total >= 24 * 60) return '23:59';
+  const clamped = Math.max(0, Math.min(23 * 60 + 59, total));
+  return `${String(Math.floor(clamped / 60)).padStart(2, '0')}:${String(clamped % 60).padStart(2, '0')}`;
+}
+
+function normalizeServerEvents(rawEvents) {
+  if (!Array.isArray(rawEvents)) return [];
+  return rawEvents.map(ev => {
+    const sDate = normEvDate(ev.startDate || ev.date || '');
+    const eDate = normEvDate(ev.endDate || sDate) || sDate;
+    const allDay = !!ev.allDay;
+    return {
+      id: String(ev.id || ('ev_' + Date.now())),
+      startDate: sDate,
+      endDate: eDate < sDate ? sDate : eDate,
+      allDay: allDay,
+      startTime: allDay ? '' : String(ev.startTime || ev.start || '09:00').trim(),
+      endTime: allDay ? '' : String(ev.endTime || ev.end || '10:00').trim(),
+      title: String(ev.title || '').trim(),
+      category: String(ev.category || DEFAULT_EVENT_CATEGORIES[0]).trim() || DEFAULT_EVENT_CATEGORIES[0],
+      location: String(ev.location || '').trim()
+    };
+  }).filter(ev => !!ev.startDate);
+}
+
+function getEventOccurrencesForDate(dateStr) {
+  const target = normEvDate(dateStr);
+  const allDayList = [];
+  const timedList = [];
+
+  events.forEach(ev => {
+    const sD = normEvDate(ev.startDate || ev.date);
+    const eD = normEvDate(ev.endDate || sD) || sD;
+    if (!sD || target < sD || target > eD) return;
+
+    const totalSpan = evDiffDays(sD, eD) + 1;
+    const dayIdx = evDiffDays(sD, target) + 1;
+    const spanTag = totalSpan > 1 ? `第 ${dayIdx}/${totalSpan} 天` : '';
+
+    if (ev.allDay || (totalSpan > 1 && target > sD && target < eD)) {
+      allDayList.push({ ...ev, _spanTag: spanTag });
+    } else if (totalSpan === 1) {
+      const sM = evTimeToMins(ev.startTime || '09:00');
+      const rawEnd = ev.endTime === '23:59' ? 24 * 60 : evTimeToMins(ev.endTime || '10:00');
+      const eM = Math.max(sM + 30, rawEnd);
+      timedList.push({
+        ...ev,
+        _s: sM,
+        _e: Math.min(24 * 60, eM),
+        _timeLabel: `${ev.startTime || '09:00'} – ${ev.endTime || '10:00'}`,
+        _spanTag: ''
+      });
+    } else if (target === sD) {
+      const sM = evTimeToMins(ev.startTime || '09:00');
+      const endShort = totalSpan === 2 ? `隔日 ${ev.endTime || '00:00'}` : `${eD.slice(5)} ${ev.endTime || ''}`;
+      timedList.push({
+        ...ev,
+        _s: sM,
+        _e: 24 * 60,
+        _timeLabel: `${ev.startTime || '09:00'} → ${endShort}`,
+        _spanTag: spanTag
+      });
+    } else if (target === eD) {
+      const rawEnd = ev.endTime === '23:59' ? 24 * 60 : evTimeToMins(ev.endTime || '09:00');
+      timedList.push({
+        ...ev,
+        _s: 0,
+        _e: Math.max(30, rawEnd),
+        _timeLabel: `承前日 → ${ev.endTime || '09:00'}`,
+        _spanTag: spanTag
+      });
+    }
+  });
+
+  return { allDayList, timedList };
+}
+
+function layoutTimedEvents(timed) {
+  const sorted = timed.slice().sort((a, b) => a._s - b._s || b._e - a._e);
+  const clusters = [];
+  sorted.forEach(item => {
+    let placed = false;
+    for (let i = 0; i < clusters.length; i++) {
+      if (item._s < clusters[i].maxEnd) {
+        clusters[i].items.push({ ...item });
+        clusters[i].maxEnd = Math.max(clusters[i].maxEnd, item._e);
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) clusters.push({ maxEnd: item._e, items: [{ ...item }] });
+  });
+
+  const out = [];
+  clusters.forEach(cl => {
+    const cols = [];
+    cl.items.forEach(item => {
+      let colIdx = cols.findIndex(endMin => endMin <= item._s);
+      if (colIdx === -1) {
+        colIdx = cols.length;
+        cols.push(item._e);
+      } else {
+        cols[colIdx] = item._e;
+      }
+      item._col = colIdx;
+    });
+    cl.items.forEach(item => {
+      item._totalCols = cols.length;
+      out.push(item);
+    });
+  });
+  return out;
+}
+
+function setCalDaySubTab(tabName) {
+  if (tabName !== 'timeline' && tabName !== 'diary') return;
+  calDaySubTab = tabName;
+  if (tabName === 'timeline') calTimelineShouldAutoScroll = true;
+  renderScreen();
+}
+
+function scrollCalendarTimelineToFocus() {
+  if (activeTab !== 'calendar' || calDaySubTab !== 'timeline' || !calTimelineShouldAutoScroll) return;
+  calTimelineShouldAutoScroll = false;
+  const sc = document.getElementById('calTimelineScroll');
+  if (!sc) return;
+  const HOUR_PX = 52;
+  const occ = getEventOccurrencesForDate(selectedCalDate);
+  let focusHour = 8;
+  if (occ.timedList.length > 0) {
+    const earliest = Math.min(...occ.timedList.map(ev => ev._s));
+    focusHour = Math.max(0, Math.floor(earliest / 60) - 1);
+  } else if (selectedCalDate === getLocalTodayStr()) {
+    const curH = new Date().getHours();
+    focusHour = Math.max(0, Math.min(18, curH - 1));
+  }
+  sc.scrollTop = Math.max(0, focusHour * HOUR_PX - 12);
+}
+
+// ====== 毛玻璃新增／編輯行事曆彈窗互動 ======
+function renderEvTimeMenus() {
+  const sMenu = document.getElementById('evStartTimeMenu');
+  const eMenu = document.getElementById('evEndTimeMenu');
+  if (!sMenu || !eMenu) return;
+
+  const startTimes = [];
+  for (let m = 0; m < 24 * 60; m += 30) startTimes.push(evMinsToTime(m));
+  const endTimes = startTimes.slice(1).concat(['23:59']);
+
+  sMenu.innerHTML = startTimes.map(t => `
+    <div class="holst-select-item ${t === modalEvStartTime ? 'selected' : ''}" onclick="selectEvStartTime('${t}')">
+      <span>${t}</span><span class="sel-check">✓</span>
+    </div>`).join('');
+
+  eMenu.innerHTML = endTimes.map(t => `
+    <div class="holst-select-item ${t === modalEvEndTime ? 'selected' : ''}" onclick="selectEvEndTime('${t}')">
+      <span>${t}</span><span class="sel-check">✓</span>
+    </div>`).join('');
+
+  const sTxt = document.getElementById('evStartTimeText');
+  const eTxt = document.getElementById('evEndTimeText');
+  if (sTxt) sTxt.textContent = modalEvStartTime;
+  if (eTxt) eTxt.textContent = modalEvEndTime;
+}
+
+function selectEvStartTime(t) {
+  modalEvStartTime = t;
+  const sD = document.getElementById('ev_startDate').value;
+  const eD = document.getElementById('ev_endDate').value;
+  if (sD === eD && evTimeToMins(modalEvEndTime) <= evTimeToMins(modalEvStartTime)) {
+    modalEvEndTime = evMinsToTime(evTimeToMins(modalEvStartTime) + 60);
+  }
+  const wrap = document.getElementById('evStartTimeWrap');
+  if (wrap) wrap.classList.remove('open');
+  renderEvTimeMenus();
+}
+
+function selectEvEndTime(t) {
+  modalEvEndTime = t;
+  const wrap = document.getElementById('evEndTimeWrap');
+  if (wrap) wrap.classList.remove('open');
+  renderEvTimeMenus();
+}
+
+function applyEvQuickDuration(mins) {
+  const nextEnd = evTimeToMins(modalEvStartTime) + Number(mins || 60);
+  modalEvEndTime = nextEnd >= 24 * 60 ? '23:59' : evMinsToTime(nextEnd);
+  renderEvTimeMenus();
+}
+
+function renderEvCategoryMenu() {
+  const cats = getAllEventCategories();
+  const curStyle = getEventCategoryStyle(modalEvCategory);
+  const txtEl = document.getElementById('evCatSelectText');
+  const menuEl = document.getElementById('evCatSelectMenu');
+  if (txtEl) {
+    txtEl.innerHTML = `<i style="width:9px;height:9px;border-radius:50%;background:${curStyle.dot};display:inline-block;flex-shrink:0;"></i><span>${escHtml(modalEvCategory)}</span>`;
+  }
+  if (menuEl) {
+    menuEl.innerHTML = cats.map(c => {
+      const st = getEventCategoryStyle(c);
+      const isSel = c === modalEvCategory;
+      return `
+        <div class="holst-select-item ${isSel ? 'selected' : ''}" onclick="selectEvCategory('${escJsAttr(c)}')">
+          <span style="display:inline-flex;align-items:center;gap:7px;"><i style="width:8px;height:8px;border-radius:50%;background:${st.dot};display:inline-block;flex-shrink:0;"></i>${escHtml(c)}</span>
+          <span class="sel-check">✓</span>
+        </div>`;
+    }).join('') + `
+      <div class="holst-select-item custom-brand-option" onclick="openCustomEventCategoryInput()">
+        <span>＋ 新增自訂分類…</span>
+      </div>`;
+  }
+}
+
+function selectEvCategory(catName) {
+  modalEvCategory = catName;
+  const wrap = document.getElementById('evCatSelectWrap');
+  if (wrap) wrap.classList.remove('open');
+  const row = document.getElementById('evCustomCatRow');
+  if (row) row.classList.remove('show');
+  renderEvCategoryMenu();
+}
+
+function openCustomEventCategoryInput() {
+  const wrap = document.getElementById('evCatSelectWrap');
+  if (wrap) wrap.classList.remove('open');
+  const row = document.getElementById('evCustomCatRow');
+  const inp = document.getElementById('evCustomCatInput');
+  if (row) row.classList.add('show');
+  if (inp) { inp.value = ''; inp.focus(); }
+}
+
+function confirmAddCustomEventCategory() {
+  const inp = document.getElementById('evCustomCatInput');
+  const val = inp ? inp.value.trim() : '';
+  if (!val) return;
+  if (!eventCategories.includes(val)) {
+    eventCategories.push(val);
+    saveLocal();
+  }
+  modalEvCategory = val;
+  const row = document.getElementById('evCustomCatRow');
+  if (row) row.classList.remove('show');
+  if (inp) inp.value = '';
+  renderEvCategoryMenu();
+  showAutoPopup('✅', '已新增分類', val, 1200);
+  if (gasUrl) {
+    fetchCloudJsonWithRetry(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'saveEventCategories', customCategories: getAllEventCategories() })
+    }, 15000, 1).catch(() => {});
+  }
+}
+
+function onEvStartDateChange() {
+  const sEl = document.getElementById('ev_startDate');
+  const eEl = document.getElementById('ev_endDate');
+  if (sEl && eEl && sEl.value && (!eEl.value || eEl.value < sEl.value)) {
+    eEl.value = sEl.value;
+  }
+}
+
+function toggleEvAllDayFields() {
+  const chk = document.getElementById('ev_allDay');
+  const wrap = document.getElementById('evTimeFieldsWrap');
+  if (wrap && chk) {
+    wrap.style.display = chk.checked ? 'none' : 'block';
+  }
+}
+
+function openNewEventModal(prefillStart) {
+  editingEventId = null;
+  document.getElementById('eventModalTitle').textContent = '🗓️ 新增行事曆事件';
+  document.getElementById('ev_title').value = '';
+  document.getElementById('ev_location').value = '';
+  const dashDt = slashToDashDate(selectedCalDate || getLocalTodayStr());
+  document.getElementById('ev_startDate').value = dashDt;
+  document.getElementById('ev_endDate').value = dashDt;
+  document.getElementById('ev_allDay').checked = false;
+  document.getElementById('evTimeFieldsWrap').style.display = 'block';
+  document.getElementById('evDeleteBtn').style.display = 'none';
+  document.getElementById('evCustomCatRow').classList.remove('show');
+
+  modalEvStartTime = prefillStart || '14:00';
+  const nextEnd = evTimeToMins(modalEvStartTime) + 60;
+  modalEvEndTime = nextEnd >= 24 * 60 ? '23:59' : evMinsToTime(nextEnd);
+  modalEvCategory = DEFAULT_EVENT_CATEGORIES[0];
+
+  renderEvTimeMenus();
+  renderEvCategoryMenu();
+  document.getElementById('eventModal').classList.add('open');
+  pushBackHistory('eventModal');
+}
+
+function openEditEventModal(id) {
+  const ev = events.find(x => String(x.id) === String(id));
+  if (!ev) return;
+  editingEventId = ev.id;
+  document.getElementById('eventModalTitle').textContent = '✏️ 編輯行事曆事件';
+  document.getElementById('ev_title').value = ev.title || '';
+  document.getElementById('ev_location').value = ev.location || '';
+  document.getElementById('ev_startDate').value = slashToDashDate(ev.startDate || selectedCalDate);
+  document.getElementById('ev_endDate').value = slashToDashDate(ev.endDate || ev.startDate || selectedCalDate);
+  document.getElementById('ev_allDay').checked = !!ev.allDay;
+  document.getElementById('evTimeFieldsWrap').style.display = ev.allDay ? 'none' : 'block';
+  document.getElementById('evDeleteBtn').style.display = 'flex';
+  document.getElementById('evCustomCatRow').classList.remove('show');
+
+  modalEvStartTime = ev.startTime || '09:00';
+  modalEvEndTime = ev.endTime || '10:00';
+  modalEvCategory = ev.category || DEFAULT_EVENT_CATEGORIES[0];
+
+  renderEvTimeMenus();
+  renderEvCategoryMenu();
+  document.getElementById('eventModal').classList.add('open');
+  pushBackHistory('eventModal');
+}
+
+function closeEventModal() {
+  const modal = document.getElementById('eventModal');
+  if (modal) modal.classList.remove('open');
+  document.querySelectorAll('.holst-select-wrap.open').forEach(el => el.classList.remove('open'));
+}
+
+async function saveCalendarEvent() {
+  const titleVal = (document.getElementById('ev_title').value || '').trim() || '✨ 新行程';
+  const sDateRaw = document.getElementById('ev_startDate').value;
+  const eDateRaw = document.getElementById('ev_endDate').value || sDateRaw;
+  const sDate = normEvDate(sDateRaw || selectedCalDate);
+  const eDate = normEvDate(eDateRaw || sDate);
+  const allDay = !!document.getElementById('ev_allDay').checked;
+  const locationVal = (document.getElementById('ev_location').value || '').trim();
+
+  if (eDate < sDate) {
+    showAutoPopup('⚠️', '日期設定異常', '結束日期不可早於開始日期', 0);
+    return;
+  }
+  if (!allDay && sDate === eDate && evTimeToMins(modalEvEndTime) <= evTimeToMins(modalEvStartTime)) {
+    showAutoPopup('⚠️', '時間設定異常', '同一天的結束時間必須晚於開始時間', 0);
+    return;
+  }
+
+  const newEvent = {
+    id: editingEventId || ('ev_' + Date.now()),
+    startDate: sDate,
+    endDate: eDate,
+    allDay: allDay,
+    startTime: allDay ? '' : modalEvStartTime,
+    endTime: allDay ? '' : modalEvEndTime,
+    title: titleVal,
+    category: modalEvCategory || DEFAULT_EVENT_CATEGORIES[0],
+    location: locationVal
+  };
+
+  if (!eventCategories.includes(newEvent.category)) {
+    eventCategories.push(newEvent.category);
+  }
+
+  const idx = events.findIndex(x => String(x.id) === String(newEvent.id));
+  if (idx > -1) events[idx] = newEvent;
+  else events.push(newEvent);
+
+  saveLocal();
+  closeEventModal();
+  renderScreen();
+
+  if (gasUrl) {
+    showAutoPopup('🔄', '正在同步行程...', '寫入 Google 試算表行事曆分頁', 0);
+    try {
+      const data = await fetchCloudJsonWithRetry(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'saveEvent',
+          event: newEvent,
+          customCategories: getAllEventCategories()
+        })
+      }, 25000);
+      if (data.status === 'success' && Array.isArray(data.events)) {
+        events = normalizeServerEvents(data.events);
+        if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) {
+          eventCategories = data.eventCategories;
+        }
+        saveLocal();
+        renderScreen();
+        showAutoPopup('✅', '行程已同步雲端', newEvent.title, 1500);
+      } else {
+        showAutoPopup('⚠️', '行程已存手機 (雲端異常)', data.message || '請確認 Apps Script 已部署新版本', 0);
+      }
+    } catch (e) {
+      showAutoPopup('⚠️', '行程已存手機', '雲端同步失敗：' + e.message, 0);
+    }
+  } else {
+    showAutoPopup('✅', '行程已儲存於手機', newEvent.title, 1500);
+  }
+}
+
+function askDeleteCalendarEvent() {
+  if (!editingEventId) return;
+  const targetId = editingEventId;
+  const ev = events.find(x => String(x.id) === String(targetId));
+  const label = ev ? ev.title : '此筆行程';
+  openConfirmModal('確定刪除此行程？', `即將從本機與雲端行事曆永久移除「${label}」，刪除後無法復原。`, async () => {
+    events = events.filter(x => String(x.id) !== String(targetId));
+    saveLocal();
+    closeEventModal();
+    renderScreen();
+    showAutoPopup('🗑️', '已刪除行程', label, 1400);
+    if (gasUrl) {
+      try {
+        const data = await fetchCloudJsonWithRetry(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'deleteEvent', id: targetId })
+        }, 20000);
+        if (data.status === 'success' && Array.isArray(data.events)) {
+          events = normalizeServerEvents(data.events);
+          saveLocal();
+          renderScreen();
+        }
+      } catch (e) {}
+    }
+  });
+}
+
 function renderCalendarTab() {
   const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const weekNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const monthShorts = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const weekNamesZh = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
   const diaryDateMap = {};
   const unreadDateMap = {};
   const draftDateMap = {};
@@ -1937,7 +2775,9 @@ function renderCalendarTab() {
   const todayStr = getLocalTodayStr();
 
   const cellsHtml = [];
-  for (let i = startOffset - 1; i >= 0; i--) cellsHtml.push(`<div class="cal-day-cell muted">${prevMonthDays - i}</div>`);
+  for (let i = startOffset - 1; i >= 0; i--) {
+    cellsHtml.push(`<div class="cal-day-cell muted"><span>${prevMonthDays - i}</span><div class="cal-ev-dots"></div></div>`);
+  }
   for (let d = 1; d <= daysInMonth; d++) {
     const fullStr = `${calYear}/${String(calMonth).padStart(2,'0')}/${String(d).padStart(2,'0')}`;
     const hasDiary = !!diaryDateMap[fullStr];
@@ -1945,6 +2785,24 @@ function renderCalendarTab() {
     const hasDraft = !!draftDateMap[fullStr];
     const isSel = fullStr === selectedCalDate;
     const isToday = fullStr === todayStr;
+
+    const occ = getEventOccurrencesForDate(fullStr);
+    const allDayEvs = occ.allDayList;
+    const timedEvs = occ.timedList;
+    const multiDayEv = allDayEvs.find(e => e._spanTag) || timedEvs.find(e => e._spanTag);
+
+    let indicatorHtml = '<div class="cal-ev-dots"></div>';
+    if (multiDayEv) {
+      const st = getEventCategoryStyle(multiDayEv.category);
+      indicatorHtml = `<div class="cal-ev-dots"><span class="cal-ev-span-bar" style="background:${isSel ? '#FAF9F0' : st.dot};"></span></div>`;
+    } else if (allDayEvs.length + timedEvs.length > 0) {
+      const dots = [];
+      allDayEvs.concat(timedEvs).forEach(ev => {
+        const dotCol = getEventCategoryStyle(ev.category).dot;
+        if (!dots.includes(dotCol) && dots.length < 3) dots.push(dotCol);
+      });
+      indicatorHtml = `<div class="cal-ev-dots">${dots.map(col => `<span class="cal-ev-dot" style="background:${isSel ? '#FAF9F0' : col};"></span>`).join('')}</div>`;
+    }
 
     let stateCls = '';
     if (hasUnread) stateCls = 'has-unread-diary';
@@ -1958,96 +2816,89 @@ function renderCalendarTab() {
       isSel ? 'selected' : ''
     ].filter(Boolean).join(' ');
 
-    cellsHtml.push(`<div class="${cls}" onclick="selectCalendarDate('${fullStr}')">${d}</div>`);
+    cellsHtml.push(`<div class="${cls}" onclick="selectCalendarDate('${fullStr}')"><span>${d}</span>${indicatorHtml}</div>`);
   }
   const remain = (7 - ((startOffset + daysInMonth) % 7)) % 7;
-  for (let n = 1; n <= remain; n++) cellsHtml.push(`<div class="cal-day-cell muted">${n}</div>`);
+  for (let n = 1; n <= remain; n++) {
+    cellsHtml.push(`<div class="cal-day-cell muted"><span>${n}</span><div class="cal-ev-dots"></div></div>`);
+  }
 
   const selParts = selectedCalDate.split('/');
+  const selMonthIdx = Math.max(0, Math.min(11, (Number(selParts[1]) || calMonth) - 1));
   const selDayNum = selParts[2] || '01';
-  const selDateObj = new Date(Number(selParts[0]), Number(selParts[1]) - 1, Number(selParts[2]));
-  const selWeekName = weekNames[selDateObj.getDay()] || '';
+  const selDateObj = new Date(Number(selParts[0]), selMonthIdx, Number(selParts[2]));
+  const selWeekName = weekNamesZh[selDateObj.getDay()] || '';
+
   const dayDiaries = diaries.filter(d => String(d.date || '').trim() === selectedCalDate);
   const dayDrafts = diaryDrafts.filter(dr => String(dr.date || '').trim() === selectedCalDate);
   const dayUnreadCount = dayDiaries.filter(d => !isDiaryRead(d)).length;
 
-  return `
-    <div class="cal-top-bar">
-      <div class="cal-month-pill">
-        <span class="cal-month-arrow" onclick="changeCalMonth(-1)">‹</span>
-        <span>📅 ${monthNames[calMonth - 1]} ${calYear}</span>
-        <span class="cal-month-arrow" onclick="changeCalMonth(1)">›</span>
-      </div>
-      <div class="header-icons">
-        <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
-        <div class="bell-btn" onclick="openCloudModal()">☁️</div>
-        <div class="bell-btn" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')">＋</div>
-      </div>
-    </div>
+  const dayOcc = getEventOccurrencesForDate(selectedCalDate);
+  const dayAllDayEvs = dayOcc.allDayList;
+  const dayTimedEvs = dayOcc.timedList;
+  const dayTotalEvents = dayAllDayEvs.length + dayTimedEvs.length;
 
-    ${unreadList.length > 0 ? `
-      <div class="unread-alert-banner">
-        <div class="unread-alert-top">
-          <div class="unread-alert-title"><span class="unread-alert-dot"></span><span>尚有 ${unreadList.length} 篇未讀日記（點擊日期立即查看）</span></div>
-          <button type="button" class="unread-markall-btn" onclick="markAllDiariesAsRead()">✓ 全部已讀</button>
-        </div>
-        <div class="unread-date-chips">
-          ${unreadDateEntries.map(([dtStr, cnt]) => {
-            const shortDt = dtStr.length >= 10 ? dtStr.slice(5) : dtStr;
-            return `<span class="unread-date-chip" onclick="jumpToCalendarDate('${escHtml(dtStr)}')">📅 ${escHtml(shortDt)} (${cnt}篇未讀)</span>`;
-          }).join('')}
-        </div>
-      </div>
-    ` : ''}
+  // 24 小時（00:00 ~ 23:00）毛玻璃時間軸
+  const HOUR_PX = 52;
+  let timelineRowsHtml = '';
+  for (let h = 0; h <= 23; h++) {
+    const hh = String(h).padStart(2, '0');
+    timelineRowsHtml += `
+      <div class="cal-hour-row">
+        <div class="cal-hour-label">${hh}:00</div>
+        <div class="cal-hour-slot" onclick="openNewEventModal('${hh}:00')"></div>
+      </div>`;
+  }
 
-    ${diaryDrafts.length > 0 ? `
-      <div class="draft-box-panel">
-        <div class="draft-box-header">
-          <span>📝 本機暫存草稿箱 (${diaryDrafts.length} 篇 · 僅存手機未同步雲端)</span>
-        </div>
-        ${diaryDrafts.map(dr => `
-          <div class="draft-item-row" onclick="openDraftForContinue('${escHtml(dr.draftId)}')">
-            <div class="draft-item-info">
-              <div class="draft-item-title">📅 ${escHtml(dr.date)} · 📍 ${escHtml(dr.location)}</div>
-              <div class="draft-item-sub">${dr.content ? escHtml(dr.content) : '（尚無內文）'} ${(dr.photos && dr.photos.length) ? `· 📷 ${dr.photos.length}張` : ''}</div>
+  let nowLineHtml = '';
+  if (selectedCalDate === todayStr) {
+    const nowObj = new Date();
+    const nowTop = ((nowObj.getHours() * 60 + nowObj.getMinutes()) / 60) * HOUR_PX;
+    nowLineHtml = `<div class="cal-now-line" style="top:${nowTop}px;"></div>`;
+  }
+
+  const laidOutEvs = layoutTimedEvents(dayTimedEvs);
+  const timedBlocksHtml = laidOutEvs.map(ev => {
+    const st = getEventCategoryStyle(ev.category);
+    const topPx = (ev._s / 60) * HOUR_PX + 2;
+    const heightPx = Math.max(30, ((ev._e - ev._s) / 60) * HOUR_PX - 4);
+    const widthPct = 100 / ev._totalCols;
+    const leftPct = ev._col * widthPct;
+    const compact = heightPx < 48;
+    return `
+      <div class="cal-glass-event" onclick="openEditEventModal('${escJsAttr(ev.id)}')"
+        style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);background:${st.glass};border-left-color:${st.border};color:${st.text};z-index:5;">
+        <div class="cal-ev-title">${escHtml(ev.title || '未命名行程')}</div>
+        <div class="cal-ev-meta">${escHtml(ev._timeLabel)}${(!compact && ev.location) ? ' · ' + escHtml(ev.location) : ''}</div>
+      </div>`;
+  }).join('');
+
+  // 日記分頁上半部：當日毛玻璃事件清單
+  const combinedAgendaEvs = dayAllDayEvs.concat(dayTimedEvs.slice().sort((a, b) => a._s - b._s));
+  const agendaListHtml = combinedAgendaEvs.length === 0
+    ? `<div class="cal-empty-mini">當日尚無排定行程（可點上方「＋ 新增行程」安排）</div>`
+    : `<div class="cal-agenda-list">${combinedAgendaEvs.map(ev => {
+        const st = getEventCategoryStyle(ev.category);
+        return `
+          <div class="cal-glass-agenda-card" onclick="openEditEventModal('${escJsAttr(ev.id)}')"
+            style="background:${st.glass};border-left-color:${st.border};color:${st.text};">
+            <div class="cal-agenda-time">
+              ${ev.allDay || ev._spanTag
+                ? `<span class="cal-span-tag">${escHtml(ev._spanTag || '全天')}</span>`
+                : `<div class="cal-agenda-t1">${escHtml(ev.startTime || '')}</div><div class="cal-agenda-t2">${escHtml(ev.endTime || '')}</div>`}
             </div>
-            <button type="button" class="draft-resume-btn">✏️ 繼續寫</button>
-            <button type="button" class="draft-del-btn" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}', event)">✕</button>
-          </div>
-        `).join('')}
-      </div>
-    ` : ''}
+            <div class="cal-agenda-info">
+              <div class="cal-agenda-title">${escHtml(ev.title || '未命名行程')}</div>
+              <div class="cal-agenda-meta">${escHtml(ev.category)}${ev.location ? ' · 📍 ' + escHtml(ev.location) : ''}</div>
+            </div>
+            <span style="font-size:13px;font-weight:900;opacity:0.55;">›</span>
+          </div>`;
+      }).join('')}</div>`;
 
-    <div class="cal-board-card">
-      <div class="cal-weekdays"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
-      <div class="cal-days-grid">${cellsHtml.join('')}</div>
-      <div class="cal-legend-row">
-        <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--unread-terra);color:var(--cloud-cream-pure);">未</i> 未讀日記</span>
-        <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--muted-jade);color:var(--cloud-cream);">✦</i> 已讀日記</span>
-        <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--brushed-pewter);color:var(--cloud-cream-pure);">稿</i> 本機草稿</span>
-        <span class="cal-legend-item"><i class="cal-legend-dot" style="border:1.8px solid var(--plum-noir-dark);"></i> 今日</span>
-      </div>
-    </div>
-
-    <div class="cal-today-summary">
-      <div>
-        <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);letter-spacing:0.5px;">SELECTED DATE</div>
-        <div class="cal-big-day">${escHtml(selDayNum)}</div>
-        <div class="cal-day-sub">${selWeekName} · ${escHtml(selectedCalDate)}</div>
-      </div>
-      <div class="cal-count-text">
-        <div>${dayDiaries.length} 篇日記${dayDrafts.length > 0 ? ` · ${dayDrafts.length} 篇草稿` : ''}</div>
-        ${dayUnreadCount > 0
-          ? `<div style="font-size:11px;font-weight:800;color:var(--unread-terra);margin-top:2px;">● ${dayUnreadCount} 篇未讀</div>`
-          : (dayDiaries.length > 0 ? `<div style="font-size:10px;font-weight:800;color:var(--muted-jade);margin-top:2px;">✓ 當日已讀完畢</div>` : '')
-        }
-      </div>
-      <div class="cal-viewall-pill" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')">＋ 寫日記</div>
-    </div>
-
-    ${dayDrafts.map(dr => {
-      const photos = getDiaryPhotos(dr);
-      return `
+  // 日記分頁下半部：當日草稿與日記大卡
+  const dayDraftCardsHtml = dayDrafts.map(dr => {
+    const photos = getDiaryPhotos(dr);
+    return `
       <div class="banff-diary-card is-draft" onclick="openDraftForContinue('${escHtml(dr.draftId)}')">
         <div class="banff-body" style="padding-top:6px;">
           <div class="banff-title-row">
@@ -2068,13 +2919,13 @@ function renderCalendarTab() {
           </div>
         </div>
       </div>`;
-    }).join('')}
+  }).join('');
 
-    ${dayDiaries.length === 0 && dayDrafts.length === 0 ? `
-      <div class="banff-diary-card" style="text-align:center;padding:28px 16px;">
-        <div style="font-size:32px;margin-bottom:8px;">📖</div>
-        <div style="font-size:14px;font-weight:800;color:var(--plum-noir-dark);margin-bottom:4px;">${escHtml(selectedCalDate)} 尚無日記紀錄</div>
-        <div style="font-size:11px;color:var(--brushed-pewter);margin-bottom:14px;">點擊下方按鈕，紀錄實實與寶寶今天去哪裡、做了什麼吧！</div>
+  const dayDiaryCardsHtml = (dayDiaries.length === 0 && dayDrafts.length === 0) ? `
+      <div class="banff-diary-card" style="text-align:center;padding:24px 16px;margin-bottom:0;">
+        <div style="font-size:30px;margin-bottom:6px;">📖</div>
+        <div style="font-size:13.5px;font-weight:800;color:var(--plum-noir-dark);margin-bottom:4px;">${escHtml(selectedCalDate)} 尚無日記紀錄</div>
+        <div style="font-size:11px;color:var(--brushed-pewter);margin-bottom:12px;">點擊下方按鈕，紀錄實實與寶寶今天去哪裡、做了什麼吧！</div>
         <button class="banff-action-btn" style="margin:0 auto;" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')"><span>立即新增當日日記</span><span class="arr-cir">↗</span></button>
       </div>
     ` : dayDiaries.map(d => {
@@ -2124,7 +2975,146 @@ function renderCalendarTab() {
           <button class="banff-action-btn" onclick="openEditDiary('${escHtml(d.id)}')"><span>編輯日記</span><span class="arr-cir">↗</span></button>
         </div>
       </div>`;
-    }).join('')}
+    }).join('');
+
+  return `
+    <div class="cal-top-bar">
+      <div class="cal-month-pill">
+        <span class="cal-month-arrow" onclick="changeCalMonth(-1)">‹</span>
+        <span>📅 ${monthNames[calMonth - 1]} ${calYear}</span>
+        <span class="cal-month-arrow" onclick="changeCalMonth(1)">›</span>
+      </div>
+      <div class="header-icons">
+        <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
+        <div class="bell-btn" onclick="openCloudModal()">☁️</div>
+        <div class="bell-btn" onclick="openNewEventModal()">＋</div>
+      </div>
+    </div>
+
+    ${unreadList.length > 0 ? `
+      <div class="unread-alert-banner">
+        <div class="unread-alert-top">
+          <div class="unread-alert-title"><span class="unread-alert-dot"></span><span>尚有 ${unreadList.length} 篇未讀日記（點擊日期立即查看）</span></div>
+          <button type="button" class="unread-markall-btn" onclick="markAllDiariesAsRead()">✓ 全部已讀</button>
+        </div>
+        <div class="unread-date-chips">
+          ${unreadDateEntries.map(([dtStr, cnt]) => {
+            const shortDt = dtStr.length >= 10 ? dtStr.slice(5) : dtStr;
+            return `<span class="unread-date-chip" onclick="jumpToCalendarDate('${escHtml(dtStr)}', 'diary')">📅 ${escHtml(shortDt)} (${cnt}篇未讀)</span>`;
+          }).join('')}
+        </div>
+      </div>
+    ` : ''}
+
+    ${diaryDrafts.length > 0 ? `
+      <div class="draft-box-panel">
+        <div class="draft-box-header">
+          <span>📝 本機暫存草稿箱 (${diaryDrafts.length} 篇 · 僅存手機未同步雲端)</span>
+        </div>
+        ${diaryDrafts.map(dr => `
+          <div class="draft-item-row" onclick="openDraftForContinue('${escHtml(dr.draftId)}')">
+            <div class="draft-item-info">
+              <div class="draft-item-title">📅 ${escHtml(dr.date)} · 📍 ${escHtml(dr.location)}</div>
+              <div class="draft-item-sub">${dr.content ? escHtml(dr.content) : '（尚無內文）'} ${(dr.photos && dr.photos.length) ? `· 📷 ${dr.photos.length}張` : ''}</div>
+            </div>
+            <button type="button" class="draft-resume-btn">✏️ 繼續寫</button>
+            <button type="button" class="draft-del-btn" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}', event)">✕</button>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+
+    <div class="cal-board-card">
+      <div class="cal-weekdays"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+      <div class="cal-days-grid">${cellsHtml.join('')}</div>
+      <div class="cal-legend-row">
+        <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--unread-terra);color:var(--cloud-cream-pure);">未</i> 未讀日記</span>
+        <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--muted-jade);color:var(--cloud-cream);">✦</i> 已讀日記</span>
+        <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--brushed-pewter);color:var(--cloud-cream-pure);">稿</i> 草稿</span>
+        <span class="cal-legend-item"><span class="cal-ev-span-bar" style="background:#6B5B95;display:inline-block;"></span> 跨日／休假</span>
+        <span class="cal-legend-item"><span class="cal-ev-dot" style="background:var(--brushed-pewter);display:inline-block;"></span> 行程</span>
+      </div>
+    </div>
+
+    <!-- 加大當日日期 ＋ 毛玻璃 24H 時間軸 / 日記 雙分頁大卡片 -->
+    <div class="cal-day-hero-card">
+      <div class="cal-day-hero-header">
+        <div class="cal-hero-top">
+          <div class="cal-day-badge">
+            <span class="cal-day-badge-mon">${monthShorts[selMonthIdx]}</span>
+            <span class="cal-day-badge-num">${escHtml(selDayNum)}</span>
+          </div>
+          <div class="cal-hero-info">
+            <div class="cal-hero-eyebrow">SELECTED DATE · 當日總覽</div>
+            <div class="cal-hero-date-title">${selWeekName} · ${escHtml(selectedCalDate)}</div>
+            <div class="cal-hero-stats">
+              <span>🗓️ ${dayTotalEvents} 個行程</span>
+              <span>·</span>
+              <span>📖 ${dayDiaries.length} 篇日記${dayDrafts.length > 0 ? ` (${dayDrafts.length}草稿)` : ''}</span>
+              ${dayUnreadCount > 0 ? `<span style="color:var(--unread-terra);">· ● ${dayUnreadCount} 篇未讀</span>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-hero-actions">
+          <button type="button" class="cal-hero-btn-primary" onclick="openNewEventModal()"><span>🗓️</span><span>＋ 新增行程</span></button>
+          <button type="button" class="cal-hero-btn-glass" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')"><span>✍️</span><span>＋ 寫日記</span></button>
+        </div>
+
+        <div class="cal-seg-bar">
+          <button type="button" class="cal-seg-btn ${calDaySubTab === 'timeline' ? 'active' : ''}" onclick="setCalDaySubTab('timeline')">
+            <span>🕒 24H 時間軸</span>
+          </button>
+          <button type="button" class="cal-seg-btn ${calDaySubTab === 'diary' ? 'active' : ''}" onclick="setCalDaySubTab('diary')">
+            <span>📖 日記${dayDiaries.length > 0 ? ` (${dayDiaries.length})` : ''}</span>
+            ${dayUnreadCount > 0 ? `<span class="cal-seg-unread-pill">${dayUnreadCount}未讀</span>` : ''}
+          </button>
+        </div>
+      </div>
+
+      ${calDaySubTab === 'timeline' ? `
+        ${dayAllDayEvs.length > 0 ? `
+          <div class="cal-allday-strip">
+            <span class="cal-allday-label">全天 / 跨日</span>
+            ${dayAllDayEvs.map(ev => {
+              const st = getEventCategoryStyle(ev.category);
+              return `<button type="button" class="cal-allday-chip" onclick="openEditEventModal('${escJsAttr(ev.id)}')"
+                style="background:${st.glass};border-left-color:${st.border};color:${st.text};">
+                <span>${escHtml(ev.title || '未命名行程')}</span>
+                ${ev._spanTag ? `<span class="cal-span-tag">${escHtml(ev._spanTag)}</span>` : ''}
+              </button>`;
+            }).join('')}
+          </div>
+        ` : ''}
+        <div class="cal-timeline-hint">
+          <span>💡 點擊任一空白時段新增事件</span>
+          <span>00:00 – 23:00</span>
+        </div>
+        <div class="cal-timeline-scroll" id="calTimelineScroll">
+          <div class="cal-timeline-canvas">
+            ${timelineRowsHtml}
+            ${nowLineHtml}
+            <div class="cal-events-layer">${timedBlocksHtml}</div>
+          </div>
+        </div>
+      ` : `
+        <div class="cal-diary-panel">
+          <div class="cal-sub-header">
+            <span>📋 當日事件清單</span>
+            <span class="cal-sub-count">${combinedAgendaEvs.length} 個行程</span>
+          </div>
+          ${agendaListHtml}
+          <div class="cal-diary-divider">
+            <div class="cal-sub-header">
+              <span>📖 當日日記紀錄</span>
+              <span class="cal-sub-count">${dayDiaries.length} 篇日記${dayDrafts.length > 0 ? ` · ${dayDrafts.length} 草稿` : ''}</span>
+            </div>
+            ${dayDraftCardsHtml}
+            ${dayDiaryCardsHtml}
+          </div>
+        </div>
+      `}
+    </div>
   `;
 }
 
@@ -2200,7 +3190,11 @@ function changeCalMonth(delta) {
   if (calMonth < 1) { calMonth = 12; calYear--; }
   renderScreen();
 }
-function selectCalendarDate(dateStr) { selectedCalDate = dateStr; renderScreen(); }
+function selectCalendarDate(dateStr) {
+  selectedCalDate = dateStr;
+  calTimelineShouldAutoScroll = (calDaySubTab === 'timeline');
+  renderScreen();
+}
 function openNewDiaryForDate(dateStr) {
   selectedCalDate = dateStr;
   editingDiaryId = null;
@@ -2518,7 +3512,10 @@ function renderScreen() {
   if (activeTab === 'home') container.innerHTML = renderHomeTab();
   else if (activeTab === 'detail') container.innerHTML = renderDetailTab();
   else if (activeTab === 'add') container.innerHTML = renderAddTab();
-  else if (activeTab === 'calendar') container.innerHTML = renderCalendarTab();
+  else if (activeTab === 'calendar') {
+    container.innerHTML = renderCalendarTab();
+    scrollCalendarTimelineToFocus();
+  }
   else if (activeTab === 'diary') {
     container.innerHTML = renderDiaryTab();
     const initialTime = document.getElementById('d_time') ? document.getElementById('d_time').value : '19:00';
@@ -2626,6 +3623,8 @@ async function saveCollectible() {
         items = normalizeServerItems(data.items);
         if (Array.isArray(data.brands) && data.brands.length > 0) cloudBrands = data.brands;
         if (Array.isArray(data.diaries)) diaries = data.diaries;
+        if (Array.isArray(data.events)) events = normalizeServerEvents(data.events);
+        if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
         const latestSaved = items[items.length - 1];
         if (latestSaved && viewingDetailId === id && !items.some(x => String(x.id) === String(id))) {
           viewingDetailId = latestSaved.id;
@@ -2663,18 +3662,20 @@ function closeCloudModal() { document.getElementById('cloudModal').classList.rem
 async function triggerDirectSync() {
   if (!gasUrl) { showAutoPopup('❌', '資料更新失敗', '請先點選隔壁 ☁️ 貼上雲端網址', 0); return; }
   const syncBtn = document.getElementById('topSyncBtn'); if (syncBtn) syncBtn.classList.add('spinning');
-  showAutoPopup('🔄', '資料更新中...', '正在同步收藏與日記', 0);
+  showAutoPopup('🔄', '資料更新中...', '正在同步收藏、日記與行事曆', 0);
   try {
     const data = await fetchCloudJsonWithRetry(gasUrl + '?t=' + Date.now(), {}, 25000);
     if (data.status === 'success' && Array.isArray(data.items)) {
       items = normalizeServerItems(data.items);
       if (Array.isArray(data.brands) && data.brands.length > 0) cloudBrands = data.brands;
       if (Array.isArray(data.diaries)) diaries = data.diaries;
+      if (Array.isArray(data.events)) events = normalizeServerEvents(data.events);
+      if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
       saveLocal(); renderScreen();
       const unreadCnt = getUnreadDiaries().length;
       const subMsg = unreadCnt > 0
-        ? `已同步 ${items.length} 筆收藏 · 尚有 ${unreadCnt} 篇未讀日記`
-        : `已同步 ${items.length} 筆收藏 · ${diaries.length} 篇日記`;
+        ? `已同步 ${items.length} 收藏 · ${events.length} 行程 · ${unreadCnt} 篇未讀日記`
+        : `已同步 ${items.length} 收藏 · ${events.length} 行程 · ${diaries.length} 篇日記`;
       showAutoPopup('✅', '資料更新完成', subMsg, 1800);
     } else { showAutoPopup('❌', '資料更新失敗', data.message || '雲端回傳格式異常', 0); }
   } catch (e) { showAutoPopup('❌', '資料更新失敗', '請檢查網路或雲端部署權限：' + e.message, 0); }
@@ -2684,16 +3685,19 @@ async function triggerDirectSync() {
 async function silentStartupSync() {
   if (!gasUrl) return;
   try {
-    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries);
+    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories);
     const data = await fetchCloudJsonWithRetry(gasUrl + '?t=' + Date.now(), {}, 20000, 1);
     if (data.status === 'success' && Array.isArray(data.items)) {
       const nextItems = normalizeServerItems(data.items);
       const nextDiaries = Array.isArray(data.diaries) ? data.diaries : diaries;
+      const nextEvents = Array.isArray(data.events) ? normalizeServerEvents(data.events) : events;
       if (Array.isArray(data.brands) && data.brands.length > 0) cloudBrands = data.brands;
+      if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
       items = nextItems;
       diaries = nextDiaries;
+      events = nextEvents;
       saveLocal();
-      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries);
+      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories);
       if (prevSnapshot !== nextSnapshot && activeTab !== 'diary' && activeTab !== 'add') {
         renderScreen();
       }
