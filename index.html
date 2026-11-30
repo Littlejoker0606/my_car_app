@@ -566,6 +566,198 @@
     font-size: 12px; font-weight: 800; cursor: pointer;
   }
 
+  /* ====== #4 雙人紀念日／倒數日 & #8 去年今日／隨機回憶（首頁） ====== */
+  .home-milestone-card {
+    background: linear-gradient(145deg, rgba(250, 249, 240, 0.86) 0%, rgba(212, 196, 168, 0.42) 100%);
+    backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%);
+    border: 1.2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 10px 26px rgba(13, 27, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.92);
+    border-radius: 26px; padding: 14px 14px 13px; margin-bottom: 14px;
+  }
+  .ms-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+  .ms-top-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; cursor: pointer; }
+  .ms-days-badge {
+    width: 50px; height: 50px; border-radius: 17px; flex-shrink: 0;
+    background: var(--plum-noir-dark); color: var(--cloud-cream);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px rgba(13, 27, 42, 0.22);
+  }
+  .ms-days-lbl { font-size: 8.5px; font-weight: 800; letter-spacing: 0.6px; opacity: 0.78; line-height: 1; }
+  .ms-days-num { font-size: 18px; font-weight: 900; line-height: 1.1; margin-top: 2px; }
+  .ms-eyebrow { font-size: 9.5px; font-weight: 800; color: var(--brushed-pewter); letter-spacing: 0.4px; }
+  .ms-title { font-size: 14px; font-weight: 900; color: var(--plum-noir-dark); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms-sub { font-size: 10.5px; font-weight: 800; color: var(--muted-jade); margin-top: 1px; }
+  .ms-add-btn {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; cursor: pointer;
+    background: linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(250,249,240,0.52) 100%);
+    border: 1px solid rgba(255,255,255,0.86); color: var(--plum-noir-dark);
+    box-shadow: 0 4px 10px rgba(13,27,42,0.08); font-size: 16px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ms-countdown-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .ms-countdown-scroll::-webkit-scrollbar { display: none; }
+  .ms-cd-pill {
+    min-width: 126px; flex-shrink: 0; border-radius: 18px; padding: 8px 11px; cursor: pointer;
+    background: linear-gradient(135deg, rgba(255,255,255,0.76) 0%, rgba(250,249,240,0.52) 100%);
+    border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 4px 12px rgba(13,27,42,0.06);
+  }
+  .ms-cd-name { font-size: 11px; font-weight: 900; color: var(--plum-noir-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms-cd-num-row { display: flex; align-items: baseline; gap: 3px; margin-top: 3px; }
+  .ms-cd-num { font-size: 17px; font-weight: 900; color: var(--unread-terra); line-height: 1; }
+  .ms-cd-unit { font-size: 10px; font-weight: 800; color: var(--brushed-pewter); }
+  .ms-cd-date { font-size: 9.5px; font-weight: 700; color: var(--brushed-pewter); opacity: 0.8; margin-top: 2px; }
+
+  .home-memory-card {
+    background: var(--cloud-cream-pure); border-radius: 26px; padding: 13px 14px;
+    border: 1.5px solid rgba(13, 27, 42, 0.08); box-shadow: 0 10px 24px rgba(13, 27, 42, 0.07);
+    margin-bottom: 14px;
+  }
+  .mem-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .mem-tag { font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
+  .mem-tag.anniv { background: var(--unread-terra-soft); color: var(--unread-terra-deep); }
+  .mem-tag.random { background: var(--muted-jade-soft); color: #485E4B; }
+  .mem-shuffle-btn {
+    border: none; border-radius: 99px; padding: 4px 10px;
+    background: rgba(65, 90, 119, 0.12); color: var(--plum-noir-dark);
+    font-size: 10.5px; font-weight: 800; cursor: pointer;
+  }
+  .mem-body { display: flex; gap: 11px; align-items: center; cursor: pointer; }
+  .mem-thumb {
+    width: 72px; height: 72px; border-radius: 18px; flex-shrink: 0; overflow: hidden;
+    background: linear-gradient(135deg, var(--brushed-pewter), var(--plum-noir-dark));
+    display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--cloud-cream);
+  }
+  .mem-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .mem-info { flex: 1; min-width: 0; }
+  .mem-loc { font-size: 13.5px; font-weight: 900; color: var(--plum-noir-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mem-meta { font-size: 10.5px; font-weight: 700; color: var(--brushed-pewter); margin-top: 2px; }
+  .mem-excerpt { font-size: 11.5px; color: rgba(13,27,42,0.78); line-height: 1.45; margin: 4px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* ====== #6 共同休假日自動偵測 ====== */
+  .shared-off-banner {
+    background: linear-gradient(135deg, #FAF5EC 0%, #EAD9D2 100%);
+    border: 1.5px solid rgba(184, 82, 72, 0.34); border-radius: 22px;
+    padding: 10px 13px; margin-bottom: 12px; box-shadow: 0 6px 16px rgba(132, 56, 48, 0.08);
+  }
+  .shared-off-title { font-size: 11.5px; font-weight: 900; color: var(--unread-terra-deep); margin-bottom: 7px; display: flex; align-items: center; gap: 5px; }
+  .shared-off-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .shared-off-chip {
+    background: var(--unread-terra); color: var(--cloud-cream-pure);
+    border: none; border-radius: 99px; padding: 4px 10px;
+    font-size: 10.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(132, 56, 48, 0.22);
+  }
+  .cal-shared-heart-tag {
+    position: absolute; top: -5px; left: -4px; font-size: 11px; line-height: 1;
+    filter: drop-shadow(0 1px 2px rgba(250,249,240,0.95)); pointer-events: none;
+  }
+  .cal-hero-shared-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: var(--unread-terra); color: var(--cloud-cream-pure);
+    font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
+    margin-left: 4px; vertical-align: middle;
+  }
+  .ev-leave-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .ev-leave-pill {
+    border: 1.2px solid rgba(13, 27, 42, 0.14); border-radius: 13px; padding: 7px 4px;
+    background: rgba(255, 255, 255, 0.65); color: var(--plum-noir-dark);
+    font-size: 11px; font-weight: 800; text-align: center; cursor: pointer; transition: all 0.15s;
+  }
+  .ev-leave-pill.active { background: var(--unread-terra); color: var(--cloud-cream-pure); border-color: var(--unread-terra); box-shadow: 0 3px 8px rgba(132,56,48,0.22); }
+
+  /* ====== #5 日記愛心與悄悄話 ====== */
+  .diary-inter-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 8px 10px; margin: 0 2px 6px;
+    border-top: 1px dashed rgba(13, 27, 42, 0.1);
+  }
+  .diary-heart-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 11px; border-radius: 99px; font-size: 11px; font-weight: 800;
+    cursor: pointer; border: 1.2px solid transparent; transition: transform 0.14s;
+  }
+  .diary-heart-btn:active { transform: scale(0.92); }
+  .diary-heart-btn.liked { background: var(--unread-terra-soft); color: var(--unread-terra-deep); border-color: rgba(184, 82, 72, 0.45); }
+  .diary-heart-btn.unliked { background: rgba(65, 90, 119, 0.1); color: var(--brushed-pewter); }
+  .diary-inter-preview {
+    font-size: 10.5px; font-weight: 700; color: var(--brushed-pewter);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: right; cursor: pointer;
+  }
+  .diary-notes-box {
+    background: rgba(212, 196, 168, 0.22); border-radius: 18px; padding: 12px;
+    margin-bottom: 14px; border: 1px solid rgba(13, 27, 42, 0.08);
+  }
+  .diary-notes-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 9px; }
+  .diary-id-pill {
+    border: none; border-radius: 99px; padding: 4px 10px;
+    background: rgba(65, 90, 119, 0.14); color: var(--plum-noir-dark);
+    font-size: 10.5px; font-weight: 800; cursor: pointer;
+  }
+  .diary-note-item {
+    background: var(--cloud-cream-pure); border-radius: 14px; padding: 8px 10px;
+    margin-bottom: 6px; border: 1px solid rgba(13, 27, 42, 0.07);
+  }
+  .diary-note-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10.5px; margin-bottom: 2px; }
+  .diary-note-del { background: transparent; border: none; color: var(--unread-terra); font-size: 11px; font-weight: 900; cursor: pointer; padding: 0 3px; }
+  .diary-note-text { font-size: 12px; color: var(--plum-noir-dark); line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .diary-note-input-row { display: flex; gap: 6px; margin-top: 8px; }
+  .diary-note-send-btn {
+    border: none; border-radius: 14px; padding: 0 14px; flex-shrink: 0;
+    background: var(--plum-noir-dark); color: var(--cloud-cream);
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
+  /* ====== #7 回憶檢索 ＆ 雙人照片牆彈窗 ====== */
+  .vault-modal-card {
+    width: 100%; max-width: 400px; height: 84vh;
+    background: linear-gradient(155deg, rgba(250, 249, 240, 0.94) 0%, rgba(244, 241, 222, 0.90) 100%);
+    backdrop-filter: blur(26px) saturate(195%); -webkit-backdrop-filter: blur(26px) saturate(195%);
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    border-radius: 30px; padding: 16px 15px 14px;
+    box-shadow: 0 24px 50px rgba(13, 27, 42, 0.36);
+    display: flex; flex-direction: column; overflow: hidden; color: var(--plum-noir-dark);
+  }
+  .vault-seg-bar { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(212, 196, 168, 0.42); margin-bottom: 11px; flex-shrink: 0; }
+  .vault-seg-btn {
+    flex: 1; border: none; border-radius: 12px; padding: 7px 8px;
+    background: transparent; color: var(--plum-noir); font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .vault-seg-btn.active { background: var(--plum-noir-dark); color: var(--cloud-cream); }
+  .vault-scroll-body { flex: 1; overflow-y: auto; scrollbar-width: thin; padding-right: 2px; }
+  .vault-result-row {
+    background: var(--cloud-cream-pure); border-radius: 18px; padding: 10px;
+    border: 1px solid rgba(13, 27, 42, 0.08); margin-bottom: 8px;
+    display: flex; gap: 10px; align-items: center; cursor: pointer;
+  }
+  .vault-res-thumb {
+    width: 50px; height: 50px; border-radius: 13px; flex-shrink: 0; overflow: hidden;
+    background: linear-gradient(135deg, var(--brushed-pewter), var(--plum-noir-dark));
+    display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--cloud-cream);
+  }
+  .vault-res-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .vault-photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .vault-photo-tile {
+    aspect-ratio: 1 / 1; border-radius: 14px; position: relative; overflow: hidden;
+    background: var(--plum-noir); cursor: pointer; box-shadow: 0 4px 10px rgba(13,27,42,0.1);
+  }
+  .vault-photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vault-photo-tag {
+    position: absolute; bottom: 4px; left: 4px; right: 4px;
+    background: rgba(13, 27, 42, 0.6); backdrop-filter: blur(8px);
+    color: var(--cloud-cream-pure); font-size: 9px; font-weight: 800;
+    padding: 2px 5px; border-radius: 7px; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .vault-photo-jump {
+    position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(13, 27, 42, 0.62); color: #FAF9F0; border: 1px solid rgba(255,255,255,0.4);
+    font-size: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .ms-cd-manage-row {
+    background: var(--cloud-cream-pure); border-radius: 15px; padding: 9px 11px;
+    border: 1px solid rgba(13,27,42,0.09); display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;
+  }
+
   .banff-diary-card { background: var(--cloud-cream-pure); border-radius: 26px; padding: 11px; margin-bottom: 16px; box-shadow: 0 10px 28px rgba(13,27,42,0.1); border: 1.5px solid rgba(13,27,42,0.07); transition: border-color 0.2s, box-shadow 0.2s; }
   .banff-diary-card.is-unread { border: 1.8px solid rgba(184, 82, 72, 0.55); box-shadow: 0 10px 26px rgba(132, 56, 48, 0.12); }
   .banff-diary-card.is-draft { border: 2px dashed var(--brushed-pewter); background: #FAF7EC; }
@@ -823,6 +1015,16 @@
     </div>
 
     <div class="f-group">
+      <label class="f-label">🏖️ 休假標記（自動偵測共同休假日）</label>
+      <div class="ev-leave-pills" id="evLeavePills">
+        <button type="button" class="ev-leave-pill active" data-val="" onclick="selectEvLeaveOwner('')">一般行程</button>
+        <button type="button" class="ev-leave-pill" data-val="實實" onclick="selectEvLeaveOwner('實實')">👦 實實休假</button>
+        <button type="button" class="ev-leave-pill" data-val="寶寶" onclick="selectEvLeaveOwner('寶寶')">👧 寶寶休假</button>
+        <button type="button" class="ev-leave-pill" data-val="兩人" onclick="selectEvLeaveOwner('兩人')">💞 兩人休假</button>
+      </div>
+    </div>
+
+    <div class="f-group">
       <label class="f-label">地點 / 備註（選填）</label>
       <input type="text" class="f-input" id="ev_location" placeholder="例：已排特休 / 三創 6F / 記得帶訂金單">
     </div>
@@ -831,6 +1033,59 @@
       <button type="button" id="evDeleteBtn" class="submit-pill-btn" style="display:none;width:auto;padding:0 16px;height:44px;font-size:13px;margin-bottom:0;background:var(--unread-terra);" onclick="askDeleteCalendarEvent()">刪除</button>
       <button type="button" class="submit-pill-btn" style="flex:1;height:44px;font-size:13.5px;margin-bottom:0;" onclick="saveCalendarEvent()">✓ 儲存行程並同步雲端</button>
     </div>
+  </div>
+</div>
+
+<!-- #4 雙人紀念日與倒數日管理彈窗 -->
+<div class="modal-overlay" id="milestoneModal" style="z-index: 2150;" onclick="if(event.target===this)closeMilestoneModal()">
+  <div class="event-modal-panel">
+    <div class="event-modal-head">
+      <h3 style="margin:0;font-size:16px;font-weight:900;">💞 雙人紀念日與倒數日</h3>
+      <button type="button" class="event-modal-close" onclick="closeMilestoneModal()">✕</button>
+    </div>
+
+    <div class="f-group" style="background:rgba(212,196,168,0.28);padding:11px;border-radius:18px;">
+      <label class="f-label">❤️ 在一起紀念日（交往起始日）</label>
+      <div style="display:flex;gap:8px;">
+        <input type="date" class="f-input" id="ms_startDate" style="padding:8px 10px;font-size:12px;flex:1;">
+        <button type="button" class="ev-custom-cat-btn" style="background:var(--plum-noir-dark);color:var(--cloud-cream);" onclick="saveTogetherStartDate()">儲存日期</button>
+      </div>
+    </div>
+
+    <div class="f-group" style="background:rgba(250,249,240,0.75);padding:11px;border-radius:18px;border:1px solid rgba(13,27,42,0.08);">
+      <label class="f-label">⏳ 新增倒數日（生日／旅遊／紀念日）</label>
+      <input type="text" class="f-input" id="ms_cdTitle" placeholder="例：🎂 寶寶生日 / ✈️ 日本旅行" style="margin-bottom:8px;">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+        <input type="date" class="f-input" id="ms_cdDate" style="padding:8px 10px;font-size:12px;flex:1;">
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer;">
+          <input type="checkbox" id="ms_cdRepeat" style="width:16px;height:16px;accent-color:var(--plum-noir-dark);"> 每年重複
+        </label>
+      </div>
+      <button type="button" class="submit-pill-btn" style="height:40px;font-size:12.5px;margin-bottom:0;" onclick="addMilestoneCountdown()">＋ 新增倒數並同步雲端</button>
+    </div>
+
+    <div class="f-group" style="margin-bottom:0;">
+      <label class="f-label">📋 已建立的倒數日</label>
+      <div id="msManageList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- #7 日記全文搜尋 ＆ 雙人照片牆彈窗 -->
+<div class="modal-overlay" id="memoryVaultModal" style="z-index: 2050;" onclick="if(event.target===this)closeMemoryVault()">
+  <div class="vault-modal-card">
+    <div class="event-modal-head" style="flex-shrink:0;">
+      <h3 style="margin:0;font-size:16px;font-weight:900;">🔍 回憶檢索 ＆ 照片牆</h3>
+      <button type="button" class="event-modal-close" onclick="closeMemoryVault()">✕</button>
+    </div>
+    <div class="vault-seg-bar">
+      <button type="button" class="vault-seg-btn active" id="vaultBtnSearch" onclick="setVaultMode('search')">🔍 全文搜尋日記</button>
+      <button type="button" class="vault-seg-btn" id="vaultBtnGallery" onclick="setVaultMode('gallery')">🖼️ 雙人照片牆</button>
+    </div>
+    <div id="vaultSearchInputWrap" style="margin-bottom:10px;flex-shrink:0;">
+      <input type="text" class="f-input" id="vaultSearchInput" placeholder="搜尋地點、日記內文、與誰、悄悄話..." oninput="onVaultSearchInput(this.value)">
+    </div>
+    <div class="vault-scroll-body" id="vaultBodyContent"></div>
   </div>
 </div>
 
@@ -996,6 +1251,11 @@ let readDiaryMap = JSON.parse(localStorage.getItem('my_read_diary_map_v1') || '{
 const DEFAULT_EVENT_CATEGORIES = ['💑 兩人一起', '👦 帥氣實實', '👧 可愛寶寶', '📦 取貨／提醒'];
 let events = JSON.parse(localStorage.getItem('my_couple_events_v1') || '[]');
 let eventCategories = JSON.parse(localStorage.getItem('my_event_categories_v1') || 'null') || DEFAULT_EVENT_CATEGORIES.slice();
+let milestones = JSON.parse(localStorage.getItem('my_couple_milestones_v1') || 'null') || { startDate: '', countdowns: [] };
+let myUserIdentity = localStorage.getItem('my_diary_identity_v1') || '帥氣實實';
+let randomMemoryDiaryId = null;
+let vaultMode = 'search';
+let vaultSearchKeyword = '';
 let cloudBrands = JSON.parse(localStorage.getItem('my_cloud_brands') || 'null') || DEFAULT_BRANDS;
 let dollBrands = JSON.parse(localStorage.getItem('my_doll_brands') || '[]');
 let gasUrl = localStorage.getItem('my_gas_url') || DEFAULT_GAS_URL;
@@ -1024,6 +1284,7 @@ let editingEventId = null;
 let modalEvStartTime = '14:00';
 let modalEvEndTime = '15:00';
 let modalEvCategory = DEFAULT_EVENT_CATEGORIES[0];
+let modalEvLeaveOwner = '';
 let editingDiaryId = null;
 let editingDraftId = null;
 let tempDiaryPhotos = [];
@@ -1058,12 +1319,20 @@ window.addEventListener('popstate', function() {
     document.getElementById('confirmModal').classList.remove('open');
     return;
   }
+  if (document.getElementById('milestoneModal').classList.contains('open')) {
+    closeMilestoneModal();
+    return;
+  }
   if (document.getElementById('eventModal').classList.contains('open')) {
     closeEventModal();
     return;
   }
   if (document.getElementById('diaryViewModal').classList.contains('open')) {
     document.getElementById('diaryViewModal').classList.remove('open');
+    return;
+  }
+  if (document.getElementById('memoryVaultModal').classList.contains('open')) {
+    closeMemoryVault();
     return;
   }
   if (document.getElementById('cloudModal').classList.contains('open')) {
@@ -1244,11 +1513,22 @@ function initDiaryTimeWheelsFromValue(timeStr) {
   setTimeout(() => { tpScrollLock = false; }, 60);
 }
 
+function getDiaryLikes(d) {
+  return (d && Array.isArray(d.likes)) ? d.likes.filter(Boolean) : [];
+}
+
+function getDiaryNotes(d) {
+  return (d && Array.isArray(d.notes)) ? d.notes.filter(n => n && n.text) : [];
+}
+
 // ====== 雙人日記「已讀 / 未讀」與「本機草稿箱」核心 ======
 function getDiarySignature(d) {
   if (!d) return '';
   const photos = getDiaryPhotos(d);
-  return `${d.id}|${String(d.date || '').trim()}|${String(d.location || '').trim()}|${String(d.content || '').trim().length}|${photos.length}`;
+  const likes = getDiaryLikes(d);
+  const notes = getDiaryNotes(d);
+  const lastNoteId = notes.length > 0 ? notes[notes.length - 1].id : '';
+  return `${d.id}|${String(d.date || '').trim()}|${String(d.location || '').trim()}|${String(d.content || '').trim().length}|${photos.length}|L${likes.length}|N${notes.length}_${lastNoteId}`;
 }
 
 function isDiaryRead(d) {
@@ -1573,6 +1853,7 @@ function saveLocal() {
     localStorage.setItem('my_couple_diaries', JSON.stringify(diaries));
     localStorage.setItem('my_couple_events_v1', JSON.stringify(events));
     localStorage.setItem('my_event_categories_v1', JSON.stringify(eventCategories));
+    localStorage.setItem('my_couple_milestones_v1', JSON.stringify(milestones));
     localStorage.setItem('my_cloud_brands', JSON.stringify(cloudBrands));
     localStorage.setItem('my_doll_brands', JSON.stringify(dollBrands));
   } catch (e) {}
@@ -1627,6 +1908,270 @@ function openDetailView(id) {
   switchTab('detail');
 }
 
+// ====== #4 雙人紀念日／倒數日 & #8 去年今日／隨機回憶核心 ======
+function normalizeServerMilestones(raw) {
+  if (!raw || typeof raw !== 'object') return { startDate: '', countdowns: [] };
+  const startDate = raw.startDate ? normEvDate(raw.startDate) : '';
+  const countdowns = Array.isArray(raw.countdowns) ? raw.countdowns.filter(c => c && c.title && c.date).map(c => ({
+    id: String(c.id || ('cd_' + Date.now())),
+    title: String(c.title || '').trim(),
+    date: normEvDate(c.date),
+    repeatYearly: !!c.repeatYearly
+  })) : [];
+  return { startDate, countdowns };
+}
+
+function calcCountdownDaysLeft(cd) {
+  const todayStr = getLocalTodayStr();
+  const baseDate = normEvDate(cd.date);
+  if (!baseDate) return { days: 0, displayDate: '' };
+  if (cd.repeatYearly) {
+    const tParts = todayStr.split('/').map(Number);
+    const bParts = baseDate.split('/').map(Number);
+    if (bParts.length === 3 && tParts.length === 3) {
+      let targetStr = `${tParts[0]}/${String(bParts[1]).padStart(2, '0')}/${String(bParts[2]).padStart(2, '0')}`;
+      let diff = evDiffDays(todayStr, targetStr);
+      if (diff < 0) {
+        targetStr = `${tParts[0] + 1}/${String(bParts[1]).padStart(2, '0')}/${String(bParts[2]).padStart(2, '0')}`;
+        diff = evDiffDays(todayStr, targetStr);
+      }
+      return { days: diff, displayDate: targetStr };
+    }
+  }
+  return { days: evDiffDays(todayStr, baseDate), displayDate: baseDate };
+}
+
+function renderHomeMilestoneCardHtml() {
+  const todayStr = getLocalTodayStr();
+  const startStr = milestones && milestones.startDate ? normEvDate(milestones.startDate) : '';
+  let daysTogether = 0;
+  let nextHint = '點此設定交往起始日與紀念倒數 ✨';
+  if (startStr) {
+    daysTogether = Math.max(1, evDiffDays(startStr, todayStr) + 1);
+    const nextHundred = Math.ceil(daysTogether / 100) * 100;
+    const rem = nextHundred - daysTogether;
+    nextHint = rem === 0
+      ? `🎉 今天剛好在一起滿 ${daysTogether} 天！`
+      : `✨ 再 ${rem} 天滿 ${nextHundred} 天紀念！`;
+  }
+
+  const cds = (milestones && Array.isArray(milestones.countdowns) ? milestones.countdowns : []).map(cd => {
+    const info = calcCountdownDaysLeft(cd);
+    return { ...cd, _days: info.days, _dispDate: info.displayDate };
+  }).sort((a, b) => a._days - b._days);
+
+  return `
+    <div class="home-milestone-card">
+      <div class="ms-top-row">
+        <div class="ms-top-left" onclick="openMilestoneModal()">
+          <div class="ms-days-badge">
+            <span class="ms-days-lbl">DAYS</span>
+            <span class="ms-days-num">${startStr ? daysTogether : '♥'}</span>
+          </div>
+          <div style="min-width:0;flex:1;">
+            <div class="ms-eyebrow">💞 ${startStr ? 'TOGETHER SINCE ' + escHtml(startStr) : 'COUPLE MILESTONES'}</div>
+            <div class="ms-title">${startStr ? `實實與寶寶在一起第 ${daysTogether} 天` : '設定實實與寶寶的紀念日'}</div>
+            <div class="ms-sub">${escHtml(nextHint)}</div>
+          </div>
+        </div>
+        <button type="button" class="ms-add-btn" onclick="openMilestoneModal()" title="管理紀念日與倒數">＋</button>
+      </div>
+      ${cds.length > 0 ? `
+        <div class="ms-countdown-scroll">
+          ${cds.map(cd => `
+            <div class="ms-cd-pill" onclick="openMilestoneModal()">
+              <div class="ms-cd-name">${escHtml(cd.title)}</div>
+              <div class="ms-cd-num-row">
+                ${cd._days === 0
+                  ? `<span class="ms-cd-num">就是今天!</span>`
+                  : (cd._days > 0
+                    ? `<span class="ms-cd-unit">還有</span><span class="ms-cd-num">${cd._days}</span><span class="ms-cd-unit">天</span>`
+                    : `<span class="ms-cd-unit">已過</span><span class="ms-cd-num" style="color:var(--brushed-pewter);">${Math.abs(cd._days)}</span><span class="ms-cd-unit">天</span>`)}
+              </div>
+              <div class="ms-cd-date">${escHtml(cd._dispDate)}${cd.repeatYearly ? ' · 每年' : ''}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div onclick="openMilestoneModal()" style="font-size:11px;font-weight:800;color:var(--brushed-pewter);text-align:center;padding:6px 8px;border-radius:14px;background:rgba(255,255,255,0.52);cursor:pointer;">
+          ＋ 新增下一個生日、紀念日或出遊倒數
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function pickHomeMemoryDiary() {
+  if (!Array.isArray(diaries) || diaries.length === 0) return null;
+  const todayStr = getLocalTodayStr();
+  const todayMD = todayStr.slice(5);
+  const todayYear = todayStr.slice(0, 4);
+
+  // 優先檢查「去年／往年今日」
+  if (!randomMemoryDiaryId) {
+    const onThisDay = diaries.find(d => {
+      const dt = normEvDate(d.date || '');
+      return dt.length >= 10 && dt.slice(5) === todayMD && dt.slice(0, 4) !== todayYear;
+    });
+    if (onThisDay) {
+      randomMemoryDiaryId = String(onThisDay.id);
+      return { diary: onThisDay, isOnThisDay: true };
+    }
+  }
+
+  let chosen = diaries.find(d => String(d.id) === String(randomMemoryDiaryId));
+  if (!chosen) {
+    chosen = diaries[Math.floor(Math.random() * diaries.length)];
+    randomMemoryDiaryId = String(chosen.id);
+  }
+  const cDt = normEvDate(chosen.date || '');
+  const isAnniv = cDt.length >= 10 && cDt.slice(5) === todayMD && cDt.slice(0, 4) !== todayYear;
+  return { diary: chosen, isOnThisDay: isAnniv };
+}
+
+function shuffleHomeMemory() {
+  if (!Array.isArray(diaries) || diaries.length <= 1) {
+    showAutoPopup('📖', '目前日記篇數較少', '多寫幾篇日記就能隨機抽取不同回憶囉！', 1400);
+    return;
+  }
+  const pool = diaries.filter(d => String(d.id) !== String(randomMemoryDiaryId));
+  const next = pool[Math.floor(Math.random() * pool.length)] || diaries[0];
+  randomMemoryDiaryId = String(next.id);
+  renderScreen();
+}
+
+function renderHomeMemoryCardHtml() {
+  const picked = pickHomeMemoryDiary();
+  if (!picked || !picked.diary) return '';
+  const d = picked.diary;
+  const photos = getDiaryPhotos(d);
+  const likes = getDiaryLikes(d);
+  const notes = getDiaryNotes(d);
+  return `
+    <div class="home-memory-card">
+      <div class="mem-head-row">
+        <span class="mem-tag ${picked.isOnThisDay ? 'anniv' : 'random'}">
+          ${picked.isOnThisDay ? '✨ 去年今日回憶' : '🎞️ 隨機回憶膠卷'}
+        </span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mem-shuffle-btn" onclick="openMemoryVault('gallery')">🖼️ 照片牆</button>
+          ${diaries.length > 1 ? `<button type="button" class="mem-shuffle-btn" onclick="shuffleHomeMemory()">🎲 換一篇</button>` : ''}
+        </div>
+      </div>
+      <div class="mem-body" onclick="openDiaryViewModal('${escJsAttr(d.id)}')">
+        <div class="mem-thumb">
+          ${photos.length > 0 ? `<img src="${escHtml(photos[0])}" loading="lazy" decoding="async" alt="memory">` : '📖'}
+        </div>
+        <div class="mem-info">
+          <div class="mem-loc">📍 ${escHtml(d.location || '美好回憶')}</div>
+          <div class="mem-meta">📅 ${escHtml(d.date)} · 👥 ${escHtml(d.withWho || '實實 & 寶寶')}${(likes.length || notes.length) ? ` · ❤️${likes.length} 💬${notes.length}` : ''}</div>
+          <p class="mem-excerpt">${escHtml(d.content || '點擊重溫當天的完整日記與照片 ✨')}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openMilestoneModal() {
+  document.getElementById('ms_startDate').value = milestones.startDate ? slashToDashDate(milestones.startDate) : '';
+  document.getElementById('ms_cdTitle').value = '';
+  document.getElementById('ms_cdDate').value = slashToDashDate(getLocalTodayStr());
+  document.getElementById('ms_cdRepeat').checked = false;
+  renderMilestoneManageList();
+  document.getElementById('milestoneModal').classList.add('open');
+  pushBackHistory('milestoneModal');
+}
+
+function closeMilestoneModal() {
+  const m = document.getElementById('milestoneModal');
+  if (m) m.classList.remove('open');
+}
+
+function renderMilestoneManageList() {
+  const box = document.getElementById('msManageList');
+  if (!box) return;
+  const list = Array.isArray(milestones.countdowns) ? milestones.countdowns : [];
+  if (list.length === 0) {
+    box.innerHTML = `<div style="font-size:11.5px;font-weight:700;color:var(--brushed-pewter);text-align:center;padding:12px;">尚未新增任何倒數日</div>`;
+    return;
+  }
+  box.innerHTML = list.map(cd => {
+    const info = calcCountdownDaysLeft(cd);
+    return `
+      <div class="ms-cd-manage-row">
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:12.5px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(cd.title)}</div>
+          <div style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">${escHtml(cd.date)}${cd.repeatYearly ? ' · 每年重複' : ''}（${info.days >= 0 ? '還有 ' + info.days + ' 天' : '已過 ' + Math.abs(info.days) + ' 天'}）</div>
+        </div>
+        <button type="button" class="draft-del-btn" onclick="askDeleteMilestoneCountdown('${escJsAttr(cd.id)}')">✕</button>
+      </div>`;
+  }).join('');
+}
+
+async function syncMilestonesToCloud(successTitle, successSub) {
+  saveLocal();
+  renderMilestoneManageList();
+  renderScreen();
+  if (!gasUrl) {
+    showAutoPopup('✅', successTitle || '已儲存於手機', successSub || '', 1300);
+    return;
+  }
+  showAutoPopup('🔄', '同步紀念日中...', '寫入雲端設定', 0);
+  try {
+    const data = await fetchCloudJsonWithRetry(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'saveMilestones', milestones: milestones })
+    }, 20000);
+    if (data.status === 'success' && data.milestones) {
+      milestones = normalizeServerMilestones(data.milestones);
+      saveLocal();
+      renderMilestoneManageList();
+      renderScreen();
+      showAutoPopup('✅', successTitle || '紀念日已同步雲端', successSub || '', 1500);
+    } else {
+      showAutoPopup('⚠️', '已存於手機 (雲端異常)', data.message || '請確認 Apps Script 已部署新版本', 0);
+    }
+  } catch (e) {
+    showAutoPopup('⚠️', '已存於手機', '雲端同步失敗：' + e.message, 0);
+  }
+}
+
+function saveTogetherStartDate() {
+  const val = document.getElementById('ms_startDate').value;
+  milestones.startDate = val ? normEvDate(val) : '';
+  syncMilestonesToCloud('已更新在一起紀念日', milestones.startDate || '已清除日期');
+}
+
+function addMilestoneCountdown() {
+  const title = (document.getElementById('ms_cdTitle').value || '').trim();
+  const dateRaw = document.getElementById('ms_cdDate').value;
+  const repeatYearly = !!document.getElementById('ms_cdRepeat').checked;
+  if (!title || !dateRaw) {
+    showAutoPopup('⚠️', '請填寫完整資訊', '請輸入倒數名稱與日期', 0);
+    return;
+  }
+  if (!Array.isArray(milestones.countdowns)) milestones.countdowns = [];
+  milestones.countdowns.push({
+    id: 'cd_' + Date.now(),
+    title: title,
+    date: normEvDate(dateRaw),
+    repeatYearly: repeatYearly
+  });
+  document.getElementById('ms_cdTitle').value = '';
+  document.getElementById('ms_cdRepeat').checked = false;
+  syncMilestonesToCloud('已新增倒數日', title);
+}
+
+function askDeleteMilestoneCountdown(id) {
+  const cd = (milestones.countdowns || []).find(x => String(x.id) === String(id));
+  const name = cd ? cd.title : '此倒數日';
+  openConfirmModal('確定刪除此倒數日？', `即將永久移除「${name}」。`, () => {
+    milestones.countdowns = (milestones.countdowns || []).filter(x => String(x.id) !== String(id));
+    syncMilestonesToCloud('已刪除倒數日', name);
+  });
+}
+
 function renderHomeTab() {
   const totalVal = items.reduce((s, x) => s + (Number(x.price) || 0), 0);
   const waitCnt = items.filter(x => x.status === '等待中').length;
@@ -1676,6 +2221,8 @@ function renderHomeTab() {
       <div class="dual-center-x" onclick="switchTab('add')">＋</div>
       <div class="dual-pill" onclick="jumpToAllWithStatus('拿到了')"><span>現有入庫 (${gotCnt})</span></div>
     </div>
+    ${renderHomeMilestoneCardHtml()}
+    ${renderHomeMemoryCardHtml()}
     <div class="chart-card">
       <div class="chart-top-bar">
         <div class="chart-coin-badge"><span class="diamond">📊</span><span>單日購買統計</span></div>
@@ -2339,9 +2886,52 @@ function normalizeServerEvents(rawEvents) {
       endTime: allDay ? '' : String(ev.endTime || ev.end || '10:00').trim(),
       title: String(ev.title || '').trim(),
       category: String(ev.category || DEFAULT_EVENT_CATEGORIES[0]).trim() || DEFAULT_EVENT_CATEGORIES[0],
-      location: String(ev.location || '').trim()
+      location: String(ev.location || '').trim(),
+      leaveOwner: String(ev.leaveOwner || '').trim()
     };
   }).filter(ev => !!ev.startDate);
+}
+
+// ====== #6 共同休假日自動偵測核心 ======
+function getEffectiveLeaveOwner(ev) {
+  if (!ev) return '';
+  const explicit = String(ev.leaveOwner || '').trim();
+  if (explicit === '實實' || explicit === '寶寶' || explicit === '兩人') return explicit;
+  // 若使用者未手動點休假按鈕，但標題或分類包含休假關鍵字，自動聰明辨識
+  const txt = `${ev.title || ''} ${ev.category || ''}`;
+  if (/休假|特休|排休|放假|連假|公休|年假/.test(txt)) {
+    const hasS = /實實/.test(txt);
+    const hasB = /寶寶/.test(txt);
+    if ((hasS && hasB) || /兩人|一起/.test(txt)) return '兩人';
+    if (hasS) return '實實';
+    if (hasB) return '寶寶';
+  }
+  return '';
+}
+
+function isSharedDayOff(dateStr) {
+  const target = normEvDate(dateStr);
+  let hasShishi = false;
+  let hasBaobao = false;
+  for (let i = 0; i < events.length; i++) {
+    const ev = events[i];
+    const sD = normEvDate(ev.startDate || ev.date);
+    const eD = normEvDate(ev.endDate || sD) || sD;
+    if (!sD || target < sD || target > eD) continue;
+    const owner = getEffectiveLeaveOwner(ev);
+    if (owner === '兩人') return true;
+    if (owner === '實實') hasShishi = true;
+    if (owner === '寶寶') hasBaobao = true;
+    if (hasShishi && hasBaobao) return true;
+  }
+  return false;
+}
+
+function selectEvLeaveOwner(val) {
+  modalEvLeaveOwner = String(val || '').trim();
+  document.querySelectorAll('#evLeavePills .ev-leave-pill').forEach(btn => {
+    btn.classList.toggle('active', (btn.getAttribute('data-val') || '') === modalEvLeaveOwner);
+  });
 }
 
 function getEventOccurrencesForDate(dateStr) {
@@ -2607,6 +3197,7 @@ function openNewEventModal(prefillStart) {
   const nextEnd = evTimeToMins(modalEvStartTime) + 60;
   modalEvEndTime = nextEnd >= 24 * 60 ? '23:59' : evMinsToTime(nextEnd);
   modalEvCategory = DEFAULT_EVENT_CATEGORIES[0];
+  selectEvLeaveOwner('');
 
   renderEvTimeMenus();
   renderEvCategoryMenu();
@@ -2631,6 +3222,7 @@ function openEditEventModal(id) {
   modalEvStartTime = ev.startTime || '09:00';
   modalEvEndTime = ev.endTime || '10:00';
   modalEvCategory = ev.category || DEFAULT_EVENT_CATEGORIES[0];
+  selectEvLeaveOwner(ev.leaveOwner || '');
 
   renderEvTimeMenus();
   renderEvCategoryMenu();
@@ -2671,7 +3263,8 @@ async function saveCalendarEvent() {
     endTime: allDay ? '' : modalEvEndTime,
     title: titleVal,
     category: modalEvCategory || DEFAULT_EVENT_CATEGORIES[0],
-    location: locationVal
+    location: locationVal,
+    leaveOwner: modalEvLeaveOwner || ''
   };
 
   if (!eventCategories.includes(newEvent.category)) {
@@ -2778,6 +3371,7 @@ function renderCalendarTab() {
   const todayStr = getLocalTodayStr();
 
   const cellsHtml = [];
+  const sharedOffDatesInMonth = [];
   for (let i = startOffset - 1; i >= 0; i--) {
     cellsHtml.push(`<div class="cal-day-cell muted"><span>${prevMonthDays - i}</span><div class="cal-ev-dots"></div></div>`);
   }
@@ -2788,6 +3382,11 @@ function renderCalendarTab() {
     const hasDraft = !!draftDateMap[fullStr];
     const isSel = fullStr === selectedCalDate;
     const isToday = fullStr === todayStr;
+    const isSharedOff = isSharedDayOff(fullStr);
+    if (isSharedOff) {
+      const dObjTmp = new Date(calYear, calMonth - 1, d);
+      sharedOffDatesInMonth.push({ dateStr: fullStr, weekShort: weekNamesZh[dObjTmp.getDay()].slice(2) });
+    }
 
     const occ = getEventOccurrencesForDate(fullStr);
     const allDayEvs = occ.allDayList;
@@ -2843,7 +3442,7 @@ function renderCalendarTab() {
       isSel ? 'selected' : ''
     ].filter(Boolean).join(' ');
 
-    cellsHtml.push(`<div class="${cls}" onclick="selectCalendarDate('${fullStr}')"><span>${d}</span>${dotsHtml}${ribbonHtml}</div>`);
+    cellsHtml.push(`<div class="${cls}" onclick="selectCalendarDate('${fullStr}')">${isSharedOff ? '<span class="cal-shared-heart-tag">💞</span>' : ''}<span>${d}</span>${dotsHtml}${ribbonHtml}</div>`);
   }
   const remain = (7 - ((startOffset + daysInMonth) % 7)) % 7;
   for (let n = 1; n <= remain; n++) {
@@ -2864,6 +3463,7 @@ function renderCalendarTab() {
   const dayAllDayEvs = dayOcc.allDayList;
   const dayTimedEvs = dayOcc.timedList;
   const dayTotalEvents = dayAllDayEvs.length + dayTimedEvs.length;
+  const isSelSharedOff = isSharedDayOff(selectedCalDate);
 
   // 24 小時（00:00 ~ 23:00）毛玻璃時間軸
   const HOUR_PX = 52;
@@ -2959,6 +3559,10 @@ function renderCalendarTab() {
       const photos = getDiaryPhotos(d);
       const dotsCount = Math.max(photos.length, 1);
       const isRead = isDiaryRead(d);
+      const dLikes = getDiaryLikes(d);
+      const dNotes = getDiaryNotes(d);
+      const likedByMe = dLikes.includes(myUserIdentity);
+      const lastNote = dNotes.length > 0 ? dNotes[dNotes.length - 1] : null;
       return `
       <div class="banff-diary-card ${!isRead ? 'is-unread' : ''}">
         <div class="banff-photo-box">
@@ -2992,6 +3596,17 @@ function renderCalendarTab() {
           <div class="banff-meta">${escHtml(d.date)} · ${escHtml(d.timePoint || '美好時刻')} ${photos.length > 1 ? `· 📷 共 ${photos.length} 張照片 (可左右滑動)` : ''}</div>
           <p class="banff-desc">${escHtml(d.content || '（尚未填寫詳細內容）')}</p>
         </div>
+        <div class="diary-inter-bar">
+          <button type="button" class="diary-heart-btn ${likedByMe ? 'liked' : 'unliked'}" onclick="toggleDiaryLike('${escJsAttr(d.id)}', event)">
+            <span>${likedByMe ? '❤️' : '🤍'}</span>
+            <span>${dLikes.length > 0 ? dLikes.length : '愛心'}</span>
+          </button>
+          <div class="diary-inter-preview" onclick="openDiaryViewModal('${escHtml(d.id)}')">
+            ${lastNote
+              ? `💬 ${escHtml(lastNote.author === '可愛寶寶' ? '寶寶' : '實實')}：${escHtml(lastNote.text)}`
+              : `💬 留一句悄悄話給對方 (${dNotes.length})`}
+          </div>
+        </div>
         <div class="banff-footer">
           <div class="banff-foot-left" onclick="openDiaryViewModal('${escHtml(d.id)}')">
             ${!isRead
@@ -3012,11 +3627,23 @@ function renderCalendarTab() {
         <span class="cal-month-arrow" onclick="changeCalMonth(1)">›</span>
       </div>
       <div class="header-icons">
+        <div class="bell-btn" onclick="openMemoryVault('search')" title="搜尋日記與照片牆">🔍</div>
         <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
         <div class="bell-btn" onclick="openCloudModal()">☁️</div>
         <div class="bell-btn" onclick="openNewEventModal()">＋</div>
       </div>
     </div>
+
+    ${sharedOffDatesInMonth.length > 0 ? `
+      <div class="shared-off-banner">
+        <div class="shared-off-title"><span>💞</span><span>本月共同休假日（${sharedOffDatesInMonth.length} 天可排約會，點日期跳轉）</span></div>
+        <div class="shared-off-chips">
+          ${sharedOffDatesInMonth.map(item => `
+            <button type="button" class="shared-off-chip" onclick="jumpToCalendarDate('${escHtml(item.dateStr)}', 'timeline')">💞 ${escHtml(item.dateStr.slice(5))} (${escHtml(item.weekShort)})</button>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
 
     ${unreadList.length > 0 ? `
       <div class="unread-alert-banner">
@@ -3060,6 +3687,7 @@ function renderCalendarTab() {
         <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--brushed-pewter);color:var(--cloud-cream-pure);">稿</i> 草稿</span>
         <span class="cal-legend-item"><span class="cal-ev-span-bar" style="background:#6B5B95;display:inline-block;"></span> 跨日／休假</span>
         <span class="cal-legend-item"><span class="cal-ev-dot" style="background:var(--brushed-pewter);display:inline-block;"></span> 行程</span>
+        <span class="cal-legend-item">💞 共同休假</span>
       </div>
     </div>
 
@@ -3073,7 +3701,7 @@ function renderCalendarTab() {
           </div>
           <div class="cal-hero-info">
             <div class="cal-hero-eyebrow">SELECTED DATE · 當日總覽</div>
-            <div class="cal-hero-date-title">${selWeekName} · ${escHtml(selectedCalDate)}</div>
+            <div class="cal-hero-date-title">${selWeekName} · ${escHtml(selectedCalDate)}${isSelSharedOff ? `<span class="cal-hero-shared-pill">💞 共同休假</span>` : ''}</div>
             <div class="cal-hero-stats">
               <span>🗓️ ${dayTotalEvents} 個行程</span>
               <span>·</span>
@@ -3158,14 +3786,18 @@ function updateCarouselDots(trackEl, counterId) {
   }
 }
 
-function openDiaryViewModal(id) {
+function openDiaryViewModal(id, skipPushHistory = false) {
   const d = diaries.find(x => String(x.id) === String(id));
   if (!d) return;
 
   markDiaryAsRead(d, true);
 
   const photos = getDiaryPhotos(d);
+  const dLikes = getDiaryLikes(d);
+  const dNotes = getDiaryNotes(d);
+  const likedByMe = dLikes.includes(myUserIdentity);
   window._currentModalDiaryPhotos = photos;
+  window._viewingDiaryId = String(d.id);
   const box = document.getElementById('diaryViewModalContent');
 
   box.innerHTML = `
@@ -3197,6 +3829,37 @@ function openDiaryViewModal(id) {
 
       <div class="diary-modal-fulltext">${escHtml(d.content || '（無文字內容）')}</div>
 
+      <!-- #5 愛心與雙人悄悄話互動區 -->
+      <div class="diary-notes-box">
+        <div class="diary-notes-head">
+          <button type="button" class="diary-heart-btn ${likedByMe ? 'liked' : 'unliked'}" onclick="toggleDiaryLike('${escJsAttr(d.id)}', event)">
+            <span>${likedByMe ? '❤️' : '🤍'}</span>
+            <span>${likedByMe ? '已按愛心' : '點個愛心'} (${dLikes.length})</span>
+          </button>
+          <button type="button" class="diary-id-pill" onclick="toggleMyUserIdentity('${escJsAttr(d.id)}')">
+            身份：${myUserIdentity === '可愛寶寶' ? '👧 寶寶' : '👦 實實'} ⇄
+          </button>
+        </div>
+        ${dLikes.length > 0 ? `<div style="font-size:10.5px;font-weight:800;color:var(--unread-terra-deep);margin-bottom:8px;">❤️ ${dLikes.map(x => escHtml(x)).join('、')} 覺得這篇超棒</div>` : ''}
+        <div style="font-size:11px;font-weight:900;color:var(--brushed-pewter);margin-bottom:6px;">💬 雙人悄悄話 (${dNotes.length})</div>
+        ${dNotes.length === 0 ? `<div style="font-size:11px;color:var(--brushed-pewter);opacity:0.8;margin-bottom:6px;">還沒有悄悄話，留一句可愛的話給對方吧 ✨</div>` : dNotes.map(n => `
+          <div class="diary-note-item">
+            <div class="diary-note-top">
+              <strong style="color:var(--plum-noir-dark);">${n.author === '可愛寶寶' ? '👧 可愛寶寶' : '👦 帥氣實實'}</strong>
+              <span style="display:inline-flex;align-items:center;gap:5px;color:var(--brushed-pewter);font-size:9.5px;font-weight:700;">
+                <span>${escHtml(n.time || '')}</span>
+                <button type="button" class="diary-note-del" onclick="askDeleteDiaryWhisper('${escJsAttr(d.id)}', '${escJsAttr(n.id)}')" title="刪除留言">✕</button>
+              </span>
+            </div>
+            <div class="diary-note-text">${escHtml(n.text)}</div>
+          </div>
+        `).join('')}
+        <div class="diary-note-input-row">
+          <input type="text" class="f-input" id="diaryWhisperInput" placeholder="以${myUserIdentity === '可愛寶寶' ? '寶寶' : '實實'}身分留一句悄悄話..." style="padding:8px 11px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addDiaryWhisper('${escJsAttr(d.id)}');}">
+          <button type="button" class="diary-note-send-btn" onclick="addDiaryWhisper('${escJsAttr(d.id)}')">送出</button>
+        </div>
+      </div>
+
       <div style="display:flex;gap:10px;">
         <button class="submit-pill-btn" style="height:44px;font-size:13px;margin-bottom:0;background:var(--brushed-pewter);flex:0.8;" onclick="closeDiaryViewModal()">關閉</button>
         <button class="submit-pill-btn" style="height:44px;font-size:13px;margin-bottom:0;flex:1.2;" onclick="closeDiaryViewModal();openEditDiary('${escHtml(d.id)}')">✏️ 編輯此篇日記 / 新增照片</button>
@@ -3204,11 +3867,260 @@ function openDiaryViewModal(id) {
     </div>
   `;
   document.getElementById('diaryViewModal').classList.add('open');
-  pushBackHistory('diaryModal');
+  if (!skipPushHistory) pushBackHistory('diaryModal');
 }
 
 function closeDiaryViewModal() {
+  window._viewingDiaryId = null;
   document.getElementById('diaryViewModal').classList.remove('open');
+}
+
+// ====== #5 日記愛心與悄悄話操作 ======
+function toggleMyUserIdentity(refreshDiaryId) {
+  myUserIdentity = (myUserIdentity === '帥氣實實') ? '可愛寶寶' : '帥氣實實';
+  try { localStorage.setItem('my_diary_identity_v1', myUserIdentity); } catch (e) {}
+  showAutoPopup('👤', '已切換互動身份', `目前以「${myUserIdentity}」按愛心與留言`, 1200);
+  if (refreshDiaryId && document.getElementById('diaryViewModal').classList.contains('open')) {
+    openDiaryViewModal(refreshDiaryId, true);
+  }
+  renderScreen();
+}
+
+async function toggleDiaryLike(diaryId, ev) {
+  if (ev) ev.stopPropagation();
+  const d = diaries.find(x => String(x.id) === String(diaryId));
+  if (!d) return;
+  if (!Array.isArray(d.likes)) d.likes = [];
+  const idx = d.likes.indexOf(myUserIdentity);
+  const nowLiked = idx === -1;
+  if (nowLiked) d.likes.push(myUserIdentity);
+  else d.likes.splice(idx, 1);
+
+  markDiaryAsRead(d, false);
+  saveLocal();
+  if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(diaryId)) {
+    openDiaryViewModal(diaryId, true);
+  } else {
+    renderScreen();
+  }
+  showAutoPopup(nowLiked ? '❤️' : '🤍', nowLiked ? `${myUserIdentity} 點了愛心` : '已收回愛心', d.location || '', 1100);
+
+  if (gasUrl) {
+    try {
+      const data = await fetchCloudJsonWithRetry(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'updateDiaryInteraction', id: diaryId, toggleLikeBy: myUserIdentity })
+      }, 20000);
+      if (data.status === 'success' && Array.isArray(data.diaries)) {
+        diaries = data.diaries;
+        const latestD = diaries.find(x => String(x.id) === String(diaryId));
+        if (latestD) markDiaryAsRead(latestD, false);
+        saveLocal();
+        if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(diaryId)) {
+          openDiaryViewModal(diaryId, true);
+        } else {
+          renderScreen();
+        }
+      }
+    } catch (e) {}
+  }
+}
+
+async function addDiaryWhisper(diaryId) {
+  const inp = document.getElementById('diaryWhisperInput');
+  const text = inp ? inp.value.trim() : '';
+  if (!text) return;
+  const d = diaries.find(x => String(x.id) === String(diaryId));
+  if (!d) return;
+
+  const now = new Date();
+  const timeStr = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const noteObj = {
+    id: 'n_' + Date.now(),
+    author: myUserIdentity,
+    text: text,
+    time: timeStr
+  };
+  if (!Array.isArray(d.notes)) d.notes = [];
+  d.notes.push(noteObj);
+  markDiaryAsRead(d, false);
+  saveLocal();
+  openDiaryViewModal(diaryId, true);
+  showAutoPopup('💬', '悄悄話已送出', text, 1300);
+
+  if (gasUrl) {
+    try {
+      const data = await fetchCloudJsonWithRetry(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'updateDiaryInteraction', id: diaryId, addNote: noteObj })
+      }, 20000);
+      if (data.status === 'success' && Array.isArray(data.diaries)) {
+        diaries = data.diaries;
+        const latestD = diaries.find(x => String(x.id) === String(diaryId));
+        if (latestD) markDiaryAsRead(latestD, false);
+        saveLocal();
+        if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(diaryId)) {
+          openDiaryViewModal(diaryId, true);
+        } else {
+          renderScreen();
+        }
+      }
+    } catch (e) {}
+  }
+}
+
+function askDeleteDiaryWhisper(diaryId, noteId) {
+  openConfirmModal('確定刪除此則悄悄話？', '刪除後將同步從雲端移除此則留言。', async () => {
+    const d = diaries.find(x => String(x.id) === String(diaryId));
+    if (d && Array.isArray(d.notes)) {
+      d.notes = d.notes.filter(x => String(x.id) !== String(noteId));
+      markDiaryAsRead(d, false);
+      saveLocal();
+    }
+    if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(diaryId)) {
+      openDiaryViewModal(diaryId, true);
+    } else {
+      renderScreen();
+    }
+    showAutoPopup('🗑️', '已刪除悄悄話', '', 1100);
+    if (gasUrl) {
+      try {
+        const data = await fetchCloudJsonWithRetry(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'updateDiaryInteraction', id: diaryId, deleteNoteId: noteId })
+        }, 20000);
+        if (data.status === 'success' && Array.isArray(data.diaries)) {
+          diaries = data.diaries;
+          const latestD = diaries.find(x => String(x.id) === String(diaryId));
+          if (latestD) markDiaryAsRead(latestD, false);
+          saveLocal();
+          if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(diaryId)) {
+            openDiaryViewModal(diaryId, true);
+          } else {
+            renderScreen();
+          }
+        }
+      } catch (e) {}
+    }
+  });
+}
+
+// ====== #7 回憶檢索（全文搜尋 ＆ 雙人照片牆） ======
+function openMemoryVault(initialMode = 'search') {
+  vaultMode = (initialMode === 'gallery') ? 'gallery' : 'search';
+  const inp = document.getElementById('vaultSearchInput');
+  if (inp) inp.value = vaultSearchKeyword;
+  syncVaultModeUI();
+  renderVaultBody();
+  document.getElementById('memoryVaultModal').classList.add('open');
+  pushBackHistory('memoryVault');
+}
+
+function closeMemoryVault() {
+  const m = document.getElementById('memoryVaultModal');
+  if (m) m.classList.remove('open');
+}
+
+function syncVaultModeUI() {
+  const bS = document.getElementById('vaultBtnSearch');
+  const bG = document.getElementById('vaultBtnGallery');
+  const wI = document.getElementById('vaultSearchInputWrap');
+  if (bS) bS.classList.toggle('active', vaultMode === 'search');
+  if (bG) bG.classList.toggle('active', vaultMode === 'gallery');
+  if (wI) wI.style.display = (vaultMode === 'search') ? 'block' : 'none';
+}
+
+function setVaultMode(mode) {
+  vaultMode = (mode === 'gallery') ? 'gallery' : 'search';
+  syncVaultModeUI();
+  renderVaultBody();
+}
+
+function onVaultSearchInput(val) {
+  vaultSearchKeyword = String(val || '');
+  renderVaultBody(); // 僅更新下方結果容器，不重繪輸入框，三星注音輸入不斷訊
+}
+
+function renderVaultBody() {
+  const body = document.getElementById('vaultBodyContent');
+  if (!body) return;
+  const sortedDiaries = diaries.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+  if (vaultMode === 'search') {
+    const q = vaultSearchKeyword.trim().toLowerCase();
+    const matched = sortedDiaries.filter(d => {
+      if (!q) return true;
+      const notesTxt = getDiaryNotes(d).map(n => n.text).join(' ');
+      const hay = `${d.date || ''} ${d.location || ''} ${d.withWho || ''} ${d.content || ''} ${notesTxt}`.toLowerCase();
+      return hay.includes(q);
+    });
+    if (matched.length === 0) {
+      body.innerHTML = `<div style="text-align:center;padding:34px 12px;font-size:12.5px;font-weight:800;color:var(--brushed-pewter);">找不到符合「${escHtml(vaultSearchKeyword)}」的日記紀錄</div>`;
+      return;
+    }
+    body.innerHTML = matched.map(d => {
+      const photos = getDiaryPhotos(d);
+      const likes = getDiaryLikes(d);
+      const notes = getDiaryNotes(d);
+      return `
+        <div class="vault-result-row" onclick="jumpToDiaryFromVault('${escJsAttr(d.id)}')">
+          <div class="vault-res-thumb">
+            ${photos.length > 0 ? `<img src="${escHtml(photos[0])}" loading="lazy" decoding="async" alt="thumb">` : '📖'}
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="font-size:13px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📍 ${escHtml(d.location || '美好回憶')}</span>
+              <span style="font-size:10px;font-weight:800;color:var(--brushed-pewter);flex-shrink:0;">${escHtml(d.date || '')}</span>
+            </div>
+            <div style="font-size:11px;color:rgba(13,27,42,0.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${escHtml(d.content || '（無文字內容）')}</div>
+            <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">
+              👥 ${escHtml(d.withWho || '實實 & 寶寶')}${photos.length > 0 ? ` · 📷 ${photos.length}張` : ''}${(likes.length || notes.length) ? ` · ❤️${likes.length} 💬${notes.length}` : ''}
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  } else {
+    const allPhotoEntries = [];
+    sortedDiaries.forEach(d => {
+      getDiaryPhotos(d).forEach(url => {
+        allPhotoEntries.push({
+          url: url,
+          diaryId: d.id,
+          date: d.date || '',
+          location: d.location || '回憶'
+        });
+      });
+    });
+    window._vaultGalleryUrls = allPhotoEntries.map(p => p.url);
+    if (allPhotoEntries.length === 0) {
+      body.innerHTML = `<div style="text-align:center;padding:34px 12px;font-size:12.5px;font-weight:800;color:var(--brushed-pewter);">尚未上傳任何日記照片 📸</div>`;
+      return;
+    }
+    body.innerHTML = `
+      <div style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-bottom:8px;padding:0 2px;">共收藏 ${allPhotoEntries.length} 張雙人回憶照 · 點照片放大，點右上 📖 讀日記</div>
+      <div class="vault-photo-grid">
+        ${allPhotoEntries.map((p, idx) => `
+          <div class="vault-photo-tile" onclick="openPhotoFromVault(${idx})">
+            <img src="${escHtml(p.url)}" loading="lazy" decoding="async" alt="gallery">
+            <button type="button" class="vault-photo-jump" onclick="event.stopPropagation();jumpToDiaryFromVault('${escJsAttr(p.diaryId)}')" title="閱讀當篇日記">📖</button>
+            <div class="vault-photo-tag">${escHtml(p.date.length >= 10 ? p.date.slice(5) : p.date)} ${escHtml(p.location)}</div>
+          </div>
+        `).join('')}
+      </div>`;
+  }
+}
+
+function openPhotoFromVault(idx) {
+  if (!Array.isArray(window._vaultGalleryUrls) || window._vaultGalleryUrls.length === 0) return;
+  openFullLightbox(window._vaultGalleryUrls, idx);
+}
+
+function jumpToDiaryFromVault(diaryId) {
+  closeMemoryVault();
+  openDiaryViewModal(diaryId);
 }
 
 function changeCalMonth(delta) {
@@ -3463,6 +4375,7 @@ async function handleDiaryPhotoPick(e) {
 
 async function saveDiaryEntry() {
   const id = editingDiaryId || ('diary_' + Date.now());
+  const oldDiary = diaries.find(x => String(x.id) === String(id));
   const dateVal = document.getElementById('d_date').value.trim() || selectedCalDate;
   const photosCopy = tempDiaryPhotos.slice();
 
@@ -3473,7 +4386,9 @@ async function saveDiaryEntry() {
     location: document.getElementById('d_location').value.trim() || '美好回憶',
     content: document.getElementById('d_content').value.trim(),
     photos: photosCopy,
-    photo: photosCopy[0] || ''
+    photo: photosCopy[0] || '',
+    likes: oldDiary ? getDiaryLikes(oldDiary) : [],
+    notes: oldDiary ? getDiaryNotes(oldDiary) : []
   };
 
   if (editingDraftId) {
@@ -3488,6 +4403,7 @@ async function saveDiaryEntry() {
   if (idx > -1) diaries[idx] = newDiary; else diaries.push(newDiary);
   saveLocal();
   editingDiaryId = null; editingDraftId = null; tempDiaryPhotos = []; selectedCalDate = dateVal;
+  calDaySubTab = 'diary';
   const parts = dateVal.split('/');
   if (parts.length >= 2) { calYear = Number(parts[0]) || calYear; calMonth = Number(parts[1]) || calMonth; }
   switchTab('calendar');
@@ -3652,6 +4568,7 @@ async function saveCollectible() {
         if (Array.isArray(data.diaries)) diaries = data.diaries;
         if (Array.isArray(data.events)) events = normalizeServerEvents(data.events);
         if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
+        if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
         const latestSaved = items[items.length - 1];
         if (latestSaved && viewingDetailId === id && !items.some(x => String(x.id) === String(id))) {
           viewingDetailId = latestSaved.id;
@@ -3698,6 +4615,7 @@ async function triggerDirectSync() {
       if (Array.isArray(data.diaries)) diaries = data.diaries;
       if (Array.isArray(data.events)) events = normalizeServerEvents(data.events);
       if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
+      if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
       saveLocal(); renderScreen();
       const unreadCnt = getUnreadDiaries().length;
       const subMsg = unreadCnt > 0
@@ -3712,7 +4630,7 @@ async function triggerDirectSync() {
 async function silentStartupSync() {
   if (!gasUrl) return;
   try {
-    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories);
+    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones);
     const data = await fetchCloudJsonWithRetry(gasUrl + '?t=' + Date.now(), {}, 20000, 1);
     if (data.status === 'success' && Array.isArray(data.items)) {
       const nextItems = normalizeServerItems(data.items);
@@ -3720,11 +4638,12 @@ async function silentStartupSync() {
       const nextEvents = Array.isArray(data.events) ? normalizeServerEvents(data.events) : events;
       if (Array.isArray(data.brands) && data.brands.length > 0) cloudBrands = data.brands;
       if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
+      if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
       items = nextItems;
       diaries = nextDiaries;
       events = nextEvents;
       saveLocal();
-      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories);
+      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones);
       if (prevSnapshot !== nextSnapshot && activeTab !== 'diary' && activeTab !== 'add') {
         renderScreen();
       }
