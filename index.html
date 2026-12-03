@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>實實與寶寶收藏與日記庫</title>
 <link rel="preload" as="image" href="DSC00224.jpg">
+<link rel="preload" as="image" href="budget_bg.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root {
@@ -18,6 +19,7 @@
     --unread-terra-deep: #843830;
     --unread-terra-soft: #EAD9D2;
     --hero-bg-img: url('DSC00224.jpg');
+    --budget-bg-img: url('budget_bg.jpg');
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; background: #D4C4A8; color: var(--plum-noir-dark); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
@@ -890,189 +892,257 @@
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.92);
   }
 
-  /* ====== 方向一：午夜牛津 × 精品金融 個人本機記帳本 ====== */
+  /* ====== 奶油北歐 × 山嵐雲海實景毛玻璃 個人本機記帳本 ====== */
+  .bd-alpine-backdrop {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none; display: none;
+    background-color: #E3E5E3;
+    background-image:
+      linear-gradient(180deg, rgba(244, 241, 222, 0.16) 0%, rgba(244, 241, 222, 0.04) 45%, rgba(24, 36, 46, 0.14) 100%),
+      var(--budget-bg-img);
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+  }
+  .bd-alpine-backdrop.show { display: block; }
+
   .screen-scroll.budget-mode {
-    background:
-      radial-gradient(circle at 86% 8%, rgba(212, 196, 168, 0.16) 0%, transparent 42%),
-      radial-gradient(circle at 12% 45%, rgba(91, 132, 145, 0.14) 0%, transparent 46%),
-      #0D1B2A;
-    color: #F4F1DE;
-    padding: 46px 16px 145px;
+    position: relative; z-index: 1;
+    background: transparent;
+    color: #18242E;
+    padding: 46px 15px 145px;
   }
   .bd-glass-card {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(65, 90, 119, 0.11) 100%);
-    backdrop-filter: blur(22px) saturate(200%); -webkit-backdrop-filter: blur(22px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    border-radius: 28px; padding: 15px 15px 14px; margin-bottom: 14px;
+    background: linear-gradient(145deg, rgba(250, 249, 240, 0.64) 0%, rgba(244, 241, 222, 0.44) 100%);
+    backdrop-filter: blur(22px) saturate(195%); -webkit-backdrop-filter: blur(22px) saturate(195%);
+    border: 1.2px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 12px 30px rgba(24, 36, 46, 0.14), inset 0 1.2px 1px rgba(255, 255, 255, 0.9);
+    border-radius: 28px; padding: 15px 15px 14px; margin-bottom: 13px;
   }
-  .bd-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 13px; }
+  .bd-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; position: relative; z-index: 20; }
   .bd-month-pill {
-    background: linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(65,90,119,0.14) 100%);
-    backdrop-filter: blur(20px) saturate(195%); -webkit-backdrop-filter: blur(20px) saturate(195%);
-    border: 1px solid rgba(255,255,255,0.2); border-radius: 99px;
-    padding: 7px 13px; display: inline-flex; align-items: center; gap: 10px;
-    font-size: 13px; font-weight: 800; color: #F4F1DE;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.54) 0%, rgba(244, 241, 222, 0.30) 100%);
+    backdrop-filter: blur(20px) saturate(200%); -webkit-backdrop-filter: blur(20px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.82); border-radius: 99px;
+    padding: 7px 14px; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 900; color: #18242E; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(24, 36, 46, 0.10), inset 0 1px 1px rgba(255, 255, 255, 0.92);
+    transition: transform 0.12s;
   }
+  .bd-month-pill:active { transform: scale(0.96); }
   .bd-icon-pill {
-    background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(65,90,119,0.12) 100%);
-    backdrop-filter: blur(18px) saturate(195%); -webkit-backdrop-filter: blur(18px) saturate(195%);
-    border: 1px solid rgba(255,255,255,0.2); border-radius: 99px;
-    padding: 7px 11px; color: #F4F1DE; font-size: 11px; font-weight: 800;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(244, 241, 222, 0.28) 100%);
+    backdrop-filter: blur(20px) saturate(200%); -webkit-backdrop-filter: blur(20px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.82); border-radius: 99px;
+    padding: 7px 11px; color: #18242E; font-size: 11px; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    box-shadow: 0 6px 18px rgba(24, 36, 46, 0.09), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: transform 0.12s;
   }
-  .bd-sub-text { color: #94AAC0; }
+  .bd-icon-pill:active { transform: scale(0.95); }
+  .bd-filter-panel {
+    background: linear-gradient(145deg, rgba(250, 249, 240, 0.78) 0%, rgba(244, 241, 222, 0.62) 100%);
+    backdrop-filter: blur(24px) saturate(205%); -webkit-backdrop-filter: blur(24px) saturate(205%);
+    border: 1.3px solid rgba(255, 255, 255, 0.86);
+    box-shadow: 0 16px 34px rgba(24, 36, 46, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    border-radius: 26px; padding: 14px; margin-bottom: 13px;
+  }
+  .bd-filter-year-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: none;
+    background: rgba(24, 36, 46, 0.09); color: #18242E;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900; cursor: pointer;
+  }
+  .bd-filter-all-btn {
+    padding: 5px 15px; border-radius: 99px; font-size: 11.5px; font-weight: 900; cursor: pointer;
+    border: 1.2px solid rgba(24, 36, 46, 0.22); background: rgba(255, 255, 255, 0.62); color: #18242E;
+    transition: all 0.14s;
+  }
+  .bd-filter-all-btn.active {
+    background: #18242E; color: #FAF9F0; border-color: #18242E;
+    box-shadow: 0 5px 12px rgba(24, 36, 46, 0.24);
+  }
+  .bd-filter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .bd-filter-month-btn {
+    padding: 8px 0; border-radius: 99px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.56); color: #18242E;
+    transition: all 0.14s;
+  }
+  .bd-filter-month-btn.active {
+    background: #4E6B5C; color: #FAF9F0; border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 5px 12px rgba(48, 70, 62, 0.28);
+  }
+  .bd-sub-text { color: #435966; }
   .bd-svg-ico {
     width: 20px; height: 20px; stroke: currentColor; fill: none;
     stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
   }
   .bd-donut-wrap { position: relative; display: flex; align-items: center; justify-content: center; margin: 4px 0 8px; }
   .bd-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
-  .bd-legend-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 10.5px; font-weight: 800; color: #A9BDD0; }
+  .bd-legend-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 10.5px; font-weight: 800; color: #435966; }
   .bd-line-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; }
   .bd-line-scroll::-webkit-scrollbar { display: none; }
   .bd-day-card {
-    background: linear-gradient(145deg, rgba(255,255,255,0.065) 0%, rgba(27,38,59,0.22) 100%);
-    backdrop-filter: blur(18px) saturate(185%); -webkit-backdrop-filter: blur(18px) saturate(185%);
-    border: 1px solid rgba(255,255,255,0.13); border-radius: 24px;
-    padding: 12px 14px; margin-bottom: 11px;
+    background: linear-gradient(145deg, rgba(250, 249, 240, 0.68) 0%, rgba(244, 241, 222, 0.50) 100%);
+    backdrop-filter: blur(22px) saturate(195%); -webkit-backdrop-filter: blur(22px) saturate(195%);
+    border: 1.2px solid rgba(255, 255, 255, 0.80);
+    box-shadow: 0 10px 26px rgba(24, 36, 46, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    border-radius: 26px; padding: 12px 14px; margin-bottom: 11px;
   }
   .bd-day-head {
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 11.5px; font-weight: 800; color: #94AAC0;
-    padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 11.5px; font-weight: 800; color: #435966;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(24, 36, 46, 0.10);
   }
   .bd-tx-row {
     display: flex; align-items: center; gap: 11px; padding: 9px 2px;
-    border-top: 1px dashed rgba(255,255,255,0.07); cursor: pointer; transition: opacity 0.14s;
+    border-top: 1px dashed rgba(24, 36, 46, 0.10); cursor: pointer; transition: opacity 0.14s;
   }
   .bd-tx-row:first-of-type { border-top: none; }
   .bd-tx-row:active { opacity: 0.72; }
   .bd-tx-ico-box {
     width: 38px; height: 38px; border-radius: 14px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    background: rgba(212,196,168,0.14); border: 1px solid rgba(212,196,168,0.26); color: #E3C997;
+    background: rgba(166, 134, 88, 0.18); border: 1px solid rgba(166, 134, 88, 0.34); color: #6E5840;
   }
-  .bd-tx-ico-box.is-inc { background: rgba(119,141,122,0.18); border-color: rgba(155,184,160,0.34); color: #A8C9B4; }
+  .bd-tx-ico-box.is-inc { background: rgba(78, 107, 92, 0.18); border-color: rgba(78, 107, 92, 0.36); color: #355244; }
   .bd-fab-add {
     position: fixed; bottom: 92px; right: 20px; width: 54px; height: 54px; border-radius: 50%;
-    background: linear-gradient(145deg, rgba(199, 97, 86, 0.90) 0%, rgba(148, 60, 51, 0.94) 100%);
+    background: linear-gradient(145deg, rgba(78, 107, 92, 0.92) 0%, rgba(48, 70, 62, 0.95) 100%);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    color: #FAF9F0; border: 1.5px solid rgba(255,255,255,0.45);
-    box-shadow: 0 12px 28px rgba(132, 56, 48, 0.48), inset 0 1px 1px rgba(255,255,255,0.4);
-    font-size: 28px; font-weight: 400; line-height: 1;
+    color: #FAF9F0; border: 1.5px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 10px 26px rgba(24, 36, 46, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    font-size: 28px; font-weight: 300; line-height: 1;
     display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 95;
     transition: transform 0.14s;
   }
   .bd-fab-add:active { transform: scale(0.91); }
 
-  /* 午夜牛津全螢幕計算機記帳面板 */
+  /* 奶油北歐 × 山嵐實景全螢幕計算機記帳面板（獨立不透明風景底圖，徹底防重疊！） */
   .bd-entry-overlay {
     position: fixed; inset: 0; z-index: 2000; display: none; flex-direction: column;
-    background:
-      radial-gradient(circle at 80% 10%, rgba(212, 196, 168, 0.12) 0%, transparent 40%),
-      #0D1B2A;
-    color: #F4F1DE; max-width: 480px; margin: 0 auto;
+    background-color: #E3E5E3;
+    background-image:
+      linear-gradient(180deg, rgba(244, 241, 222, 0.18) 0%, rgba(244, 241, 222, 0.06) 45%, rgba(24, 36, 46, 0.14) 100%),
+      var(--budget-bg-img);
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+    color: #18242E; max-width: 480px; margin: 0 auto;
     padding-top: env(safe-area-inset-top, 36px);
   }
   .bd-entry-overlay.open { display: flex; }
   .bd-entry-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 8px; flex-shrink: 0; }
   .bd-type-seg {
     display: flex; padding: 3px; border-radius: 18px;
-    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(244, 241, 222, 0.34) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(20px) saturate(200%); -webkit-backdrop-filter: blur(20px) saturate(200%);
+    box-shadow: 0 6px 16px rgba(24, 36, 46, 0.10), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   }
   .bd-type-btn {
     border: none; border-radius: 14px; padding: 6px 22px; font-size: 12.5px; font-weight: 900;
-    background: transparent; color: rgba(244,241,222,0.72); cursor: pointer; transition: all 0.16s;
+    background: transparent; color: #18242E; cursor: pointer; transition: all 0.16s;
   }
-  .bd-type-btn.active-exp { background: #D4C4A8; color: #0D1B2A; }
-  .bd-type-btn.active-inc { background: #778D7A; color: #FAF9F0; }
+  .bd-type-btn.active-exp { background: #18242E; color: #FAF9F0; box-shadow: 0 4px 10px rgba(24, 36, 46, 0.22); }
+  .bd-type-btn.active-inc { background: #4E6B5C; color: #FAF9F0; box-shadow: 0 4px 10px rgba(48, 70, 62, 0.24); }
   .bd-cat-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
-    padding: 8px 14px 10px; overflow-y: auto; flex: 1; align-content: start; scrollbar-width: none;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    padding: 8px 14px 12px; overflow-y: auto; flex: 1; align-content: start; scrollbar-width: none;
   }
   .bd-cat-grid::-webkit-scrollbar { display: none; }
   .bd-cat-cell {
-    border-radius: 18px; padding: 10px 4px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-    color: rgba(244,241,222,0.78); background: transparent; border: 1px solid transparent;
-    transition: all 0.15s; user-select: none;
+    border-radius: 17px; padding: 10px 4px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    color: #18242E;
+    background: rgba(250, 249, 240, 0.64);
+    backdrop-filter: blur(18px) saturate(190%); -webkit-backdrop-filter: blur(18px) saturate(190%);
+    border: 1.1px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 4px 12px rgba(24, 36, 46, 0.08);
+    transition: all 0.14s; user-select: none;
   }
   .bd-cat-cell span { font-size: 11px; font-weight: 800; }
   .bd-cat-cell.active {
-    color: #E3C997; background: rgba(212, 196, 168, 0.14);
-    border-color: rgba(212, 196, 168, 0.42); box-shadow: 0 0 18px rgba(212, 196, 168, 0.16);
+    color: #F4F1DE;
+    background: linear-gradient(145deg, rgba(24, 36, 46, 0.90) 0%, rgba(61, 82, 78, 0.92) 100%);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 6px 16px rgba(24, 36, 46, 0.28);
+    transform: scale(1.03);
   }
   .bd-calc-dock {
-    background: linear-gradient(180deg, rgba(27, 38, 59, 0.72) 0%, rgba(13, 27, 42, 0.94) 100%);
-    backdrop-filter: blur(26px) saturate(200%); -webkit-backdrop-filter: blur(26px) saturate(200%);
-    border-top: 1px solid rgba(255,255,255,0.16); border-radius: 28px 28px 0 0;
+    background: linear-gradient(180deg, rgba(250, 249, 240, 0.68) 0%, rgba(244, 241, 222, 0.82) 100%);
+    backdrop-filter: blur(26px) saturate(210%); -webkit-backdrop-filter: blur(26px) saturate(210%);
+    border-top: 1.4px solid rgba(255, 255, 255, 0.88); border-radius: 28px 28px 0 0;
     padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px)); flex-shrink: 0;
+    box-shadow: 0 -10px 30px rgba(24, 36, 46, 0.16);
   }
   .bd-amt-note-row {
     display: flex; align-items: center; gap: 10px; padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 1px solid rgba(24, 36, 46, 0.12);
   }
-  .bd-amt-val { font-size: 22px; font-weight: 900; line-height: 1.05; color: #F4F1DE; font-variant-numeric: tabular-nums; }
+  .bd-amt-val { font-size: 22px; font-weight: 900; line-height: 1.05; color: #18242E; font-variant-numeric: tabular-nums; }
   .bd-note-input {
     flex: 1; background: transparent; border: none; outline: none;
-    color: #F4F1DE; font-size: 13px; font-weight: 700; font-family: inherit; min-width: 0;
+    color: #18242E; font-size: 13px; font-weight: 700; font-family: inherit; min-width: 0;
   }
-  .bd-note-input::placeholder { color: rgba(148, 170, 192, 0.75); }
+  .bd-note-input::placeholder { color: rgba(67, 89, 102, 0.72); }
   .bd-chips-row { display: flex; align-items: center; gap: 6px; padding: 9px 0; overflow-x: auto; scrollbar-width: none; }
   .bd-chips-row::-webkit-scrollbar { display: none; }
   .bd-chip {
     flex-shrink: 0; border-radius: 99px; padding: 5px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
-    background: rgba(255,255,255,0.09); color: #F4F1DE; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255, 255, 255, 0.74); color: #18242E; border: 1px solid rgba(255, 255, 255, 0.90);
     transition: transform 0.12s;
   }
   .bd-chip:active { transform: scale(0.94); }
-  .bd-chip.primary { background: #D4C4A8; color: #0D1B2A; border-color: transparent; }
-  .bd-chip.more { border-style: dashed; border-color: rgba(212,196,168,0.5); color: #E3C997; }
+  .bd-chip.primary { background: #4E6B5C; color: #FAF9F0; border-color: transparent; }
+  .bd-chip.more { border-style: dashed; border-color: rgba(24, 36, 46, 0.34); background: rgba(255, 255, 255, 0.56); color: #18242E; }
   .bd-date-bar {
     display: flex; align-items: center; justify-content: space-between;
     padding: 7px 14px; border-radius: 99px; margin-bottom: 10px;
-    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
-    font-size: 11.5px; font-weight: 800; color: #F4F1DE;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(244, 241, 222, 0.36) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    font-size: 11.5px; font-weight: 800; color: #18242E;
+    box-shadow: 0 4px 12px rgba(24, 36, 46, 0.06);
   }
   .bd-keypad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
   .bd-k {
     height: 48px; border-radius: 999px; font-size: 17px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
-    background: rgba(255,255,255,0.07); color: #F4F1DE;
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); transition: transform 0.1s;
-    font-variant-numeric: tabular-nums;
+    background: rgba(255, 255, 255, 0.74); color: #18242E;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 4px 10px rgba(24, 36, 46, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 0.1s; font-variant-numeric: tabular-nums;
   }
   .bd-k:active { transform: scale(0.91); }
-  .bd-k.op { background: linear-gradient(145deg, rgba(91,132,145,0.44), rgba(65,90,119,0.44)); border-color: rgba(255,255,255,0.2); font-size: 15px; }
+  .bd-k.op {
+    background: rgba(78, 107, 92, 0.26); color: #1A2D24;
+    border-color: rgba(255, 255, 255, 0.78); font-size: 15px;
+  }
   .bd-k.ok {
     grid-row: span 2; height: auto; border-radius: 26px; font-size: 15.5px; font-weight: 900;
-    background: linear-gradient(155deg, #C76156 0%, #9E4239 100%);
-    color: #FAF9F0; border: none; box-shadow: 0 8px 20px rgba(184,82,72,0.42);
+    background: linear-gradient(155deg, rgba(168, 82, 72, 0.94) 0%, rgba(132, 56, 48, 0.96) 100%);
+    color: #FAF9F0; border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 8px 20px rgba(132, 56, 48, 0.34);
   }
 
-  /* 午夜毛玻璃「更多備註 ✏️」底部抽屜 */
+  /* 奶油北歐毛玻璃「更多備註 ✏️」底部抽屜 */
   .bd-sheet-overlay {
-    position: fixed; inset: 0; background: rgba(5, 12, 22, 0.56);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    position: fixed; inset: 0; background: rgba(24, 36, 46, 0.36);
+    backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
     z-index: 2200; display: none; align-items: flex-end; justify-content: center;
   }
   .bd-sheet-overlay.open { display: flex; }
   .bd-more-sheet {
     width: 100%; max-width: 480px; max-height: 62vh; overflow-y: auto;
-    background: linear-gradient(160deg, rgba(27, 38, 59, 0.78) 0%, rgba(13, 27, 42, 0.88) 100%);
+    background: linear-gradient(160deg, rgba(250, 249, 240, 0.86) 0%, rgba(244, 241, 222, 0.78) 100%);
     backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
-    border-top: 1.5px solid rgba(255,255,255,0.24); border-radius: 28px 28px 0 0;
-    padding: 15px 18px calc(22px + env(safe-area-inset-bottom, 0px)); color: #F4F1DE;
-    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.42);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.90); border-radius: 28px 28px 0 0;
+    padding: 15px 18px calc(22px + env(safe-area-inset-bottom, 0px)); color: #18242E;
+    box-shadow: 0 -16px 38px rgba(24, 36, 46, 0.22);
   }
   .bd-more-item {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 13px 4px; border-bottom: 1px solid rgba(255,255,255,0.09);
-    font-size: 14px; font-weight: 700; cursor: pointer;
+    padding: 13px 4px; border-bottom: 1px solid rgba(24, 36, 46, 0.10);
+    font-size: 14px; font-weight: 700; cursor: pointer; color: #18242E;
   }
   .bd-more-item:last-child { border-bottom: none; }
 </style>
@@ -1103,6 +1173,7 @@
 </div>
 
 <div class="phone-frame">
+  <div class="bd-alpine-backdrop" id="budgetAlpineBackdrop"></div>
   <div class="screen-scroll home-mode" id="screenContent"></div>
 
   <div class="trantor-dock-container">
@@ -1287,7 +1358,7 @@
   </div>
 </div>
 
-<!-- 方向一：午夜牛津全螢幕計算機記帳面板（各自本機儲存） -->
+<!-- 奶油北歐 × 山嵐實景全螢幕計算機記帳面板（各自本機儲存） -->
 <div class="bd-entry-overlay" id="budgetEntrySheet">
   <div class="bd-entry-head">
     <button type="button" class="bd-icon-pill" style="width:36px;height:36px;padding:0;justify-content:center;font-size:18px;" onclick="closeBudgetEntry()">‹</button>
@@ -1295,7 +1366,7 @@
       <button type="button" class="bd-type-btn active-exp" id="bdTypeExpBtn" onclick="setBudgetEntryType('expense')">支出</button>
       <button type="button" class="bd-type-btn" id="bdTypeIncBtn" onclick="setBudgetEntryType('income')">收入</button>
     </div>
-    <button type="button" class="bd-icon-pill" id="bdEntryDelBtn" style="display:none;background:rgba(184,82,72,0.28);border-color:rgba(199,97,86,0.55);color:#F7CFCB;" onclick="askDeleteBudgetTx()">刪除</button>
+    <button type="button" class="bd-icon-pill" id="bdEntryDelBtn" style="display:none;background:rgba(168,82,72,0.18);border-color:rgba(168,82,72,0.45);color:#843830;" onclick="askDeleteBudgetTx()">刪除</button>
     <button type="button" class="bd-icon-pill" id="bdEntryMoreTopBtn" style="width:36px;height:36px;padding:0;justify-content:center;" onclick="openBudgetMoreNotes()">⋯</button>
   </div>
 
@@ -1304,25 +1375,25 @@
   <div class="bd-calc-dock">
     <div class="bd-amt-note-row">
       <div style="display:flex;align-items:center;gap:9px;min-width:132px;">
-        <span id="bdSelCatIco" style="color:#E3C997;display:inline-flex;"></span>
+        <span id="bdSelCatIco" style="color:#4E6B5C;display:inline-flex;"></span>
         <div>
-          <div style="font-size:9px;font-weight:800;letter-spacing:0.6px;color:#94AAC0;">TWD</div>
+          <div style="font-size:9px;font-weight:800;letter-spacing:0.6px;color:#435966;">TWD</div>
           <div class="bd-amt-val" id="bdCalcDisplay">$0</div>
         </div>
       </div>
-      <div style="width:1px;height:26px;background:rgba(255,255,255,0.16);flex-shrink:0;"></div>
+      <div style="width:1px;height:26px;background:rgba(24,36,46,0.16);flex-shrink:0;"></div>
       <input type="text" class="bd-note-input" id="bdNoteInput" placeholder="輸入備註..." oninput="bdEntryNote=this.value">
     </div>
 
     <div class="bd-chips-row" id="bdQuickChipsRow"></div>
 
     <div class="bd-date-bar">
-      <span style="cursor:pointer;padding:0 8px;opacity:0.8;" onclick="shiftBudgetEntryDate(-1)">◀</span>
+      <span style="cursor:pointer;padding:0 8px;opacity:0.75;" onclick="shiftBudgetEntryDate(-1)">◀</span>
       <label style="cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:5px;">
         <span id="bdEntryDateLabel">📅 今日</span>
         <input type="date" id="bdEntryDatePicker" style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;" onchange="onBudgetDatePicked(this.value)">
       </label>
-      <span style="cursor:pointer;padding:0 8px;opacity:0.8;" onclick="shiftBudgetEntryDate(1)">▶</span>
+      <span style="cursor:pointer;padding:0 8px;opacity:0.75;" onclick="shiftBudgetEntryDate(1)">▶</span>
     </div>
 
     <div class="bd-keypad">
@@ -1352,17 +1423,17 @@
   </div>
 </div>
 
-<!-- 午夜毛玻璃「更多備註 ✏️」下拉抽屜 -->
+<!-- 奶油北歐毛玻璃「更多備註 ✏️」下拉抽屜 -->
 <div class="bd-sheet-overlay" id="budgetMoreNotesModal" onclick="if(event.target===this)closeBudgetMoreNotes()">
   <div class="bd-more-sheet">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.14);">
-      <span id="bdMoreCatLabel" style="font-size:11.5px;font-weight:800;color:#94AAC0;">飲品 · 常用備註</span>
-      <span style="font-size:14.5px;font-weight:900;">更多備註</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid rgba(24,36,46,0.12);">
+      <span id="bdMoreCatLabel" style="font-size:11.5px;font-weight:800;color:#435966;">飲品 · 常用備註</span>
+      <span style="font-size:14.5px;font-weight:900;color:#18242E;">更多備註</span>
       <button type="button" id="bdToggleManageNotesBtn" class="bd-icon-pill" style="padding:5px 11px;" onclick="toggleBudgetManageNotes()">✏️ 管理</button>
     </div>
     <div id="bdAddQuickNoteRow" style="display:none;gap:8px;margin-bottom:12px;">
-      <input type="text" id="bdNewQuickNoteInput" class="f-input" placeholder="新增常用備註（例：清心 珍珠紅茶）" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#F4F1DE;padding:9px 12px;font-size:12.5px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addBudgetQuickNote();}">
-      <button type="button" class="ev-custom-cat-btn" style="background:#D4C4A8;color:#0D1B2A;" onclick="addBudgetQuickNote()">新增</button>
+      <input type="text" id="bdNewQuickNoteInput" class="f-input" placeholder="新增常用備註（例：清心 珍珠紅茶）" style="background:rgba(255,255,255,0.72);border-color:rgba(24,36,46,0.16);color:#18242E;padding:9px 12px;font-size:12.5px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addBudgetQuickNote();}">
+      <button type="button" class="ev-custom-cat-btn" style="background:#18242E;color:#FAF9F0;" onclick="addBudgetQuickNote()">新增</button>
     </div>
     <div id="bdMoreNotesList"></div>
   </div>
@@ -1454,6 +1525,33 @@
       } catch (e) {}
     };
     img.src = 'DSC00224.jpg';
+  } catch (e) {}
+})();
+
+// ====== 極速記帳山嵐實景底圖本機快取引擎 ======
+(function initFastBudgetBgCache() {
+  try {
+    const cachedBg = localStorage.getItem('budget_bg_cache_v1');
+    if (cachedBg && cachedBg.startsWith('data:image')) {
+      document.documentElement.style.setProperty('--budget-bg-img', `url('${cachedBg}')`);
+      return;
+    }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = function() {
+      try {
+        const canvas = document.createElement('canvas');
+        const targetW = 820;
+        const scale = img.width > targetW ? targetW / img.width : 1;
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        localStorage.setItem('budget_bg_cache_v1', compressedDataUrl);
+        document.documentElement.style.setProperty('--budget-bg-img', `url('${compressedDataUrl}')`);
+      } catch (e) {}
+    };
+    img.src = 'budget_bg.jpg';
   } catch (e) {}
 })();
 
@@ -1648,6 +1746,11 @@ window.addEventListener('popstate', function() {
   }
   if (document.getElementById('budgetEntrySheet').classList.contains('open')) {
     closeBudgetEntry();
+    return;
+  }
+  if (typeof bdMonthPickerOpen !== 'undefined' && bdMonthPickerOpen) {
+    bdMonthPickerOpen = false;
+    renderScreen();
     return;
   }
   if (document.getElementById('milestoneModal').classList.contains('open')) {
@@ -2224,13 +2327,22 @@ function switchTab(tab, fromPopState = false) {
 
   const dockEl = document.querySelector('.pill-expand-dock');
   if (dockEl) {
-    dockEl.classList.toggle('dark-dock', tab === 'budget');
+    dockEl.classList.remove('dark-dock');
   }
 
-  // 在淺色奶油底分頁顯示極淡狀態列微漸層，確保白色系統時間清晰可讀
+  // 在記帳頁切換山嵐雲海固定背景層，讓毛玻璃捲動時有晶透折射感
+  const bdBackdrop = document.getElementById('budgetAlpineBackdrop');
+  if (bdBackdrop) {
+    bdBackdrop.classList.toggle('show', tab === 'budget');
+  }
+  if (tab !== 'budget' && typeof bdMonthPickerOpen !== 'undefined') {
+    bdMonthPickerOpen = false;
+  }
+
+  // 在淺色奶油底與山嵐亮雲頂部分頁顯示極淡狀態列微漸層，確保白色系統時間清晰可讀
   const scrim = document.getElementById('statusBarScrim');
   if (scrim) {
-    scrim.classList.toggle('show', tab !== 'home' && tab !== 'detail' && tab !== 'budget');
+    scrim.classList.toggle('show', tab !== 'home' && tab !== 'detail');
   }
 
   const scrollBox = document.getElementById('screenContent');
@@ -4808,9 +4920,15 @@ const BD_VECTOR_ICONS = {
   社交:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="16.5" cy="9.5" r="2.2"/><path d="M15.5 14.5c2.2.3 4 1.8 4 4.5"/></svg>`,
   禮物:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><line x1="12" y1="9" x2="12" y2="20"/><line x1="4" y1="13" x2="20" y2="13"/><path d="M12 9c-2-3-5-3-5-1s3 1 5 1zm0 0c2-3 5-3 5-1s-3 1-5 1z"/></svg>`,
   數位:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><line x1="10" y1="17.5" x2="14" y2="17.5"/></svg>`,
-  薪水:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>`,
-  獎金:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.3 6.7 19.1l1-5.8-4.2-4.1 5.9-.9L12 3z"/></svg>`,
-  投資:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>`,
+  薪水:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M16 12.5h2"/><path d="M3 10h18"/><path d="M7 6V5a2 2 0 0 1 2-2h7"/></svg>`,
+  獎金:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M16 7.5c0-1.7-1.8-2.8-4-2.8S8 5.8 8 7.5s1.6 2.5 4 3 4 1.3 4 3.2-1.8 3.1-4 3.1-4-1.2-4-3"/></svg>`,
+  回饋:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M9 5h6l-1.2 3h-3.6L9 5z"/><path d="M6.5 14.5C6.5 10.8 9 8 12 8s5.5 2.8 5.5 6.5c0 3.2-2.2 5.5-5.5 5.5s-5.5-2.3-5.5-5.5z"/><path d="M12 11.5v5M10.5 13c0-.6.7-1 1.5-1s1.5.4 1.5 1-.7 1-1.5 1-1.5.4-1.5 1 .7 1 1.5 1 1.5-.4 1.5-1"/></svg>`,
+  交易:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M3 11l4-4 4 3 4-3 6 5-3 3-3-2-4 4-4-2-4-4z"/><path d="M8 15l4 4 6-5"/></svg>`,
+  股息:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><line x1="6" y1="19" x2="6" y2="14"/><line x1="10" y1="19" x2="10" y2="11"/><line x1="14" y1="19" x2="14" y2="8"/><line x1="18" y1="19" x2="18" y2="5"/></svg>`,
+  租金:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4v-9z"/><path d="M12 10.5v6M10.5 12c0-.6.7-1 1.5-1s1.5.4 1.5 1-.7 1-1.5 1-1.5.4-1.5 1 .7 1 1.5 1 1.5-.4 1.5-1"/></svg>`,
+  投資:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M5 13a6 6 0 0 1 6-6h3a6 6 0 0 1 5.5 4H21v3h-1.5a6 6 0 0 1-2.5 3v2h-2.5v-1.5h-4V19H8v-2a6 6 0 0 1-3-4z"/><line x1="10" y1="10" x2="13" y2="10"/><circle cx="16.5" cy="11.5" r="0.7" fill="currentColor"/></svg>`,
+  其他:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>`,
+  旅遊預算: `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>`,
   發票中獎: `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><line x1="10" y1="9" x2="14" y2="15"/></svg>`,
   零用錢:   `<svg class="bd-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1.1-1.5 2.5-1.5s2.5.6 2.5 1.5-1 1.4-2.5 1.5-2.5.6-2.5 1.5 1.1 1.5 2.5 1.5 2.5-.6 2.5-1.5"/></svg>`,
   其他收入: `<svg class="bd-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8.5" x2="12" y2="15.5"/><line x1="8.5" y1="12" x2="15.5" y2="12"/></svg>`,
@@ -4819,7 +4937,7 @@ const BD_VECTOR_ICONS = {
 
 const BD_DEFAULT_CATS = {
   expense: ['早餐','午餐','晚餐','飲品','點心','酒類','交通','購物','娛樂','日用品','房租','醫療','社交','禮物','數位'],
-  income:  ['薪水','獎金','投資','發票中獎','零用錢','其他收入']
+  income:  ['薪水','獎金','回饋','交易','股息','租金','投資','其他','旅遊預算']
 };
 
 const BD_DEFAULT_QUICK_NOTES = {
@@ -4831,21 +4949,29 @@ const BD_DEFAULT_QUICK_NOTES = {
   購物: ['模型車', '公仔', '日用採買']
 };
 
-const BD_CAT_COLORS = ['#E3C997','#C76156','#778D7A','#5B8491','#8A795D','#9B6B6C','#6B5B95','#415A77','#B8A07A'];
+const BD_CAT_COLORS = ['#A68658','#4E6B5C','#435966','#A85248','#6E5840','#5B8491','#8B6B5D','#355244','#7A6A8C'];
 
 let budgetTxs = JSON.parse(localStorage.getItem('my_local_budget_txs_v1') || '[]');
 let budgetCats = JSON.parse(localStorage.getItem('my_local_budget_cats_v1') || 'null') || {
   expense: BD_DEFAULT_CATS.expense.slice(),
   income: BD_DEFAULT_CATS.income.slice()
 };
+// 若本機仍為舊版 6 項預設收入標籤，自動無痛升級為新版 9 項完整收入標籤
+if (Array.isArray(budgetCats.income) && budgetCats.income.join(',') === '薪水,獎金,投資,發票中獎,零用錢,其他收入') {
+  budgetCats.income = BD_DEFAULT_CATS.income.slice();
+  try { localStorage.setItem('my_local_budget_cats_v1', JSON.stringify(budgetCats)); } catch (e) {}
+}
 let budgetQuickNotes = JSON.parse(localStorage.getItem('my_local_budget_notes_v1') || 'null') || JSON.parse(JSON.stringify(BD_DEFAULT_QUICK_NOTES));
 let budgetHideMoney = localStorage.getItem('my_local_budget_hide_v1') === '1';
 
 const _bdTodayParts = getLocalTodayStr().split('/').map(Number);
 let bdViewYear = _bdTodayParts[0] || new Date().getFullYear();
 let bdViewMonth = _bdTodayParts[1] || (new Date().getMonth() + 1);
+let bdFilterMode = 'month'; // 'month' or 'all'
+let bdMonthPickerOpen = false;
 let bdRingMode = 'balance'; // 'balance' or 'category'
 let bdSelectedLineDay = _bdTodayParts[2] || 1;
+let bdSelectedLineMonth = _bdTodayParts[1] || 1;
 let bdLineShouldAutoScroll = true;
 let bdSavedLineScrollLeft = 0;
 
@@ -4900,18 +5026,29 @@ function getQuickNotesForCat(catName) {
   return merged;
 }
 
-function changeBudgetMonth(delta) {
-  bdViewMonth += delta;
-  if (bdViewMonth > 12) { bdViewMonth = 1; bdViewYear++; }
-  if (bdViewMonth < 1) { bdViewMonth = 12; bdViewYear--; }
-  bdSelectedLineDay = 1;
+function toggleBudgetMonthPicker() {
+  bdMonthPickerOpen = !bdMonthPickerOpen;
+  if (bdMonthPickerOpen) pushBackHistory('budgetMonthPicker');
+  renderScreen();
+}
+
+function shiftBudgetPickerYear(delta) {
+  bdViewYear += delta;
+  renderScreen();
+}
+
+function pickBudgetAllMonths() {
+  bdFilterMode = 'all';
+  bdMonthPickerOpen = false;
   bdLineShouldAutoScroll = true;
   renderScreen();
 }
 
-function jumpBudgetToCurrentMonth() {
-  const p = getLocalTodayStr().split('/').map(Number);
-  bdViewYear = p[0]; bdViewMonth = p[1]; bdSelectedLineDay = p[2];
+function pickBudgetMonth(m) {
+  bdFilterMode = 'month';
+  bdViewMonth = m;
+  bdMonthPickerOpen = false;
+  bdSelectedLineDay = 1;
   bdLineShouldAutoScroll = true;
   renderScreen();
 }
@@ -4935,30 +5072,38 @@ function pickBudgetLineDay(dayNum) {
   renderScreen();
 }
 
-function buildBudgetDonutHtml(exp, inc, monthTxs) {
+function pickBudgetLineMonth(monthNum) {
+  const lc = document.getElementById('bdLineChartScroll');
+  if (lc) bdSavedLineScrollLeft = lc.scrollLeft;
+  bdLineShouldAutoScroll = false;
+  bdSelectedLineMonth = Number(monthNum) || 1;
+  renderScreen();
+}
+
+function buildBudgetDonutHtml(exp, inc, filteredTxs) {
   const r = 64, cx = 84, cy = 84, circ = 2 * Math.PI * r;
   let segments = [];
-  let centerTitle = '總結餘';
+  let centerTitle = bdFilterMode === 'all' ? '累積總結餘' : '總結餘';
   let centerAmt = inc - exp;
 
   if (bdRingMode === 'balance') {
     const total = exp + inc;
     if (total === 0) {
-      segments = [{ pct: 1, color: 'rgba(244,241,222,0.14)', label: '本月尚無紀錄' }];
+      segments = [{ pct: 1, color: 'rgba(24,36,46,0.12)', label: bdFilterMode === 'all' ? '尚無任何紀錄' : '本月尚無紀錄' }];
     } else {
-      if (inc > 0) segments.push({ pct: inc / total, color: '#778D7A', label: `收入 ${Math.round(inc / total * 100)}%` });
-      if (exp > 0) segments.push({ pct: exp / total, color: '#D4C4A8', label: `支出 ${Math.round(exp / total * 100)}%` });
+      if (inc > 0) segments.push({ pct: inc / total, color: '#4E6B5C', label: `收入 ${Math.round(inc / total * 100)}%` });
+      if (exp > 0) segments.push({ pct: exp / total, color: '#A68658', label: `支出 ${Math.round(exp / total * 100)}%` });
     }
   } else {
-    centerTitle = '本月支出';
+    centerTitle = bdFilterMode === 'all' ? '累積支出' : '本月支出';
     centerAmt = exp;
     const catMap = {};
-    monthTxs.filter(t => t.type === 'expense').forEach(t => {
+    filteredTxs.filter(t => t.type === 'expense').forEach(t => {
       catMap[t.category] = (catMap[t.category] || 0) + (Number(t.amount) || 0);
     });
     const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
     if (entries.length === 0 || exp <= 0) {
-      segments = [{ pct: 1, color: 'rgba(244,241,222,0.14)', label: '尚無支出' }];
+      segments = [{ pct: 1, color: 'rgba(24,36,46,0.12)', label: '尚無支出' }];
     } else {
       const top5 = entries.slice(0, 5);
       const otherAmt = entries.slice(5).reduce((s, e) => s + e[1], 0);
@@ -4984,15 +5129,15 @@ function buildBudgetDonutHtml(exp, inc, monthTxs) {
   return `
     <div class="bd-donut-wrap">
       <svg width="168" height="168" viewBox="0 0 168 168">
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="15"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(24,36,46,0.10)" stroke-width="15"/>
         ${circlesHtml}
       </svg>
       <div class="bd-donut-center" onclick="toggleBudgetHideMoney()">
-        <div style="font-size:10.5px;font-weight:800;color:#94AAC0;display:flex;align-items:center;gap:4px;">
+        <div style="font-size:10.5px;font-weight:800;color:#435966;display:flex;align-items:center;gap:4px;">
           <span>${centerTitle}</span>
           <span>${budgetHideMoney ? '🙈' : '👁️'}</span>
         </div>
-        <div style="font-size:21px;font-weight:900;color:#F4F1DE;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(centerAmt)}</div>
+        <div style="font-size:21px;font-weight:900;color:#18242E;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(centerAmt)}</div>
       </div>
     </div>
     <div class="bd-legend-row">
@@ -5001,39 +5146,73 @@ function buildBudgetDonutHtml(exp, inc, monthTxs) {
   `;
 }
 
-function buildBudgetDailyLineChartHtml(monthTxs) {
-  const daysInM = new Date(bdViewYear, bdViewMonth, 0).getDate();
-  const todayStr = getLocalTodayStr();
-  const tParts = todayStr.split('/').map(Number);
-  const isCurrentMonth = (tParts[0] === bdViewYear && tParts[1] === bdViewMonth);
-  const maxTrackDay = isCurrentMonth ? Math.max(7, Math.min(daysInM, tParts[2])) : daysInM;
-
-  const dayMap = {};
-  const dayCntMap = {};
-  monthTxs.filter(t => t.type === 'expense').forEach(t => {
-    const dNum = Number(String(t.date || '').split('/')[2]) || 0;
-    if (dNum >= 1 && dNum <= daysInM) {
-      dayMap[dNum] = (dayMap[dNum] || 0) + (Number(t.amount) || 0);
-      dayCntMap[dNum] = (dayCntMap[dNum] || 0) + 1;
-    }
-  });
-
+function buildBudgetTrendChartHtml(filteredTxs) {
+  const isAllMode = (bdFilterMode === 'all');
   const pts = [];
-  for (let d = 1; d <= maxTrackDay; d++) {
-    pts.push({ day: d, amt: dayMap[d] || 0, cnt: dayCntMap[d] || 0 });
-  }
+  let titleText = '📈 每日消費折線圖';
+  let subPrefix = '日均';
+  let avgV = 0;
+  let activeKey = 1;
+  let pillLabel = '';
 
-  if (bdSelectedLineDay < 1 || bdSelectedLineDay > maxTrackDay) {
-    const lastNonZero = pts.slice().reverse().find(p => p.amt > 0);
-    bdSelectedLineDay = lastNonZero ? lastNonZero.day : (isCurrentMonth ? tParts[2] : maxTrackDay);
+  if (isAllMode) {
+    titleText = `📈 ${bdViewYear}年 每月消費折線圖`;
+    subPrefix = '月均';
+    const monthMap = {};
+    const monthCntMap = {};
+    const yearPrefix = `${bdViewYear}/`;
+    budgetTxs.filter(t => t.type === 'expense' && normEvDate(t.date || '').startsWith(yearPrefix)).forEach(t => {
+      const mNum = Number(normEvDate(t.date || '').split('/')[1]) || 0;
+      if (mNum >= 1 && mNum <= 12) {
+        monthMap[mNum] = (monthMap[mNum] || 0) + (Number(t.amount) || 0);
+        monthCntMap[mNum] = (monthCntMap[mNum] || 0) + 1;
+      }
+    });
+    for (let m = 1; m <= 12; m++) {
+      pts.push({ key: m, xLabel: `${m}月`, amt: monthMap[m] || 0, cnt: monthCntMap[m] || 0 });
+    }
+    if (bdSelectedLineMonth < 1 || bdSelectedLineMonth > 12) {
+      const lastNZ = pts.slice().reverse().find(p => p.amt > 0);
+      bdSelectedLineMonth = lastNZ ? lastNZ.key : (_bdTodayParts[1] || 1);
+    }
+    activeKey = bdSelectedLineMonth;
+    const activeMonths = pts.filter(p => p.amt > 0).length || 1;
+    const sumYearExp = pts.reduce((s, p) => s + p.amt, 0);
+    avgV = Math.round(sumYearExp / activeMonths);
+    const activePt = pts.find(p => p.key === activeKey) || pts[pts.length - 1];
+    pillLabel = `${bdViewYear}/${String(activePt.key).padStart(2,'0')} · ${fmtBdMoney(activePt.amt)}${activePt.cnt > 0 ? ` (${activePt.cnt}筆)` : ''}`;
+  } else {
+    const daysInM = new Date(bdViewYear, bdViewMonth, 0).getDate();
+    const tParts = getLocalTodayStr().split('/').map(Number);
+    const isCurrentMonth = (tParts[0] === bdViewYear && tParts[1] === bdViewMonth);
+    const maxTrackDay = isCurrentMonth ? Math.max(7, Math.min(daysInM, tParts[2])) : daysInM;
+
+    const dayMap = {};
+    const dayCntMap = {};
+    filteredTxs.filter(t => t.type === 'expense').forEach(t => {
+      const dNum = Number(normEvDate(t.date || '').split('/')[2]) || 0;
+      if (dNum >= 1 && dNum <= daysInM) {
+        dayMap[dNum] = (dayMap[dNum] || 0) + (Number(t.amount) || 0);
+        dayCntMap[dNum] = (dayCntMap[dNum] || 0) + 1;
+      }
+    });
+    for (let d = 1; d <= maxTrackDay; d++) {
+      pts.push({ key: d, xLabel: `${d}日`, amt: dayMap[d] || 0, cnt: dayCntMap[d] || 0 });
+    }
+    if (bdSelectedLineDay < 1 || bdSelectedLineDay > maxTrackDay) {
+      const lastNonZero = pts.slice().reverse().find(p => p.amt > 0);
+      bdSelectedLineDay = lastNonZero ? lastNonZero.day || lastNonZero.key : (isCurrentMonth ? tParts[2] : maxTrackDay);
+    }
+    activeKey = bdSelectedLineDay;
+    const sumExp = pts.reduce((s, p) => s + p.amt, 0);
+    const avgDaysDiv = isCurrentMonth ? Math.max(1, tParts[2]) : daysInM;
+    avgV = Math.round(sumExp / avgDaysDiv);
+    const activePt = pts.find(p => p.key === activeKey) || pts[pts.length - 1];
+    pillLabel = `${String(bdViewMonth).padStart(2,'0')}/${String(activePt.key).padStart(2,'0')} · ${fmtBdMoney(activePt.amt)}${activePt.cnt > 0 ? ` (${activePt.cnt}筆)` : ''}`;
   }
 
   const maxV = Math.max(...pts.map(p => p.amt), 100);
-  const sumExp = pts.reduce((s, p) => s + p.amt, 0);
-  const avgDaysDiv = isCurrentMonth ? Math.max(1, tParts[2]) : daysInM;
-  const avgV = Math.round(sumExp / avgDaysDiv);
-
-  const stepX = 32;
+  const stepX = isAllMode ? 36 : 32;
   const padL = 16, padR = 16, padT = 18, padB = 22;
   const w = Math.max(310, padL + padR + (pts.length - 1) * stepX);
   const h = 114;
@@ -5049,41 +5228,41 @@ function buildBudgetDailyLineChartHtml(monthTxs) {
   }
   const areaD = `${lineD} L ${toX(pts.length - 1)} ${h - padB} L ${toX(0)} ${h - padB} Z`;
   const avgY = toY(avgV);
-  const activePt = pts.find(p => p.day === bdSelectedLineDay) || pts[pts.length - 1];
 
   return `
     <div class="bd-glass-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
         <div>
-          <div style="font-size:12px;font-weight:900;color:#F4F1DE;">📈 每日消費折線圖</div>
-          <div style="font-size:10px;font-weight:700;color:#94AAC0;margin-top:1px;">日均 ${fmtBdMoney(avgV)} · 左右滑動並點圓點看單日</div>
+          <div style="font-size:12px;font-weight:900;color:#18242E;">${titleText}</div>
+          <div style="font-size:10px;font-weight:700;color:#435966;margin-top:1px;">${subPrefix} ${fmtBdMoney(avgV)} · 左右滑動並點圓點看明細</div>
         </div>
-        <div style="padding:4px 10px;border-radius:99px;font-size:10.5px;font-weight:900;background:rgba(212,196,168,0.18);color:#E3C997;border:1px solid rgba(212,196,168,0.34);white-space:nowrap;font-variant-numeric:tabular-nums;">
-          ${String(bdViewMonth).padStart(2,'0')}/${String(activePt.day).padStart(2,'0')} · ${fmtBdMoney(activePt.amt)}${activePt.cnt > 0 ? ` (${activePt.cnt}筆)` : ''}
+        <div style="padding:4px 10px;border-radius:99px;font-size:10.5px;font-weight:900;background:rgba(24,36,46,0.84);color:#FAF9F0;white-space:nowrap;font-variant-numeric:tabular-nums;">
+          ${pillLabel}
         </div>
       </div>
       <div class="bd-line-scroll" id="bdLineChartScroll">
         <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;overflow:visible;">
           <defs>
-            <linearGradient id="bdGoldGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#D4C4A8" stop-opacity="0.36"/>
-              <stop offset="100%" stop-color="#D4C4A8" stop-opacity="0.0"/>
+            <linearGradient id="bdMeadowGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8F6F42" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#8F6F42" stop-opacity="0.02"/>
             </linearGradient>
           </defs>
           ${avgV > 0 ? `
-            <line x1="${padL}" y1="${avgY}" x2="${w - padR}" y2="${avgY}" stroke="rgba(155,184,160,0.5)" stroke-width="1" stroke-dasharray="3 3"/>
-            <text x="${w - padR}" y="${Math.max(11, avgY - 4)}" text-anchor="end" fill="#9BB8A0" font-size="8.5" font-weight="800">均 ${budgetHideMoney ? '****' : '$' + avgV.toLocaleString()}</text>
+            <line x1="${padL}" y1="${avgY}" x2="${w - padR}" y2="${avgY}" stroke="#4E6B5C" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.72"/>
+            <text x="${w - padR}" y="${Math.max(11, avgY - 4)}" text-anchor="end" fill="#355244" font-size="8.5" font-weight="900">均 ${budgetHideMoney ? '****' : '$' + avgV.toLocaleString()}</text>
           ` : ''}
-          <path d="${areaD}" fill="url(#bdGoldGrad)"/>
-          <path d="${lineD}" fill="none" stroke="#E3C997" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="${areaD}" fill="url(#bdMeadowGrad)"/>
+          <path d="${lineD}" fill="none" stroke="#6E5840" stroke-width="2.3" stroke-linecap="round"/>
           ${pts.map((p, i) => {
-            const x = toX(i), y = toY(p.amt), isSel = p.day === bdSelectedLineDay;
+            const x = toX(i), y = toY(p.amt), isSel = p.key === activeKey;
+            const clickFn = isAllMode ? `pickBudgetLineMonth(${p.key})` : `pickBudgetLineDay(${p.key})`;
             return `
-              <g onclick="pickBudgetLineDay(${p.day})" style="cursor:pointer;">
+              <g onclick="${clickFn}" style="cursor:pointer;">
                 <circle cx="${x}" cy="${y}" r="13" fill="transparent"/>
-                ${isSel ? `<circle cx="${x}" cy="${y}" r="7.5" fill="rgba(227,201,151,0.25)"/>` : ''}
-                <circle cx="${x}" cy="${y}" r="${isSel ? 4.2 : (p.amt > 0 ? 3 : 2.1)}" fill="${isSel ? '#E3C997' : '#0D1B2A'}" stroke="#E3C997" stroke-width="1.7"/>
-                <text x="${x}" y="${h - 4}" text-anchor="middle" fill="${isSel ? '#E3C997' : '#7D93A8'}" font-size="9" font-weight="${isSel ? '900' : '700'}">${p.day}日</text>
+                ${isSel ? `<circle cx="${x}" cy="${y}" r="7.5" fill="rgba(168,82,72,0.25)"/>` : ''}
+                <circle cx="${x}" cy="${y}" r="${isSel ? 4.3 : (p.amt > 0 ? 3.0 : 2.2)}" fill="${isSel ? '#A85248' : '#FAF9F0'}" stroke="${isSel ? '#FAF9F0' : '#6E5840'}" stroke-width="1.8"/>
+                <text x="${x}" y="${h - 4}" text-anchor="middle" fill="${isSel ? '#18242E' : '#435966'}" font-size="9" font-weight="${isSel ? '900' : '700'}">${p.xLabel}</text>
               </g>`;
           }).join('')}
         </svg>
@@ -5093,13 +5272,16 @@ function buildBudgetDailyLineChartHtml(monthTxs) {
 }
 
 function renderBudgetTab() {
+  const isAllMode = (bdFilterMode === 'all');
   const prefix = `${bdViewYear}/${String(bdViewMonth).padStart(2, '0')}`;
-  const monthTxs = budgetTxs.filter(t => normEvDate(t.date || '').startsWith(prefix));
-  const totalExp = monthTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-  const totalInc = monthTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+  const filteredTxs = isAllMode
+    ? budgetTxs.slice()
+    : budgetTxs.filter(t => normEvDate(t.date || '').startsWith(prefix));
+  const totalExp = filteredTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+  const totalInc = filteredTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
 
   const dayGroups = {};
-  monthTxs.forEach(t => {
+  filteredTxs.forEach(t => {
     const dt = normEvDate(t.date || '');
     if (!dayGroups[dt]) dayGroups[dt] = [];
     dayGroups[dt].push(t);
@@ -5107,12 +5289,32 @@ function renderBudgetTab() {
   const sortedDates = Object.keys(dayGroups).sort((a, b) => b.localeCompare(a));
   const weekZh = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 
+  const filterPanelHtml = bdMonthPickerOpen ? `
+    <div class="bd-filter-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:900;color:#18242E;">
+          <button type="button" class="bd-filter-year-btn" onclick="shiftBudgetPickerYear(-1)">◀</button>
+          <span>${bdViewYear} 年</span>
+          <button type="button" class="bd-filter-year-btn" onclick="shiftBudgetPickerYear(1)">▶</button>
+        </div>
+        <button type="button" class="bd-filter-all-btn ${isAllMode ? 'active' : ''}" onclick="pickBudgetAllMonths()">全部</button>
+      </div>
+      <div class="bd-filter-grid">
+        ${Array.from({ length: 12 }, (_, idx) => {
+          const m = idx + 1;
+          const isAct = (!isAllMode && bdViewMonth === m);
+          return `<button type="button" class="bd-filter-month-btn ${isAct ? 'active' : ''}" onclick="pickBudgetMonth(${m})">${m} 月</button>`;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+
   const listHtml = sortedDates.length === 0
     ? `<div class="bd-glass-card" style="text-align:center;padding:30px 16px;">
          <div style="font-size:28px;margin-bottom:8px;">🪙</div>
-         <div style="font-size:14px;font-weight:900;color:#F4F1DE;margin-bottom:4px;">${bdViewYear}年 ${bdViewMonth}月尚無記帳紀錄</div>
-         <div style="font-size:11px;color:#94AAC0;margin-bottom:14px;">資料僅存在這支手機本機，點右下角「＋」立即記下第一筆！</div>
-         <button type="button" class="bd-icon-pill" style="background:#D4C4A8;color:#0D1B2A;border:none;padding:8px 18px;font-size:12px;font-weight:900;" onclick="openBudgetEntry()">＋ 開始記第一筆</button>
+         <div style="font-size:14px;font-weight:900;color:#18242E;margin-bottom:4px;">${isAllMode ? '目前尚無任何記帳紀錄' : `${bdViewYear}年 ${bdViewMonth}月尚無記帳紀錄`}</div>
+         <div style="font-size:11px;color:#435966;margin-bottom:14px;">資料僅存在這支手機本機，點右下角「＋」立即記下第一筆！</div>
+         <button type="button" class="bd-icon-pill" style="background:#18242E;color:#FAF9F0;border:none;padding:9px 18px;font-size:12px;font-weight:900;" onclick="openBudgetEntry()">＋ 開始記第一筆</button>
        </div>`
     : sortedDates.map(dt => {
         const list = dayGroups[dt];
@@ -5123,7 +5325,7 @@ function renderBudgetTab() {
           <div class="bd-day-card">
             <div class="bd-day-head">
               <span>${escHtml(dt)} ${w}</span>
-              <span style="color:${dayNet >= 0 ? '#A8C9B4' : '#E3C997'};font-variant-numeric:tabular-nums;">${budgetHideMoney ? '****' : (dayNet >= 0 ? '+$' + Math.round(dayNet).toLocaleString() : '-$' + Math.abs(Math.round(dayNet)).toLocaleString())}</span>
+              <span style="color:${dayNet >= 0 ? '#355244' : '#843830'};font-variant-numeric:tabular-nums;">${budgetHideMoney ? '****' : (dayNet >= 0 ? '+$' + Math.round(dayNet).toLocaleString() : '-$' + Math.abs(Math.round(dayNet)).toLocaleString())}</span>
             </div>
             ${list.map(t => {
               const isInc = t.type === 'income';
@@ -5131,10 +5333,10 @@ function renderBudgetTab() {
                 <div class="bd-tx-row" onclick="openBudgetEntry('${escJsAttr(t.id)}')">
                   <div class="bd-tx-ico-box ${isInc ? 'is-inc' : ''}">${getBdIcon(t.category)}</div>
                   <div style="flex:1;min-width:0;">
-                    <div style="font-size:13px;font-weight:800;color:#F4F1DE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(t.note || t.category)}</div>
-                    <div style="font-size:10.5px;font-weight:700;color:#94AAC0;margin-top:1px;">${escHtml(t.category)}</div>
+                    <div style="font-size:13px;font-weight:800;color:#18242E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(t.note || t.category)}</div>
+                    <div style="font-size:10.5px;font-weight:700;color:#435966;margin-top:1px;">${escHtml(t.category)}</div>
                   </div>
-                  <div style="font-size:13.5px;font-weight:900;color:${isInc ? '#A8C9B4' : '#F4F1DE'};font-variant-numeric:tabular-nums;">
+                  <div style="font-size:13.5px;font-weight:900;color:${isInc ? '#355244' : '#18242E'};font-variant-numeric:tabular-nums;">
                     ${budgetHideMoney ? '****' : (isInc ? '+$' : '-$') + Math.round(Number(t.amount) || 0).toLocaleString()}
                   </div>
                 </div>`;
@@ -5144,36 +5346,37 @@ function renderBudgetTab() {
 
   return `
     <div class="bd-top-bar">
-      <div class="bd-month-pill">
-        <span style="cursor:pointer;padding:0 3px;opacity:0.75;" onclick="changeBudgetMonth(-1)">‹</span>
-        <span style="cursor:pointer;" onclick="jumpBudgetToCurrentMonth()">${bdViewYear}年 ${bdViewMonth}月</span>
-        <span style="cursor:pointer;padding:0 3px;opacity:0.75;" onclick="changeBudgetMonth(1)">›</span>
-      </div>
+      <button type="button" class="bd-month-pill" onclick="toggleBudgetMonthPicker()">
+        <span>${isAllMode ? '全部帳目' : `${bdViewYear}年 ${bdViewMonth}月`}</span>
+        <span style="font-size:10px;opacity:0.75;">${bdMonthPickerOpen ? '▴' : '▾'}</span>
+      </button>
       <div style="display:flex;gap:6px;align-items:center;">
         <button type="button" class="bd-icon-pill" onclick="toggleBudgetRingMode()">${bdRingMode === 'balance' ? '📊 分類佔比' : '🪙 收支結餘'}</button>
         <button type="button" class="bd-icon-pill" onclick="openBudgetBackupModal()" title="本機備份與還原">💾 備份</button>
       </div>
     </div>
 
+    ${filterPanelHtml}
+
     <div class="bd-glass-card">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;">
         <div>
-          <div style="font-size:10.5px;font-weight:800;color:#E3C997;">總支出</div>
-          <div style="font-size:18px;font-weight:900;color:#F4F1DE;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(totalExp)}</div>
+          <div style="font-size:10.5px;font-weight:800;color:#6E5840;">${isAllMode ? '累積支出' : '總支出'}</div>
+          <div style="font-size:18px;font-weight:900;color:#18242E;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(totalExp)}</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:10.5px;font-weight:800;color:#A8C9B4;">總收入</div>
-          <div style="font-size:18px;font-weight:900;color:#F4F1DE;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(totalInc)}</div>
+          <div style="font-size:10.5px;font-weight:800;color:#355244;">${isAllMode ? '累積收入' : '總收入'}</div>
+          <div style="font-size:18px;font-weight:900;color:#18242E;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(totalInc)}</div>
         </div>
       </div>
-      ${buildBudgetDonutHtml(totalExp, totalInc, monthTxs)}
+      ${buildBudgetDonutHtml(totalExp, totalInc, filteredTxs)}
     </div>
 
-    ${buildBudgetDailyLineChartHtml(monthTxs)}
+    ${buildBudgetTrendChartHtml(filteredTxs)}
 
-    <div style="font-size:11.5px;font-weight:900;color:#94AAC0;padding:2px 4px 8px;display:flex;justify-content:space-between;">
-      <span>🧾 本月收支明細 (${monthTxs.length} 筆)</span>
-      <span style="font-size:10px;opacity:0.8;">僅存於本機</span>
+    <div style="font-size:11.5px;font-weight:900;color:#FAF9F0;text-shadow:0 1px 6px rgba(24,36,46,0.68);padding:2px 4px 8px;display:flex;justify-content:space-between;">
+      <span>🧾 ${isAllMode ? '全部收支明細' : '本月收支明細'} (${filteredTxs.length} 筆)</span>
+      <span style="font-size:10px;opacity:0.92;">僅存於本機</span>
     </div>
     ${listHtml}
 
@@ -5228,7 +5431,7 @@ function syncBudgetEntryUI() {
   const cats = budgetCats[bdEntryType] || BD_DEFAULT_CATS[bdEntryType];
   const grid = document.getElementById('bdCatGrid');
   if (grid) {
-    grid.innerHTML = `<div class="bd-cat-cell" onclick="openBudgetCatModal()" style="opacity:0.82;">${BD_VECTOR_ICONS.plus}<span>新增分類</span></div>` +
+    grid.innerHTML = `<div class="bd-cat-cell" onclick="openBudgetCatModal()" style="border-style:dashed;opacity:0.88;">${BD_VECTOR_ICONS.plus}<span>新增分類</span></div>` +
       cats.map(c => `
         <div class="bd-cat-cell ${c === bdEntryCat ? 'active' : ''}" onclick="pickBudgetCategory('${escJsAttr(c)}')">
           ${getBdIcon(c)}
@@ -5341,7 +5544,7 @@ function bdSubmitCalc() {
     }
 
     const p = txObj.date.split('/').map(Number);
-    bdViewYear = p[0]; bdViewMonth = p[1]; bdSelectedLineDay = p[2];
+    bdViewYear = p[0]; bdViewMonth = p[1]; bdSelectedLineDay = p[2]; bdSelectedLineMonth = p[1];
     saveBudgetLocal();
     closeBudgetEntry();
     renderScreen();
@@ -5398,7 +5601,7 @@ function renderBudgetMoreNotesList() {
     <div class="bd-more-item" onclick="${bdManageNotesMode ? '' : `applyBudgetQuickNote('${escJsAttr(txt)}');closeBudgetMoreNotes();`}">
       <span>${escHtml(txt)}</span>
       ${bdManageNotesMode && txt !== bdEntryCat
-        ? `<button type="button" style="border:none;border-radius:10px;padding:4px 10px;background:rgba(184,82,72,0.28);color:#F7CFCB;font-size:11px;font-weight:800;cursor:pointer;" onclick="deleteBudgetQuickNote('${escJsAttr(txt)}')">刪除</button>`
+        ? `<button type="button" style="border:none;border-radius:10px;padding:4px 10px;background:rgba(168,82,72,0.16);color:#843830;font-size:11px;font-weight:800;cursor:pointer;" onclick="deleteBudgetQuickNote('${escJsAttr(txt)}')">刪除</button>`
         : `<span style="opacity:0.45;font-size:12px;">↗</span>`}
     </div>
   `).join('');
