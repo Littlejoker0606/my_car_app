@@ -50,12 +50,12 @@
   /* ====== 局部 iOS 晶透煙燻毛玻璃：同步 HUD 彈窗 ====== */
   .auto-popup-hud {
     position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.88);
-    background: linear-gradient(145deg, rgba(27, 38, 59, 0.80) 0%, rgba(13, 27, 42, 0.86) 100%);
-    backdrop-filter: blur(24px) saturate(190%);
-    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    background: linear-gradient(145deg, rgba(27, 38, 59, 0.58) 0%, rgba(13, 27, 42, 0.68) 100%);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
     color: var(--cloud-cream); padding: 20px 24px; border-radius: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.36);
     z-index: 3000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
     min-width: 210px; max-width: 320px; text-align: center; opacity: 0; pointer-events: none;
     transition: opacity 0.22s ease, transform 0.22s ease;
@@ -68,12 +68,12 @@
 
   /* ====== 局部 iOS 晶透毛玻璃：新增頁頂部模式切換膠囊 ====== */
   .add-mode-dock {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(244, 241, 222, 0.50) 100%);
-    backdrop-filter: blur(22px) saturate(190%);
-    -webkit-backdrop-filter: blur(22px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(244, 241, 222, 0.20) 100%);
+    backdrop-filter: blur(22px) saturate(200%);
+    -webkit-backdrop-filter: blur(22px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     border-radius: 26px; padding: 5px; display: inline-flex; align-items: center; gap: 4px;
-    box-shadow: 0 10px 24px rgba(13, 27, 42, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(13, 27, 42, 0.05);
+    box-shadow: 0 10px 24px rgba(13, 27, 42, 0.10), inset 0 1.5px 1px rgba(255, 255, 255, 0.88), inset 0 -1px 1px rgba(13, 27, 42, 0.05);
   }
   .add-mode-dock .pill-tab-btn { height: 40px; padding: 0 12px; }
   .add-mode-dock .pill-tab-btn.active { padding: 0 16px; gap: 7px; }
@@ -87,12 +87,12 @@
   .holst-select-wrap.open .holst-select-arrow { transform: rotate(180deg); color: var(--plum-noir-dark); }
   .holst-select-menu {
     position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: 250px; max-height: 225px; overflow-y: auto;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(244, 241, 222, 0.72) 100%);
-    backdrop-filter: blur(24px) saturate(190%);
-    -webkit-backdrop-filter: blur(24px) saturate(190%);
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(244, 241, 222, 0.44) 100%);
+    backdrop-filter: blur(26px) saturate(205%);
+    -webkit-backdrop-filter: blur(26px) saturate(205%);
+    border: 1.2px solid rgba(255, 255, 255, 0.80);
     border-radius: 20px; padding: 6px;
-    box-shadow: 0 16px 34px rgba(13, 27, 42, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(13, 27, 42, 0.12);
+    box-shadow: 0 16px 34px rgba(13, 27, 42, 0.20), inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 0 0 1px rgba(13, 27, 42, 0.10);
     z-index: 600; display: none; flex-direction: column; gap: 4px; scrollbar-width: thin;
   }
   .holst-select-wrap.open .holst-select-menu { display: flex; }
@@ -170,13 +170,13 @@
   /* ====== 局部 iOS 晶透毛玻璃：頂部圓形操作鈕 ====== */
   .bell-btn {
     width: 38px; height: 38px; border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(244, 241, 222, 0.46) 100%);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(244, 241, 222, 0.18) 100%);
+    backdrop-filter: blur(20px) saturate(200%);
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     color: var(--plum-noir-dark); display: flex; align-items: center; justify-content: center;
     cursor: pointer; font-size: 15px; flex-shrink: 0; transition: transform 0.2s;
-    box-shadow: 0 6px 16px rgba(13, 27, 42, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 16px rgba(13, 27, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.88);
   }
   .bell-btn:active { transform: scale(0.92); }
   @keyframes spinSync { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -248,12 +248,12 @@
   .detail-floating-nav { position: absolute; top: 44px; left: 18px; right: 18px; display: flex; justify-content: space-between; z-index: 10; }
   .detail-glass-btn {
     width: 40px; height: 40px; border-radius: 14px;
-    background: linear-gradient(135deg, rgba(27, 38, 59, 0.56) 0%, rgba(13, 27, 42, 0.42) 100%);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.36); color: #fff;
+    background: linear-gradient(135deg, rgba(27, 38, 59, 0.32) 0%, rgba(13, 27, 42, 0.22) 100%);
+    backdrop-filter: blur(20px) saturate(200%);
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.42); color: #fff;
     display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.4);
   }
   .detail-sheet-card { flex: 1; margin-top: -34px; border-radius: 34px 34px 0 0; background: linear-gradient(165deg, #415A77 0%, #1B263B 50%, #0D1B2A 100%); border-top: 1.5px solid rgba(244,241,222,0.22); padding: 26px 22px 135px; color: var(--cloud-cream); position: relative; z-index: 5; box-shadow: 0 -12px 32px rgba(13,27,42,0.35); }
   .detail-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
@@ -281,11 +281,11 @@
   /* ====== 日曆與雙人日記未讀＋本機草稿系統 ====== */
   .cal-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .cal-month-pill {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(65, 90, 119, 0.14) 100%);
-    backdrop-filter: blur(16px) saturate(170%);
-    -webkit-backdrop-filter: blur(16px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(65, 90, 119, 0.08) 100%);
+    backdrop-filter: blur(20px) saturate(195%);
+    -webkit-backdrop-filter: blur(20px) saturate(195%);
+    border: 1px solid rgba(255, 255, 255, 0.74);
+    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.88);
     padding: 7px 14px; border-radius: 20px; display: flex; align-items: center; gap: 10px;
     font-size: 13px; font-weight: 800; color: var(--plum-noir-dark);
   }
@@ -523,11 +523,11 @@
   /* 毛玻璃新增／編輯行事曆彈窗 */
   .event-modal-panel {
     width: 100%; max-width: 390px; max-height: 88vh; overflow-y: auto;
-    background: linear-gradient(155deg, rgba(250, 249, 240, 0.90) 0%, rgba(244, 241, 222, 0.84) 100%);
-    backdrop-filter: blur(26px) saturate(195%); -webkit-backdrop-filter: blur(26px) saturate(195%);
-    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    background: linear-gradient(155deg, rgba(250, 249, 240, 0.70) 0%, rgba(244, 241, 222, 0.58) 100%);
+    backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
+    border: 1.4px solid rgba(255, 255, 255, 0.82);
     border-radius: 28px; padding: 18px 16px 16px;
-    box-shadow: 0 24px 50px rgba(13, 27, 42, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    box-shadow: 0 24px 50px rgba(13, 27, 42, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.92);
     color: var(--plum-noir-dark);
   }
   .event-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
@@ -568,10 +568,10 @@
 
   /* ====== #4 雙人紀念日／倒數日 & #8 去年今日／隨機回憶（首頁） ====== */
   .home-milestone-card {
-    background: linear-gradient(145deg, rgba(250, 249, 240, 0.86) 0%, rgba(212, 196, 168, 0.42) 100%);
-    backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%);
-    border: 1.2px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 10px 26px rgba(13, 27, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.92);
+    background: linear-gradient(145deg, rgba(250, 249, 240, 0.56) 0%, rgba(212, 196, 168, 0.24) 100%);
+    backdrop-filter: blur(24px) saturate(200%); -webkit-backdrop-filter: blur(24px) saturate(200%);
+    border: 1.2px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 10px 26px rgba(13, 27, 42, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.92);
     border-radius: 26px; padding: 14px 14px 13px; margin-bottom: 14px;
   }
   .ms-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
@@ -710,11 +710,11 @@
   /* ====== #7 回憶檢索 ＆ 雙人照片牆彈窗 ====== */
   .vault-modal-card {
     width: 100%; max-width: 400px; height: 84vh;
-    background: linear-gradient(155deg, rgba(250, 249, 240, 0.94) 0%, rgba(244, 241, 222, 0.90) 100%);
-    backdrop-filter: blur(26px) saturate(195%); -webkit-backdrop-filter: blur(26px) saturate(195%);
-    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    background: linear-gradient(155deg, rgba(250, 249, 240, 0.72) 0%, rgba(244, 241, 222, 0.62) 100%);
+    backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
+    border: 1.4px solid rgba(255, 255, 255, 0.84);
     border-radius: 30px; padding: 16px 15px 14px;
-    box-shadow: 0 24px 50px rgba(13, 27, 42, 0.36);
+    box-shadow: 0 24px 50px rgba(13, 27, 42, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.92);
     display: flex; flex-direction: column; overflow: hidden; color: var(--plum-noir-dark);
   }
   .vault-seg-bar { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(212, 196, 168, 0.42); margin-bottom: 11px; flex-shrink: 0; }
@@ -770,11 +770,11 @@
 
   .banff-top-tags { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; z-index: 3; pointer-events: none; }
   .banff-glass-pill {
-    background: linear-gradient(135deg, rgba(27, 38, 59, 0.54) 0%, rgba(13, 27, 42, 0.42) 100%);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.34);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18), inset 0 1px 0.5px rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, rgba(27, 38, 59, 0.34) 0%, rgba(13, 27, 42, 0.22) 100%);
+    backdrop-filter: blur(18px) saturate(200%);
+    -webkit-backdrop-filter: blur(18px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16), inset 0 1px 0.5px rgba(255, 255, 255, 0.35);
     color: #F4F1DE; font-size: 10px; font-weight: 700; padding: 5px 11px; border-radius: 16px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
@@ -848,35 +848,233 @@
   body.fullscreen-mode .trantor-dock-container { position: fixed; max-width: 452px; margin: 0 auto; }
   .pill-expand-dock {
     pointer-events: auto; width: 100%; height: 64px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(244, 241, 222, 0.45) 100%);
-    backdrop-filter: blur(22px) saturate(195%);
-    -webkit-backdrop-filter: blur(22px) saturate(195%);
-    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(244, 241, 222, 0.18) 100%);
+    backdrop-filter: blur(24px) saturate(210%);
+    -webkit-backdrop-filter: blur(24px) saturate(210%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     border-radius: 28px; padding: 8px 12px;
     display: flex; align-items: center; justify-content: space-between;
-    box-shadow: 0 14px 34px rgba(13, 27, 42, 0.20), inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(13, 27, 42, 0.06);
+    box-shadow: 0 14px 34px rgba(13, 27, 42, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 0.88), inset 0 -1px 1px rgba(13, 27, 42, 0.05);
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .pill-expand-dock.dark-dock {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(65, 90, 119, 0.14) 100%);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  }
+  .pill-expand-dock.dark-dock .pill-tab-btn { color: rgba(244, 241, 222, 0.78); }
+  .pill-expand-dock.dark-dock .pill-tab-btn.active {
+    background: linear-gradient(145deg, rgba(212, 196, 168, 0.92) 0%, rgba(194, 176, 146, 0.92) 100%);
+    color: var(--plum-noir-dark);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.55);
   }
   .pill-tab-btn { position: relative; background: transparent; border: none; color: var(--plum-noir-dark); height: 44px; padding: 0 12px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 0; cursor: pointer; transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
   .pill-tab-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .pill-tab-btn .tab-label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; font-size: 12px; font-weight: 800; letter-spacing: 0.3px; transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
   .pill-tab-btn.active {
-    background: linear-gradient(145deg, rgba(27, 38, 59, 0.92) 0%, rgba(13, 27, 42, 0.96) 100%);
+    background: linear-gradient(145deg, rgba(27, 38, 59, 0.86) 0%, rgba(13, 27, 42, 0.92) 100%);
     color: var(--cloud-cream); padding: 0 16px; gap: 8px;
-    box-shadow: 0 6px 16px rgba(13, 27, 42, 0.28), inset 0 1px 0.5px rgba(255, 255, 255, 0.28);
+    box-shadow: 0 6px 16px rgba(13, 27, 42, 0.26), inset 0 1px 0.5px rgba(255, 255, 255, 0.28);
   }
   .pill-tab-btn.active .tab-label { max-width: 80px; opacity: 1; }
   .dock-unread-badge { position: absolute; top: 2px; right: 4px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: var(--unread-terra); color: var(--cloud-cream-pure); font-size: 10.5px; font-weight: 800; display: none; align-items: center; justify-content: center; box-shadow: 0 3px 7px rgba(132, 56, 48, 0.38); pointer-events: none; }
 
-  .modal-overlay { position: fixed; inset: 0; background: rgba(13,27,42,0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 950; padding: 18px; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(13,27,42,0.52); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; z-index: 950; padding: 18px; }
   .modal-overlay.open { display: flex; }
   .modal-panel {
-    background: linear-gradient(145deg, rgba(250, 249, 240, 0.88) 0%, rgba(244, 241, 222, 0.80) 100%);
-    backdrop-filter: blur(24px) saturate(190%);
-    -webkit-backdrop-filter: blur(24px) saturate(190%);
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(145deg, rgba(250, 249, 240, 0.70) 0%, rgba(244, 241, 222, 0.58) 100%);
+    backdrop-filter: blur(28px) saturate(210%);
+    -webkit-backdrop-filter: blur(28px) saturate(210%);
+    border: 1.4px solid rgba(255, 255, 255, 0.82);
     border-radius: 28px; padding: 20px; width: 100%; max-width: 360px;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.92);
   }
+
+  /* ====== 方向一：午夜牛津 × 精品金融 個人本機記帳本 ====== */
+  .screen-scroll.budget-mode {
+    background:
+      radial-gradient(circle at 86% 8%, rgba(212, 196, 168, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 12% 45%, rgba(91, 132, 145, 0.14) 0%, transparent 46%),
+      #0D1B2A;
+    color: #F4F1DE;
+    padding: 46px 16px 145px;
+  }
+  .bd-glass-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(65, 90, 119, 0.11) 100%);
+    backdrop-filter: blur(22px) saturate(200%); -webkit-backdrop-filter: blur(22px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    border-radius: 28px; padding: 15px 15px 14px; margin-bottom: 14px;
+  }
+  .bd-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 13px; }
+  .bd-month-pill {
+    background: linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(65,90,119,0.14) 100%);
+    backdrop-filter: blur(20px) saturate(195%); -webkit-backdrop-filter: blur(20px) saturate(195%);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 99px;
+    padding: 7px 13px; display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 800; color: #F4F1DE;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .bd-icon-pill {
+    background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(65,90,119,0.12) 100%);
+    backdrop-filter: blur(18px) saturate(195%); -webkit-backdrop-filter: blur(18px) saturate(195%);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 99px;
+    padding: 7px 11px; color: #F4F1DE; font-size: 11px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .bd-sub-text { color: #94AAC0; }
+  .bd-svg-ico {
+    width: 20px; height: 20px; stroke: currentColor; fill: none;
+    stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+  }
+  .bd-donut-wrap { position: relative; display: flex; align-items: center; justify-content: center; margin: 4px 0 8px; }
+  .bd-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+  .bd-legend-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 10.5px; font-weight: 800; color: #A9BDD0; }
+  .bd-line-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; }
+  .bd-line-scroll::-webkit-scrollbar { display: none; }
+  .bd-day-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.065) 0%, rgba(27,38,59,0.22) 100%);
+    backdrop-filter: blur(18px) saturate(185%); -webkit-backdrop-filter: blur(18px) saturate(185%);
+    border: 1px solid rgba(255,255,255,0.13); border-radius: 24px;
+    padding: 12px 14px; margin-bottom: 11px;
+  }
+  .bd-day-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11.5px; font-weight: 800; color: #94AAC0;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .bd-tx-row {
+    display: flex; align-items: center; gap: 11px; padding: 9px 2px;
+    border-top: 1px dashed rgba(255,255,255,0.07); cursor: pointer; transition: opacity 0.14s;
+  }
+  .bd-tx-row:first-of-type { border-top: none; }
+  .bd-tx-row:active { opacity: 0.72; }
+  .bd-tx-ico-box {
+    width: 38px; height: 38px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(212,196,168,0.14); border: 1px solid rgba(212,196,168,0.26); color: #E3C997;
+  }
+  .bd-tx-ico-box.is-inc { background: rgba(119,141,122,0.18); border-color: rgba(155,184,160,0.34); color: #A8C9B4; }
+  .bd-fab-add {
+    position: fixed; bottom: 92px; right: 20px; width: 54px; height: 54px; border-radius: 50%;
+    background: linear-gradient(145deg, rgba(199, 97, 86, 0.90) 0%, rgba(148, 60, 51, 0.94) 100%);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    color: #FAF9F0; border: 1.5px solid rgba(255,255,255,0.45);
+    box-shadow: 0 12px 28px rgba(132, 56, 48, 0.48), inset 0 1px 1px rgba(255,255,255,0.4);
+    font-size: 28px; font-weight: 400; line-height: 1;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 95;
+    transition: transform 0.14s;
+  }
+  .bd-fab-add:active { transform: scale(0.91); }
+
+  /* 午夜牛津全螢幕計算機記帳面板 */
+  .bd-entry-overlay {
+    position: fixed; inset: 0; z-index: 2000; display: none; flex-direction: column;
+    background:
+      radial-gradient(circle at 80% 10%, rgba(212, 196, 168, 0.12) 0%, transparent 40%),
+      #0D1B2A;
+    color: #F4F1DE; max-width: 480px; margin: 0 auto;
+    padding-top: env(safe-area-inset-top, 36px);
+  }
+  .bd-entry-overlay.open { display: flex; }
+  .bd-entry-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 8px; flex-shrink: 0; }
+  .bd-type-seg {
+    display: flex; padding: 3px; border-radius: 18px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .bd-type-btn {
+    border: none; border-radius: 14px; padding: 6px 22px; font-size: 12.5px; font-weight: 900;
+    background: transparent; color: rgba(244,241,222,0.72); cursor: pointer; transition: all 0.16s;
+  }
+  .bd-type-btn.active-exp { background: #D4C4A8; color: #0D1B2A; }
+  .bd-type-btn.active-inc { background: #778D7A; color: #FAF9F0; }
+  .bd-cat-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
+    padding: 8px 14px 10px; overflow-y: auto; flex: 1; align-content: start; scrollbar-width: none;
+  }
+  .bd-cat-grid::-webkit-scrollbar { display: none; }
+  .bd-cat-cell {
+    border-radius: 18px; padding: 10px 4px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    color: rgba(244,241,222,0.78); background: transparent; border: 1px solid transparent;
+    transition: all 0.15s; user-select: none;
+  }
+  .bd-cat-cell span { font-size: 11px; font-weight: 800; }
+  .bd-cat-cell.active {
+    color: #E3C997; background: rgba(212, 196, 168, 0.14);
+    border-color: rgba(212, 196, 168, 0.42); box-shadow: 0 0 18px rgba(212, 196, 168, 0.16);
+  }
+  .bd-calc-dock {
+    background: linear-gradient(180deg, rgba(27, 38, 59, 0.72) 0%, rgba(13, 27, 42, 0.94) 100%);
+    backdrop-filter: blur(26px) saturate(200%); -webkit-backdrop-filter: blur(26px) saturate(200%);
+    border-top: 1px solid rgba(255,255,255,0.16); border-radius: 28px 28px 0 0;
+    padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px)); flex-shrink: 0;
+  }
+  .bd-amt-note-row {
+    display: flex; align-items: center; gap: 10px; padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .bd-amt-val { font-size: 22px; font-weight: 900; line-height: 1.05; color: #F4F1DE; font-variant-numeric: tabular-nums; }
+  .bd-note-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: #F4F1DE; font-size: 13px; font-weight: 700; font-family: inherit; min-width: 0;
+  }
+  .bd-note-input::placeholder { color: rgba(148, 170, 192, 0.75); }
+  .bd-chips-row { display: flex; align-items: center; gap: 6px; padding: 9px 0; overflow-x: auto; scrollbar-width: none; }
+  .bd-chips-row::-webkit-scrollbar { display: none; }
+  .bd-chip {
+    flex-shrink: 0; border-radius: 99px; padding: 5px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
+    background: rgba(255,255,255,0.09); color: #F4F1DE; border: 1px solid rgba(255,255,255,0.16);
+    transition: transform 0.12s;
+  }
+  .bd-chip:active { transform: scale(0.94); }
+  .bd-chip.primary { background: #D4C4A8; color: #0D1B2A; border-color: transparent; }
+  .bd-chip.more { border-style: dashed; border-color: rgba(212,196,168,0.5); color: #E3C997; }
+  .bd-date-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 14px; border-radius: 99px; margin-bottom: 10px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+    font-size: 11.5px; font-weight: 800; color: #F4F1DE;
+  }
+  .bd-keypad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .bd-k {
+    height: 48px; border-radius: 999px; font-size: 17px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    background: rgba(255,255,255,0.07); color: #F4F1DE;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); transition: transform 0.1s;
+    font-variant-numeric: tabular-nums;
+  }
+  .bd-k:active { transform: scale(0.91); }
+  .bd-k.op { background: linear-gradient(145deg, rgba(91,132,145,0.44), rgba(65,90,119,0.44)); border-color: rgba(255,255,255,0.2); font-size: 15px; }
+  .bd-k.ok {
+    grid-row: span 2; height: auto; border-radius: 26px; font-size: 15.5px; font-weight: 900;
+    background: linear-gradient(155deg, #C76156 0%, #9E4239 100%);
+    color: #FAF9F0; border: none; box-shadow: 0 8px 20px rgba(184,82,72,0.42);
+  }
+
+  /* 午夜毛玻璃「更多備註 ✏️」底部抽屜 */
+  .bd-sheet-overlay {
+    position: fixed; inset: 0; background: rgba(5, 12, 22, 0.56);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    z-index: 2200; display: none; align-items: flex-end; justify-content: center;
+  }
+  .bd-sheet-overlay.open { display: flex; }
+  .bd-more-sheet {
+    width: 100%; max-width: 480px; max-height: 62vh; overflow-y: auto;
+    background: linear-gradient(160deg, rgba(27, 38, 59, 0.78) 0%, rgba(13, 27, 42, 0.88) 100%);
+    backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
+    border-top: 1.5px solid rgba(255,255,255,0.24); border-radius: 28px 28px 0 0;
+    padding: 15px 18px calc(22px + env(safe-area-inset-bottom, 0px)); color: #F4F1DE;
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.42);
+  }
+  .bd-more-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 4px; border-bottom: 1px solid rgba(255,255,255,0.09);
+    font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .bd-more-item:last-child { border-bottom: none; }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -917,9 +1115,9 @@
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
         <span class="tab-label">所有收藏</span>
       </button>
-      <button class="pill-tab-btn" id="dockAdd" onclick="switchTab('add')">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-        <span class="tab-label">新增收藏</span>
+      <button class="pill-tab-btn" id="dockBudget" onclick="switchTab('budget')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M16 12.5h2"/><path d="M3 10h18"/><path d="M7 6V5a2 2 0 0 1 2-2h7"/></svg>
+        <span class="tab-label">記帳</span>
       </button>
       <button class="pill-tab-btn" id="dockCalendar" onclick="switchTab('calendar')">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1086,6 +1284,123 @@
       <input type="text" class="f-input" id="vaultSearchInput" placeholder="搜尋地點、日記內文、與誰、悄悄話..." oninput="onVaultSearchInput(this.value)">
     </div>
     <div class="vault-scroll-body" id="vaultBodyContent"></div>
+  </div>
+</div>
+
+<!-- 方向一：午夜牛津全螢幕計算機記帳面板（各自本機儲存） -->
+<div class="bd-entry-overlay" id="budgetEntrySheet">
+  <div class="bd-entry-head">
+    <button type="button" class="bd-icon-pill" style="width:36px;height:36px;padding:0;justify-content:center;font-size:18px;" onclick="closeBudgetEntry()">‹</button>
+    <div class="bd-type-seg">
+      <button type="button" class="bd-type-btn active-exp" id="bdTypeExpBtn" onclick="setBudgetEntryType('expense')">支出</button>
+      <button type="button" class="bd-type-btn" id="bdTypeIncBtn" onclick="setBudgetEntryType('income')">收入</button>
+    </div>
+    <button type="button" class="bd-icon-pill" id="bdEntryDelBtn" style="display:none;background:rgba(184,82,72,0.28);border-color:rgba(199,97,86,0.55);color:#F7CFCB;" onclick="askDeleteBudgetTx()">刪除</button>
+    <button type="button" class="bd-icon-pill" id="bdEntryMoreTopBtn" style="width:36px;height:36px;padding:0;justify-content:center;" onclick="openBudgetMoreNotes()">⋯</button>
+  </div>
+
+  <div class="bd-cat-grid" id="bdCatGrid"></div>
+
+  <div class="bd-calc-dock">
+    <div class="bd-amt-note-row">
+      <div style="display:flex;align-items:center;gap:9px;min-width:132px;">
+        <span id="bdSelCatIco" style="color:#E3C997;display:inline-flex;"></span>
+        <div>
+          <div style="font-size:9px;font-weight:800;letter-spacing:0.6px;color:#94AAC0;">TWD</div>
+          <div class="bd-amt-val" id="bdCalcDisplay">$0</div>
+        </div>
+      </div>
+      <div style="width:1px;height:26px;background:rgba(255,255,255,0.16);flex-shrink:0;"></div>
+      <input type="text" class="bd-note-input" id="bdNoteInput" placeholder="輸入備註..." oninput="bdEntryNote=this.value">
+    </div>
+
+    <div class="bd-chips-row" id="bdQuickChipsRow"></div>
+
+    <div class="bd-date-bar">
+      <span style="cursor:pointer;padding:0 8px;opacity:0.8;" onclick="shiftBudgetEntryDate(-1)">◀</span>
+      <label style="cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:5px;">
+        <span id="bdEntryDateLabel">📅 今日</span>
+        <input type="date" id="bdEntryDatePicker" style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;" onchange="onBudgetDatePicked(this.value)">
+      </label>
+      <span style="cursor:pointer;padding:0 8px;opacity:0.8;" onclick="shiftBudgetEntryDate(1)">▶</span>
+    </div>
+
+    <div class="bd-keypad">
+      <button type="button" class="bd-k" onclick="bdKeyPress('7')">7</button>
+      <button type="button" class="bd-k" onclick="bdKeyPress('8')">8</button>
+      <button type="button" class="bd-k" onclick="bdKeyPress('9')">9</button>
+      <button type="button" class="bd-k op" onclick="bdKeyPress('/')">÷</button>
+      <button type="button" class="bd-k op" style="font-size:13px;" onclick="bdKeyPress('AC')">AC</button>
+
+      <button type="button" class="bd-k" onclick="bdKeyPress('4')">4</button>
+      <button type="button" class="bd-k" onclick="bdKeyPress('5')">5</button>
+      <button type="button" class="bd-k" onclick="bdKeyPress('6')">6</button>
+      <button type="button" class="bd-k op" onclick="bdKeyPress('*')">×</button>
+      <button type="button" class="bd-k op" onclick="bdKeyPress('BS')">⌫</button>
+
+      <button type="button" class="bd-k" onclick="bdKeyPress('1')">1</button>
+      <button type="button" class="bd-k" onclick="bdKeyPress('2')">2</button>
+      <button type="button" class="bd-k" onclick="bdKeyPress('3')">3</button>
+      <button type="button" class="bd-k op" onclick="bdKeyPress('+')">+</button>
+      <button type="button" class="bd-k ok" id="bdOkBtn" onclick="bdSubmitCalc()">OK</button>
+
+      <button type="button" class="bd-k" style="font-size:14px;" onclick="bdKeyPress('00')">00</button>
+      <button type="button" class="bd-k" onclick="bdKeyPress('0')">0</button>
+      <button type="button" class="bd-k" onclick="bdKeyPress('.')">.</button>
+      <button type="button" class="bd-k op" onclick="bdKeyPress('-')">−</button>
+    </div>
+  </div>
+</div>
+
+<!-- 午夜毛玻璃「更多備註 ✏️」下拉抽屜 -->
+<div class="bd-sheet-overlay" id="budgetMoreNotesModal" onclick="if(event.target===this)closeBudgetMoreNotes()">
+  <div class="bd-more-sheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.14);">
+      <span id="bdMoreCatLabel" style="font-size:11.5px;font-weight:800;color:#94AAC0;">飲品 · 常用備註</span>
+      <span style="font-size:14.5px;font-weight:900;">更多備註</span>
+      <button type="button" id="bdToggleManageNotesBtn" class="bd-icon-pill" style="padding:5px 11px;" onclick="toggleBudgetManageNotes()">✏️ 管理</button>
+    </div>
+    <div id="bdAddQuickNoteRow" style="display:none;gap:8px;margin-bottom:12px;">
+      <input type="text" id="bdNewQuickNoteInput" class="f-input" placeholder="新增常用備註（例：清心 珍珠紅茶）" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#F4F1DE;padding:9px 12px;font-size:12.5px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addBudgetQuickNote();}">
+      <button type="button" class="ev-custom-cat-btn" style="background:#D4C4A8;color:#0D1B2A;" onclick="addBudgetQuickNote()">新增</button>
+    </div>
+    <div id="bdMoreNotesList"></div>
+  </div>
+</div>
+
+<!-- 新增自訂記帳分類彈窗 -->
+<div class="modal-overlay" id="budgetCatModal" style="z-index:2250;" onclick="if(event.target===this)closeBudgetCatModal()">
+  <div class="modal-panel" style="max-width:340px;">
+    <div class="event-modal-head">
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">＋ 新增記帳分類</h3>
+      <button type="button" class="event-modal-close" onclick="closeBudgetCatModal()">✕</button>
+    </div>
+    <div class="f-group">
+      <label class="f-label">分類名稱（將存於手機本機）</label>
+      <input type="text" class="f-input" id="bdNewCatInput" placeholder="例：美甲 / 寵物 / 模型 / 咖啡" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddBudgetCategory();}">
+    </div>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmAddBudgetCategory()">✓ 加入分類</button>
+  </div>
+</div>
+
+<!-- 記帳本機 JSON 備份／還原彈窗 -->
+<div class="modal-overlay" id="budgetBackupModal" style="z-index:2250;" onclick="if(event.target===this)closeBudgetBackupModal()">
+  <div class="modal-panel" style="max-width:340px;">
+    <div class="event-modal-head">
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">💾 個人記帳本機備份</h3>
+      <button type="button" class="event-modal-close" onclick="closeBudgetBackupModal()">✕</button>
+    </div>
+    <p style="font-size:11.5px;color:var(--brushed-pewter);margin:0 0 12px;line-height:1.5;">
+      您的記帳資料僅儲存在這支手機本機（不與對方同步）。建議換機前先匯出 JSON 備份檔保存。
+    </p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="exportBudgetJsonBackup()">⬇️ 匯出記帳備份檔 (.json)</button>
+      <label class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;background:var(--muted-jade);cursor:pointer;">
+        ⬆️ 從備份檔還原記帳資料
+        <input type="file" accept=".json,application/json" style="display:none;" onchange="importBudgetJsonBackup(event)">
+      </label>
+      <button type="button" class="submit-pill-btn" style="height:38px;font-size:12px;margin-bottom:0;background:var(--brushed-pewter);" onclick="closeBudgetBackupModal()">關閉</button>
+    </div>
   </div>
 </div>
 
@@ -1317,6 +1632,22 @@ window.addEventListener('popstate', function() {
   if (document.getElementById('confirmModal').classList.contains('open')) {
     pendingConfirmAction = null;
     document.getElementById('confirmModal').classList.remove('open');
+    return;
+  }
+  if (document.getElementById('budgetCatModal').classList.contains('open')) {
+    closeBudgetCatModal();
+    return;
+  }
+  if (document.getElementById('budgetBackupModal').classList.contains('open')) {
+    closeBudgetBackupModal();
+    return;
+  }
+  if (document.getElementById('budgetMoreNotesModal').classList.contains('open')) {
+    closeBudgetMoreNotes();
+    return;
+  }
+  if (document.getElementById('budgetEntrySheet').classList.contains('open')) {
+    closeBudgetEntry();
     return;
   }
   if (document.getElementById('milestoneModal').classList.contains('open')) {
@@ -1874,6 +2205,9 @@ function switchTab(tab, fromPopState = false) {
   if (tab === 'calendar' && activeTab !== 'calendar') {
     calTimelineShouldAutoScroll = true;
   }
+  if (tab === 'budget' && activeTab !== 'budget') {
+    bdLineShouldAutoScroll = true;
+  }
 
   const prevTab = activeTab;
   activeTab = tab;
@@ -1883,21 +2217,27 @@ function switchTab(tab, fromPopState = false) {
   }
 
   document.getElementById('dockHome').classList.toggle('active', tab === 'home');
-  document.getElementById('dockAll').classList.toggle('active', tab === 'all' || tab === 'detail');
-  document.getElementById('dockAdd').classList.toggle('active', tab === 'add');
+  document.getElementById('dockAll').classList.toggle('active', tab === 'all' || tab === 'detail' || tab === 'add');
+  document.getElementById('dockBudget').classList.toggle('active', tab === 'budget');
   document.getElementById('dockCalendar').classList.toggle('active', tab === 'calendar');
   document.getElementById('dockDiary').classList.toggle('active', tab === 'diary');
+
+  const dockEl = document.querySelector('.pill-expand-dock');
+  if (dockEl) {
+    dockEl.classList.toggle('dark-dock', tab === 'budget');
+  }
 
   // 在淺色奶油底分頁顯示極淡狀態列微漸層，確保白色系統時間清晰可讀
   const scrim = document.getElementById('statusBarScrim');
   if (scrim) {
-    scrim.classList.toggle('show', tab !== 'home' && tab !== 'detail');
+    scrim.classList.toggle('show', tab !== 'home' && tab !== 'detail' && tab !== 'budget');
   }
 
   const scrollBox = document.getElementById('screenContent');
   scrollBox.className = 'screen-scroll';
   if (tab === 'home') scrollBox.classList.add('home-mode');
   if (tab === 'detail') scrollBox.classList.add('detail-mode');
+  if (tab === 'budget') scrollBox.classList.add('budget-mode');
   renderScreen();
   scrollBox.scrollTop = 0;
 }
@@ -4450,11 +4790,746 @@ function askRemoveDiaryEntry(id) {
   });
 }
 
+// ====== 方向一：午夜牛津 × 精品金融 本機個人記帳引擎（各自獨立儲存） ======
+const BD_VECTOR_ICONS = {
+  plus:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><line x1="12" y1="8.5" x2="12" y2="15.5"/><line x1="8.5" y1="12" x2="15.5" y2="12"/></svg>`,
+  早餐:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M5 10c-1.5 0-2-1.2-2-2.5C3 5.5 6 4 12 4s9 1.5 9 3.5c0 1.3-.5 2.5-2 2.5v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-8z"/><path d="M9 11v4"/></svg>`,
+  午餐:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M4 13h16a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M8 13V6m4 7V5m4 8V7"/><path d="M6 6l12-2"/></svg>`,
+  晚餐:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M6 4v7a3 3 0 0 0 6 0V4"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M18 4v16"/><path d="M18 4c-2 0-3 2-3 5v3h3"/></svg>`,
+  飲品:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6z"/><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 6.5V4m3 2.5V4m3 2.5V4"/></svg>`,
+  點心:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 4.5 4.5 0 0 1-4.5-4.5A4.5 4.5 0 0 1 12 3z"/><circle cx="8.5" cy="11.5" r="0.8" fill="currentColor"/><circle cx="11.5" cy="15.5" r="0.8" fill="currentColor"/><circle cx="15" cy="13" r="0.8" fill="currentColor"/></svg>`,
+  酒類:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M5 4h14l-7 8-7-8z"/><line x1="12" y1="12" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>`,
+  交通:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="14" rx="3"/><line x1="5" y1="12" x2="19" y2="12"/><circle cx="8.5" cy="15" r="0.8" fill="currentColor"/><circle cx="15.5" cy="15" r="0.8" fill="currentColor"/><line x1="7" y1="18" x2="7" y2="20.5"/><line x1="17" y1="18" x2="17" y2="20.5"/></svg>`,
+  購物:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
+  娛樂:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="5"/><line x1="8" y1="11" x2="8" y2="15"/><line x1="6" y1="13" x2="10" y2="13"/><circle cx="15.5" cy="12" r="0.8" fill="currentColor"/><circle cx="17.5" cy="14" r="0.8" fill="currentColor"/></svg>`,
+  日用品:   `<svg class="bd-svg-ico" viewBox="0 0 24 24"><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 5h2l2.4 10h10.2l2-7H6.2"/></svg>`,
+  房租:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4v-9z"/><path d="M10 20v-5h4v5"/></svg>`,
+  醫療:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
+  社交:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="16.5" cy="9.5" r="2.2"/><path d="M15.5 14.5c2.2.3 4 1.8 4 4.5"/></svg>`,
+  禮物:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><line x1="12" y1="9" x2="12" y2="20"/><line x1="4" y1="13" x2="20" y2="13"/><path d="M12 9c-2-3-5-3-5-1s3 1 5 1zm0 0c2-3 5-3 5-1s-3 1-5 1z"/></svg>`,
+  數位:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><line x1="10" y1="17.5" x2="14" y2="17.5"/></svg>`,
+  薪水:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>`,
+  獎金:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.3 6.7 19.1l1-5.8-4.2-4.1 5.9-.9L12 3z"/></svg>`,
+  投資:     `<svg class="bd-svg-ico" viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>`,
+  發票中獎: `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><line x1="10" y1="9" x2="14" y2="15"/></svg>`,
+  零用錢:   `<svg class="bd-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1.1-1.5 2.5-1.5s2.5.6 2.5 1.5-1 1.4-2.5 1.5-2.5.6-2.5 1.5 1.1 1.5 2.5 1.5 2.5-.6 2.5-1.5"/></svg>`,
+  其他收入: `<svg class="bd-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8.5" x2="12" y2="15.5"/><line x1="8.5" y1="12" x2="15.5" y2="12"/></svg>`,
+  custom:   `<svg class="bd-svg-ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/></svg>`
+};
+
+const BD_DEFAULT_CATS = {
+  expense: ['早餐','午餐','晚餐','飲品','點心','酒類','交通','購物','娛樂','日用品','房租','醫療','社交','禮物','數位'],
+  income:  ['薪水','獎金','投資','發票中獎','零用錢','其他收入']
+};
+
+const BD_DEFAULT_QUICK_NOTES = {
+  早餐: ['弘爺漢堡', '7-ELEVEN', '全家'],
+  午餐: ['便當', '拉麵', '健康餐盒'],
+  晚餐: ['夜市', '火鍋', '外送'],
+  飲品: ['冬瓜茶', '柳橙綠茶', 'CoCo', '大苑子', '清心 珍珠紅茶', '迷客夏'],
+  交通: ['高鐵票', '捷運', '加油', '停車費'],
+  購物: ['模型車', '公仔', '日用採買']
+};
+
+const BD_CAT_COLORS = ['#E3C997','#C76156','#778D7A','#5B8491','#8A795D','#9B6B6C','#6B5B95','#415A77','#B8A07A'];
+
+let budgetTxs = JSON.parse(localStorage.getItem('my_local_budget_txs_v1') || '[]');
+let budgetCats = JSON.parse(localStorage.getItem('my_local_budget_cats_v1') || 'null') || {
+  expense: BD_DEFAULT_CATS.expense.slice(),
+  income: BD_DEFAULT_CATS.income.slice()
+};
+let budgetQuickNotes = JSON.parse(localStorage.getItem('my_local_budget_notes_v1') || 'null') || JSON.parse(JSON.stringify(BD_DEFAULT_QUICK_NOTES));
+let budgetHideMoney = localStorage.getItem('my_local_budget_hide_v1') === '1';
+
+const _bdTodayParts = getLocalTodayStr().split('/').map(Number);
+let bdViewYear = _bdTodayParts[0] || new Date().getFullYear();
+let bdViewMonth = _bdTodayParts[1] || (new Date().getMonth() + 1);
+let bdRingMode = 'balance'; // 'balance' or 'category'
+let bdSelectedLineDay = _bdTodayParts[2] || 1;
+let bdLineShouldAutoScroll = true;
+let bdSavedLineScrollLeft = 0;
+
+let bdEditingTxId = null;
+let bdEntryType = 'expense';
+let bdEntryCat = '早餐';
+let bdEntryDate = getLocalTodayStr();
+let bdEntryNote = '';
+let bdCalcExpr = '';
+let bdManageNotesMode = false;
+
+function saveBudgetLocal() {
+  try {
+    localStorage.setItem('my_local_budget_txs_v1', JSON.stringify(budgetTxs));
+    localStorage.setItem('my_local_budget_cats_v1', JSON.stringify(budgetCats));
+    localStorage.setItem('my_local_budget_notes_v1', JSON.stringify(budgetQuickNotes));
+    localStorage.setItem('my_local_budget_hide_v1', budgetHideMoney ? '1' : '0');
+  } catch (e) {}
+}
+
+function getBdIcon(catName) {
+  return BD_VECTOR_ICONS[catName] || BD_VECTOR_ICONS.custom;
+}
+
+function getBdCatColor(catName) {
+  let hash = 0;
+  const s = String(catName || '');
+  for (let i = 0; i < s.length; i++) { hash = ((hash << 5) - hash) + s.charCodeAt(i); hash |= 0; }
+  return BD_CAT_COLORS[Math.abs(hash) % BD_CAT_COLORS.length];
+}
+
+function fmtBdMoney(n) {
+  if (budgetHideMoney) return '****';
+  const rounded = Math.round(Number(n) || 0);
+  return (rounded < 0 ? '-$' : '$') + Math.abs(rounded).toLocaleString();
+}
+
+function getQuickNotesForCat(catName) {
+  const saved = Array.isArray(budgetQuickNotes[catName]) ? budgetQuickNotes[catName] : [];
+  const merged = [];
+  const seen = {};
+  const pushOne = (s) => {
+    const v = String(s || '').trim();
+    if (!v || seen[v]) return;
+    seen[v] = true;
+    merged.push(v);
+  };
+  pushOne(catName);
+  saved.forEach(pushOne);
+  // 也自動撈取該分類最近記過的前 5 筆不同備註
+  budgetTxs.filter(t => t.category === catName && t.note).slice(0, 12).forEach(t => pushOne(t.note));
+  return merged;
+}
+
+function changeBudgetMonth(delta) {
+  bdViewMonth += delta;
+  if (bdViewMonth > 12) { bdViewMonth = 1; bdViewYear++; }
+  if (bdViewMonth < 1) { bdViewMonth = 12; bdViewYear--; }
+  bdSelectedLineDay = 1;
+  bdLineShouldAutoScroll = true;
+  renderScreen();
+}
+
+function jumpBudgetToCurrentMonth() {
+  const p = getLocalTodayStr().split('/').map(Number);
+  bdViewYear = p[0]; bdViewMonth = p[1]; bdSelectedLineDay = p[2];
+  bdLineShouldAutoScroll = true;
+  renderScreen();
+}
+
+function toggleBudgetHideMoney() {
+  budgetHideMoney = !budgetHideMoney;
+  saveBudgetLocal();
+  renderScreen();
+}
+
+function toggleBudgetRingMode() {
+  bdRingMode = (bdRingMode === 'balance') ? 'category' : 'balance';
+  renderScreen();
+}
+
+function pickBudgetLineDay(dayNum) {
+  const lc = document.getElementById('bdLineChartScroll');
+  if (lc) bdSavedLineScrollLeft = lc.scrollLeft;
+  bdLineShouldAutoScroll = false;
+  bdSelectedLineDay = Number(dayNum) || 1;
+  renderScreen();
+}
+
+function buildBudgetDonutHtml(exp, inc, monthTxs) {
+  const r = 64, cx = 84, cy = 84, circ = 2 * Math.PI * r;
+  let segments = [];
+  let centerTitle = '總結餘';
+  let centerAmt = inc - exp;
+
+  if (bdRingMode === 'balance') {
+    const total = exp + inc;
+    if (total === 0) {
+      segments = [{ pct: 1, color: 'rgba(244,241,222,0.14)', label: '本月尚無紀錄' }];
+    } else {
+      if (inc > 0) segments.push({ pct: inc / total, color: '#778D7A', label: `收入 ${Math.round(inc / total * 100)}%` });
+      if (exp > 0) segments.push({ pct: exp / total, color: '#D4C4A8', label: `支出 ${Math.round(exp / total * 100)}%` });
+    }
+  } else {
+    centerTitle = '本月支出';
+    centerAmt = exp;
+    const catMap = {};
+    monthTxs.filter(t => t.type === 'expense').forEach(t => {
+      catMap[t.category] = (catMap[t.category] || 0) + (Number(t.amount) || 0);
+    });
+    const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+    if (entries.length === 0 || exp <= 0) {
+      segments = [{ pct: 1, color: 'rgba(244,241,222,0.14)', label: '尚無支出' }];
+    } else {
+      const top5 = entries.slice(0, 5);
+      const otherAmt = entries.slice(5).reduce((s, e) => s + e[1], 0);
+      if (otherAmt > 0) top5.push(['其他', otherAmt]);
+      segments = top5.map(([name, val]) => ({
+        pct: val / exp,
+        color: getBdCatColor(name),
+        label: `${name} ${Math.round(val / exp * 100)}%`
+      }));
+    }
+  }
+
+  let offset = 0;
+  const circlesHtml = segments.map(seg => {
+    const dash = seg.pct * circ;
+    const gap = circ - dash;
+    const strokeDash = segments.length > 1 ? Math.max(0, dash - 3) : dash;
+    const out = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${seg.color}" stroke-width="15" stroke-dasharray="${strokeDash} ${gap + 3}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" stroke-linecap="${segments.length > 1 ? 'round' : 'butt'}"/>`;
+    offset += dash;
+    return out;
+  }).join('');
+
+  return `
+    <div class="bd-donut-wrap">
+      <svg width="168" height="168" viewBox="0 0 168 168">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="15"/>
+        ${circlesHtml}
+      </svg>
+      <div class="bd-donut-center" onclick="toggleBudgetHideMoney()">
+        <div style="font-size:10.5px;font-weight:800;color:#94AAC0;display:flex;align-items:center;gap:4px;">
+          <span>${centerTitle}</span>
+          <span>${budgetHideMoney ? '🙈' : '👁️'}</span>
+        </div>
+        <div style="font-size:21px;font-weight:900;color:#F4F1DE;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(centerAmt)}</div>
+      </div>
+    </div>
+    <div class="bd-legend-row">
+      ${segments.map(s => `<span style="display:inline-flex;align-items:center;gap:5px;"><i style="width:8px;height:8px;border-radius:50%;background:${s.color};display:inline-block;"></i>${escHtml(s.label)}</span>`).join('')}
+    </div>
+  `;
+}
+
+function buildBudgetDailyLineChartHtml(monthTxs) {
+  const daysInM = new Date(bdViewYear, bdViewMonth, 0).getDate();
+  const todayStr = getLocalTodayStr();
+  const tParts = todayStr.split('/').map(Number);
+  const isCurrentMonth = (tParts[0] === bdViewYear && tParts[1] === bdViewMonth);
+  const maxTrackDay = isCurrentMonth ? Math.max(7, Math.min(daysInM, tParts[2])) : daysInM;
+
+  const dayMap = {};
+  const dayCntMap = {};
+  monthTxs.filter(t => t.type === 'expense').forEach(t => {
+    const dNum = Number(String(t.date || '').split('/')[2]) || 0;
+    if (dNum >= 1 && dNum <= daysInM) {
+      dayMap[dNum] = (dayMap[dNum] || 0) + (Number(t.amount) || 0);
+      dayCntMap[dNum] = (dayCntMap[dNum] || 0) + 1;
+    }
+  });
+
+  const pts = [];
+  for (let d = 1; d <= maxTrackDay; d++) {
+    pts.push({ day: d, amt: dayMap[d] || 0, cnt: dayCntMap[d] || 0 });
+  }
+
+  if (bdSelectedLineDay < 1 || bdSelectedLineDay > maxTrackDay) {
+    const lastNonZero = pts.slice().reverse().find(p => p.amt > 0);
+    bdSelectedLineDay = lastNonZero ? lastNonZero.day : (isCurrentMonth ? tParts[2] : maxTrackDay);
+  }
+
+  const maxV = Math.max(...pts.map(p => p.amt), 100);
+  const sumExp = pts.reduce((s, p) => s + p.amt, 0);
+  const avgDaysDiv = isCurrentMonth ? Math.max(1, tParts[2]) : daysInM;
+  const avgV = Math.round(sumExp / avgDaysDiv);
+
+  const stepX = 32;
+  const padL = 16, padR = 16, padT = 18, padB = 22;
+  const w = Math.max(310, padL + padR + (pts.length - 1) * stepX);
+  const h = 114;
+  const toX = (i) => pts.length === 1 ? w / 2 : padL + i * ((w - padL - padR) / (pts.length - 1));
+  const toY = (v) => padT + (1 - v / maxV) * (h - padT - padB);
+
+  let lineD = `M ${toX(0)} ${toY(pts[0].amt)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const x1 = toX(i), y1 = toY(pts[i].amt);
+    const x2 = toX(i + 1), y2 = toY(pts[i + 1].amt);
+    const cx = (x1 + x2) / 2;
+    lineD += ` C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
+  }
+  const areaD = `${lineD} L ${toX(pts.length - 1)} ${h - padB} L ${toX(0)} ${h - padB} Z`;
+  const avgY = toY(avgV);
+  const activePt = pts.find(p => p.day === bdSelectedLineDay) || pts[pts.length - 1];
+
+  return `
+    <div class="bd-glass-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div>
+          <div style="font-size:12px;font-weight:900;color:#F4F1DE;">📈 每日消費折線圖</div>
+          <div style="font-size:10px;font-weight:700;color:#94AAC0;margin-top:1px;">日均 ${fmtBdMoney(avgV)} · 左右滑動並點圓點看單日</div>
+        </div>
+        <div style="padding:4px 10px;border-radius:99px;font-size:10.5px;font-weight:900;background:rgba(212,196,168,0.18);color:#E3C997;border:1px solid rgba(212,196,168,0.34);white-space:nowrap;font-variant-numeric:tabular-nums;">
+          ${String(bdViewMonth).padStart(2,'0')}/${String(activePt.day).padStart(2,'0')} · ${fmtBdMoney(activePt.amt)}${activePt.cnt > 0 ? ` (${activePt.cnt}筆)` : ''}
+        </div>
+      </div>
+      <div class="bd-line-scroll" id="bdLineChartScroll">
+        <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;overflow:visible;">
+          <defs>
+            <linearGradient id="bdGoldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D4C4A8" stop-opacity="0.36"/>
+              <stop offset="100%" stop-color="#D4C4A8" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          ${avgV > 0 ? `
+            <line x1="${padL}" y1="${avgY}" x2="${w - padR}" y2="${avgY}" stroke="rgba(155,184,160,0.5)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="${w - padR}" y="${Math.max(11, avgY - 4)}" text-anchor="end" fill="#9BB8A0" font-size="8.5" font-weight="800">均 ${budgetHideMoney ? '****' : '$' + avgV.toLocaleString()}</text>
+          ` : ''}
+          <path d="${areaD}" fill="url(#bdGoldGrad)"/>
+          <path d="${lineD}" fill="none" stroke="#E3C997" stroke-width="2.2" stroke-linecap="round"/>
+          ${pts.map((p, i) => {
+            const x = toX(i), y = toY(p.amt), isSel = p.day === bdSelectedLineDay;
+            return `
+              <g onclick="pickBudgetLineDay(${p.day})" style="cursor:pointer;">
+                <circle cx="${x}" cy="${y}" r="13" fill="transparent"/>
+                ${isSel ? `<circle cx="${x}" cy="${y}" r="7.5" fill="rgba(227,201,151,0.25)"/>` : ''}
+                <circle cx="${x}" cy="${y}" r="${isSel ? 4.2 : (p.amt > 0 ? 3 : 2.1)}" fill="${isSel ? '#E3C997' : '#0D1B2A'}" stroke="#E3C997" stroke-width="1.7"/>
+                <text x="${x}" y="${h - 4}" text-anchor="middle" fill="${isSel ? '#E3C997' : '#7D93A8'}" font-size="9" font-weight="${isSel ? '900' : '700'}">${p.day}日</text>
+              </g>`;
+          }).join('')}
+        </svg>
+      </div>
+    </div>
+  `;
+}
+
+function renderBudgetTab() {
+  const prefix = `${bdViewYear}/${String(bdViewMonth).padStart(2, '0')}`;
+  const monthTxs = budgetTxs.filter(t => normEvDate(t.date || '').startsWith(prefix));
+  const totalExp = monthTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+  const totalInc = monthTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+  const dayGroups = {};
+  monthTxs.forEach(t => {
+    const dt = normEvDate(t.date || '');
+    if (!dayGroups[dt]) dayGroups[dt] = [];
+    dayGroups[dt].push(t);
+  });
+  const sortedDates = Object.keys(dayGroups).sort((a, b) => b.localeCompare(a));
+  const weekZh = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+
+  const listHtml = sortedDates.length === 0
+    ? `<div class="bd-glass-card" style="text-align:center;padding:30px 16px;">
+         <div style="font-size:28px;margin-bottom:8px;">🪙</div>
+         <div style="font-size:14px;font-weight:900;color:#F4F1DE;margin-bottom:4px;">${bdViewYear}年 ${bdViewMonth}月尚無記帳紀錄</div>
+         <div style="font-size:11px;color:#94AAC0;margin-bottom:14px;">資料僅存在這支手機本機，點右下角「＋」立即記下第一筆！</div>
+         <button type="button" class="bd-icon-pill" style="background:#D4C4A8;color:#0D1B2A;border:none;padding:8px 18px;font-size:12px;font-weight:900;" onclick="openBudgetEntry()">＋ 開始記第一筆</button>
+       </div>`
+    : sortedDates.map(dt => {
+        const list = dayGroups[dt];
+        const pts = dt.split('/').map(Number);
+        const w = weekZh[new Date(pts[0], pts[1] - 1, pts[2]).getDay()] || '';
+        const dayNet = list.reduce((s, t) => s + (t.type === 'income' ? Number(t.amount || 0) : -Number(t.amount || 0)), 0);
+        return `
+          <div class="bd-day-card">
+            <div class="bd-day-head">
+              <span>${escHtml(dt)} ${w}</span>
+              <span style="color:${dayNet >= 0 ? '#A8C9B4' : '#E3C997'};font-variant-numeric:tabular-nums;">${budgetHideMoney ? '****' : (dayNet >= 0 ? '+$' + Math.round(dayNet).toLocaleString() : '-$' + Math.abs(Math.round(dayNet)).toLocaleString())}</span>
+            </div>
+            ${list.map(t => {
+              const isInc = t.type === 'income';
+              return `
+                <div class="bd-tx-row" onclick="openBudgetEntry('${escJsAttr(t.id)}')">
+                  <div class="bd-tx-ico-box ${isInc ? 'is-inc' : ''}">${getBdIcon(t.category)}</div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:13px;font-weight:800;color:#F4F1DE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(t.note || t.category)}</div>
+                    <div style="font-size:10.5px;font-weight:700;color:#94AAC0;margin-top:1px;">${escHtml(t.category)}</div>
+                  </div>
+                  <div style="font-size:13.5px;font-weight:900;color:${isInc ? '#A8C9B4' : '#F4F1DE'};font-variant-numeric:tabular-nums;">
+                    ${budgetHideMoney ? '****' : (isInc ? '+$' : '-$') + Math.round(Number(t.amount) || 0).toLocaleString()}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      }).join('');
+
+  return `
+    <div class="bd-top-bar">
+      <div class="bd-month-pill">
+        <span style="cursor:pointer;padding:0 3px;opacity:0.75;" onclick="changeBudgetMonth(-1)">‹</span>
+        <span style="cursor:pointer;" onclick="jumpBudgetToCurrentMonth()">${bdViewYear}年 ${bdViewMonth}月</span>
+        <span style="cursor:pointer;padding:0 3px;opacity:0.75;" onclick="changeBudgetMonth(1)">›</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="bd-icon-pill" onclick="toggleBudgetRingMode()">${bdRingMode === 'balance' ? '📊 分類佔比' : '🪙 收支結餘'}</button>
+        <button type="button" class="bd-icon-pill" onclick="openBudgetBackupModal()" title="本機備份與還原">💾 備份</button>
+      </div>
+    </div>
+
+    <div class="bd-glass-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div style="font-size:10.5px;font-weight:800;color:#E3C997;">總支出</div>
+          <div style="font-size:18px;font-weight:900;color:#F4F1DE;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(totalExp)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:10.5px;font-weight:800;color:#A8C9B4;">總收入</div>
+          <div style="font-size:18px;font-weight:900;color:#F4F1DE;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(totalInc)}</div>
+        </div>
+      </div>
+      ${buildBudgetDonutHtml(totalExp, totalInc, monthTxs)}
+    </div>
+
+    ${buildBudgetDailyLineChartHtml(monthTxs)}
+
+    <div style="font-size:11.5px;font-weight:900;color:#94AAC0;padding:2px 4px 8px;display:flex;justify-content:space-between;">
+      <span>🧾 本月收支明細 (${monthTxs.length} 筆)</span>
+      <span style="font-size:10px;opacity:0.8;">僅存於本機</span>
+    </div>
+    ${listHtml}
+
+    <button type="button" class="bd-fab-add" onclick="openBudgetEntry()" title="記一筆">＋</button>
+  `;
+}
+
+// ====== 午夜計算機記帳面板互動邏輯 ======
+function openBudgetEntry(txId) {
+  const existing = txId ? budgetTxs.find(x => String(x.id) === String(txId)) : null;
+  bdEditingTxId = existing ? existing.id : null;
+  bdEntryType = existing ? existing.type : 'expense';
+  const availCats = budgetCats[bdEntryType] || BD_DEFAULT_CATS[bdEntryType];
+  bdEntryCat = existing ? existing.category : (availCats[0] || '早餐');
+  bdEntryDate = existing ? normEvDate(existing.date) : getLocalTodayStr();
+  bdEntryNote = existing ? (existing.note || '') : '';
+  bdCalcExpr = existing ? String(Math.round(Number(existing.amount) || 0)) : '';
+
+  document.getElementById('bdEntryDelBtn').style.display = existing ? 'inline-flex' : 'none';
+  document.getElementById('bdEntryMoreTopBtn').style.display = existing ? 'none' : 'inline-flex';
+  document.getElementById('bdNoteInput').value = bdEntryNote;
+
+  syncBudgetEntryUI();
+  document.getElementById('budgetEntrySheet').classList.add('open');
+  pushBackHistory('budgetEntry');
+}
+
+function closeBudgetEntry() {
+  const el = document.getElementById('budgetEntrySheet');
+  if (el) el.classList.remove('open');
+}
+
+function setBudgetEntryType(type) {
+  bdEntryType = (type === 'income') ? 'income' : 'expense';
+  const list = budgetCats[bdEntryType] || BD_DEFAULT_CATS[bdEntryType];
+  if (!list.includes(bdEntryCat)) bdEntryCat = list[0] || '其他';
+  syncBudgetEntryUI();
+}
+
+function pickBudgetCategory(catName) {
+  bdEntryCat = catName;
+  syncBudgetEntryUI();
+}
+
+function syncBudgetEntryUI() {
+  const expBtn = document.getElementById('bdTypeExpBtn');
+  const incBtn = document.getElementById('bdTypeIncBtn');
+  if (expBtn) expBtn.className = 'bd-type-btn ' + (bdEntryType === 'expense' ? 'active-exp' : '');
+  if (incBtn) incBtn.className = 'bd-type-btn ' + (bdEntryType === 'income' ? 'active-inc' : '');
+
+  // 4x4 Vector Icon Category Grid
+  const cats = budgetCats[bdEntryType] || BD_DEFAULT_CATS[bdEntryType];
+  const grid = document.getElementById('bdCatGrid');
+  if (grid) {
+    grid.innerHTML = `<div class="bd-cat-cell" onclick="openBudgetCatModal()" style="opacity:0.82;">${BD_VECTOR_ICONS.plus}<span>新增分類</span></div>` +
+      cats.map(c => `
+        <div class="bd-cat-cell ${c === bdEntryCat ? 'active' : ''}" onclick="pickBudgetCategory('${escJsAttr(c)}')">
+          ${getBdIcon(c)}
+          <span>${escHtml(c)}</span>
+        </div>`).join('');
+  }
+
+  // Selected icon + Calc display
+  const icoEl = document.getElementById('bdSelCatIco');
+  if (icoEl) icoEl.innerHTML = getBdIcon(bdEntryCat);
+  const dispEl = document.getElementById('bdCalcDisplay');
+  if (dispEl) dispEl.textContent = '$' + (bdCalcExpr ? bdCalcExpr.replace(/\*/g, '×').replace(/\//g, '÷') : '0');
+  const okBtn = document.getElementById('bdOkBtn');
+  const hasOp = /[+\-*/]/.test(bdCalcExpr.slice(1));
+  if (okBtn) okBtn.textContent = hasOp ? '=' : 'OK';
+
+  // Quick Note Chips + 「更多 ✏️」 overflow pill
+  const allNotes = getQuickNotesForCat(bdEntryCat);
+  const visible = allNotes.slice(0, 4);
+  const overflowCnt = Math.max(0, allNotes.length - 4);
+  const chipsRow = document.getElementById('bdQuickChipsRow');
+  if (chipsRow) {
+    chipsRow.innerHTML = visible.map((txt, idx) => `
+      <button type="button" class="bd-chip ${idx === 0 ? 'primary' : ''}" onclick="applyBudgetQuickNote('${escJsAttr(txt)}')">${escHtml(txt)}</button>
+    `).join('') + `
+      <button type="button" class="bd-chip more" onclick="openBudgetMoreNotes()">更多${overflowCnt > 0 ? ' (' + overflowCnt + '+)' : ''} ✏️</button>
+    `;
+  }
+
+  // Date Bar
+  const parts = bdEntryDate.split('/').map(Number);
+  const weekZh = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+  const w = weekZh[new Date(parts[0], parts[1] - 1, parts[2]).getDay()] || '';
+  const isToday = bdEntryDate === getLocalTodayStr();
+  const dateLbl = document.getElementById('bdEntryDateLabel');
+  if (dateLbl) dateLbl.textContent = `📅 ${isToday ? '今日 ' : ''}${bdEntryDate} ${w}`;
+  const datePick = document.getElementById('bdEntryDatePicker');
+  if (datePick) datePick.value = slashToDashDate(bdEntryDate);
+}
+
+function applyBudgetQuickNote(txt) {
+  bdEntryNote = txt;
+  const inp = document.getElementById('bdNoteInput');
+  if (inp) inp.value = txt;
+}
+
+function shiftBudgetEntryDate(deltaDays) {
+  const parts = bdEntryDate.split('/').map(Number);
+  const dObj = new Date(parts[0], parts[1] - 1, parts[2] + deltaDays);
+  bdEntryDate = `${dObj.getFullYear()}/${String(dObj.getMonth() + 1).padStart(2, '0')}/${String(dObj.getDate()).padStart(2, '0')}`;
+  syncBudgetEntryUI();
+}
+
+function onBudgetDatePicked(dashVal) {
+  if (!dashVal) return;
+  bdEntryDate = normEvDate(dashVal);
+  syncBudgetEntryUI();
+}
+
+function bdKeyPress(k) {
+  if (k === 'AC') { bdCalcExpr = ''; syncBudgetEntryUI(); return; }
+  if (k === 'BS') { bdCalcExpr = bdCalcExpr.slice(0, -1); syncBudgetEntryUI(); return; }
+  if (/[+\-*/]/.test(k)) {
+    if (!bdCalcExpr) return;
+    if (/[+\-*/]$/.test(bdCalcExpr)) bdCalcExpr = bdCalcExpr.slice(0, -1) + k;
+    else bdCalcExpr += k;
+  } else {
+    if (bdCalcExpr.length >= 16) return;
+    bdCalcExpr += k;
+  }
+  syncBudgetEntryUI();
+}
+
+function bdSubmitCalc() {
+  if (!bdCalcExpr) { showAutoPopup('⚠️', '請輸入金額', '使用下方計算機鍵盤輸入金額', 1200); return; }
+  const hasOp = /[+\-*/]/.test(bdCalcExpr.slice(1));
+  try {
+    const clean = bdCalcExpr.replace(/[^0-9+\-*/.]/g, '').replace(/[+\-*/.]$/, '');
+    if (!clean) return;
+    const val = Math.round(Function('"use strict";return (' + clean + ')')() * 100) / 100;
+    if (!isFinite(val)) { showAutoPopup('⚠️', '算式無法計算', '請重新確認金額算式', 1300); return; }
+    if (hasOp) {
+      bdCalcExpr = String(Math.max(0, Math.round(val)));
+      syncBudgetEntryUI();
+      return;
+    }
+    const finalAmt = Math.round(val);
+    if (finalAmt <= 0) { showAutoPopup('⚠️', '金額需大於 0', '', 1200); return; }
+
+    const noteClean = (document.getElementById('bdNoteInput').value || '').trim();
+    const txObj = {
+      id: bdEditingTxId || ('bd_' + Date.now()),
+      date: normEvDate(bdEntryDate),
+      type: bdEntryType,
+      category: bdEntryCat,
+      note: noteClean || bdEntryCat,
+      amount: finalAmt
+    };
+
+    const idx = budgetTxs.findIndex(x => String(x.id) === String(txObj.id));
+    if (idx > -1) budgetTxs[idx] = txObj;
+    else budgetTxs.unshift(txObj);
+
+    // 若輸入了新備註，自動收進該分類的常用備註清單（下次秒選！）
+    if (noteClean && noteClean !== bdEntryCat) {
+      if (!Array.isArray(budgetQuickNotes[bdEntryCat])) budgetQuickNotes[bdEntryCat] = [];
+      if (!budgetQuickNotes[bdEntryCat].includes(noteClean)) {
+        budgetQuickNotes[bdEntryCat].unshift(noteClean);
+      }
+    }
+
+    const p = txObj.date.split('/').map(Number);
+    bdViewYear = p[0]; bdViewMonth = p[1]; bdSelectedLineDay = p[2];
+    saveBudgetLocal();
+    closeBudgetEntry();
+    renderScreen();
+    showAutoPopup('✅', bdEditingTxId ? '已更新記帳' : '記帳完成', `${txObj.category} · ${txObj.note} $${finalAmt.toLocaleString()}`, 1300);
+  } catch (e) {
+    showAutoPopup('⚠️', '算式格式錯誤', '請按 AC 清除後重新輸入', 1300);
+  }
+}
+
+function askDeleteBudgetTx() {
+  if (!bdEditingTxId) return;
+  const targetId = bdEditingTxId;
+  const tx = budgetTxs.find(x => String(x.id) === String(targetId));
+  const label = tx ? `${tx.category} $${Number(tx.amount).toLocaleString()}` : '此筆記帳';
+  openConfirmModal('確定刪除此筆記帳？', `即將從本機移除「${label}」，刪除後無法復原。`, () => {
+    budgetTxs = budgetTxs.filter(x => String(x.id) !== String(targetId));
+    saveBudgetLocal();
+    closeBudgetEntry();
+    renderScreen();
+    showAutoPopup('🗑️', '已刪除記帳', label, 1200);
+  });
+}
+
+// ====== 「更多備註 ✏️」毛玻璃抽屜 ======
+function openBudgetMoreNotes() {
+  bdManageNotesMode = false;
+  renderBudgetMoreNotesList();
+  document.getElementById('budgetMoreNotesModal').classList.add('open');
+  pushBackHistory('budgetMoreNotes');
+}
+
+function closeBudgetMoreNotes() {
+  const m = document.getElementById('budgetMoreNotesModal');
+  if (m) m.classList.remove('open');
+}
+
+function toggleBudgetManageNotes() {
+  bdManageNotesMode = !bdManageNotesMode;
+  renderBudgetMoreNotesList();
+}
+
+function renderBudgetMoreNotesList() {
+  const notes = getQuickNotesForCat(bdEntryCat);
+  const lbl = document.getElementById('bdMoreCatLabel');
+  if (lbl) lbl.textContent = `${bdEntryCat} · ${notes.length} 筆常用`;
+  const btn = document.getElementById('bdToggleManageNotesBtn');
+  if (btn) btn.textContent = bdManageNotesMode ? '✓ 完成' : '✏️ 管理';
+  const addRow = document.getElementById('bdAddQuickNoteRow');
+  if (addRow) addRow.style.display = bdManageNotesMode ? 'flex' : 'none';
+
+  const box = document.getElementById('bdMoreNotesList');
+  if (!box) return;
+  box.innerHTML = notes.map(txt => `
+    <div class="bd-more-item" onclick="${bdManageNotesMode ? '' : `applyBudgetQuickNote('${escJsAttr(txt)}');closeBudgetMoreNotes();`}">
+      <span>${escHtml(txt)}</span>
+      ${bdManageNotesMode && txt !== bdEntryCat
+        ? `<button type="button" style="border:none;border-radius:10px;padding:4px 10px;background:rgba(184,82,72,0.28);color:#F7CFCB;font-size:11px;font-weight:800;cursor:pointer;" onclick="deleteBudgetQuickNote('${escJsAttr(txt)}')">刪除</button>`
+        : `<span style="opacity:0.45;font-size:12px;">↗</span>`}
+    </div>
+  `).join('');
+}
+
+function addBudgetQuickNote() {
+  const inp = document.getElementById('bdNewQuickNoteInput');
+  const val = inp ? inp.value.trim() : '';
+  if (!val) return;
+  if (!Array.isArray(budgetQuickNotes[bdEntryCat])) budgetQuickNotes[bdEntryCat] = [];
+  if (!budgetQuickNotes[bdEntryCat].includes(val)) {
+    budgetQuickNotes[bdEntryCat].unshift(val);
+    saveBudgetLocal();
+  }
+  if (inp) inp.value = '';
+  renderBudgetMoreNotesList();
+  syncBudgetEntryUI();
+  showAutoPopup('✅', '已加入常用備註', `${bdEntryCat} · ${val}`, 1100);
+}
+
+function deleteBudgetQuickNote(txt) {
+  if (Array.isArray(budgetQuickNotes[bdEntryCat])) {
+    budgetQuickNotes[bdEntryCat] = budgetQuickNotes[bdEntryCat].filter(x => x !== txt);
+    saveBudgetLocal();
+  }
+  renderBudgetMoreNotesList();
+  syncBudgetEntryUI();
+}
+
+// ====== 新增自訂記帳分類 & 本機備份還原 ======
+function openBudgetCatModal() {
+  const inp = document.getElementById('bdNewCatInput');
+  if (inp) inp.value = '';
+  document.getElementById('budgetCatModal').classList.add('open');
+  pushBackHistory('budgetCatModal');
+  setTimeout(() => { if (inp) inp.focus(); }, 80);
+}
+
+function closeBudgetCatModal() {
+  const m = document.getElementById('budgetCatModal');
+  if (m) m.classList.remove('open');
+}
+
+function confirmAddBudgetCategory() {
+  const inp = document.getElementById('bdNewCatInput');
+  const val = inp ? inp.value.trim() : '';
+  if (!val) return;
+  if (!Array.isArray(budgetCats[bdEntryType])) budgetCats[bdEntryType] = BD_DEFAULT_CATS[bdEntryType].slice();
+  if (!budgetCats[bdEntryType].includes(val)) {
+    budgetCats[bdEntryType].push(val);
+    saveBudgetLocal();
+  }
+  bdEntryCat = val;
+  closeBudgetCatModal();
+  syncBudgetEntryUI();
+  showAutoPopup('✅', '已新增記帳分類', val, 1100);
+}
+
+function openBudgetBackupModal() {
+  document.getElementById('budgetBackupModal').classList.add('open');
+  pushBackHistory('budgetBackupModal');
+}
+
+function closeBudgetBackupModal() {
+  const m = document.getElementById('budgetBackupModal');
+  if (m) m.classList.remove('open');
+}
+
+function exportBudgetJsonBackup() {
+  try {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      budgetTxs,
+      budgetCats,
+      budgetQuickNotes
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `個人記帳備份_${getLocalTodayStr().replace(/\//g, '-')}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showAutoPopup('✅', '已匯出記帳備份檔', `共 ${budgetTxs.length} 筆紀錄`, 1500);
+  } catch (e) {
+    showAutoPopup('⚠️', '匯出失敗', e.message, 0);
+  }
+}
+
+function importBudgetJsonBackup(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    try {
+      const parsed = JSON.parse(evt.target.result);
+      if (!Array.isArray(parsed.budgetTxs)) throw new Error('檔案格式不符');
+      budgetTxs = parsed.budgetTxs;
+      if (parsed.budgetCats && Array.isArray(parsed.budgetCats.expense)) budgetCats = parsed.budgetCats;
+      if (parsed.budgetQuickNotes && typeof parsed.budgetQuickNotes === 'object') budgetQuickNotes = parsed.budgetQuickNotes;
+      saveBudgetLocal();
+      closeBudgetBackupModal();
+      renderScreen();
+      showAutoPopup('✅', '記帳備份已還原', `共還原 ${budgetTxs.length} 筆紀錄`, 1600);
+    } catch (err) {
+      showAutoPopup('❌', '備份檔讀取失敗', err.message, 0);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
 function renderScreen() {
   const container = document.getElementById('screenContent');
   if (activeTab === 'home') container.innerHTML = renderHomeTab();
   else if (activeTab === 'detail') container.innerHTML = renderDetailTab();
   else if (activeTab === 'add') container.innerHTML = renderAddTab();
+  else if (activeTab === 'budget') {
+    container.innerHTML = renderBudgetTab();
+    const lc = document.getElementById('bdLineChartScroll');
+    if (lc) {
+      if (bdLineShouldAutoScroll) {
+        lc.scrollLeft = Math.max(0, lc.scrollWidth - lc.clientWidth);
+        bdLineShouldAutoScroll = false;
+      } else {
+        lc.scrollLeft = bdSavedLineScrollLeft;
+      }
+    }
+  }
   else if (activeTab === 'calendar') {
     container.innerHTML = renderCalendarTab();
     scrollCalendarTimelineToFocus();
