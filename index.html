@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>實實與寶寶收藏與日記庫</title>
 <link rel="preload" as="image" href="DSC00224.jpg">
-<link rel="preload" as="image" href="budget_bg.jpg">
+<link rel="preload" as="image" href="budget_bg.jpg?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root {
@@ -19,7 +19,7 @@
     --unread-terra-deep: #843830;
     --unread-terra-soft: #EAD9D2;
     --hero-bg-img: url('DSC00224.jpg');
-    --budget-bg-img: url('budget_bg.jpg');
+    --budget-bg-img: url('budget_bg.jpg?v=2');
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; background: #D4C4A8; color: var(--plum-noir-dark); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
@@ -373,23 +373,23 @@
   .cal-hero-eyebrow { font-size: 10px; font-weight: 800; color: var(--brushed-pewter); letter-spacing: 0.5px; }
   .cal-hero-date-title { font-size: 15px; font-weight: 900; color: var(--plum-noir-dark); margin-top: 2px; }
   .cal-hero-stats { font-size: 11px; font-weight: 800; color: var(--brushed-pewter); margin-top: 3px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-  .cal-hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .cal-hero-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
   .cal-hero-btn-primary {
-    border: none; border-radius: 16px; padding: 9px 10px;
+    border: none; border-radius: 16px; padding: 9px 6px;
     background: var(--plum-noir-dark); color: var(--cloud-cream);
-    font-size: 12px; font-weight: 800; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 5px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
     box-shadow: 0 5px 12px rgba(13, 27, 42, 0.2); transition: transform 0.14s;
   }
   .cal-hero-btn-primary:active { transform: scale(0.96); }
   .cal-hero-btn-glass {
-    border-radius: 16px; padding: 9px 10px;
+    border-radius: 16px; padding: 9px 6px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(250, 249, 240, 0.58) 100%);
     backdrop-filter: blur(14px) saturate(180%); -webkit-backdrop-filter: blur(14px) saturate(180%);
     border: 1.2px solid rgba(255, 255, 255, 0.85);
     box-shadow: 0 4px 10px rgba(13, 27, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-    color: var(--plum-noir-dark); font-size: 12px; font-weight: 800; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.14s;
+    color: var(--plum-noir-dark); font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center; gap: 4px; transition: transform 0.14s;
   }
   .cal-hero-btn-glass:active { transform: scale(0.96); }
 
@@ -1145,6 +1145,188 @@
     font-size: 14px; font-weight: 700; cursor: pointer; color: #18242E;
   }
   .bd-more-item:last-child { border-bottom: none; }
+
+  /* ====== S Pen 雙人留言黑板 × 每日日記（可縮放平移＋多張接力） ====== */
+  .cb-home-card {
+    background: var(--cloud-cream-pure);
+    border-radius: 28px; padding: 14px 15px 15px; margin-bottom: 14px;
+    border: 1px solid rgba(13, 27, 42, 0.08);
+    box-shadow: 0 10px 26px rgba(13, 27, 42, 0.07);
+  }
+  .cb-home-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .cb-board-frame {
+    border-radius: 18px; overflow: hidden; position: relative;
+    border: 4px solid #8A7459; background: #4C6353; aspect-ratio: 1 / 1;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22), 0 8px 20px rgba(13,27,42,0.14);
+  }
+  .cb-board-frame img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+  .cb-nav-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(13, 27, 42, 0.56); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.30); color: #FAF9F0;
+    font-size: 17px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cb-author-tag {
+    position: absolute; bottom: 8px; left: 9px; max-width: calc(100% - 18px);
+    padding: 4px 10px; border-radius: 99px; font-size: 10px; font-weight: 800; color: #FAF9F0;
+    background: rgba(13, 27, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cb-home-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .cb-act-btn {
+    flex: 1; height: 38px; border-radius: 99px; border: none;
+    font-size: 11.5px; font-weight: 900; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    transition: transform 0.12s;
+  }
+  .cb-act-btn:active { transform: scale(0.95); }
+  .cb-act-btn.dark { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
+  .cb-act-btn.jade { background: var(--muted-jade); color: var(--cloud-cream-pure); }
+
+  .cb-strip-wrap { display: flex; gap: 10px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+  .cb-strip-wrap::-webkit-scrollbar { display: none; }
+  .cb-strip-tile { width: 108px; flex-shrink: 0; cursor: pointer; }
+  .cb-strip-frame {
+    width: 108px; height: 108px; border-radius: 15px; overflow: hidden; position: relative;
+    border: 3px solid #8A7459; background: #4C6353;
+    box-shadow: 0 6px 14px rgba(13, 27, 42, 0.12);
+  }
+  .cb-strip-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cb-strip-badge {
+    position: absolute; bottom: 5px; right: 5px; padding: 2px 6px; border-radius: 99px;
+    background: rgba(13, 27, 42, 0.72); color: #FAF9F0; font-size: 9px; font-weight: 900;
+  }
+
+  .cb-diary-draw-btn {
+    width: 100%; margin-top: 9px; height: 42px; border-radius: 16px;
+    border: 1.4px dashed rgba(212, 196, 168, 0.65);
+    background: rgba(119, 141, 122, 0.22); color: var(--cloud-cream-pure);
+    font-size: 12.5px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .cb-diary-draw-btn:active { transform: scale(0.98); }
+
+  /* 全螢幕 S Pen 留言黑板工作室 */
+  .cb-studio-overlay {
+    position: fixed; inset: 0; z-index: 2300; display: none; flex-direction: column;
+    background: #14171A; color: #F4F1DE; max-width: 480px; margin: 0 auto;
+    padding-top: env(safe-area-inset-top, 36px);
+    user-select: none; -webkit-user-select: none;
+  }
+  .cb-studio-overlay.open { display: flex; }
+  .cb-studio-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px 6px; flex-shrink: 0; gap: 8px;
+  }
+  .cb-icon-btn {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F4F1DE; font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .cb-icon-btn:active { transform: scale(0.90); }
+  .cb-icon-btn.active { background: rgba(212, 196, 168, 0.26); border-color: rgba(212, 196, 168, 0.72); }
+  .cb-icon-btn.spen-on { background: rgba(119, 141, 122, 0.36); border-color: rgba(155, 196, 162, 0.75); color: #DDF2DF; }
+  .cb-to-pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px 5px 7px;
+    border-radius: 99px; background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 12px; font-weight: 800; color: #F4F1DE; cursor: pointer;
+    max-width: 195px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .cb-send-pill {
+    padding: 8px 17px; border-radius: 99px; border: none; flex-shrink: 0;
+    background: linear-gradient(145deg, #B85248 0%, #8E413B 100%);
+    color: #FAF9F0; font-size: 12.5px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(142, 65, 59, 0.42);
+  }
+  .cb-send-pill:active { transform: scale(0.94); }
+  .cb-tools-row {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 2px 12px 9px; flex-shrink: 0;
+  }
+  .cb-stage {
+    position: relative; width: 100%; flex: 1; min-height: 0; overflow: hidden;
+    background: #0F1214; display: flex; align-items: center; justify-content: center;
+    touch-action: none;
+  }
+  .cb-transform-wrap {
+    position: relative; width: min(94vw, 376px); height: min(94vw, 376px);
+    transform-origin: center center; will-change: transform;
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+  #cbCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+  .cb-stage.pan-cursor #cbCanvas { cursor: grab; }
+  .cb-stage.pan-cursor.panning #cbCanvas { cursor: grabbing; }
+  .cb-mode-hud {
+    position: absolute; top: 9px; left: 10px; z-index: 15;
+    padding: 4px 10px; border-radius: 99px; pointer-events: none;
+    background: rgba(20, 23, 26, 0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 10.5px; font-weight: 800; color: #E3C997;
+  }
+  .cb-zoom-hud {
+    position: absolute; top: 9px; right: 10px; z-index: 15;
+    display: inline-flex; align-items: center; gap: 3px; padding: 4px 6px; border-radius: 99px;
+    background: rgba(20, 23, 26, 0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16); color: #F4F1DE;
+  }
+  .cb-zoom-hud button {
+    width: 24px; height: 24px; border-radius: 50%; border: none;
+    background: rgba(255, 255, 255, 0.11); color: #F4F1DE;
+    font-size: 13px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cb-zoom-hud .cb-zoom-pct {
+    width: auto; padding: 0 7px; border-radius: 99px; background: transparent;
+    font-size: 10.5px; font-variant-numeric: tabular-nums;
+  }
+  .cb-studio-bottom {
+    padding: 11px 15px calc(18px + env(safe-area-inset-bottom, 0px));
+    background: #14171A; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px;
+  }
+  .cb-size-row { display: flex; align-items: center; gap: 10px; padding: 0 3px; }
+  .cb-size-slider {
+    flex: 1; -webkit-appearance: none; appearance: none; height: 4px; border-radius: 99px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.22), #EAD9D2); outline: none;
+  }
+  .cb-size-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+    background: #FAF9F0; border: 2px solid #14171A; box-shadow: 0 2px 8px rgba(0,0,0,0.45); cursor: pointer;
+  }
+  .cb-brush-pill {
+    padding: 6px 11px; border-radius: 99px; background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.18); color: #F4F1DE;
+    font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .cb-colors-row { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+  .cb-color-dot {
+    width: 33px; height: 33px; border-radius: 50%; border: 2px solid transparent;
+    cursor: pointer; flex-shrink: 0; transition: transform 0.14s, box-shadow 0.14s; padding: 0;
+  }
+  .cb-color-dot.active { transform: scale(1.12); border-color: #FAF9F0; box-shadow: 0 0 14px rgba(255,255,255,0.38); }
+  .cb-wheel-wrap {
+    width: 33px; height: 33px; border-radius: 50%; position: relative; overflow: hidden; flex-shrink: 0;
+    background: conic-gradient(#ff6b6b, #ffd93d, #6bcb77, #4d96ff, #c77dff, #ff6b6b);
+    border: 2px solid rgba(255,255,255,0.28); cursor: pointer;
+  }
+  .cb-wheel-wrap input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  .cb-eraser-pill {
+    width: 38px; height: 28px; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+    background: linear-gradient(90deg, #D98E46 0%, #D98E46 32%, #2B2F36 32%, #2B2F36 68%, #D98E46 68%);
+    border: 2px solid rgba(255,255,255,0.20); transition: transform 0.14s; padding: 0;
+  }
+  .cb-eraser-pill.active { transform: scale(1.12); border-color: #FAF9F0; box-shadow: 0 0 12px rgba(217,142,70,0.55); }
+  .cb-bg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cb-bg-swatch {
+    flex: 1; height: 34px; border-radius: 10px; cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.16); transition: transform 0.14s; padding: 0;
+  }
+  .cb-bg-swatch.active { border-color: #D48B84; box-shadow: 0 0 0 1.5px rgba(212,139,132,0.45); transform: scale(1.05); }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -1475,6 +1657,69 @@
   </div>
 </div>
 
+<!-- 全螢幕 S Pen 雙人留言黑板工作室（支援 100%~400% 雙指縮放平移＋接力回畫） -->
+<div class="cb-studio-overlay" id="chalkboardStudioModal">
+  <div class="cb-studio-top">
+    <button type="button" class="cb-icon-btn" onclick="closeChalkboardStudio()" title="關閉返回">‹</button>
+    <div class="cb-to-pill" onclick="cbToggleIdentity()" title="點此切換繪製身份">
+      <span id="cbAvatarDot" style="width:21px;height:21px;border-radius:50%;background:#D4C4A8;color:#0D1B2A;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;">寶</span>
+      <span id="cbTargetLabel">to 可愛寶寶 · 今日</span>
+    </div>
+    <button type="button" class="cb-send-pill" id="cbSendBtn" onclick="saveChalkboardDrawing()">發送</button>
+  </div>
+
+  <div class="cb-tools-row">
+    <button type="button" class="cb-icon-btn" onclick="cbClearBoard()" title="清空本次筆畫">🗑️</button>
+    <button type="button" class="cb-icon-btn" onclick="cbUndo()" title="復原">↩</button>
+    <button type="button" class="cb-icon-btn" onclick="cbRedo()" title="重做">↪</button>
+    <button type="button" class="cb-icon-btn" id="cbPanModeBtn" onclick="cbTogglePanMode()" title="切換拖曳移動畫布（手機也可直接雙指縮放平移）">✋</button>
+    <button type="button" class="cb-icon-btn" id="cbSpenOnlyBtn" onclick="cbToggleSpenOnly()" title="防手掌誤觸：開啟後僅 S Pen 出墨，手指負責滑動縮放">✒️</button>
+  </div>
+
+  <div class="cb-stage" id="cbStage">
+    <div class="cb-mode-hud" id="cbModeHud">✨ 新增黑板</div>
+    <div class="cb-zoom-hud">
+      <button type="button" onclick="cbStepZoom(-0.5)" title="縮小">−</button>
+      <button type="button" class="cb-zoom-pct" id="cbZoomPctBtn" onclick="cbResetZoom()" title="點此重置 100%">100%</button>
+      <button type="button" onclick="cbStepZoom(0.5)" title="放大細節">＋</button>
+    </div>
+    <div class="cb-transform-wrap" id="cbTransformWrap">
+      <canvas id="cbCanvas" width="1080" height="1080"></canvas>
+    </div>
+  </div>
+
+  <div class="cb-studio-bottom">
+    <div class="cb-size-row">
+      <span style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.65);display:inline-block;"></span>
+      <input type="range" id="cbSizeSlider" class="cb-size-slider" min="3" max="36" value="11" oninput="cbSetBrushSize(this.value)">
+      <span style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.88);display:inline-block;"></span>
+      <button type="button" class="cb-brush-pill" id="cbBrushStyleBtn" onclick="cbToggleBrushStyle()">🖍️ 粉筆</button>
+    </div>
+
+    <div class="cb-colors-row">
+      <button type="button" class="cb-color-dot active" data-cbcolor="#FAF9F0" style="background:#FAF9F0;" onclick="cbPickColor('#FAF9F0', this)"></button>
+      <button type="button" class="cb-color-dot" data-cbcolor="#FFD94A" style="background:#FFD94A;" onclick="cbPickColor('#FFD94A', this)"></button>
+      <button type="button" class="cb-color-dot" data-cbcolor="#FF7AA2" style="background:#FF7AA2;" onclick="cbPickColor('#FF7AA2', this)"></button>
+      <button type="button" class="cb-color-dot" data-cbcolor="#7FD1FF" style="background:#7FD1FF;" onclick="cbPickColor('#7FD1FF', this)"></button>
+      <button type="button" class="cb-color-dot" data-cbcolor="#8BE08E" style="background:#8BE08E;" onclick="cbPickColor('#8BE08E', this)"></button>
+      <button type="button" class="cb-color-dot" data-cbcolor="#22313F" style="background:#22313F;border-color:rgba(255,255,255,0.35);" onclick="cbPickColor('#22313F', this)" title="深墨色"></button>
+      <label class="cb-wheel-wrap" title="自訂調色">
+        <input type="color" id="cbCustomColorInp" value="#E3C997" oninput="cbPickCustomColor(this.value)">
+      </label>
+      <button type="button" class="cb-eraser-pill" id="cbEraserBtn" onclick="cbToggleEraser()" title="黑板擦"></button>
+    </div>
+
+    <div class="cb-bg-row">
+      <button type="button" class="cb-bg-swatch active" data-cbbg="classic" style="background:linear-gradient(145deg,#556B5B,#3F5445);" onclick="cbPickBg('classic', this)" title="經典墨綠黑板"></button>
+      <button type="button" class="cb-bg-swatch" data-cbbg="ocean" style="background:linear-gradient(145deg,#2B6F84,#1E4F61);" onclick="cbPickBg('ocean', this)" title="深海霧藍黑板"></button>
+      <button type="button" class="cb-bg-swatch" data-cbbg="slate" style="background:linear-gradient(145deg,#253835,#192725);" onclick="cbPickBg('slate', this)" title="深夜松岩黑板"></button>
+      <button type="button" class="cb-bg-swatch" data-cbbg="teal" style="background:linear-gradient(145deg,#2C6B59,#1F4E40);" onclick="cbPickBg('teal', this)" title="森林綠黑板"></button>
+      <button type="button" class="cb-bg-swatch" data-cbbg="cream" style="background:linear-gradient(145deg,#FAF9F0,#EFEAD3);" onclick="cbPickBg('cream', this)" title="奶油北歐紙"></button>
+      <button type="button" class="cb-bg-swatch" data-cbbg="kraft" style="background:linear-gradient(145deg,#D4C4A8,#BEA987);" onclick="cbPickBg('kraft', this)" title="暖沙牛皮紙"></button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="cloudModal" onclick="if(event.target===this)closeCloudModal()">
   <div class="modal-panel">
     <h3 style="margin:0 0 8px;font-size:16px;">☁️ 雲端伺服器網址設定</h3>
@@ -1531,7 +1776,7 @@
 // ====== 極速記帳山嵐實景底圖本機快取引擎 ======
 (function initFastBudgetBgCache() {
   try {
-    const cachedBg = localStorage.getItem('budget_bg_cache_v1');
+    const cachedBg = localStorage.getItem('budget_bg_cache_v2');
     if (cachedBg && cachedBg.startsWith('data:image')) {
       document.documentElement.style.setProperty('--budget-bg-img', `url('${cachedBg}')`);
       return;
@@ -1547,11 +1792,11 @@
         canvas.height = Math.round(img.height * scale);
         canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
         const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-        localStorage.setItem('budget_bg_cache_v1', compressedDataUrl);
+        localStorage.setItem('budget_bg_cache_v2', compressedDataUrl);
         document.documentElement.style.setProperty('--budget-bg-img', `url('${compressedDataUrl}')`);
       } catch (e) {}
     };
-    img.src = 'budget_bg.jpg';
+    img.src = 'budget_bg.jpg?v=2';
   } catch (e) {}
 })();
 
@@ -1730,6 +1975,10 @@ window.addEventListener('popstate', function() {
   if (document.getElementById('confirmModal').classList.contains('open')) {
     pendingConfirmAction = null;
     document.getElementById('confirmModal').classList.remove('open');
+    return;
+  }
+  if (document.getElementById('chalkboardStudioModal').classList.contains('open')) {
+    closeChalkboardStudio();
     return;
   }
   if (document.getElementById('budgetCatModal').classList.contains('open')) {
@@ -1947,12 +2196,129 @@ function initDiaryTimeWheelsFromValue(timeStr) {
   setTimeout(() => { tpScrollLock = false; }, 60);
 }
 
+const CHALKBOARD_NOTE_PREFIX = '__CHALKBOARD__';
+let tempDiaryBoards = [];
+let homeBoardIdx = 0;
+
+function encodeCompactBoardStrokes(strokes, downsampleStep = 1) {
+  if (!Array.isArray(strokes)) return [];
+  const step = Math.max(1, downsampleStep);
+  return strokes.filter(s => s && Array.isArray(s.pts) && s.pts.length > 0).map(s => {
+    const mode = s.eraser ? 2 : (s.style === 'marker' ? 1 : 0);
+    const flat = [];
+    const pts = s.pts;
+    for (let i = 0; i < pts.length; i += step) {
+      const pt = pts[i];
+      flat.push(Math.round(pt.x), Math.round(pt.y), Math.max(1, Math.min(9, Math.round((pt.p || 0.55) * 9))));
+    }
+    if (step > 1 && pts.length > 1 && ((pts.length - 1) % step !== 0)) {
+      const last = pts[pts.length - 1];
+      flat.push(Math.round(last.x), Math.round(last.y), Math.max(1, Math.min(9, Math.round((last.p || 0.55) * 9))));
+    }
+    return [s.eraser ? '' : String(s.color || '#FAF9F0'), Math.round(Number(s.size) || 11), mode, flat];
+  });
+}
+
+function decodeCompactBoardStrokes(compactArr) {
+  if (!Array.isArray(compactArr)) return [];
+  return compactArr.filter(arr => Array.isArray(arr) && Array.isArray(arr[3])).map(arr => {
+    const mode = Number(arr[2]) || 0;
+    const flat = arr[3];
+    const pts = [];
+    for (let i = 0; i + 2 < flat.length; i += 3) {
+      pts.push({ x: Number(flat[i]) || 0, y: Number(flat[i + 1]) || 0, p: (Number(flat[i + 2]) || 5) / 9 });
+    }
+    return {
+      color: arr[0] || '#FAF9F0',
+      size: Number(arr[1]) || 11,
+      style: mode === 1 ? 'marker' : 'chalk',
+      eraser: mode === 2,
+      pts
+    };
+  });
+}
+
+function buildChalkboardNoteObj(boardMeta) {
+  let encoded = encodeCompactBoardStrokes(boardMeta.strokes || [], 1);
+  let payload = {
+    id: String(boardMeta.boardId),
+    bg: boardMeta.bg || 'classic',
+    photoIdx: typeof boardMeta.photoIdx === 'number' ? boardMeta.photoIdx : -1,
+    rev: Number(boardMeta.rev || 1),
+    s: encoded
+  };
+  let jsonStr = JSON.stringify(payload);
+  // 控制單張黑板向量資料體積，確保同篇日記多張黑板也絕不超過試算表儲存格上限
+  if (jsonStr.length > 16000) {
+    payload.s = encodeCompactBoardStrokes(boardMeta.strokes || [], 2);
+    jsonStr = JSON.stringify(payload);
+  }
+  if (jsonStr.length > 22000) {
+    payload.s = encodeCompactBoardStrokes(boardMeta.strokes || [], 3);
+    jsonStr = JSON.stringify(payload);
+  }
+  if (jsonStr.length > 26000) {
+    payload.s = encodeCompactBoardStrokes((boardMeta.strokes || []).slice(-60), 4);
+    jsonStr = JSON.stringify(payload);
+  }
+  return {
+    id: 'cb_' + String(boardMeta.boardId),
+    author: String(boardMeta.author || myUserIdentity),
+    time: String(boardMeta.time || ''),
+    text: CHALKBOARD_NOTE_PREFIX + jsonStr
+  };
+}
+
 function getDiaryLikes(d) {
   return (d && Array.isArray(d.likes)) ? d.likes.filter(Boolean) : [];
 }
 
-function getDiaryNotes(d) {
+function getRawDiaryNotes(d) {
   return (d && Array.isArray(d.notes)) ? d.notes.filter(n => n && n.text) : [];
+}
+
+function getDiaryNotes(d) {
+  return getRawDiaryNotes(d).filter(n => !String(n.text).startsWith(CHALKBOARD_NOTE_PREFIX));
+}
+
+function getDiaryBoards(d) {
+  if (!d) return [];
+  const photos = getDiaryPhotos(d);
+  const out = [];
+  getRawDiaryNotes(d).forEach(n => {
+    const t = String(n.text || '');
+    if (!t.startsWith(CHALKBOARD_NOTE_PREFIX)) return;
+    try {
+      const meta = JSON.parse(t.slice(CHALKBOARD_NOTE_PREFIX.length));
+      if (!meta || !meta.id) return;
+      const pIdx = typeof meta.photoIdx === 'number' ? meta.photoIdx : -1;
+      const imgUrl = (pIdx >= 0 && photos[pIdx]) ? photos[pIdx] : '';
+      out.push({
+        boardId: String(meta.id),
+        diaryId: String(d.id),
+        date: normEvDate(d.date || ''),
+        bg: meta.bg || 'classic',
+        photoIdx: pIdx,
+        imgUrl: imgUrl,
+        author: String(n.author || '帥氣實實'),
+        time: String(n.time || ''),
+        rev: Number(meta.rev || 1),
+        strokes: decodeCompactBoardStrokes(meta.s || [])
+      });
+    } catch (e) {}
+  });
+  return out;
+}
+
+function getBoardsForDate(dateStr) {
+  const target = normEvDate(dateStr || '');
+  const list = [];
+  diaries.forEach(d => {
+    if (normEvDate(d.date || '') === target) {
+      getDiaryBoards(d).forEach(b => list.push(b));
+    }
+  });
+  return list;
 }
 
 // ====== 雙人日記「已讀 / 未讀」與「本機草稿箱」核心 ======
@@ -1961,8 +2327,10 @@ function getDiarySignature(d) {
   const photos = getDiaryPhotos(d);
   const likes = getDiaryLikes(d);
   const notes = getDiaryNotes(d);
+  const boards = getDiaryBoards(d);
   const lastNoteId = notes.length > 0 ? notes[notes.length - 1].id : '';
-  return `${d.id}|${String(d.date || '').trim()}|${String(d.location || '').trim()}|${String(d.content || '').trim().length}|${photos.length}|L${likes.length}|N${notes.length}_${lastNoteId}`;
+  const boardSig = boards.map(b => `${b.boardId}:${b.rev}`).join(',');
+  return `${d.id}|${String(d.date || '').trim()}|${String(d.location || '').trim()}|${String(d.content || '').trim().length}|${photos.length}|L${likes.length}|N${notes.length}_${lastNoteId}|B${boardSig}`;
 }
 
 function isDiaryRead(d) {
@@ -2088,6 +2456,7 @@ function saveDiaryAsDraft() {
     content: contentVal,
     photos: photosCopy,
     photo: photosCopy[0] || '',
+    boards: JSON.parse(JSON.stringify(tempDiaryBoards || [])),
     updatedAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
   };
 
@@ -2105,6 +2474,7 @@ function saveDiaryAsDraft() {
   editingDraftId = null;
   editingDiaryId = null;
   tempDiaryPhotos = [];
+  tempDiaryBoards = [];
   selectedCalDate = dateVal;
   const parts = dateVal.split('/');
   if (parts.length >= 2) {
@@ -2122,6 +2492,7 @@ function openDraftForContinue(draftId) {
   editingDiaryId = dr.origDiaryId || null;
   selectedCalDate = dr.date || selectedCalDate;
   tempDiaryPhotos = Array.isArray(dr.photos) ? dr.photos.slice() : [];
+  tempDiaryBoards = Array.isArray(dr.boards) ? JSON.parse(JSON.stringify(dr.boards)) : [];
   switchTab('diary');
 }
 
@@ -2134,6 +2505,7 @@ function askDeleteDiaryDraft(draftId, evt) {
     if (editingDraftId === draftId) {
       editingDraftId = null;
       tempDiaryPhotos = [];
+      tempDiaryBoards = [];
     }
     saveDiaryDraftsLocal();
     if (activeTab === 'diary') switchTab('calendar');
@@ -2303,6 +2675,7 @@ function switchTab(tab, fromPopState = false) {
     editingDiaryId = null;
     editingDraftId = null;
     tempDiaryPhotos = [];
+    tempDiaryBoards = [];
   }
 
   if (tab === 'calendar' && activeTab !== 'calendar') {
@@ -2674,6 +3047,7 @@ function renderHomeTab() {
       <div class="dual-pill" onclick="jumpToAllWithStatus('拿到了')"><span>現有入庫 (${gotCnt})</span></div>
     </div>
     ${renderHomeMilestoneCardHtml()}
+    ${renderHomeTodayChalkboardCardHtml()}
     ${renderHomeMemoryCardHtml()}
     <div class="chart-card">
       <div class="chart-top-bar">
@@ -4164,8 +4538,9 @@ function renderCalendarTab() {
         </div>
 
         <div class="cal-hero-actions">
-          <button type="button" class="cal-hero-btn-primary" onclick="openNewEventModal()"><span>🗓️</span><span>＋ 新增行程</span></button>
-          <button type="button" class="cal-hero-btn-glass" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')"><span>✍️</span><span>＋ 寫日記</span></button>
+          <button type="button" class="cal-hero-btn-primary" onclick="openNewEventModal()"><span>🗓️</span><span>新增行程</span></button>
+          <button type="button" class="cal-hero-btn-glass" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')"><span>✍️</span><span>寫日記</span></button>
+          <button type="button" class="cal-hero-btn-glass" onclick="openChalkboardNew('${escJsAttr(selectedCalDate)}')"><span>🖍️</span><span>畫黑板</span></button>
         </div>
 
         <div class="cal-seg-bar">
@@ -4206,6 +4581,7 @@ function renderCalendarTab() {
         </div>
       ` : `
         <div class="cal-diary-panel">
+          ${renderDateChalkboardsStripHtml(selectedCalDate)}
           <div class="cal-sub-header">
             <span>📋 當日事件清單</span>
             <span class="cal-sub-count">${combinedAgendaEvs.length} 個行程</span>
@@ -4247,10 +4623,31 @@ function openDiaryViewModal(id, skipPushHistory = false) {
   const photos = getDiaryPhotos(d);
   const dLikes = getDiaryLikes(d);
   const dNotes = getDiaryNotes(d);
+  const dBoards = getDiaryBoards(d);
   const likedByMe = dLikes.includes(myUserIdentity);
   window._currentModalDiaryPhotos = photos;
   window._viewingDiaryId = String(d.id);
   const box = document.getElementById('diaryViewModalContent');
+
+  const modalBoardsHtml = dBoards.length > 0 ? `
+    <div style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+        <span style="font-size:11.5px;font-weight:900;color:var(--brushed-pewter);">🖍️ 本篇留言黑板 (${dBoards.length} 張 · 點擊接著畫)</span>
+        <button type="button" class="diary-id-pill" onclick="openChalkboardNew('${escJsAttr(d.date)}')">＋ 再畫一張</button>
+      </div>
+      <div class="cb-strip-wrap">
+        ${dBoards.map((b, i) => `
+          <div class="cb-strip-tile" onclick="openChalkboardContinue('${escJsAttr(d.id)}', '${escJsAttr(b.boardId)}')">
+            <div class="cb-strip-frame">
+              <img src="${escHtml(getBoardPreviewSrc(b))}" alt="黑板 ${i + 1}">
+              <span class="cb-strip-badge">✏️ 接畫</span>
+            </div>
+            <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">第 ${i + 1} 張</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  ` : '';
 
   box.innerHTML = `
     <div class="diary-modal-gallery">
@@ -4280,6 +4677,8 @@ function openDiaryViewModal(id, skipPushHistory = false) {
       </div>
 
       <div class="diary-modal-fulltext">${escHtml(d.content || '（無文字內容）')}</div>
+
+      ${modalBoardsHtml}
 
       <!-- #5 愛心與雙人悄悄話互動區 -->
       <div class="diary-notes-box">
@@ -4591,6 +4990,7 @@ function openNewDiaryForDate(dateStr) {
   editingDiaryId = null;
   editingDraftId = null;
   tempDiaryPhotos = [];
+  tempDiaryBoards = [];
   switchTab('diary');
 }
 function openEditDiary(id) {
@@ -4599,6 +4999,10 @@ function openEditDiary(id) {
   const d = diaries.find(x => String(x.id) === String(id));
   if (d) markDiaryAsRead(d, false);
   tempDiaryPhotos = d ? getDiaryPhotos(d).slice() : [];
+  tempDiaryBoards = d ? getDiaryBoards(d).map(b => ({
+    boardId: b.boardId, bg: b.bg, photoIdx: b.photoIdx,
+    author: b.author, time: b.time, rev: b.rev, strokes: b.strokes
+  })) : [];
   switchTab('diary');
 }
 
@@ -4755,6 +5159,10 @@ function renderDiaryTab() {
             <div style="color:var(--cloud-cream);opacity:0.75;font-size:10px;">在相簿內長按照片即可一次勾選多張上傳</div>
           </div>
         </label>
+        <button type="button" class="cb-diary-draw-btn" onclick="openChalkboardForDiaryForm()">
+          <span>🖍️</span>
+          <span>用 S Pen 畫一塊留言黑板（附在這篇日記裡）</span>
+        </button>
         <div class="multi-thumb-strip" id="diaryMultiThumbStrip">
           ${renderDiaryThumbStripHtml()}
         </div>
@@ -4775,16 +5183,25 @@ function renderDiaryTab() {
 }
 
 function renderDiaryThumbStripHtml() {
-  return tempDiaryPhotos.map((src, idx) => `
-    <div class="thumb-item">
-      <img src="${escHtml(src)}">
-      <div class="thumb-del" onclick="removeTempDiaryPhoto(${idx})">✕</div>
-    </div>
-  `).join('');
+  return tempDiaryPhotos.map((src, idx) => {
+    const matchedBoard = (tempDiaryBoards || []).find(b => b.photoIdx === idx);
+    return `
+      <div class="thumb-item" ${matchedBoard ? `onclick="openChalkboardForDiaryForm('${escJsAttr(matchedBoard.boardId)}')" style="cursor:pointer;border:2px solid #8A7459;" title="點擊可接著畫"` : ''}>
+        <img src="${escHtml(src)}">
+        ${matchedBoard ? `<div style="position:absolute;bottom:2px;left:2px;padding:1px 5px;border-radius:8px;background:rgba(13,27,42,0.78);color:#FAF9F0;font-size:8.5px;font-weight:900;">🖍️ 黑板</div>` : ''}
+        <div class="thumb-del" onclick="event.stopPropagation();removeTempDiaryPhoto(${idx})">✕</div>
+      </div>
+    `;
+  }).join('');
 }
 
 function removeTempDiaryPhoto(idx) {
   tempDiaryPhotos.splice(idx, 1);
+  if (Array.isArray(tempDiaryBoards) && tempDiaryBoards.length > 0) {
+    tempDiaryBoards = tempDiaryBoards
+      .filter(b => b.photoIdx !== idx)
+      .map(b => b.photoIdx > idx ? { ...b, photoIdx: b.photoIdx - 1 } : b);
+  }
   const strip = document.getElementById('diaryMultiThumbStrip');
   const cnt = document.getElementById('diaryPhotoCount');
   if (strip) strip.innerHTML = renderDiaryThumbStripHtml();
@@ -4831,6 +5248,8 @@ async function saveDiaryEntry() {
   const dateVal = document.getElementById('d_date').value.trim() || selectedCalDate;
   const photosCopy = tempDiaryPhotos.slice();
 
+  const regularNotes = oldDiary ? getDiaryNotes(oldDiary) : [];
+  const boardNotes = (tempDiaryBoards || []).map(b => buildChalkboardNoteObj(b));
   const newDiary = {
     id, date: dateVal,
     timePoint: document.getElementById('d_time').value.trim() || '19:00',
@@ -4840,7 +5259,7 @@ async function saveDiaryEntry() {
     photos: photosCopy,
     photo: photosCopy[0] || '',
     likes: oldDiary ? getDiaryLikes(oldDiary) : [],
-    notes: oldDiary ? getDiaryNotes(oldDiary) : []
+    notes: regularNotes.concat(boardNotes)
   };
 
   if (editingDraftId) {
@@ -4854,7 +5273,7 @@ async function saveDiaryEntry() {
   const idx = diaries.findIndex(x => String(x.id) === String(id));
   if (idx > -1) diaries[idx] = newDiary; else diaries.push(newDiary);
   saveLocal();
-  editingDiaryId = null; editingDraftId = null; tempDiaryPhotos = []; selectedCalDate = dateVal;
+  editingDiaryId = null; editingDraftId = null; tempDiaryPhotos = []; tempDiaryBoards = []; selectedCalDate = dateVal;
   calDaySubTab = 'diary';
   const parts = dateVal.split('/');
   if (parts.length >= 2) { calYear = Number(parts[0]) || calYear; calMonth = Number(parts[1]) || calMonth; }
@@ -5714,6 +6133,777 @@ function importBudgetJsonBackup(e) {
   };
   reader.readAsText(file);
   e.target.value = '';
+}
+
+// ====== S Pen 雙人留言黑板工作室引擎（支援 100%~400% 雙指縮放平移＋防手掌誤觸＋多張接力） ======
+const CB_BG_THEMES = {
+  classic: { grad: ['#556D5C', '#3F5446'], isLight: false },
+  ocean:   { grad: ['#2D6F85', '#1C4B5C'], isLight: false },
+  slate:   { grad: ['#283C39', '#182523'], isLight: false },
+  teal:    { grad: ['#2F705D', '#1E4C3F'], isLight: false },
+  cream:   { grad: ['#FAF9F0', '#EEE9D4'], isLight: true },
+  kraft:   { grad: ['#D6C6AA', '#BEA986'], isLight: true }
+};
+
+let cbGrainTile = null;
+function getCbGrainTile() {
+  if (cbGrainTile) return cbGrainTile;
+  const c = document.createElement('canvas');
+  c.width = 160; c.height = 160;
+  const g = c.getContext('2d');
+  for (let i = 0; i < 4200; i++) {
+    const x = Math.random() * 160, y = Math.random() * 160;
+    g.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.05)';
+    g.fillRect(x, y, 1.5, 1.5);
+  }
+  cbGrainTile = c;
+  return c;
+}
+
+const cbInkCanvas = document.createElement('canvas');
+cbInkCanvas.width = 1080; cbInkCanvas.height = 1080;
+const cbInkCtx = cbInkCanvas.getContext('2d');
+
+let cbEventsBound = false;
+let cbLaunchMode = 'direct'; // 'direct' (saves to diary & syncs) | 'diaryForm' (attaches to tempDiaryPhotos/tempDiaryBoards)
+let cbTargetDate = getLocalTodayStr();
+let cbTargetDiaryId = null;
+let cbTargetBoardId = null;
+
+let cbCurrentBg = 'classic';
+let cbBaseStrokes = [];
+let cbSessionStrokes = [];
+let cbRedoStack = [];
+let cbActiveStroke = null;
+
+let cbBrushColor = '#FAF9F0';
+let cbBrushSize = 11;
+let cbBrushStyle = 'chalk'; // 'chalk' | 'marker'
+let cbIsEraser = false;
+let cbPanMode = false;
+let cbSpenOnly = false;
+
+let cbZoom = 1, cbPanX = 0, cbPanY = 0;
+const cbActivePointers = new Map();
+let cbPinchStartDist = 0, cbPinchStartZoom = 1, cbPinchStartPanX = 0, cbPinchStartPanY = 0, cbPinchMidX = 0, cbPinchMidY = 0;
+let cbIsPanningGesture = false, cbPanDragStartX = 0, cbPanDragStartY = 0, cbPanOriginX = 0, cbPanOriginY = 0;
+
+function cbDrawBg(targetCtx, bgKey) {
+  const th = CB_BG_THEMES[bgKey] || CB_BG_THEMES.classic;
+  const grad = targetCtx.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, th.grad[0]);
+  grad.addColorStop(1, th.grad[1]);
+  targetCtx.fillStyle = grad;
+  targetCtx.fillRect(0, 0, 1080, 1080);
+  const pat = targetCtx.createPattern(getCbGrainTile(), 'repeat');
+  if (pat) {
+    targetCtx.fillStyle = pat;
+    targetCtx.fillRect(0, 0, 1080, 1080);
+  }
+}
+
+function cbRenderStroke(targetCtx, s) {
+  if (!s || !Array.isArray(s.pts) || s.pts.length === 0) return;
+  targetCtx.save();
+  targetCtx.lineCap = 'round';
+  targetCtx.lineJoin = 'round';
+  if (s.eraser) {
+    targetCtx.globalCompositeOperation = 'destination-out';
+    targetCtx.strokeStyle = 'rgba(0,0,0,1)';
+    targetCtx.lineWidth = (Number(s.size) || 11) * 2.4;
+    targetCtx.beginPath();
+    targetCtx.moveTo(s.pts[0].x, s.pts[0].y);
+    for (let i = 1; i < s.pts.length; i++) {
+      const prev = s.pts[i - 1], cur = s.pts[i];
+      targetCtx.quadraticCurveTo(prev.x, prev.y, (prev.x + cur.x) / 2, (prev.y + cur.y) / 2);
+    }
+    targetCtx.lineTo(s.pts[s.pts.length - 1].x, s.pts[s.pts.length - 1].y);
+    targetCtx.stroke();
+    targetCtx.restore();
+    return;
+  }
+
+  targetCtx.globalCompositeOperation = 'source-over';
+  const isChalk = s.style !== 'marker';
+  const baseSz = Number(s.size) || 11;
+  if (s.pts.length === 1) {
+    const pt = s.pts[0];
+    const r = Math.max(2, baseSz * (0.65 + (pt.p || 0.55) * 0.7) * 0.5);
+    targetCtx.fillStyle = s.color || '#FAF9F0';
+    targetCtx.globalAlpha = isChalk ? 0.85 : 1;
+    targetCtx.beginPath();
+    targetCtx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+    targetCtx.fill();
+    targetCtx.restore();
+    return;
+  }
+
+  for (let i = 1; i < s.pts.length; i++) {
+    const a = s.pts[i - 1], b = s.pts[i];
+    const w = Math.max(2, baseSz * (0.65 + (b.p || 0.55) * 0.75));
+    targetCtx.strokeStyle = s.color || '#FAF9F0';
+    targetCtx.lineWidth = w;
+    targetCtx.globalAlpha = isChalk ? 0.76 : 0.96;
+    targetCtx.beginPath();
+    targetCtx.moveTo(a.x, a.y);
+    targetCtx.lineTo(b.x, b.y);
+    targetCtx.stroke();
+
+    if (isChalk) {
+      targetCtx.fillStyle = s.color || '#FAF9F0';
+      targetCtx.globalAlpha = 0.28;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy);
+      const specks = Math.min(8, Math.max(2, Math.floor(dist / 3.5)));
+      for (let k = 0; k < specks; k++) {
+        const t = (k + 0.5) / specks;
+        const jx = (Math.sin((a.x + k * 19) * 12.9898) * 43758.5453 % 1) * w * 0.65;
+        const jy = (Math.sin((b.y + k * 37) * 78.233) * 43758.5453 % 1) * w * 0.65;
+        targetCtx.fillRect(a.x + dx * t + jx * 0.5, a.y + dy * t + jy * 0.5, 2.2, 2.2);
+      }
+    }
+  }
+  targetCtx.restore();
+}
+
+function cbRedrawAll() {
+  const cv = document.getElementById('cbCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  cbDrawBg(ctx, cbCurrentBg);
+  cbInkCtx.clearRect(0, 0, 1080, 1080);
+  cbBaseStrokes.forEach(s => cbRenderStroke(cbInkCtx, s));
+  cbSessionStrokes.forEach(s => cbRenderStroke(cbInkCtx, s));
+  if (cbActiveStroke) cbRenderStroke(cbInkCtx, cbActiveStroke);
+  ctx.drawImage(cbInkCanvas, 0, 0);
+}
+
+function cbExportBoardDataUrl(bgKey, strokes) {
+  const tmp = document.createElement('canvas');
+  tmp.width = 1000; tmp.height = 1000;
+  const tCtx = tmp.getContext('2d');
+  const tInk = document.createElement('canvas');
+  tInk.width = 1080; tInk.height = 1080;
+  const tInkCtx = tInk.getContext('2d');
+  tCtx.save();
+  tCtx.scale(1000 / 1080, 1000 / 1080);
+  cbDrawBg(tCtx, bgKey);
+  (strokes || []).forEach(s => cbRenderStroke(tInkCtx, s));
+  tCtx.drawImage(tInk, 0, 0);
+  tCtx.restore();
+  return tmp.toDataURL('image/jpeg', 0.86);
+}
+
+function cbApplyTransform() {
+  const wrap = document.getElementById('cbTransformWrap');
+  if (!wrap) return;
+  const boxW = wrap.offsetWidth || 360;
+  const maxOff = (boxW * (cbZoom - 1)) / 2 + 44;
+  if (cbZoom <= 1.01) { cbPanX = 0; cbPanY = 0; }
+  else {
+    cbPanX = Math.max(-maxOff, Math.min(maxOff, cbPanX));
+    cbPanY = Math.max(-maxOff, Math.min(maxOff, cbPanY));
+  }
+  wrap.style.transform = `translate(${cbPanX}px, ${cbPanY}px) scale(${cbZoom})`;
+  const pctBtn = document.getElementById('cbZoomPctBtn');
+  if (pctBtn) pctBtn.textContent = Math.round(cbZoom * 100) + '%';
+}
+
+function cbStepZoom(delta) {
+  cbZoom = Math.max(1, Math.min(4, +(cbZoom + delta).toFixed(2)));
+  cbApplyTransform();
+}
+
+function cbResetZoom() {
+  cbZoom = 1; cbPanX = 0; cbPanY = 0;
+  cbApplyTransform();
+  showAutoPopup('🎯', '已重置畫布視角', '100% 滿版顯示', 900);
+}
+
+function cbScreenToCanvas(clientX, clientY) {
+  const cv = document.getElementById('cbCanvas');
+  const rect = cv.getBoundingClientRect();
+  return {
+    x: ((clientX - rect.left) / rect.width) * 1080,
+    y: ((clientY - rect.top) / rect.height) * 1080
+  };
+}
+
+function bindChalkboardStageEvents() {
+  if (cbEventsBound) return;
+  const stage = document.getElementById('cbStage');
+  if (!stage) return;
+  cbEventsBound = true;
+
+  stage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.15 : 0.87;
+    cbZoom = Math.max(1, Math.min(4, cbZoom * factor));
+    cbApplyTransform();
+  }, { passive: false });
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.cb-zoom-hud')) return;
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    cbActivePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+
+    if (cbActivePointers.size === 2) {
+      if (cbActiveStroke && cbActiveStroke.pts.length <= 4) cbActiveStroke = null;
+      else if (cbActiveStroke) { cbSessionStrokes.push(cbActiveStroke); cbActiveStroke = null; }
+      const [p1, p2] = Array.from(cbActivePointers.values());
+      cbPinchStartDist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      cbPinchStartZoom = cbZoom;
+      cbPinchStartPanX = cbPanX;
+      cbPinchStartPanY = cbPanY;
+      cbPinchMidX = (p1.x + p2.x) / 2;
+      cbPinchMidY = (p1.y + p2.y) / 2;
+      cbIsPanningGesture = true;
+      cbRedrawAll();
+      return;
+    }
+
+    const isPen = e.pointerType === 'pen';
+    const shouldPan = cbPanMode || (cbSpenOnly && !isPen);
+    if (shouldPan) {
+      cbIsPanningGesture = true;
+      stage.classList.add('panning');
+      cbPanDragStartX = e.clientX;
+      cbPanDragStartY = e.clientY;
+      cbPanOriginX = cbPanX;
+      cbPanOriginY = cbPanY;
+      return;
+    }
+
+    const pt = cbScreenToCanvas(e.clientX, e.clientY);
+    const pressure = (isPen && e.pressure > 0) ? e.pressure : 0.55;
+    cbRedoStack = [];
+    cbActiveStroke = {
+      color: cbBrushColor,
+      size: cbBrushSize,
+      style: cbBrushStyle,
+      eraser: cbIsEraser,
+      pts: [{ x: pt.x, y: pt.y, p: pressure }]
+    };
+    cbRedrawAll();
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!cbActivePointers.has(e.pointerId)) return;
+    cbActivePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+
+    if (cbActivePointers.size === 2) {
+      const [p1, p2] = Array.from(cbActivePointers.values());
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      cbZoom = Math.max(1, Math.min(4, cbPinchStartZoom * (dist / cbPinchStartDist)));
+      cbPanX = cbPinchStartPanX + (midX - cbPinchMidX);
+      cbPanY = cbPinchStartPanY + (midY - cbPinchMidY);
+      cbApplyTransform();
+      return;
+    }
+
+    if (cbIsPanningGesture && cbActivePointers.size === 1) {
+      cbPanX = cbPanOriginX + (e.clientX - cbPanDragStartX);
+      cbPanY = cbPanOriginY + (e.clientY - cbPanDragStartY);
+      cbApplyTransform();
+      return;
+    }
+
+    if (cbActiveStroke) {
+      const pt = cbScreenToCanvas(e.clientX, e.clientY);
+      const last = cbActiveStroke.pts[cbActiveStroke.pts.length - 1];
+      if (Math.hypot(pt.x - last.x, pt.y - last.y) < 3.2) return;
+      const pressure = (e.pointerType === 'pen' && e.pressure > 0) ? e.pressure : 0.55;
+      cbActiveStroke.pts.push({ x: pt.x, y: pt.y, p: pressure });
+      cbRedrawAll();
+    }
+  });
+
+  const endCbPointer = (e) => {
+    cbActivePointers.delete(e.pointerId);
+    if (cbActivePointers.size === 0) {
+      cbIsPanningGesture = false;
+      stage.classList.remove('panning');
+    }
+    if (cbActiveStroke) {
+      cbSessionStrokes.push(cbActiveStroke);
+      cbActiveStroke = null;
+      cbRedrawAll();
+    }
+  };
+  stage.addEventListener('pointerup', endCbPointer);
+  stage.addEventListener('pointercancel', endCbPointer);
+}
+
+function syncCbTopHeaderUI() {
+  const isMeShishi = (myUserIdentity === '帥氣實實');
+  const toName = isMeShishi ? '可愛寶寶' : '帥氣實實';
+  const av = document.getElementById('cbAvatarDot');
+  const lbl = document.getElementById('cbTargetLabel');
+  if (av) av.textContent = isMeShishi ? '寶' : '實';
+  const shortD = cbTargetDate && cbTargetDate.length >= 10 ? cbTargetDate.slice(5) : (cbTargetDate || '今日');
+  if (lbl) lbl.textContent = `to ${toName} · ${shortD}`;
+  const sendBtn = document.getElementById('cbSendBtn');
+  if (sendBtn) sendBtn.textContent = cbLaunchMode === 'diaryForm' ? '加入日記' : '發送';
+}
+
+function cbToggleIdentity() {
+  myUserIdentity = (myUserIdentity === '帥氣實實') ? '可愛寶寶' : '帥氣實實';
+  try { localStorage.setItem('my_diary_identity_v1', myUserIdentity); } catch (e) {}
+  syncCbTopHeaderUI();
+  showAutoPopup('👤', '已切換繪製身份', `目前由「${myUserIdentity}」畫給對方`, 1100);
+}
+
+function cbSetBrushSize(v) { cbBrushSize = Number(v) || 11; }
+function cbToggleBrushStyle() {
+  cbBrushStyle = cbBrushStyle === 'chalk' ? 'marker' : 'chalk';
+  const btn = document.getElementById('cbBrushStyleBtn');
+  if (btn) btn.textContent = cbBrushStyle === 'chalk' ? '🖍️ 粉筆' : '🖊️ 馬克筆';
+}
+function cbPickColor(hex, btn) {
+  cbIsEraser = false; cbPanMode = false;
+  const pBtn = document.getElementById('cbPanModeBtn');
+  const st = document.getElementById('cbStage');
+  const eBtn = document.getElementById('cbEraserBtn');
+  if (pBtn) pBtn.classList.remove('active');
+  if (st) st.classList.remove('pan-cursor');
+  if (eBtn) eBtn.classList.remove('active');
+  document.querySelectorAll('.cb-color-dot').forEach(d => d.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  cbBrushColor = hex;
+}
+function cbPickCustomColor(hex) {
+  cbIsEraser = false; cbPanMode = false;
+  const eBtn = document.getElementById('cbEraserBtn');
+  if (eBtn) eBtn.classList.remove('active');
+  document.querySelectorAll('.cb-color-dot').forEach(d => d.classList.remove('active'));
+  cbBrushColor = hex;
+}
+function cbToggleEraser() {
+  cbIsEraser = !cbIsEraser; cbPanMode = false;
+  const pBtn = document.getElementById('cbPanModeBtn');
+  const st = document.getElementById('cbStage');
+  const eBtn = document.getElementById('cbEraserBtn');
+  if (pBtn) pBtn.classList.remove('active');
+  if (st) st.classList.remove('pan-cursor');
+  if (eBtn) eBtn.classList.toggle('active', cbIsEraser);
+}
+function cbPickBg(bgKey, btn) {
+  cbCurrentBg = bgKey;
+  document.querySelectorAll('.cb-bg-swatch').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (CB_BG_THEMES[bgKey] && CB_BG_THEMES[bgKey].isLight && cbBrushColor === '#FAF9F0') {
+    const darkBtn = document.querySelector('.cb-color-dot[data-cbcolor="#22313F"]');
+    cbPickColor('#22313F', darkBtn);
+  }
+  cbRedrawAll();
+}
+function cbTogglePanMode() {
+  cbPanMode = !cbPanMode;
+  const pBtn = document.getElementById('cbPanModeBtn');
+  const st = document.getElementById('cbStage');
+  if (pBtn) pBtn.classList.toggle('active', cbPanMode);
+  if (st) st.classList.toggle('pan-cursor', cbPanMode);
+}
+function cbToggleSpenOnly() {
+  cbSpenOnly = !cbSpenOnly;
+  const sBtn = document.getElementById('cbSpenOnlyBtn');
+  if (sBtn) sBtn.classList.toggle('spen-on', cbSpenOnly);
+  showAutoPopup(cbSpenOnly ? '🔒' : '👆', cbSpenOnly ? '防手掌誤觸 ON' : '手指與筆皆可畫', cbSpenOnly ? '僅 S Pen 出墨，手指專門滑動縮放' : '隨時可自由塗鴉', 1300);
+}
+function cbUndo() {
+  if (cbSessionStrokes.length === 0) {
+    if (cbBaseStrokes.length > 0) showAutoPopup('💡', '已退回本次起點', '為保護對方筆跡，復原不會誤刪原本的畫', 1300);
+    return;
+  }
+  cbRedoStack.push(cbSessionStrokes.pop());
+  cbRedrawAll();
+}
+function cbRedo() {
+  if (cbRedoStack.length === 0) return;
+  cbSessionStrokes.push(cbRedoStack.pop());
+  cbRedrawAll();
+}
+function cbClearBoard() {
+  if (cbSessionStrokes.length > 0) {
+    cbSessionStrokes = []; cbRedoStack = [];
+    cbRedrawAll();
+    showAutoPopup('🗑️', '已清空本次新筆畫', '', 900);
+  } else if (cbBaseStrokes.length > 0) {
+    openConfirmModal('確定清空整張黑板？', '將清除原本已繪製的筆跡重新開始。', () => {
+      cbBaseStrokes = []; cbSessionStrokes = []; cbRedoStack = [];
+      cbRedrawAll();
+    });
+  }
+}
+
+function openChalkboardStudioInternal(opts) {
+  bindChalkboardStageEvents();
+  cbLaunchMode = opts.launchMode || 'direct';
+  cbTargetDate = normEvDate(opts.date || getLocalTodayStr());
+  cbTargetDiaryId = opts.diaryId || null;
+  cbTargetBoardId = opts.boardId || null;
+  cbCurrentBg = opts.bg || 'classic';
+  cbBaseStrokes = Array.isArray(opts.baseStrokes) ? JSON.parse(JSON.stringify(opts.baseStrokes)) : [];
+  cbSessionStrokes = [];
+  cbRedoStack = [];
+  cbActiveStroke = null;
+  cbZoom = 1; cbPanX = 0; cbPanY = 0;
+  cbPanMode = false; cbIsEraser = false;
+
+  const pBtn = document.getElementById('cbPanModeBtn');
+  const st = document.getElementById('cbStage');
+  const eBtn = document.getElementById('cbEraserBtn');
+  if (pBtn) pBtn.classList.remove('active');
+  if (st) st.classList.remove('pan-cursor');
+  if (eBtn) eBtn.classList.remove('active');
+  document.querySelectorAll('.cb-bg-swatch').forEach(b => b.classList.toggle('active', b.dataset.cbbg === cbCurrentBg));
+  const hud = document.getElementById('cbModeHud');
+  if (hud) hud.textContent = opts.hudText || '✨ 新增空白黑板';
+
+  syncCbTopHeaderUI();
+  document.getElementById('chalkboardStudioModal').classList.add('open');
+  pushBackHistory('chalkboardStudio');
+  setTimeout(() => { cbApplyTransform(); cbRedrawAll(); }, 20);
+}
+
+function closeChalkboardStudio() {
+  const m = document.getElementById('chalkboardStudioModal');
+  if (m) m.classList.remove('open');
+}
+
+function openChalkboardNew(dateStr) {
+  const dt = normEvDate(dateStr || getLocalTodayStr());
+  const existingCount = getBoardsForDate(dt).length;
+  openChalkboardStudioInternal({
+    launchMode: 'direct',
+    date: dt,
+    diaryId: null,
+    boardId: null,
+    bg: 'classic',
+    baseStrokes: [],
+    hudText: `✨ 新增黑板 · 第 ${existingCount + 1} 張`
+  });
+}
+
+function openChalkboardContinue(diaryId, boardId) {
+  const d = diaries.find(x => String(x.id) === String(diaryId));
+  if (!d) { openChalkboardNew(getLocalTodayStr()); return; }
+  markDiaryAsRead(d, false);
+  const boards = getDiaryBoards(d);
+  const idx = boards.findIndex(b => String(b.boardId) === String(boardId));
+  const b = idx > -1 ? boards[idx] : boards[0];
+  if (!b) { openChalkboardNew(d.date); return; }
+  openChalkboardStudioInternal({
+    launchMode: 'direct',
+    date: d.date,
+    diaryId: d.id,
+    boardId: b.boardId,
+    bg: b.bg || 'classic',
+    baseStrokes: b.strokes || [],
+    hudText: `✏️ 接力回畫中 · 第 ${Math.max(1, idx + 1)} 張`
+  });
+}
+
+function openChalkboardForDiaryForm(existingBoardId) {
+  const dateInp = document.getElementById('d_date');
+  const dt = normEvDate((dateInp && dateInp.value) ? dateInp.value : selectedCalDate);
+  if (existingBoardId) {
+    const b = (tempDiaryBoards || []).find(x => String(x.boardId) === String(existingBoardId));
+    if (b) {
+      openChalkboardStudioInternal({
+        launchMode: 'diaryForm',
+        date: dt,
+        diaryId: editingDiaryId || null,
+        boardId: b.boardId,
+        bg: b.bg || 'classic',
+        baseStrokes: b.strokes || [],
+        hudText: '✏️ 繼續編輯此張黑板'
+      });
+      return;
+    }
+  }
+  openChalkboardStudioInternal({
+    launchMode: 'diaryForm',
+    date: dt,
+    diaryId: editingDiaryId || null,
+    boardId: null,
+    bg: 'classic',
+    baseStrokes: [],
+    hudText: `✨ 附掛黑板 · 第 ${(tempDiaryBoards || []).length + 1} 張`
+  });
+}
+
+async function saveChalkboardDrawing() {
+  const mergedStrokes = cbBaseStrokes.concat(cbSessionStrokes);
+  if (mergedStrokes.length === 0) {
+    showAutoPopup('🖍️', '黑板還是空的喔', '先用 S Pen 畫點圖案或寫句話再發送吧！', 1400);
+    return;
+  }
+  const now = new Date();
+  const timeStamp = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const dataUrl = cbExportBoardDataUrl(cbCurrentBg, mergedStrokes);
+
+  // 模式 A：從「寫日記」表單內開啟，直接附掛到目前編輯中的日記照片與黑板清單
+  if (cbLaunchMode === 'diaryForm') {
+    const boardId = cbTargetBoardId || ('b_' + Date.now());
+    const existIdx = tempDiaryBoards.findIndex(b => String(b.boardId) === String(boardId));
+    if (existIdx > -1) {
+      const pIdx = tempDiaryBoards[existIdx].photoIdx;
+      if (pIdx >= 0 && pIdx < tempDiaryPhotos.length) tempDiaryPhotos[pIdx] = dataUrl;
+      else { tempDiaryPhotos.push(dataUrl); tempDiaryBoards[existIdx].photoIdx = tempDiaryPhotos.length - 1; }
+      tempDiaryBoards[existIdx] = {
+        ...tempDiaryBoards[existIdx],
+        bg: cbCurrentBg,
+        author: myUserIdentity,
+        time: timeStamp,
+        rev: Number(tempDiaryBoards[existIdx].rev || 1) + 1,
+        strokes: mergedStrokes
+      };
+    } else {
+      tempDiaryPhotos.push(dataUrl);
+      tempDiaryBoards.push({
+        boardId,
+        bg: cbCurrentBg,
+        photoIdx: tempDiaryPhotos.length - 1,
+        author: myUserIdentity,
+        time: timeStamp,
+        rev: 1,
+        strokes: mergedStrokes
+      });
+    }
+    closeChalkboardStudio();
+    const strip = document.getElementById('diaryMultiThumbStrip');
+    const cnt = document.getElementById('diaryPhotoCount');
+    if (strip) strip.innerHTML = renderDiaryThumbStripHtml();
+    if (cnt) cnt.textContent = tempDiaryPhotos.length;
+    showAutoPopup('✅', '已加入這篇日記', '寫完日記按下「正式完成並同步」就會一起上傳雲端！', 1600);
+    return;
+  }
+
+  // 模式 B：從首頁／日曆／閱讀彈窗直接發送，自動歸檔進當天日記並即時同步雲端！
+  const targetDate = normEvDate(cbTargetDate || getLocalTodayStr());
+  let targetDiary = cbTargetDiaryId ? diaries.find(x => String(x.id) === String(cbTargetDiaryId)) : null;
+  if (!targetDiary) {
+    const sameDayDiaries = diaries.filter(x => normEvDate(x.date || '') === targetDate);
+    if (sameDayDiaries.length > 0) targetDiary = sameDayDiaries[sameDayDiaries.length - 1];
+  }
+
+  let updatedDiary;
+  let photosCopy = [];
+  if (targetDiary) {
+    photosCopy = getDiaryPhotos(targetDiary).slice();
+    const regularNotes = getDiaryNotes(targetDiary);
+    const existingBoards = getDiaryBoards(targetDiary);
+    const boardId = cbTargetBoardId || ('b_' + Date.now());
+    const bIdx = existingBoards.findIndex(b => String(b.boardId) === String(boardId));
+
+    if (bIdx > -1) {
+      const pIdx = existingBoards[bIdx].photoIdx;
+      if (pIdx >= 0 && pIdx < photosCopy.length) photosCopy[pIdx] = dataUrl;
+      else { photosCopy.push(dataUrl); existingBoards[bIdx].photoIdx = photosCopy.length - 1; }
+      existingBoards[bIdx] = {
+        ...existingBoards[bIdx],
+        bg: cbCurrentBg,
+        author: myUserIdentity + ' 接力繪製',
+        time: timeStamp,
+        rev: Number(existingBoards[bIdx].rev || 1) + 1,
+        strokes: mergedStrokes
+      };
+    } else {
+      photosCopy.push(dataUrl);
+      existingBoards.push({
+        boardId,
+        bg: cbCurrentBg,
+        photoIdx: photosCopy.length - 1,
+        author: myUserIdentity,
+        time: timeStamp,
+        rev: 1,
+        strokes: mergedStrokes
+      });
+    }
+
+    updatedDiary = {
+      ...targetDiary,
+      photos: photosCopy,
+      photo: photosCopy[0] || '',
+      likes: getDiaryLikes(targetDiary),
+      notes: regularNotes.concat(existingBoards.map(b => buildChalkboardNoteObj(b)))
+    };
+    const dIdx = diaries.findIndex(x => String(x.id) === String(targetDiary.id));
+    if (dIdx > -1) diaries[dIdx] = updatedDiary;
+  } else {
+    const newId = 'diary_' + Date.now();
+    const boardId = 'b_' + Date.now();
+    photosCopy = [dataUrl];
+    const boardNote = buildChalkboardNoteObj({
+      boardId, bg: cbCurrentBg, photoIdx: 0, author: myUserIdentity, time: timeStamp, rev: 1, strokes: mergedStrokes
+    });
+    updatedDiary = {
+      id: newId,
+      date: targetDate,
+      timePoint: hhmm,
+      withWho: '實實 & 寶寶',
+      location: '🖍️ 每日留言黑板',
+      content: `${myUserIdentity} 用 S Pen 畫了一塊留言黑板給對方 💞`,
+      photos: photosCopy,
+      photo: photosCopy[0],
+      likes: [],
+      notes: [boardNote]
+    };
+    diaries.push(updatedDiary);
+  }
+
+  markDiaryAsRead(updatedDiary, false);
+  saveLocal();
+  const todayBoardsNow = getBoardsForDate(getLocalTodayStr());
+  if (targetDate === getLocalTodayStr() && todayBoardsNow.length > 0) {
+    homeBoardIdx = todayBoardsNow.length - 1;
+  }
+  closeChalkboardStudio();
+  if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(updatedDiary.id)) {
+    openDiaryViewModal(updatedDiary.id, true);
+  } else {
+    renderScreen();
+  }
+
+  if (gasUrl) {
+    showAutoPopup('🔄', '正在發送留言黑板...', '同步至雲端日記並通知對方', 0);
+    try {
+      const cleanDiary = { ...updatedDiary, photos: [], photo: '' };
+      const data = await fetchCloudJsonWithRetry(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'saveDiary',
+          diary: cleanDiary,
+          photosList: photosCopy
+        })
+      }, 35000);
+      if (data.status === 'success') {
+        if (Array.isArray(data.diaries)) {
+          diaries = data.diaries;
+          const savedOnServer = diaries.find(x => String(x.id) === String(updatedDiary.id));
+          if (savedOnServer) markDiaryAsRead(savedOnServer, false);
+        }
+        saveLocal();
+        if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(updatedDiary.id)) {
+          openDiaryViewModal(updatedDiary.id, true);
+        } else {
+          renderScreen();
+        }
+        showAutoPopup('✅', '留言黑板已送出', `已自動歸檔於 ${targetDate} 日記`, 1600);
+      } else {
+        showAutoPopup('⚠️', '已存於手機 (雲端異常)', data.message || '請確認雲端權限', 0);
+      }
+    } catch (e) {
+      showAutoPopup('⚠️', '已存於手機', '雲端同步失敗：' + e.message, 0);
+    }
+  } else {
+    showAutoPopup('✅', '留言黑板已儲存', `已歸檔於 ${targetDate} 日記`, 1500);
+  }
+}
+
+function shiftHomeChalkboard(delta) {
+  const todayBoards = getBoardsForDate(getLocalTodayStr());
+  if (todayBoards.length <= 1) return;
+  homeBoardIdx = (homeBoardIdx + delta + todayBoards.length) % todayBoards.length;
+  renderScreen();
+}
+
+function getBoardPreviewSrc(b) {
+  if (b && b.imgUrl) return b.imgUrl;
+  if (b && Array.isArray(b.strokes) && b.strokes.length > 0) return cbExportBoardDataUrl(b.bg || 'classic', b.strokes);
+  return '';
+}
+
+function renderHomeTodayChalkboardCardHtml() {
+  const todayStr = getLocalTodayStr();
+  const todayBoards = getBoardsForDate(todayStr);
+
+  if (todayBoards.length === 0) {
+    return `
+      <div class="cb-home-card">
+        <div class="cb-home-head" style="margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:18px;">🖍️</span>
+            <div>
+              <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">今日雙人留言黑板</div>
+              <div style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">拿起 S Pen 畫張小塗鴉或寫句早安給對方 ✨</div>
+            </div>
+          </div>
+          <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:var(--muted-jade-soft);color:var(--plum-noir-dark);">${escHtml(todayStr.slice(5))}</span>
+        </div>
+        <button type="button" class="cb-act-btn jade" style="width:100%;height:40px;" onclick="openChalkboardNew('${escJsAttr(todayStr)}')">
+          <span>🖍️</span><span>立即畫下今日第一塊黑板</span>
+        </button>
+      </div>
+    `;
+  }
+
+  if (homeBoardIdx >= todayBoards.length || homeBoardIdx < 0) homeBoardIdx = todayBoards.length - 1;
+  const cur = todayBoards[homeBoardIdx];
+  const src = getBoardPreviewSrc(cur);
+  const parentDiary = diaries.find(x => String(x.id) === String(cur.diaryId));
+  const hasUnread = parentDiary && !isDiaryRead(parentDiary);
+
+  return `
+    <div class="cb-home-card">
+      <div class="cb-home-head">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span style="font-size:18px;">🖍️</span>
+          <div style="min-width:0;">
+            <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);display:flex;align-items:center;gap:6px;">
+              <span>今日留言黑板</span>
+              ${hasUnread ? `<span style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--unread-terra-soft);color:var(--unread-terra-deep);">● 新塗鴉</span>` : ''}
+            </div>
+            <div style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">${escHtml(todayStr)} · 共 ${todayBoards.length} 張（已收錄進今日日記）</div>
+          </div>
+        </div>
+        <span style="font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:99px;background:var(--unread-terra-soft);color:var(--unread-terra-deep);flex-shrink:0;">${homeBoardIdx + 1} / ${todayBoards.length}</span>
+      </div>
+
+      <div class="cb-board-frame">
+        <img src="${escHtml(src)}" alt="今日留言黑板" onclick="openFullLightbox(['${escJsAttr(src)}'], 0)">
+        ${todayBoards.length > 1 ? `
+          <button type="button" class="cb-nav-arrow" style="left:8px;" onclick="shiftHomeChalkboard(-1)">‹</button>
+          <button type="button" class="cb-nav-arrow" style="right:8px;" onclick="shiftHomeChalkboard(1)">›</button>
+        ` : ''}
+        <div class="cb-author-tag">${escHtml(cur.author || '實實 & 寶寶')}${cur.time ? ' · ' + escHtml(cur.time) : ''}</div>
+      </div>
+
+      <div class="cb-home-actions">
+        <button type="button" class="cb-act-btn dark" onclick="openChalkboardContinue('${escJsAttr(cur.diaryId)}', '${escJsAttr(cur.boardId)}')">✏️ 在這張接著畫</button>
+        <button type="button" class="cb-act-btn jade" onclick="openChalkboardNew('${escJsAttr(todayStr)}')">＋ 再畫一張黑板</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderDateChalkboardsStripHtml(dateStr) {
+  const boards = getBoardsForDate(dateStr);
+  if (boards.length === 0) return '';
+  return `
+    <div style="margin-bottom:12px;">
+      <div class="cal-sub-header">
+        <span>🖍️ 當日留言黑板（點擊即可接力回畫）</span>
+        <span class="cal-sub-count">${boards.length} 張</span>
+      </div>
+      <div class="cb-strip-wrap">
+        ${boards.map((b, i) => `
+          <div class="cb-strip-tile" onclick="openChalkboardContinue('${escJsAttr(b.diaryId)}', '${escJsAttr(b.boardId)}')">
+            <div class="cb-strip-frame">
+              <img src="${escHtml(getBoardPreviewSrc(b))}" loading="lazy" decoding="async" alt="黑板 ${i + 1}">
+              <span class="cb-strip-badge">✏️ 接畫</span>
+            </div>
+            <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">第 ${i + 1} 張 · ${escHtml(b.author || '')}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
 }
 
 function renderScreen() {
