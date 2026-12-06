@@ -6683,12 +6683,17 @@ async function saveChalkboardDrawing() {
     return;
   }
 
-  // 模式 B：從首頁／日曆／閱讀彈窗直接發送，自動歸檔進當天日記並即時同步雲端！
+  // 模式 B：從首頁／日曆直接發送：
+  // - 若是「✏️ 接著畫」，存回該張黑板原本所在的日記
+  // - 若是「新增黑板」，僅集中收進當天的專屬「🖍️ 每日留言黑板」合集，絕不併入其他文字日記！
   const targetDate = normEvDate(cbTargetDate || getLocalTodayStr());
   let targetDiary = cbTargetDiaryId ? diaries.find(x => String(x.id) === String(cbTargetDiaryId)) : null;
   if (!targetDiary) {
-    const sameDayDiaries = diaries.filter(x => normEvDate(x.date || '') === targetDate);
-    if (sameDayDiaries.length > 0) targetDiary = sameDayDiaries[sameDayDiaries.length - 1];
+    const sameDayBoardDiaries = diaries.filter(x =>
+      normEvDate(x.date || '') === targetDate &&
+      String(x.location || '').trim() === '🖍️ 每日留言黑板'
+    );
+    if (sameDayBoardDiaries.length > 0) targetDiary = sameDayBoardDiaries[sameDayBoardDiaries.length - 1];
   }
 
   let updatedDiary;
@@ -6725,8 +6730,15 @@ async function saveChalkboardDrawing() {
       });
     }
 
+    const isDedicatedBoardDiary = String(targetDiary.location || '').trim() === '🖍️ 每日留言黑板';
+    const nextContent = isDedicatedBoardDiary
+      ? `今日共繪製 ${existingBoards.length} 塊留言黑板（最新由 ${myUserIdentity} 更新於 ${hhmm}）💞`
+      : targetDiary.content;
+
     updatedDiary = {
       ...targetDiary,
+      timePoint: isDedicatedBoardDiary ? hhmm : targetDiary.timePoint,
+      content: nextContent,
       photos: photosCopy,
       photo: photosCopy[0] || '',
       likes: getDiaryLikes(targetDiary),
