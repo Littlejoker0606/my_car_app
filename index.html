@@ -1732,6 +1732,65 @@
   </div>
 </div>
 
+<!-- 雙人名稱與 ICON 自訂設定彈窗（雙機雲端同步・免改後台） -->
+<div class="modal-overlay" id="profileModal" style="z-index: 2350;" onclick="if(event.target===this)closeProfileModal()">
+  <div class="modal-panel" style="max-width: 360px; max-height: 86vh; overflow-y: auto;">
+    <div class="event-modal-head">
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">🧸 雙人名稱與 ICON 自訂</h3>
+      <button type="button" class="event-modal-close" onclick="closeProfileModal()">✕</button>
+    </div>
+    <p style="font-size:11px;color:var(--brushed-pewter);margin:0 0 12px;line-height:1.45;">
+      修改後會同步到兩支手機，且包含過往日記悄悄話、黑板、愛心與收藏紀錄都會立刻套用新名稱與新 ICON（完全不影響試算表舊資料）。
+    </p>
+
+    <div class="f-group" style="background:rgba(255,255,255,0.55);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
+      <label class="f-label" style="margin-bottom:6px;">人物一（預設：帥氣實實）</label>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" class="f-input" id="pf_icon_a" maxlength="6" style="width:58px;text-align:center;font-size:20px;padding:6px;" placeholder="😎" oninput="syncProfileModalIdentityButtons()">
+        <input type="text" class="f-input" id="pf_name_a" maxlength="16" style="flex:1;padding:9px 11px;font-size:13px;" placeholder="輸入暱稱" oninput="syncProfileModalIdentityButtons()">
+      </div>
+      <div class="chip-row" style="margin-top:7px;">
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_a').value='😎';syncProfileModalIdentityButtons();">😎</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_a').value='👦';syncProfileModalIdentityButtons();">👦</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_a').value='🏎️';syncProfileModalIdentityButtons();">🏎️</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_a').value='🐶';syncProfileModalIdentityButtons();">🐶</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_a').value='🐻';syncProfileModalIdentityButtons();">🐻</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_a').value='🦊';syncProfileModalIdentityButtons();">🦊</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_a').value='🦁';syncProfileModalIdentityButtons();">🦁</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_a').value='👑';syncProfileModalIdentityButtons();">👑</span>
+      </div>
+    </div>
+
+    <div class="f-group" style="background:rgba(255,255,255,0.55);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
+      <label class="f-label" style="margin-bottom:6px;">人物二（預設：可愛寶寶）</label>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" class="f-input" id="pf_icon_b" maxlength="6" style="width:58px;text-align:center;font-size:20px;padding:6px;" placeholder="🧸" oninput="syncProfileModalIdentityButtons()">
+        <input type="text" class="f-input" id="pf_name_b" maxlength="16" style="flex:1;padding:9px 11px;font-size:13px;" placeholder="輸入暱稱" oninput="syncProfileModalIdentityButtons()">
+      </div>
+      <div class="chip-row" style="margin-top:7px;">
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_b').value='🧸';syncProfileModalIdentityButtons();">🧸</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_b').value='🐱';syncProfileModalIdentityButtons();">🐱</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_b').value='🐰';syncProfileModalIdentityButtons();">🐰</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_b').value='🐼';syncProfileModalIdentityButtons();">🐼</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_b').value='🐥';syncProfileModalIdentityButtons();">🐥</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_b').value='🌸';syncProfileModalIdentityButtons();">🌸</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_b').value='🎀';syncProfileModalIdentityButtons();">🎀</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_icon_b').value='👧';syncProfileModalIdentityButtons();">👧</span>
+      </div>
+    </div>
+
+    <div class="f-group" style="margin-bottom:14px;">
+      <label class="f-label">這支手機目前的互動身份（按愛心／悄悄話／畫黑板）</label>
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="pfIdBtnA" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="setMyIdentityFromProfile('帥氣實實')"></button>
+        <button type="button" id="pfIdBtnB" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="setMyIdentityFromProfile('可愛寶寶')"></button>
+      </div>
+    </div>
+
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveCoupleProfiles()">💾 儲存名稱與 ICON 並同步雲端</button>
+  </div>
+</div>
+
 <!-- 刪除二次確認防誤觸彈窗 -->
 <div class="modal-overlay" id="confirmModal" style="z-index: 2500;" onclick="if(event.target===this)closeConfirmModal()">
   <div class="modal-panel" style="max-width: 320px; text-align: center;">
@@ -1911,6 +1970,113 @@ let events = JSON.parse(localStorage.getItem('my_couple_events_v1') || '[]');
 let eventCategories = JSON.parse(localStorage.getItem('my_event_categories_v1') || 'null') || DEFAULT_EVENT_CATEGORIES.slice();
 let milestones = JSON.parse(localStorage.getItem('my_couple_milestones_v1') || 'null') || { startDate: '', countdowns: [] };
 let myUserIdentity = localStorage.getItem('my_diary_identity_v1') || '帥氣實實';
+
+const COUPLE_PROFILE_CD_ID = '__COUPLE_PROFILES__';
+const DEFAULT_COUPLE_PROFILES = {
+  a: { name: '帥氣實實', icon: '😎' },
+  b: { name: '可愛寶寶', icon: '🧸' }
+};
+let coupleProfiles = (function loadCoupleProfiles() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('my_couple_profiles_v1') || 'null');
+    if (raw && raw.a && raw.b) {
+      return {
+        a: { name: String(raw.a.name || DEFAULT_COUPLE_PROFILES.a.name).trim() || '帥氣實實', icon: String(raw.a.icon || DEFAULT_COUPLE_PROFILES.a.icon).trim() || '😎' },
+        b: { name: String(raw.b.name || DEFAULT_COUPLE_PROFILES.b.name).trim() || '可愛寶寶', icon: String(raw.b.icon || DEFAULT_COUPLE_PROFILES.b.icon).trim() || '🧸' }
+      };
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_COUPLE_PROFILES));
+})();
+
+function getProfile(roleKey) {
+  const s = String(roleKey || '').trim();
+  if (s === 'b' || s === '可愛寶寶' || s === '寶寶' || s.includes('可愛寶寶')) return coupleProfiles.b;
+  return coupleProfiles.a;
+}
+function getProfileName(roleKey) { return getProfile(roleKey).name; }
+function getProfileIcon(roleKey) { return getProfile(roleKey).icon; }
+function getProfileFull(roleKey) { const p = getProfile(roleKey); return `${p.icon} ${p.name}`; }
+function getCouplePairLabel() { return `${coupleProfiles.a.name} & ${coupleProfiles.b.name}`; }
+function formatAuthorDisplay(rawAuthor) {
+  const s = String(rawAuthor || '').trim();
+  if (!s) return getCouplePairLabel();
+  if (s === '可愛寶寶' || s === '寶寶') return getProfileFull('b');
+  if (s === '帥氣實實' || s === '實實') return getProfileFull('a');
+  if (s.startsWith('可愛寶寶')) return getProfileFull('b') + s.slice(4);
+  if (s.startsWith('帥氣實實')) return getProfileFull('a') + s.slice(4);
+  return s;
+}
+function formatCategoryDisplay(rawCat) {
+  const s = String(rawCat || '').trim();
+  if (s === '👦 帥氣實實') return getProfileFull('a');
+  if (s === '👧 可愛寶寶') return getProfileFull('b');
+  return s;
+}
+function formatWithWhoDisplay(rawWho) {
+  const s = String(rawWho || '').trim();
+  if (!s || s === '實實 & 寶寶') return getCouplePairLabel();
+  if (s === '可愛寶寶') return getProfileFull('b');
+  if (s === '帥氣實實') return getProfileFull('a');
+  return s;
+}
+function syncEventLeaveLabels() {
+  const box = document.getElementById('evLeavePills');
+  if (!box) return;
+  const bA = box.querySelector('[data-val="實實"]');
+  const bB = box.querySelector('[data-val="寶寶"]');
+  if (bA) bA.textContent = `${coupleProfiles.a.icon} ${coupleProfiles.a.name}休假`;
+  if (bB) bB.textContent = `${coupleProfiles.b.icon} ${coupleProfiles.b.name}休假`;
+}
+function syncProfileModalIdentityButtons() {
+  const bA = document.getElementById('pfIdBtnA');
+  const bB = document.getElementById('pfIdBtnB');
+  const iA = (document.getElementById('pf_icon_a') && document.getElementById('pf_icon_a').value.trim()) || coupleProfiles.a.icon;
+  const nA = (document.getElementById('pf_name_a') && document.getElementById('pf_name_a').value.trim()) || coupleProfiles.a.name;
+  const iB = (document.getElementById('pf_icon_b') && document.getElementById('pf_icon_b').value.trim()) || coupleProfiles.b.icon;
+  const nB = (document.getElementById('pf_name_b') && document.getElementById('pf_name_b').value.trim()) || coupleProfiles.b.name;
+  if (bA) {
+    bA.textContent = `${iA} ${nA}`;
+    bA.classList.toggle('active', myUserIdentity !== '可愛寶寶');
+  }
+  if (bB) {
+    bB.textContent = `${iB} ${nB}`;
+    bB.classList.toggle('active', myUserIdentity === '可愛寶寶');
+  }
+}
+function openProfileModal() {
+  document.getElementById('pf_icon_a').value = coupleProfiles.a.icon;
+  document.getElementById('pf_name_a').value = coupleProfiles.a.name;
+  document.getElementById('pf_icon_b').value = coupleProfiles.b.icon;
+  document.getElementById('pf_name_b').value = coupleProfiles.b.name;
+  syncProfileModalIdentityButtons();
+  document.getElementById('profileModal').classList.add('open');
+  pushBackHistory('profileModal');
+}
+function closeProfileModal() {
+  const m = document.getElementById('profileModal');
+  if (m) m.classList.remove('open');
+}
+function setMyIdentityFromProfile(roleId) {
+  myUserIdentity = (roleId === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
+  try { localStorage.setItem('my_diary_identity_v1', myUserIdentity); } catch (e) {}
+  syncProfileModalIdentityButtons();
+  renderScreen();
+}
+async function saveCoupleProfiles() {
+  const nA = (document.getElementById('pf_name_a').value || '').trim() || '帥氣實實';
+  const iA = (document.getElementById('pf_icon_a').value || '').trim() || '😎';
+  const nB = (document.getElementById('pf_name_b').value || '').trim() || '可愛寶寶';
+  const iB = (document.getElementById('pf_icon_b').value || '').trim() || '🧸';
+  coupleProfiles = { a: { name: nA, icon: iA }, b: { name: nB, icon: iB } };
+  saveLocal();
+  syncEventLeaveLabels();
+  closeProfileModal();
+  if (document.getElementById('diaryViewModal').classList.contains('open') && window._viewingDiaryId) {
+    openDiaryViewModal(window._viewingDiaryId, true);
+  }
+  await syncMilestonesToCloud('已更新雙人名稱與 ICON', `${iA} ${nA} ＆ ${iB} ${nB}`);
+}
 let randomMemoryDiaryId = null;
 let vaultMode = 'search';
 let vaultSearchKeyword = '';
@@ -1979,6 +2145,10 @@ window.addEventListener('popstate', function() {
   }
   if (document.getElementById('chalkboardStudioModal').classList.contains('open')) {
     closeChalkboardStudio();
+    return;
+  }
+  if (document.getElementById('profileModal').classList.contains('open')) {
+    closeProfileModal();
     return;
   }
   if (document.getElementById('budgetCatModal').classList.contains('open')) {
@@ -2660,6 +2830,7 @@ function saveLocal() {
     localStorage.setItem('my_couple_events_v1', JSON.stringify(events));
     localStorage.setItem('my_event_categories_v1', JSON.stringify(eventCategories));
     localStorage.setItem('my_couple_milestones_v1', JSON.stringify(milestones));
+    localStorage.setItem('my_couple_profiles_v1', JSON.stringify(coupleProfiles));
     localStorage.setItem('my_cloud_brands', JSON.stringify(cloudBrands));
     localStorage.setItem('my_doll_brands', JSON.stringify(dollBrands));
   } catch (e) {}
@@ -2737,13 +2908,47 @@ function openDetailView(id) {
 function normalizeServerMilestones(raw) {
   if (!raw || typeof raw !== 'object') return { startDate: '', countdowns: [] };
   const startDate = raw.startDate ? normEvDate(raw.startDate) : '';
-  const countdowns = Array.isArray(raw.countdowns) ? raw.countdowns.filter(c => c && c.title && c.date).map(c => ({
-    id: String(c.id || ('cd_' + Date.now())),
-    title: String(c.title || '').trim(),
-    date: normEvDate(c.date),
-    repeatYearly: !!c.repeatYearly
-  })) : [];
+  const countdowns = [];
+  if (Array.isArray(raw.countdowns)) {
+    raw.countdowns.forEach(c => {
+      if (!c || !c.title || !c.date) return;
+      if (String(c.id) === COUPLE_PROFILE_CD_ID) {
+        try {
+          const parsed = JSON.parse(String(c.title));
+          if (parsed && parsed.a && parsed.b) {
+            coupleProfiles = {
+              a: { name: String(parsed.a.name || '帥氣實實').trim() || '帥氣實實', icon: String(parsed.a.icon || '😎').trim() || '😎' },
+              b: { name: String(parsed.b.name || '可愛寶寶').trim() || '可愛寶寶', icon: String(parsed.b.icon || '🧸').trim() || '🧸' }
+            };
+            try { localStorage.setItem('my_couple_profiles_v1', JSON.stringify(coupleProfiles)); } catch (e) {}
+            syncEventLeaveLabels();
+          }
+        } catch (e) {}
+        return;
+      }
+      countdowns.push({
+        id: String(c.id || ('cd_' + Date.now())),
+        title: String(c.title || '').trim(),
+        date: normEvDate(c.date),
+        repeatYearly: !!c.repeatYearly
+      });
+    });
+  }
   return { startDate, countdowns };
+}
+
+function buildMilestonesCloudPayload() {
+  const cleanCds = (Array.isArray(milestones.countdowns) ? milestones.countdowns : [])
+    .filter(c => c && String(c.id) !== COUPLE_PROFILE_CD_ID);
+  return {
+    startDate: milestones.startDate || '',
+    countdowns: cleanCds.concat([{
+      id: COUPLE_PROFILE_CD_ID,
+      title: JSON.stringify(coupleProfiles),
+      date: '2000/01/01',
+      repeatYearly: false
+    }])
+  };
 }
 
 function calcCountdownDaysLeft(cd) {
@@ -2795,7 +3000,7 @@ function renderHomeMilestoneCardHtml() {
           </div>
           <div style="min-width:0;flex:1;">
             <div class="ms-eyebrow">💞 ${startStr ? 'TOGETHER SINCE ' + escHtml(startStr) : 'COUPLE MILESTONES'}</div>
-            <div class="ms-title">${startStr ? `實實與寶寶在一起第 ${daysTogether} 天` : '設定實實與寶寶的紀念日'}</div>
+            <div class="ms-title">${startStr ? `${escHtml(coupleProfiles.a.name)}與${escHtml(coupleProfiles.b.name)}在一起第 ${daysTogether} 天` : `設定${escHtml(coupleProfiles.a.name)}與${escHtml(coupleProfiles.b.name)}的紀念日`}</div>
             <div class="ms-sub">${escHtml(nextHint)}</div>
           </div>
         </div>
@@ -2889,7 +3094,7 @@ function renderHomeMemoryCardHtml() {
         </div>
         <div class="mem-info">
           <div class="mem-loc">📍 ${escHtml(d.location || '美好回憶')}</div>
-          <div class="mem-meta">📅 ${escHtml(d.date)} · 👥 ${escHtml(d.withWho || '實實 & 寶寶')}${(likes.length || notes.length) ? ` · ❤️${likes.length} 💬${notes.length}` : ''}</div>
+          <div class="mem-meta">📅 ${escHtml(d.date)} · 👥 ${escHtml(formatWithWhoDisplay(d.withWho))}${(likes.length || notes.length) ? ` · ❤️${likes.length} 💬${notes.length}` : ''}</div>
           <p class="mem-excerpt">${escHtml(d.content || '點擊重溫當天的完整日記與照片 ✨')}</p>
         </div>
       </div>
@@ -2941,19 +3146,22 @@ async function syncMilestonesToCloud(successTitle, successSub) {
     showAutoPopup('✅', successTitle || '已儲存於手機', successSub || '', 1300);
     return;
   }
-  showAutoPopup('🔄', '同步紀念日中...', '寫入雲端設定', 0);
+  showAutoPopup('🔄', '同步雲端設定中...', '寫入雙機共用設定', 0);
   try {
     const data = await fetchCloudJsonWithRetry(gasUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'saveMilestones', milestones: milestones })
+      body: JSON.stringify({ action: 'saveMilestones', milestones: buildMilestonesCloudPayload() })
     }, 20000);
     if (data.status === 'success' && data.milestones) {
       milestones = normalizeServerMilestones(data.milestones);
       saveLocal();
       renderMilestoneManageList();
       renderScreen();
-      showAutoPopup('✅', successTitle || '紀念日已同步雲端', successSub || '', 1500);
+      if (document.getElementById('diaryViewModal').classList.contains('open') && window._viewingDiaryId) {
+        openDiaryViewModal(window._viewingDiaryId, true);
+      }
+      showAutoPopup('✅', successTitle || '設定已同步雲端', successSub || '', 1500);
     } else {
       showAutoPopup('⚠️', '已存於手機 (雲端異常)', data.message || '請確認 Apps Script 已部署新版本', 0);
     }
@@ -3027,12 +3235,13 @@ function renderHomeTab() {
         <div class="hero-quote-mark">“</div>
         <div class="header-icons">
           <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
+          <div class="bell-btn" onclick="openProfileModal()" title="自訂雙方名稱與 ICON">${escHtml(coupleProfiles.b.icon)}</div>
           <div class="bell-btn" onclick="openCloudModal()">☁️</div>
           <div class="user-avatar" onclick="switchTab('all')">🏎️</div>
         </div>
       </div>
       <div class="home-hero-bottom">
-        <h1 class="greet-title">Hey, 實實 & 寶寶!</h1>
+        <h1 class="greet-title">Hey, ${escHtml(coupleProfiles.a.name)} & ${escHtml(coupleProfiles.b.name)}!</h1>
         <p class="greet-sub">— KEEP BUILDING YOUR DREAM GARAGE.</p>
         <div class="val-label">Current Collection Value</div>
         <div class="val-row">
@@ -3106,7 +3315,7 @@ function renderHomeTab() {
             <div class="dark-row-icon">${it.photo ? `<img src="${escHtml(it.photo)}" loading="lazy" decoding="async">` : icon}</div>
             <div class="dark-row-info">
               <div class="dark-row-name">${escHtml(it.name)}</div>
-              <div class="dark-row-sub">${escHtml(it.brand)} · ${it.orderDate ? escHtml(it.orderDate) + ' ' : ''}(${escHtml(it.buyer)})</div>
+              <div class="dark-row-sub">${escHtml(it.brand)} · ${it.orderDate ? escHtml(it.orderDate) + ' ' : ''}(${escHtml(getProfileFull(it.buyer))})</div>
             </div>
             <div class="dark-row-right">
               <div class="dark-row-price">$${Number(it.price).toLocaleString()}</div>
@@ -3129,8 +3338,8 @@ function renderDetailTab() {
   window._currentDetailPhoto = it.photo ? [it.photo] : [];
 
   const descHtml = (it.store || it.orderDate)
-    ? `此收藏由 <u>${escHtml(it.buyer)}</u> ${it.orderDate ? `於 ${escHtml(it.orderDate)}` : ''} ${it.store ? `向 <u>${escHtml(it.store)}</u>` : ''} 購買，目前狀態為 <u>${escHtml(it.status)}</u>。`
-    : `此現有收藏由 <u>${escHtml(it.buyer)}</u> 收錄珍藏，目前狀態為 <u>${escHtml(it.status)}</u>。`;
+    ? `此收藏由 <u>${escHtml(getProfileFull(it.buyer))}</u> ${it.orderDate ? `於 ${escHtml(it.orderDate)}` : ''} ${it.store ? `向 <u>${escHtml(it.store)}</u>` : ''} 購買，目前狀態為 <u>${escHtml(it.status)}</u>。`
+    : `此現有收藏由 <u>${escHtml(getProfileFull(it.buyer))}</u> 收錄珍藏，目前狀態為 <u>${escHtml(it.status)}</u>。`;
 
   return `
     <div class="detail-page-wrap">
@@ -3353,8 +3562,8 @@ function renderAddTab() {
     '周邊/其他': '🏞️ 周邊 / 場景'
   };
   const buyerLabels = {
-    '帥氣實實': '😎 帥氣實實',
-    '可愛寶寶': '🥰 可愛寶寶'
+    '帥氣實實': getProfileFull('a'),
+    '可愛寶寶': getProfileFull('b')
   };
   const ratingOptions = [
     { val: '★★★★★', label: '★★★★★ (5星)' },
@@ -3408,13 +3617,13 @@ function renderAddTab() {
           <input type="hidden" id="f_buyer" value="${escHtml(currentBuyer)}">
           <div class="holst-select-wrap" id="buyerSelectWrap">
             <div class="holst-select-trigger" onclick="toggleHolstSelect('buyerSelectWrap')">
-              <span id="buyerTriggerLabel">${buyerLabels[currentBuyer]}</span>
+              <span id="buyerTriggerLabel">${escHtml(buyerLabels[currentBuyer])}</span>
               <span class="holst-select-arrow">▾</span>
             </div>
             <div class="holst-select-menu">
               ${Object.entries(buyerLabels).map(([val, lab]) => `
-                <div class="holst-select-item ${val===currentBuyer?'selected':''}" onclick="selectHolstBuyer('${val}', '${lab}')">
-                  <span>${lab}</span><span class="sel-check">✓</span>
+                <div class="holst-select-item ${val===currentBuyer?'selected':''}" onclick="selectHolstBuyer('${val}', '${escJsAttr(lab)}')">
+                  <span>${escHtml(lab)}</span><span class="sel-check">✓</span>
                 </div>
               `).join('')}
             </div>
@@ -3543,7 +3752,7 @@ function renderAllItemsListHtml(filtered) {
         <div class="dark-row-info">
           <div class="dark-row-name">${escHtml(it.name)}</div>
           <div class="dark-row-sub">${escHtml(it.brand)}${!isDoll && it.scale ? ` (${escHtml(it.scale)})` : ''}${it.store ? ` · ${escHtml(it.store)}` : ''}</div>
-          <div class="dark-row-sub" style="color:var(--frosted-blue);">購買人：${escHtml(it.buyer)}${it.orderDate ? ` ｜ 預購日：${escHtml(it.orderDate)}` : ''}</div>
+          <div class="dark-row-sub" style="color:var(--frosted-blue);">購買人：${escHtml(getProfileFull(it.buyer))}${it.orderDate ? ` ｜ 預購日：${escHtml(it.orderDate)}` : ''}</div>
         </div>
         <div class="dark-row-right">
           <div class="dark-row-price">$${Number(it.price).toLocaleString()}</div>
@@ -3593,8 +3802,8 @@ function renderAllTab() {
     </div>
     <div class="owner-tabs-box">
       <div class="owner-tab ${ownerFilter==='ALL'?'active':''}" onclick="setOwnerFilter('ALL')">👥 兩人一起 (${countAll})</div>
-      <div class="owner-tab ${ownerFilter==='帥氣實實'?'active':''}" onclick="setOwnerFilter('帥氣實實')">😎 帥氣實實 (${countShi})</div>
-      <div class="owner-tab ${ownerFilter==='可愛寶寶'?'active':''}" onclick="setOwnerFilter('可愛寶寶')">🥰 可愛寶寶 (${countBao})</div>
+      <div class="owner-tab ${ownerFilter==='帥氣實實'?'active':''}" onclick="setOwnerFilter('帥氣實實')">${escHtml(getProfileFull('a'))} (${countShi})</div>
+      <div class="owner-tab ${ownerFilter==='可愛寶寶'?'active':''}" onclick="setOwnerFilter('可愛寶寶')">${escHtml(getProfileFull('b'))} (${countBao})</div>
     </div>
 
     <div class="filter-status-grid">
@@ -3931,7 +4140,7 @@ function renderEvCategoryMenu() {
   const txtEl = document.getElementById('evCatSelectText');
   const menuEl = document.getElementById('evCatSelectMenu');
   if (txtEl) {
-    txtEl.innerHTML = `<i style="width:9px;height:9px;border-radius:50%;background:${curStyle.dot};display:inline-block;flex-shrink:0;"></i><span>${escHtml(modalEvCategory)}</span>`;
+    txtEl.innerHTML = `<i style="width:9px;height:9px;border-radius:50%;background:${curStyle.dot};display:inline-block;flex-shrink:0;"></i><span>${escHtml(formatCategoryDisplay(modalEvCategory))}</span>`;
   }
   if (menuEl) {
     menuEl.innerHTML = cats.map(c => {
@@ -3939,7 +4148,7 @@ function renderEvCategoryMenu() {
       const isSel = c === modalEvCategory;
       return `
         <div class="holst-select-item ${isSel ? 'selected' : ''}" onclick="selectEvCategory('${escJsAttr(c)}')">
-          <span style="display:inline-flex;align-items:center;gap:7px;"><i style="width:8px;height:8px;border-radius:50%;background:${st.dot};display:inline-block;flex-shrink:0;"></i>${escHtml(c)}</span>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><i style="width:8px;height:8px;border-radius:50%;background:${st.dot};display:inline-block;flex-shrink:0;"></i>${escHtml(formatCategoryDisplay(c))}</span>
           <span class="sel-check">✓</span>
         </div>`;
     }).join('') + `
@@ -4417,7 +4626,7 @@ function renderCalendarTab() {
                 : `<span class="diary-read-badge read">✓ 已讀</span>`
               }
             </h3>
-            <span class="banff-outlined-badge">${escHtml(d.withWho || '實實 & 寶寶')}</span>
+            <span class="banff-outlined-badge">${escHtml(formatWithWhoDisplay(d.withWho))}</span>
           </div>
           <div class="banff-meta">${escHtml(d.date)} · ${escHtml(d.timePoint || '美好時刻')} ${photos.length > 1 ? `· 📷 共 ${photos.length} 張照片 (可左右滑動)` : ''}</div>
           <p class="banff-desc">${escHtml(d.content || '（尚未填寫詳細內容）')}</p>
@@ -4429,7 +4638,7 @@ function renderCalendarTab() {
           </button>
           <div class="diary-inter-preview" onclick="openDiaryViewModal('${escHtml(d.id)}')">
             ${lastNote
-              ? `💬 ${escHtml(lastNote.author === '可愛寶寶' ? '寶寶' : '實實')}：${escHtml(lastNote.text)}`
+              ? `💬 ${escHtml(formatAuthorDisplay(lastNote.author))}：${escHtml(lastNote.text)}`
               : `💬 留一句悄悄話給對方 (${dNotes.length})`}
           </div>
         </div>
@@ -4669,7 +4878,7 @@ function openDiaryViewModal(id, skipPushHistory = false) {
           <span>📍 ${escHtml(d.location || '美好回憶')}</span>
           <span class="diary-read-badge read">✓ 已讀</span>
         </h2>
-        <span class="banff-outlined-badge">👥 ${escHtml(d.withWho || '實實 & 寶寶')}</span>
+        <span class="banff-outlined-badge">👥 ${escHtml(formatWithWhoDisplay(d.withWho))}</span>
       </div>
       <div class="banff-meta" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;">
         <span>📅 ${escHtml(d.date)} ｜ 🕒 ${escHtml(d.timePoint || '全天')}</span>
@@ -4687,16 +4896,19 @@ function openDiaryViewModal(id, skipPushHistory = false) {
             <span>${likedByMe ? '❤️' : '🤍'}</span>
             <span>${likedByMe ? '已按愛心' : '點個愛心'} (${dLikes.length})</span>
           </button>
-          <button type="button" class="diary-id-pill" onclick="toggleMyUserIdentity('${escJsAttr(d.id)}')">
-            身份：${myUserIdentity === '可愛寶寶' ? '👧 寶寶' : '👦 實實'} ⇄
-          </button>
+          <div style="display:inline-flex;align-items:center;gap:5px;">
+            <button type="button" class="diary-id-pill" onclick="toggleMyUserIdentity('${escJsAttr(d.id)}')">
+              身份：${escHtml(getProfileFull(myUserIdentity))} ⇄
+            </button>
+            <button type="button" class="diary-id-pill" style="padding:5px 8px;" onclick="openProfileModal()" title="自訂名稱與 ICON">⚙️</button>
+          </div>
         </div>
-        ${dLikes.length > 0 ? `<div style="font-size:10.5px;font-weight:800;color:var(--unread-terra-deep);margin-bottom:8px;">❤️ ${dLikes.map(x => escHtml(x)).join('、')} 覺得這篇超棒</div>` : ''}
+        ${dLikes.length > 0 ? `<div style="font-size:10.5px;font-weight:800;color:var(--unread-terra-deep);margin-bottom:8px;">❤️ ${dLikes.map(x => escHtml(getProfileFull(x))).join('、')} 覺得這篇超棒</div>` : ''}
         <div style="font-size:11px;font-weight:900;color:var(--brushed-pewter);margin-bottom:6px;">💬 雙人悄悄話 (${dNotes.length})</div>
         ${dNotes.length === 0 ? `<div style="font-size:11px;color:var(--brushed-pewter);opacity:0.8;margin-bottom:6px;">還沒有悄悄話，留一句可愛的話給對方吧 ✨</div>` : dNotes.map(n => `
           <div class="diary-note-item">
             <div class="diary-note-top">
-              <strong style="color:var(--plum-noir-dark);">${n.author === '可愛寶寶' ? '👧 可愛寶寶' : '👦 帥氣實實'}</strong>
+              <strong style="color:var(--plum-noir-dark);">${escHtml(formatAuthorDisplay(n.author))}</strong>
               <span style="display:inline-flex;align-items:center;gap:5px;color:var(--brushed-pewter);font-size:9.5px;font-weight:700;">
                 <span>${escHtml(n.time || '')}</span>
                 <button type="button" class="diary-note-del" onclick="askDeleteDiaryWhisper('${escJsAttr(d.id)}', '${escJsAttr(n.id)}')" title="刪除留言">✕</button>
@@ -4706,7 +4918,7 @@ function openDiaryViewModal(id, skipPushHistory = false) {
           </div>
         `).join('')}
         <div class="diary-note-input-row">
-          <input type="text" class="f-input" id="diaryWhisperInput" placeholder="以${myUserIdentity === '可愛寶寶' ? '寶寶' : '實實'}身分留一句悄悄話..." style="padding:8px 11px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addDiaryWhisper('${escJsAttr(d.id)}');}">
+          <input type="text" class="f-input" id="diaryWhisperInput" placeholder="以${escHtml(getProfileName(myUserIdentity))}身分留一句悄悄話..." style="padding:8px 11px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addDiaryWhisper('${escJsAttr(d.id)}');}">
           <button type="button" class="diary-note-send-btn" onclick="addDiaryWhisper('${escJsAttr(d.id)}')">送出</button>
         </div>
       </div>
@@ -4730,7 +4942,7 @@ function closeDiaryViewModal() {
 function toggleMyUserIdentity(refreshDiaryId) {
   myUserIdentity = (myUserIdentity === '帥氣實實') ? '可愛寶寶' : '帥氣實實';
   try { localStorage.setItem('my_diary_identity_v1', myUserIdentity); } catch (e) {}
-  showAutoPopup('👤', '已切換互動身份', `目前以「${myUserIdentity}」按愛心與留言`, 1200);
+  showAutoPopup(getProfileIcon(myUserIdentity), '已切換互動身份', `目前以「${getProfileFull(myUserIdentity)}」按愛心與留言`, 1200);
   if (refreshDiaryId && document.getElementById('diaryViewModal').classList.contains('open')) {
     openDiaryViewModal(refreshDiaryId, true);
   }
@@ -4754,7 +4966,7 @@ async function toggleDiaryLike(diaryId, ev) {
   } else {
     renderScreen();
   }
-  showAutoPopup(nowLiked ? '❤️' : '🤍', nowLiked ? `${myUserIdentity} 點了愛心` : '已收回愛心', d.location || '', 1100);
+  showAutoPopup(nowLiked ? '❤️' : '🤍', nowLiked ? `${getProfileFull(myUserIdentity)} 點了愛心` : '已收回愛心', d.location || '', 1100);
 
   if (gasUrl) {
     try {
@@ -5137,11 +5349,11 @@ function renderDiaryTab() {
 
       <div class="f-group">
         <label class="f-label">👥 與誰 (With Whom)</label>
-        <input type="text" class="f-input" id="d_who" value="${escHtml(d ? d.withWho : '可愛寶寶')}" oninput="autoBackupTypingDiary()">
+        <input type="text" class="f-input" id="d_who" value="${escHtml(d ? d.withWho : coupleProfiles.b.name)}" oninput="autoBackupTypingDiary()">
         <div class="chip-row">
-          <span class="mini-chip" onclick="document.getElementById('d_who').value='實實 & 寶寶';autoBackupTypingDiary();">👩‍❤️‍👨 實實 & 寶寶</span>
-          <span class="mini-chip" onclick="document.getElementById('d_who').value='帥氣實實';autoBackupTypingDiary();">😎 帥氣實實</span>
-          <span class="mini-chip" onclick="document.getElementById('d_who').value='可愛寶寶';autoBackupTypingDiary();">🥰 可愛寶寶</span>
+          <span class="mini-chip" onclick="document.getElementById('d_who').value='${escJsAttr(getCouplePairLabel())}';autoBackupTypingDiary();">👩‍❤️‍👨 ${escHtml(getCouplePairLabel())}</span>
+          <span class="mini-chip" onclick="document.getElementById('d_who').value='${escJsAttr(coupleProfiles.a.name)}';autoBackupTypingDiary();">${escHtml(getProfileFull('a'))}</span>
+          <span class="mini-chip" onclick="document.getElementById('d_who').value='${escJsAttr(coupleProfiles.b.name)}';autoBackupTypingDiary();">${escHtml(getProfileFull('b'))}</span>
           <span class="mini-chip" onclick="document.getElementById('d_who').value='與朋友們';autoBackupTypingDiary();">🎉 與朋友們</span>
         </div>
       </div>
@@ -6440,12 +6652,12 @@ function bindChalkboardStageEvents() {
 
 function syncCbTopHeaderUI() {
   const isMeShishi = (myUserIdentity === '帥氣實實');
-  const toName = isMeShishi ? '可愛寶寶' : '帥氣實實';
+  const toProfile = isMeShishi ? coupleProfiles.b : coupleProfiles.a;
   const av = document.getElementById('cbAvatarDot');
   const lbl = document.getElementById('cbTargetLabel');
-  if (av) av.textContent = isMeShishi ? '寶' : '實';
+  if (av) av.textContent = toProfile.icon;
   const shortD = cbTargetDate && cbTargetDate.length >= 10 ? cbTargetDate.slice(5) : (cbTargetDate || '今日');
-  if (lbl) lbl.textContent = `to ${toName} · ${shortD}`;
+  if (lbl) lbl.textContent = `to ${toProfile.name} · ${shortD}`;
   const sendBtn = document.getElementById('cbSendBtn');
   if (sendBtn) sendBtn.textContent = cbLaunchMode === 'diaryForm' ? '加入日記' : '發送';
 }
@@ -6454,7 +6666,7 @@ function cbToggleIdentity() {
   myUserIdentity = (myUserIdentity === '帥氣實實') ? '可愛寶寶' : '帥氣實實';
   try { localStorage.setItem('my_diary_identity_v1', myUserIdentity); } catch (e) {}
   syncCbTopHeaderUI();
-  showAutoPopup('👤', '已切換繪製身份', `目前由「${myUserIdentity}」畫給對方`, 1100);
+  showAutoPopup(getProfileIcon(myUserIdentity), '已切換繪製身份', `目前由「${getProfileFull(myUserIdentity)}」畫給對方`, 1100);
 }
 
 function cbSetBrushSize(v) { cbBrushSize = Number(v) || 11; }
@@ -6734,7 +6946,7 @@ async function saveChalkboardDrawing() {
 
     const isDedicatedBoardDiary = String(targetDiary.location || '').trim() === '🖍️ 每日留言黑板';
     const nextContent = isDedicatedBoardDiary
-      ? `今日共繪製 ${existingBoards.length} 塊留言黑板（最新由 ${myUserIdentity} 更新於 ${hhmm}）💞`
+      ? `今日共繪製 ${existingBoards.length} 塊留言黑板（最新由 ${getProfileFull(myUserIdentity)} 更新於 ${hhmm}）💞`
       : targetDiary.content;
 
     updatedDiary = {
@@ -6761,7 +6973,7 @@ async function saveChalkboardDrawing() {
       timePoint: hhmm,
       withWho: '實實 & 寶寶',
       location: '🖍️ 每日留言黑板',
-      content: `${myUserIdentity} 用 S Pen 畫了一塊留言黑板給對方 💞`,
+      content: `${getProfileFull(myUserIdentity)} 用 S Pen 畫了一塊留言黑板給對方 💞`,
       photos: photosCopy,
       photo: photosCopy[0],
       likes: [],
@@ -6885,7 +7097,7 @@ function renderHomeTodayChalkboardCardHtml() {
           <button type="button" class="cb-nav-arrow" style="left:8px;" onclick="shiftHomeChalkboard(-1)">‹</button>
           <button type="button" class="cb-nav-arrow" style="right:8px;" onclick="shiftHomeChalkboard(1)">›</button>
         ` : ''}
-        <div class="cb-author-tag">${escHtml(cur.author || '實實 & 寶寶')}${cur.time ? ' · ' + escHtml(cur.time) : ''}</div>
+        <div class="cb-author-tag">${escHtml(formatAuthorDisplay(cur.author))}${cur.time ? ' · ' + escHtml(cur.time) : ''}</div>
       </div>
 
       <div class="cb-home-actions">
@@ -6912,7 +7124,7 @@ function renderDateChalkboardsStripHtml(dateStr) {
               <img src="${escHtml(getBoardPreviewSrc(b))}" loading="lazy" decoding="async" alt="黑板 ${i + 1}">
               <span class="cb-strip-badge">✏️ 接畫</span>
             </div>
-            <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">第 ${i + 1} 張 · ${escHtml(b.author || '')}</div>
+            <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">第 ${i + 1} 張 · ${escHtml(formatAuthorDisplay(b.author))}</div>
           </div>
         `).join('')}
       </div>
@@ -7112,7 +7324,7 @@ async function triggerDirectSync() {
 async function silentStartupSync() {
   if (!gasUrl) return;
   try {
-    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones);
+    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles);
     const data = await fetchCloudJsonWithRetry(gasUrl + '?t=' + Date.now(), {}, 20000, 1);
     if (data.status === 'success' && Array.isArray(data.items)) {
       const nextItems = normalizeServerItems(data.items);
@@ -7125,7 +7337,7 @@ async function silentStartupSync() {
       diaries = nextDiaries;
       events = nextEvents;
       saveLocal();
-      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones);
+      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles);
       if (prevSnapshot !== nextSnapshot && activeTab !== 'diary' && activeTab !== 'add') {
         renderScreen();
       }
@@ -7140,6 +7352,7 @@ async function saveAndPullCloud() {
   await triggerDirectSync();
 }
 
+syncEventLeaveLabels();
 renderScreen();
 setTimeout(silentStartupSync, 350);
 </script>
