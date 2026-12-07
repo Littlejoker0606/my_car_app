@@ -5632,10 +5632,10 @@ function buildBudgetTrendChartHtml(filteredTxs) {
 
   const maxV = Math.max(...pts.map(p => p.amt), 100);
   const stepX = isAllMode ? 36 : 32;
-  const padL = 16, padR = 16, padT = 18, padB = 22;
+  const padL = 16, padR = avgV > 0 ? 60 : 16, padT = 18, padB = 22;
   const w = Math.max(310, padL + padR + (pts.length - 1) * stepX);
   const h = 114;
-  const toX = (i) => pts.length === 1 ? w / 2 : padL + i * ((w - padL - padR) / (pts.length - 1));
+  const toX = (i) => pts.length === 1 ? (w - padR + padL) / 2 : padL + i * ((w - padL - padR) / (pts.length - 1));
   const toY = (v) => padT + (1 - v / maxV) * (h - padT - padB);
 
   let lineD = `M ${toX(0)} ${toY(pts[0].amt)}`;
@@ -5645,15 +5645,17 @@ function buildBudgetTrendChartHtml(filteredTxs) {
     const cx = (x1 + x2) / 2;
     lineD += ` C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
   }
-  const areaD = `${lineD} L ${toX(pts.length - 1)} ${h - padB} L ${toX(0)} ${h - padB} Z`;
+  const lastX = toX(pts.length - 1);
+  const areaD = `${lineD} L ${lastX} ${h - padB} L ${toX(0)} ${h - padB} Z`;
   const avgY = toY(avgV);
+  const avgTagX = lastX + 10;
 
   return `
     <div class="bd-glass-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
         <div>
           <div style="font-size:12px;font-weight:900;color:#18242E;">${titleText}</div>
-          <div style="font-size:10px;font-weight:700;color:#435966;margin-top:1px;">${subPrefix} ${fmtBdMoney(avgV)} · 左右滑動並點圓點看明細</div>
+          <div style="font-size:10px;font-weight:700;color:#435966;margin-top:1px;"><span style="color:#355244;font-weight:900;">┄ ${subPrefix} ${fmtBdMoney(avgV)}</span> · 左右滑動並點圓點看明細</div>
         </div>
         <div style="padding:4px 10px;border-radius:99px;font-size:10.5px;font-weight:900;background:rgba(24,36,46,0.84);color:#FAF9F0;white-space:nowrap;font-variant-numeric:tabular-nums;">
           ${pillLabel}
@@ -5668,8 +5670,8 @@ function buildBudgetTrendChartHtml(filteredTxs) {
             </linearGradient>
           </defs>
           ${avgV > 0 ? `
-            <line x1="${padL}" y1="${avgY}" x2="${w - padR}" y2="${avgY}" stroke="#4E6B5C" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.72"/>
-            <text x="${w - padR}" y="${Math.max(11, avgY - 4)}" text-anchor="end" fill="#355244" font-size="8.5" font-weight="900">均 ${budgetHideMoney ? '****' : '$' + avgV.toLocaleString()}</text>
+            <line x1="${padL}" y1="${avgY}" x2="${lastX + 6}" y2="${avgY}" stroke="#4E6B5C" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.78"/>
+            <text x="${avgTagX}" y="${avgY + 3}" text-anchor="start" fill="#355244" font-size="9" font-weight="900">均 ${budgetHideMoney ? '****' : '$' + avgV.toLocaleString()}</text>
           ` : ''}
           <path d="${areaD}" fill="url(#bdMeadowGrad)"/>
           <path d="${lineD}" fill="none" stroke="#6E5840" stroke-width="2.3" stroke-linecap="round"/>
