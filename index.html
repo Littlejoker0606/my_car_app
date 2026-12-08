@@ -7911,7 +7911,7 @@ function renderPostsBodyHtml() {
 
     if (postOpenFolderId && !kw) {
       const isPrivFolder = postOpenFolderId.startsWith('priv:');
-      const rawFid = postOpenFolderId.slice(5);
+      const rawFid = postOpenFolderId.slice(postOpenFolderId.indexOf(':') + 1);
       const fMeta = getPostFolderMeta(rawFid, isPrivFolder);
       list = list.filter(p => (!!p._isPrivate === isPrivFolder) && String(p.folderId) === String(rawFid));
       const folderArr = isPrivFolder ? privatePostFolders : sharedPostFolders;
@@ -8188,7 +8188,7 @@ function openPostSaveModal(opts = {}) {
       psTargetIsPrivate = !!opts.isPrivate;
     } else if (postOpenFolderId) {
       psTargetIsPrivate = postOpenFolderId.startsWith('priv:');
-      psTargetFolderId = postOpenFolderId.slice(5);
+      psTargetFolderId = postOpenFolderId.slice(postOpenFolderId.indexOf(':') + 1);
     } else {
       psTargetIsPrivate = !!opts.isPrivate;
       psTargetFolderId = psTargetIsPrivate
