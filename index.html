@@ -1327,6 +1327,166 @@
     border: 2px solid rgba(255,255,255,0.16); transition: transform 0.14s; padding: 0;
   }
   .cb-bg-swatch.active { border-color: #D48B84; box-shadow: 0 0 0 1.5px rgba(212,139,132,0.45); transform: scale(1.05); }
+
+  /* ====== v4.0 跨平台貼文收藏夾（液態毛玻璃口袋 × Holst 奶油北歐） ====== */
+  .home-posts-card {
+    background: var(--cloud-cream-pure); border-radius: 26px; padding: 13px 14px 14px;
+    border: 1px solid rgba(13, 27, 42, 0.08); box-shadow: 0 10px 26px rgba(13, 27, 42, 0.07);
+    margin-bottom: 14px;
+  }
+  .home-posts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
+  .home-post-tile {
+    position: relative; border-radius: 18px; overflow: hidden; cursor: pointer;
+    background: linear-gradient(145deg, rgba(212,196,168,0.34), rgba(65,90,119,0.14));
+    border: 1px solid rgba(255,255,255,0.85); aspect-ratio: 4 / 3;
+    box-shadow: 0 6px 16px rgba(13,27,42,0.09); transition: transform 0.14s;
+  }
+  .home-post-tile:active { transform: scale(0.96); }
+  .home-post-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .home-post-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(13,27,42,0.06) 20%, rgba(13,27,42,0.78) 100%);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 7px 8px;
+  }
+  .post-plat-badge {
+    display: inline-flex; align-items: center; gap: 3px; align-self: flex-start;
+    padding: 2px 7px; border-radius: 99px; font-size: 9px; font-weight: 900;
+    background: rgba(250, 249, 240, 0.86); color: #0D1B2A;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .post-plat-badge.ig { background: rgba(234, 217, 210, 0.92); color: #843830; }
+  .post-plat-badge.threads { background: rgba(13, 27, 42, 0.86); color: #FAF9F0; }
+  .post-plat-badge.yt { background: rgba(184, 82, 72, 0.92); color: #FAF9F0; }
+  .post-plat-badge.shopee { background: rgba(212, 165, 116, 0.94); color: #3D2314; }
+  .post-plat-badge.maps { background: rgba(119, 141, 122, 0.92); color: #FAF9F0; }
+
+  .ps-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 11px; }
+  .ps-mode-seg {
+    display: inline-flex; padding: 3px; border-radius: 99px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.58), rgba(244,241,222,0.30));
+    backdrop-filter: blur(18px) saturate(195%); -webkit-backdrop-filter: blur(18px) saturate(195%);
+    border: 1px solid rgba(255,255,255,0.82); box-shadow: 0 6px 14px rgba(13,27,42,0.07);
+  }
+  .ps-mode-btn {
+    border: none; background: transparent; border-radius: 99px; padding: 5px 11px;
+    font-size: 11px; font-weight: 800; color: var(--plum-noir); cursor: pointer; transition: all 0.16s;
+  }
+  .ps-mode-btn.active { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); box-shadow: 0 3px 8px rgba(13,27,42,0.22); }
+
+  .ps-search-box {
+    display: flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.68), rgba(250,249,240,0.44));
+    backdrop-filter: blur(18px) saturate(190%); -webkit-backdrop-filter: blur(18px) saturate(190%);
+    border: 1.2px solid rgba(255,255,255,0.85); box-shadow: 0 6px 16px rgba(13,27,42,0.06);
+    margin-bottom: 10px;
+  }
+  .ps-search-box input {
+    flex: 1; border: none; background: transparent; outline: none;
+    font-size: 13px; font-weight: 700; color: var(--plum-noir-dark); font-family: inherit; min-width: 0;
+  }
+  .ps-filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+  .ps-filter-row::-webkit-scrollbar { display: none; }
+  .ps-chip {
+    flex-shrink: 0; border-radius: 99px; padding: 6px 12px; font-size: 11px; font-weight: 800;
+    background: linear-gradient(135deg, rgba(255,255,255,0.62), rgba(244,241,222,0.34));
+    border: 1px solid rgba(255,255,255,0.82); color: var(--plum-noir); cursor: pointer;
+    box-shadow: 0 3px 9px rgba(13,27,42,0.05); transition: all 0.14s;
+  }
+  .ps-chip.active { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: var(--plum-noir-dark); }
+
+  /* 液態毛玻璃口袋資料夾（2-Column 對稱網格） */
+  .ps-folders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  .ps-folder-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.15s; }
+  .ps-folder-item:active { transform: scale(0.96); }
+  .ps-pocket-stage {
+    position: relative; width: 100%; aspect-ratio: 1.12 / 1; padding-top: 14px;
+  }
+  .ps-folder-tab {
+    position: absolute; top: 4px; left: 8px; width: 46%; height: 22px;
+    border-radius: 11px 14px 0 0; z-index: 1;
+  }
+  .ps-folder-back {
+    position: absolute; inset: 14px 0 0 0; border-radius: 20px; z-index: 2;
+    box-shadow: 0 10px 22px rgba(13, 27, 42, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+  /* 微微探頭出來的最新 1~2 張貼文縮圖 */
+  .ps-peek-card {
+    position: absolute; top: 10px; width: 58%; aspect-ratio: 4 / 3; border-radius: 12px;
+    overflow: hidden; background: #FAF9F0; z-index: 3;
+    border: 2px solid rgba(255,255,255,0.92); box-shadow: 0 6px 14px rgba(13,27,42,0.18);
+  }
+  .ps-peek-card.p1 { left: 10%; transform: rotate(-6deg); }
+  .ps-peek-card.p2 { right: 9%; top: 14px; transform: rotate(5deg); z-index: 4; }
+  .ps-peek-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ps-peek-empty {
+    position: absolute; top: 19px; left: 18%; right: 18%; height: 42%; border-radius: 12px; z-index: 3;
+    background: rgba(255,255,255,0.45); border: 1.2px dashed rgba(255,255,255,0.75);
+    display: flex; align-items: center; justify-content: center; font-size: 20px; opacity: 0.72;
+  }
+  /* 前層半透明液態磨砂玻璃口袋 */
+  .ps-pocket-front {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 67%; z-index: 5;
+    border-radius: 16px 16px 20px 20px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.50) 0%, rgba(244, 241, 222, 0.24) 100%);
+    backdrop-filter: blur(18px) saturate(200%); -webkit-backdrop-filter: blur(18px) saturate(200%);
+    border: 1.2px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 10px 24px rgba(13, 27, 42, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.94);
+    padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .ps-pocket-front.is-private {
+    background: linear-gradient(145deg, rgba(27, 38, 59, 0.64) 0%, rgba(13, 27, 42, 0.48) 100%);
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 12px 26px rgba(13, 27, 42, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    color: #FAF9F0;
+  }
+  .ps-pocket-top { display: flex; justify-content: space-between; align-items: center; }
+  .ps-pocket-scope {
+    font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 99px;
+    background: rgba(255,255,255,0.72); color: var(--plum-noir-dark);
+  }
+  .ps-pocket-front.is-private .ps-pocket-scope { background: rgba(212,196,168,0.24); color: #F4F1DE; border: 1px solid rgba(212,196,168,0.4); }
+  .ps-folder-meta { margin-top: 7px; text-align: center; width: 100%; }
+  .ps-folder-name { font-size: 13px; font-weight: 900; color: var(--plum-noir-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-folder-cnt {
+    display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 99px;
+    background: rgba(65, 90, 119, 0.10); color: var(--brushed-pewter); font-size: 10px; font-weight: 800;
+  }
+  .ps-folder-add-card {
+    width: 100%; aspect-ratio: 1.12 / 1; margin-top: 14px; border-radius: 22px;
+    border: 1.8px dashed rgba(65, 90, 119, 0.35);
+    background: linear-gradient(145deg, rgba(255,255,255,0.45), rgba(244,241,222,0.25));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    color: var(--brushed-pewter); font-size: 12px; font-weight: 900; cursor: pointer;
+  }
+
+  /* 貼文雙欄卡片網格 */
+  .ps-posts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .ps-post-card {
+    background: var(--cloud-cream-pure); border-radius: 22px; overflow: hidden;
+    border: 1px solid rgba(13, 27, 42, 0.08); box-shadow: 0 8px 20px rgba(13, 27, 42, 0.07);
+    display: flex; flex-direction: column; cursor: pointer; transition: transform 0.14s;
+  }
+  .ps-post-card:active { transform: scale(0.97); }
+  .ps-post-thumb {
+    position: relative; width: 100%; aspect-ratio: 1 / 0.88; overflow: hidden;
+    background: linear-gradient(135deg, rgba(212,196,168,0.42), rgba(119,141,122,0.22));
+    display: flex; align-items: center; justify-content: center; font-size: 30px;
+  }
+  .ps-post-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ps-post-thumb-badges { position: absolute; top: 7px; left: 7px; right: 7px; display: flex; justify-content: space-between; align-items: center; }
+  .ps-post-body { padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .ps-post-title {
+    font-size: 12px; font-weight: 900; color: var(--plum-noir-dark); line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ps-post-note {
+    font-size: 10px; font-weight: 800; color: #355244; background: var(--muted-jade-soft);
+    padding: 2px 7px; border-radius: 8px; align-self: flex-start; max-width: 100%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ps-post-foot { font-size: 9.5px; font-weight: 700; color: var(--brushed-pewter); margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 3px; }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -1343,7 +1503,10 @@
 <div class="lightbox-overlay" id="fullPhotoLightbox" onclick="if(event.target===this)closeFullLightbox()">
   <div class="lightbox-top-bar">
     <div class="diary-modal-counter" id="lightboxCounter" style="position:static;">📷 1 / 1</div>
-    <div class="diary-modal-close" onclick="closeFullLightbox()" style="position:static;">✕</div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" class="diary-modal-counter" style="position:static;border:none;cursor:pointer;font-family:inherit;" onclick="saveCurrentLightboxPhoto()">📥 存相簿</button>
+      <div class="diary-modal-close" onclick="closeFullLightbox()" style="position:static;">✕</div>
+    </div>
   </div>
   <div class="lightbox-track" id="lightboxTrack" onscroll="updateCarouselDots(this, 'lightboxCounter')"></div>
   <div class="banff-dots" id="lightboxDots" style="bottom:28px;"></div>
@@ -1377,9 +1540,9 @@
         <span class="tab-label">日曆</span>
         <span class="dock-unread-badge" id="dockCalBadge">0</span>
       </button>
-      <button class="pill-tab-btn" id="dockDiary" onclick="switchTab('diary')">
-        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span class="tab-label">日記</span>
+      <button class="pill-tab-btn" id="dockPosts" onclick="switchTab('posts')">
+        <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="tab-label">貼文</span>
       </button>
     </div>
   </div>
@@ -1636,25 +1799,156 @@
   </div>
 </div>
 
-<!-- 記帳本機 JSON 備份／還原彈窗 -->
+<!-- 個人記帳與私藏貼文：雲端硬碟分人獨立備份 ＋ 本機 JSON 備份彈窗 -->
 <div class="modal-overlay" id="budgetBackupModal" style="z-index:2250;" onclick="if(event.target===this)closeBudgetBackupModal()">
-  <div class="modal-panel" style="max-width:340px;">
+  <div class="modal-panel" style="max-width:355px;max-height:86vh;overflow-y:auto;">
     <div class="event-modal-head">
-      <h3 style="margin:0;font-size:15.5px;font-weight:900;">💾 個人記帳本機備份</h3>
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">💾 個人資料備份與還原</h3>
       <button type="button" class="event-modal-close" onclick="closeBudgetBackupModal()">✕</button>
     </div>
-    <p style="font-size:11.5px;color:var(--brushed-pewter);margin:0 0 12px;line-height:1.5;">
-      您的記帳資料僅儲存在這支手機本機（不與對方同步）。建議換機前先匯出 JSON 備份檔保存。
+    <p style="font-size:11px;color:var(--brushed-pewter);margin:0 0 10px;line-height:1.45;">
+      包含本機「個人記帳本」與「🔒 私藏貼文」。兩人的備份檔會依下方選擇的身份，獨立存放在 Google 雲端硬碟專屬資料夾中，互不覆蓋！
     </p>
+
+    <div class="f-group" style="margin-bottom:10px;">
+      <label class="f-label">請確認這支手機的備份身份（檔名自動區分）</label>
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="bkOwnerBtnA" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="selectBudgetBackupOwner('帥氣實實')"></button>
+        <button type="button" id="bkOwnerBtnB" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="selectBudgetBackupOwner('可愛寶寶')"></button>
+      </div>
+      <div id="bkTargetFileNameHint" style="font-size:10.5px;font-weight:800;color:#355244;margin-top:6px;text-align:center;"></div>
+    </div>
+
     <div style="display:flex;flex-direction:column;gap:8px;">
-      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="exportBudgetJsonBackup()">⬇️ 匯出記帳備份檔 (.json)</button>
-      <label class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;background:var(--muted-jade);cursor:pointer;">
-        ⬆️ 從備份檔還原記帳資料
+      <button type="button" class="submit-pill-btn" style="height:43px;font-size:13px;margin-bottom:0;background:var(--plum-noir-dark);" onclick="backupPersonalToDrive()">☁️ 一鍵備份到 Google 雲端硬碟</button>
+      <button type="button" class="submit-pill-btn" style="height:43px;font-size:13px;margin-bottom:0;background:var(--muted-jade);" onclick="restorePersonalFromDrive()">☁️ 從 Google 雲端硬碟一鍵還原</button>
+      <div style="height:1px;background:rgba(13,27,42,0.10);margin:2px 0;"></div>
+      <button type="button" class="submit-pill-btn" style="height:38px;font-size:12px;margin-bottom:0;background:var(--brushed-pewter);" onclick="exportBudgetJsonBackup()">⬇️ 另存本機備份檔 (.json)</button>
+      <label class="submit-pill-btn" style="height:38px;font-size:12px;margin-bottom:0;background:rgba(65,90,119,0.72);cursor:pointer;">
+        ⬆️ 從本機檔案 (.json) 還原
         <input type="file" accept=".json,application/json" style="display:none;" onchange="importBudgetJsonBackup(event)">
       </label>
-      <button type="button" class="submit-pill-btn" style="height:38px;font-size:12px;margin-bottom:0;background:var(--brushed-pewter);" onclick="closeBudgetBackupModal()">關閉</button>
     </div>
   </div>
+</div>
+
+<!-- v4.0 3秒快速收藏 / 編輯貼文彈窗（接收 IG / Threads / YT 分享或手動新增） -->
+<div class="modal-overlay" id="postSaveModal" style="z-index:2320;" onclick="if(event.target===this)closePostSaveModal()">
+  <div class="modal-panel" style="max-width:368px;max-height:88vh;overflow-y:auto;">
+    <div class="event-modal-head">
+      <h3 id="postSaveModalTitle" style="margin:0;font-size:15.5px;font-weight:900;">🔖 快速收藏貼文</h3>
+      <button type="button" class="event-modal-close" onclick="closePostSaveModal()">✕</button>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">貼文連結（支援 IG / Threads / YT / 蝦皮 / Maps / 網頁）</label>
+      <div style="display:flex;gap:6px;">
+        <input type="url" class="f-input" id="ps_url" placeholder="貼上分享連結..." style="flex:1;padding:9px 11px;font-size:12px;" oninput="onPostUrlManualInput(this.value)">
+        <button type="button" class="ev-custom-cat-btn" style="background:var(--plum-noir-dark);padding:0 12px;" onclick="triggerFetchPostPreview()">🔍 抓縮圖</button>
+      </div>
+      <div id="psFetchStatus" style="font-size:10.5px;font-weight:800;color:var(--muted-jade);margin-top:5px;display:none;"></div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">封面縮圖（共享將自動永久備份至 5TB 雲端）</label>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div id="psThumbPreviewBox" style="width:86px;height:74px;border-radius:14px;overflow:hidden;background:rgba(212,196,168,0.35);border:1.2px solid rgba(13,27,42,0.12);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🔖</div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+          <label class="ev-leave-pill" style="text-align:center;cursor:pointer;padding:7px 8px;">
+            📸 從相簿補選截圖當封面
+            <input type="file" accept="image/*" style="display:none;" onchange="handlePostCustomThumbPick(event)">
+          </label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);">平台：</span>
+            <select id="ps_platform" class="f-input" style="padding:4px 8px;font-size:11.5px;flex:1;">
+              <option value="IG">IG</option>
+              <option value="Threads">Threads</option>
+              <option value="YouTube">YouTube</option>
+              <option value="蝦皮">蝦皮</option>
+              <option value="Maps">Maps</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">標題 / 貼文重點</label>
+      <input type="text" class="f-input" id="ps_title" placeholder="輸入好搜尋的標題..." style="padding:9px 11px;font-size:12.5px;">
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">自訂關鍵字備註（方便之後秒搜）</label>
+      <input type="text" class="f-input" id="ps_note" placeholder="例：台北必吃拉麵、週末約會、想買給寶寶" style="padding:9px 11px;font-size:12.5px;">
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">內文摘要（選填）</label>
+      <textarea class="f-textarea" id="ps_summary" style="min-height:56px;font-size:12px;padding:8px 10px;" placeholder="自動帶入貼文內文或自行補充..."></textarea>
+    </div>
+
+    <div class="f-group" style="margin-bottom:14px;">
+      <label class="f-label">收進哪個資料夾？（💞 雲端雙人共享 vs 🔒 僅存本機私藏）</label>
+      <div id="psFolderPickContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
+    <button type="button" class="submit-pill-btn" style="height:43px;font-size:13px;margin-bottom:0;" onclick="confirmSavePost()">✓ 儲存至貼文收藏夾</button>
+  </div>
+</div>
+
+<!-- 新增貼文資料夾彈窗（支援共享／私藏 ＋ Holst 液態毛玻璃底色） -->
+<div class="modal-overlay" id="postFolderModal" style="z-index:2330;" onclick="if(event.target===this)closePostFolderModal()">
+  <div class="modal-panel" style="max-width:345px;">
+    <div class="event-modal-head">
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">📂 新增貼文資料夾</h3>
+      <button type="button" class="event-modal-close" onclick="closePostFolderModal()">✕</button>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">資料夾隱私模式</label>
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="pfScopeSharedBtn" class="ev-leave-pill active" style="flex:1;padding:8px;" onclick="setNewFolderScope('shared')">💞 雙人共享（雲端）</button>
+        <button type="button" id="pfScopePrivateBtn" class="ev-leave-pill" style="flex:1;padding:8px;" onclick="setNewFolderScope('private')">🔒 本機私藏（僅自己）</button>
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">圖示與資料夾名稱</label>
+      <div style="display:flex;gap:8px;">
+        <input type="text" class="f-input" id="pf_folder_icon" value="📁" maxlength="6" style="width:54px;text-align:center;font-size:18px;padding:6px;">
+        <input type="text" class="f-input" id="pf_folder_name" placeholder="例：台北咖啡廳 / 穿搭靈感" style="flex:1;padding:9px 11px;font-size:13px;">
+      </div>
+      <div class="chip-row" style="margin-top:7px;">
+        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🍜'">🍜</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='☕'">☕</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='✈️'">✈️</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🏎️'">🏎️</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🧸'">🧸</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🛍️'">🛍️</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🎬'">🎬</span>
+        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🔒'">🔒</span>
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">Holst 毛玻璃口袋底色</label>
+      <div style="display:flex;gap:8px;" id="pfTonePickRow">
+        <button type="button" class="ev-leave-pill active" data-tone="jade" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('jade')">鼠尾草</button>
+        <button type="button" class="ev-leave-pill" data-tone="sand" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('sand')">暖沙金</button>
+        <button type="button" class="ev-leave-pill" data-tone="pewter" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('pewter')">岩石藍</button>
+        <button type="button" class="ev-leave-pill" data-tone="terra" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('terra')">赤陶粉</button>
+        <button type="button" class="ev-leave-pill" data-tone="noir" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('noir')">私密黑</button>
+      </div>
+    </div>
+
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmCreatePostFolder()">✓ 建立資料夾</button>
+  </div>
+</div>
+
+<!-- 貼文詳情預覽視窗 -->
+<div class="modal-overlay" id="postDetailModal" style="z-index:2280;" onclick="if(event.target===this)closePostDetailModal()">
+  <div class="diary-modal-card" id="postDetailModalContent" style="max-width:380px;"></div>
 </div>
 
 <!-- 全螢幕 S Pen 雙人留言黑板工作室（支援 100%~400% 雙指縮放平移＋接力回畫） -->
@@ -1971,6 +2265,144 @@ let eventCategories = JSON.parse(localStorage.getItem('my_event_categories_v1') 
 let milestones = JSON.parse(localStorage.getItem('my_couple_milestones_v1') || 'null') || { startDate: '', countdowns: [] };
 let myUserIdentity = localStorage.getItem('my_diary_identity_v1') || '帥氣實實';
 
+const DEFAULT_SHARED_POST_FOLDERS = [
+  { id: 'f_food', name: '美食口袋', icon: '🍜', tone: 'jade' },
+  { id: 'f_travel', name: '旅遊景點', icon: '✈️', tone: 'pewter' },
+  { id: 'f_cars', name: '車車情報', icon: '🏎️', tone: 'sand' },
+  { id: 'f_cute', name: '可愛周邊', icon: '🧸', tone: 'terra' }
+];
+const DEFAULT_PRIVATE_POST_FOLDERS = [
+  { id: 'pf_secret', name: '我的私藏', icon: '🔒', tone: 'noir' }
+];
+let sharedPosts = JSON.parse(localStorage.getItem('my_shared_posts_v1') || '[]');
+let sharedPostFolders = JSON.parse(localStorage.getItem('my_shared_post_folders_v1') || 'null') || DEFAULT_SHARED_POST_FOLDERS.slice();
+let privatePosts = JSON.parse(localStorage.getItem('my_local_private_posts_v1') || '[]');
+let privatePostFolders = JSON.parse(localStorage.getItem('my_local_private_post_folders_v1') || 'null') || DEFAULT_PRIVATE_POST_FOLDERS.slice();
+let privateThumbCache = {};
+let postViewMode = 'folders'; // 'folders' | 'all'
+let postOpenFolderId = null;
+let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' | 'YouTube' | '蝦皮' | 'Maps' | '其他'
+let postSearchKeyword = '';
+
+// ====== v4.0 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
+function hasVaultNative() {
+  return typeof window.VaultNative !== 'undefined' && window.VaultNative !== null;
+}
+function nativeHaptic(type = 'light') {
+  try { if (hasVaultNative() && window.VaultNative.haptic) window.VaultNative.haptic(type); } catch (e) {}
+}
+function syncNativeStatusBar(isDarkIcons) {
+  try {
+    if (hasVaultNative() && window.VaultNative.setStatusBarDarkIcons) {
+      window.VaultNative.setStatusBarDarkIcons(!!isDarkIcons);
+    }
+  } catch (e) {}
+  const scrim = document.getElementById('statusBarScrim');
+  if (scrim) {
+    // 若在 v4.0 原生深色狀態列圖示模式下，隱藏頂部灰霧漸層讓畫面更乾淨；舊版與網頁維持柔霧漸層
+    scrim.classList.toggle('show', !!isDarkIcons && !hasVaultNative());
+  }
+}
+function nativeSaveImage(src, filename) {
+  if (!src) return;
+  nativeHaptic('confirm');
+  if (hasVaultNative() && window.VaultNative.saveImageToGallery) {
+    window.VaultNative.saveImageToGallery(src, filename || ('vault_' + Date.now() + '.jpg'));
+    return;
+  }
+  try {
+    const a = document.createElement('a');
+    a.href = src;
+    a.download = filename || ('vault_' + Date.now() + '.jpg');
+    a.target = '_blank';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showAutoPopup('📥', '已觸發存圖', '若為手機瀏覽器可長按圖片儲存', 1300);
+  } catch (e) {}
+}
+function nativeOpenExternalUrl(url) {
+  const clean = String(url || '').trim();
+  if (!clean) { showAutoPopup('⚠️', '此貼文未填寫網址', '', 1200); return; }
+  nativeHaptic('light');
+  if (hasVaultNative() && window.VaultNative.openExternalUrl) {
+    window.VaultNative.openExternalUrl(clean);
+    return;
+  }
+  window.open(clean, '_blank', 'noopener,noreferrer');
+}
+function saveCurrentLightboxPhoto() {
+  if (!Array.isArray(currentLightboxPhotos) || currentLightboxPhotos.length === 0) return;
+  const track = document.getElementById('lightboxTrack');
+  const idx = track && track.clientWidth > 0 ? Math.round(track.scrollLeft / track.clientWidth) : 0;
+  const target = currentLightboxPhotos[idx] || currentLightboxPhotos[0];
+  nativeSaveImage(target, `實實與寶寶_${getLocalTodayStr().replace(/\//g, '-')}_${idx + 1}.jpg`);
+}
+
+// ====== IndexedDB 大容量私藏貼文縮圖本機倉庫（不佔用 localStorage 5MB 上限） ======
+function openPrivateThumbsDb() {
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open('VaultPrivatePostThumbsDB', 1);
+      req.onupgradeneeded = function(e) {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('thumbs')) db.createObjectStore('thumbs');
+      };
+      req.onsuccess = function(e) { resolve(e.target.result); };
+      req.onerror = function() { resolve(null); };
+    } catch (e) { resolve(null); }
+  });
+}
+async function idbPutPrivateThumb(postId, dataUrl) {
+  if (!postId || !dataUrl) return;
+  privateThumbCache[String(postId)] = dataUrl;
+  const db = await openPrivateThumbsDb();
+  if (!db) return;
+  return new Promise(res => {
+    try {
+      const tx = db.transaction('thumbs', 'readwrite');
+      tx.objectStore('thumbs').put(dataUrl, String(postId));
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+async function idbDeletePrivateThumb(postId) {
+  delete privateThumbCache[String(postId)];
+  const db = await openPrivateThumbsDb();
+  if (!db) return;
+  return new Promise(res => {
+    try {
+      const tx = db.transaction('thumbs', 'readwrite');
+      tx.objectStore('thumbs').delete(String(postId));
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+async function idbLoadAllPrivateThumbs() {
+  const db = await openPrivateThumbsDb();
+  if (!db) return {};
+  return new Promise(res => {
+    try {
+      const tx = db.transaction('thumbs', 'readonly');
+      const store = tx.objectStore('thumbs');
+      const out = {};
+      const cur = store.openCursor();
+      cur.onsuccess = function(e) {
+        const c = e.target.result;
+        if (c) { out[String(c.key)] = c.value; c.continue(); }
+        else {
+          Object.assign(privateThumbCache, out);
+          if (activeTab === 'posts') renderScreen();
+          res(out);
+        }
+      };
+      cur.onerror = () => res({});
+    } catch (e) { res({}); }
+  });
+}
+
 const COUPLE_PROFILE_CD_ID = '__COUPLE_PROFILES__';
 const DEFAULT_COUPLE_PROFILES = {
   a: { name: '帥氣實實', icon: '😎' },
@@ -2151,6 +2583,18 @@ window.addEventListener('popstate', function() {
     closeProfileModal();
     return;
   }
+  if (document.getElementById('postFolderModal').classList.contains('open')) {
+    closePostFolderModal();
+    return;
+  }
+  if (document.getElementById('postSaveModal').classList.contains('open')) {
+    closePostSaveModal();
+    return;
+  }
+  if (document.getElementById('postDetailModal').classList.contains('open')) {
+    closePostDetailModal();
+    return;
+  }
   if (document.getElementById('budgetCatModal').classList.contains('open')) {
     closeBudgetCatModal();
     return;
@@ -2198,6 +2642,11 @@ window.addEventListener('popstate', function() {
   }
   if (activeTab === 'diary') {
     switchTab('calendar', true);
+    return;
+  }
+  if (activeTab === 'posts' && postOpenFolderId) {
+    postOpenFolderId = null;
+    renderScreen();
     return;
   }
   if (activeTab !== 'home') {
@@ -2291,11 +2740,13 @@ function onTpWheelScroll(which) {
   const mWheel = document.getElementById('tpMinWheel');
   if (which === 'hour' && hWheel) {
     const idx = Math.min(23, Math.max(0, Math.round(hWheel.scrollTop / TP_ITEM_HEIGHT)));
+    if (idx !== tpCurrentHour) nativeHaptic('tick');
     tpCurrentHour = idx;
     tpIsAllDay = false;
     updateWheelVisualHighlight(hWheel, idx);
   } else if (which === 'min' && mWheel) {
     const idx = Math.min(59, Math.max(0, Math.round(mWheel.scrollTop / TP_ITEM_HEIGHT)));
+    if (idx !== tpCurrentMin) nativeHaptic('tick');
     tpCurrentMin = idx;
     tpIsAllDay = false;
     updateWheelVisualHighlight(mWheel, idx);
@@ -2831,6 +3282,10 @@ function saveLocal() {
     localStorage.setItem('my_event_categories_v1', JSON.stringify(eventCategories));
     localStorage.setItem('my_couple_milestones_v1', JSON.stringify(milestones));
     localStorage.setItem('my_couple_profiles_v1', JSON.stringify(coupleProfiles));
+    localStorage.setItem('my_shared_posts_v1', JSON.stringify(sharedPosts));
+    localStorage.setItem('my_shared_post_folders_v1', JSON.stringify(sharedPostFolders));
+    localStorage.setItem('my_local_private_posts_v1', JSON.stringify(privatePosts));
+    localStorage.setItem('my_local_private_post_folders_v1', JSON.stringify(privatePostFolders));
     localStorage.setItem('my_cloud_brands', JSON.stringify(cloudBrands));
     localStorage.setItem('my_doll_brands', JSON.stringify(dollBrands));
   } catch (e) {}
@@ -2866,8 +3321,10 @@ function switchTab(tab, fromPopState = false) {
   document.getElementById('dockHome').classList.toggle('active', tab === 'home');
   document.getElementById('dockAll').classList.toggle('active', tab === 'all' || tab === 'detail' || tab === 'add');
   document.getElementById('dockBudget').classList.toggle('active', tab === 'budget');
-  document.getElementById('dockCalendar').classList.toggle('active', tab === 'calendar');
-  document.getElementById('dockDiary').classList.toggle('active', tab === 'diary');
+  document.getElementById('dockCalendar').classList.toggle('active', tab === 'calendar' || tab === 'diary');
+  const dockPostsEl = document.getElementById('dockPosts');
+  if (dockPostsEl) dockPostsEl.classList.toggle('active', tab === 'posts');
+  if (prevTab !== tab) nativeHaptic('light');
 
   const dockEl = document.querySelector('.pill-expand-dock');
   if (dockEl) {
@@ -2883,11 +3340,8 @@ function switchTab(tab, fromPopState = false) {
     bdMonthPickerOpen = false;
   }
 
-  // 在淺色奶油底與山嵐亮雲頂部分頁顯示極淡狀態列微漸層，確保白色系統時間清晰可讀
-  const scrim = document.getElementById('statusBarScrim');
-  if (scrim) {
-    scrim.classList.toggle('show', tab !== 'home' && tab !== 'detail');
-  }
+  // #2 自動切換原生狀態列黑白圖示（首頁／詳細頁白字，淺色奶油頁與記帳頁深黑字）
+  syncNativeStatusBar(tab !== 'home' && tab !== 'detail');
 
   const scrollBox = document.getElementById('screenContent');
   scrollBox.className = 'screen-scroll';
@@ -3257,6 +3711,7 @@ function renderHomeTab() {
     </div>
     ${renderHomeMilestoneCardHtml()}
     ${renderHomeTodayChalkboardCardHtml()}
+    ${renderHomePostsPreviewCardHtml()}
     ${renderHomeMemoryCardHtml()}
     <div class="chart-card">
       <div class="chart-top-bar">
@@ -6125,6 +6580,7 @@ function onBudgetDatePicked(dashVal) {
 }
 
 function bdKeyPress(k) {
+  nativeHaptic('tick');
   if (k === 'AC') { bdCalcExpr = ''; syncBudgetEntryUI(); return; }
   if (k === 'BS') { bdCalcExpr = bdCalcExpr.slice(0, -1); syncBudgetEntryUI(); return; }
   if (/[+\-*/]/.test(k)) {
@@ -6293,7 +6749,37 @@ function confirmAddBudgetCategory() {
   showAutoPopup('✅', '已新增記帳分類', val, 1100);
 }
 
+let bkSelectedOwner = (myUserIdentity === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
+
+function syncBudgetBackupOwnerUI() {
+  const bA = document.getElementById('bkOwnerBtnA');
+  const bB = document.getElementById('bkOwnerBtnB');
+  if (bA) {
+    bA.textContent = getProfileFull('a');
+    bA.classList.toggle('active', bkSelectedOwner !== '可愛寶寶');
+  }
+  if (bB) {
+    bB.textContent = getProfileFull('b');
+    bB.classList.toggle('active', bkSelectedOwner === '可愛寶寶');
+  }
+  const hint = document.getElementById('bkTargetFileNameHint');
+  if (hint) {
+    const slot = (bkSelectedOwner === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
+    const customName = getProfileName(slot).replace(/[\\/:*?"<>|\s]+/g, '').slice(0, 14) || slot;
+    const fname = (customName === slot) ? `個人備份_${slot}.json` : `個人備份_${slot}_${customName}.json`;
+    hint.textContent = `📂 雲端檔名：${fname}（本機 ${budgetTxs.length} 筆記帳 · ${privatePosts.length} 篇私藏）`;
+  }
+}
+
+function selectBudgetBackupOwner(roleKey) {
+  bkSelectedOwner = (roleKey === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
+  nativeHaptic('light');
+  syncBudgetBackupOwnerUI();
+}
+
 function openBudgetBackupModal() {
+  bkSelectedOwner = (myUserIdentity === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
+  syncBudgetBackupOwnerUI();
   document.getElementById('budgetBackupModal').classList.add('open');
   pushBackHistory('budgetBackupModal');
 }
@@ -6303,24 +6789,121 @@ function closeBudgetBackupModal() {
   if (m) m.classList.remove('open');
 }
 
-function exportBudgetJsonBackup() {
+async function buildPersonalBackupPayload() {
+  let thumbs = {};
+  try { thumbs = await idbLoadAllPrivateThumbs(); } catch (e) {}
+  return {
+    version: 4,
+    exportedAt: new Date().toISOString(),
+    ownerKey: bkSelectedOwner,
+    ownerName: getProfileName(bkSelectedOwner),
+    budgetTxs,
+    budgetCats,
+    budgetQuickNotes,
+    privatePosts,
+    privatePostFolders,
+    privateThumbs: thumbs
+  };
+}
+
+async function applyPersonalBackupPayload(parsed) {
+  if (!parsed || !Array.isArray(parsed.budgetTxs)) throw new Error('備份檔格式不符');
+  budgetTxs = parsed.budgetTxs;
+  if (parsed.budgetCats && Array.isArray(parsed.budgetCats.expense)) budgetCats = parsed.budgetCats;
+  if (parsed.budgetQuickNotes && typeof parsed.budgetQuickNotes === 'object') budgetQuickNotes = parsed.budgetQuickNotes;
+  if (Array.isArray(parsed.privatePosts)) privatePosts = parsed.privatePosts;
+  if (Array.isArray(parsed.privatePostFolders) && parsed.privatePostFolders.length > 0) privatePostFolders = parsed.privatePostFolders;
+  if (parsed.privateThumbs && typeof parsed.privateThumbs === 'object') {
+    for (const [pid, dataUrl] of Object.entries(parsed.privateThumbs)) {
+      if (pid && dataUrl) await idbPutPrivateThumb(pid, dataUrl);
+    }
+  }
+  saveBudgetLocal();
+  saveLocal();
+}
+
+async function backupPersonalToDrive() {
+  if (!gasUrl) { showAutoPopup('⚠️', '尚未設定雲端網址', '請先到首頁右上角 ☁️ 貼上 GAS 網址', 0); return; }
+  const slot = (bkSelectedOwner === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
+  const label = getProfileName(slot);
+  showAutoPopup('☁️', '正在備份到 Google 雲端硬碟...', `寫入「${label}」獨立個人備份檔`, 0);
   try {
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      budgetTxs,
-      budgetCats,
-      budgetQuickNotes
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const payload = await buildPersonalBackupPayload();
+    const data = await fetchCloudJsonWithRetry(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'saveBudgetBackup',
+        ownerKey: slot,
+        ownerLabel: label,
+        backup: payload
+      })
+    }, 35000);
+    if (data.status === 'success') {
+      nativeHaptic('confirm');
+      closeBudgetBackupModal();
+      showAutoPopup('✅', '已安全備份到雲端硬碟！', `${data.fileName}（${budgetTxs.length} 筆記帳 · ${privatePosts.length} 篇私藏）`, 2600);
+    } else {
+      showAutoPopup('❌', '雲端備份失敗', data.message || '請確認 Google Apps Script 已更新部署', 0);
+    }
+  } catch (e) {
+    showAutoPopup('❌', '雲端備份失敗', e.message, 0);
+  }
+}
+
+function restorePersonalFromDrive() {
+  if (!gasUrl) { showAutoPopup('⚠️', '尚未設定雲端網址', '請先到首頁右上角 ☁️ 貼上 GAS 網址', 0); return; }
+  const slot = (bkSelectedOwner === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
+  const fullLabel = getProfileFull(slot);
+  openConfirmModal(
+    `還原「${fullLabel}」的雲端備份？`,
+    '將從 Google 雲端硬碟讀取您的獨立個人備份檔，並還原此手機的「個人記帳本」與「🔒 私藏貼文」。',
+    async () => {
+      showAutoPopup('☁️', '正在從雲端硬碟還原...', `讀取 ${fullLabel} 的備份檔`, 0);
+      try {
+        const data = await fetchCloudJsonWithRetry(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'loadBudgetBackup', ownerKey: slot })
+        }, 35000);
+        if (data.status === 'success' && data.backup) {
+          await applyPersonalBackupPayload(data.backup);
+          nativeHaptic('confirm');
+          closeBudgetBackupModal();
+          renderScreen();
+          showAutoPopup('✅', '個人資料還原完成！', `已還原 ${budgetTxs.length} 筆記帳 · ${privatePosts.length} 篇私藏`, 2400);
+        } else {
+          showAutoPopup('⚠️', '找不到雲端備份檔', data.message || '請先在舊手機執行一次「一鍵備份到 Google 雲端硬碟」', 0);
+        }
+      } catch (e) {
+        showAutoPopup('❌', '雲端還原失敗', e.message, 0);
+      }
+    }
+  );
+}
+
+async function exportBudgetJsonBackup() {
+  try {
+    const payload = await buildPersonalBackupPayload();
+    const jsonText = JSON.stringify(payload, null, 2);
+    const slot = (bkSelectedOwner === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
+    const fileName = `個人備份_${slot}_${getLocalTodayStr().replace(/\//g, '-')}.json`;
+    if (hasVaultNative() && window.VaultNative.exportFile) {
+      nativeHaptic('confirm');
+      window.VaultNative.exportFile(jsonText, fileName, 'application/json', true);
+      showAutoPopup('✅', '已匯出個人備份檔', `已存入「下載/實實與寶寶收藏庫」並開啟分享`, 2000);
+      return;
+    }
+    const blob = new Blob([jsonText], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `個人記帳備份_${getLocalTodayStr().replace(/\//g, '-')}.json`;
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showAutoPopup('✅', '已匯出記帳備份檔', `共 ${budgetTxs.length} 筆紀錄`, 1500);
+    showAutoPopup('✅', '已匯出個人備份檔', `共 ${budgetTxs.length} 筆記帳 · ${privatePosts.length} 篇私藏`, 1600);
   } catch (e) {
     showAutoPopup('⚠️', '匯出失敗', e.message, 0);
   }
@@ -6330,17 +6913,14 @@ function importBudgetJsonBackup(e) {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = function(evt) {
+  reader.onload = async function(evt) {
     try {
       const parsed = JSON.parse(evt.target.result);
-      if (!Array.isArray(parsed.budgetTxs)) throw new Error('檔案格式不符');
-      budgetTxs = parsed.budgetTxs;
-      if (parsed.budgetCats && Array.isArray(parsed.budgetCats.expense)) budgetCats = parsed.budgetCats;
-      if (parsed.budgetQuickNotes && typeof parsed.budgetQuickNotes === 'object') budgetQuickNotes = parsed.budgetQuickNotes;
-      saveBudgetLocal();
+      await applyPersonalBackupPayload(parsed);
+      nativeHaptic('confirm');
       closeBudgetBackupModal();
       renderScreen();
-      showAutoPopup('✅', '記帳備份已還原', `共還原 ${budgetTxs.length} 筆紀錄`, 1600);
+      showAutoPopup('✅', '本機備份已還原', `共還原 ${budgetTxs.length} 筆記帳 · ${privatePosts.length} 篇私藏`, 1800);
     } catch (err) {
       showAutoPopup('❌', '備份檔讀取失敗', err.message, 0);
     }
@@ -6778,6 +7358,7 @@ function openChalkboardStudioInternal(opts) {
 
   syncCbTopHeaderUI();
   document.getElementById('chalkboardStudioModal').classList.add('open');
+  syncNativeStatusBar(false);
   pushBackHistory('chalkboardStudio');
   setTimeout(() => { cbApplyTransform(); cbRedrawAll(); }, 20);
 }
@@ -6785,6 +7366,7 @@ function openChalkboardStudioInternal(opts) {
 function closeChalkboardStudio() {
   const m = document.getElementById('chalkboardStudioModal');
   if (m) m.classList.remove('open');
+  syncNativeStatusBar(activeTab !== 'home' && activeTab !== 'detail');
 }
 
 function openChalkboardNew(dateStr) {
@@ -6984,6 +7566,7 @@ async function saveChalkboardDrawing() {
 
   markDiaryAsRead(updatedDiary, false);
   saveLocal();
+  nativeHaptic('confirm');
   const todayBoardsNow = getBoardsForDate(getLocalTodayStr());
   if (targetDate === getLocalTodayStr() && todayBoardsNow.length > 0) {
     homeBoardIdx = todayBoardsNow.length - 1;
@@ -7132,6 +7715,986 @@ function renderDateChalkboardsStripHtml(dateStr) {
   `;
 }
 
+// ====== v4.0 跨平台貼文收藏夾引擎（方案 C：雲端雙人共享 ＋ 本機獨立私藏 ＋ 液態毛玻璃口袋） ======
+const POST_FOLDER_TONE_STYLES = {
+  jade:   { tab: '#5F7462', back: 'linear-gradient(145deg, #7C9480, #59705D)' },
+  sand:   { tab: '#B8A280', back: 'linear-gradient(145deg, #DACBB0, #B8A07B)' },
+  pewter: { tab: '#354C66', back: 'linear-gradient(145deg, #546F8D, #3A526E)' },
+  terra:  { tab: '#A35E56', back: 'linear-gradient(145deg, #C7827A, #A45E56)' },
+  noir:   { tab: '#0F1A2A', back: 'linear-gradient(145deg, #21324A, #0D1B2A)' }
+};
+
+function detectPostPlatform(urlStr) {
+  const u = String(urlStr || '').toLowerCase();
+  if (u.includes('instagram.com') || u.includes('instagr.am')) return 'IG';
+  if (u.includes('threads.net') || u.includes('threads.com')) return 'Threads';
+  if (u.includes('youtube.com') || u.includes('youtu.be')) return 'YouTube';
+  if (u.includes('shopee.tw') || u.includes('shp.ee') || u.includes('shopee.')) return '蝦皮';
+  if (u.includes('maps.google') || u.includes('goo.gl/maps') || u.includes('maps.app.goo.gl')) return 'Maps';
+  return '其他';
+}
+
+function getPostPlatformBadgeClass(plat) {
+  const p = String(plat || '');
+  if (p === 'IG') return 'ig';
+  if (p === 'Threads') return 'threads';
+  if (p === 'YouTube') return 'yt';
+  if (p === '蝦皮') return 'shopee';
+  if (p === 'Maps') return 'maps';
+  return '';
+}
+
+function getPostThumbSrc(post, isPrivate) {
+  if (!post) return '';
+  if (isPrivate) {
+    return privateThumbCache[String(post.id)] || post.thumb || '';
+  }
+  return post.thumb || '';
+}
+
+function getPostFolderMeta(folderId, isPrivate) {
+  const list = isPrivate ? privatePostFolders : sharedPostFolders;
+  const found = list.find(f => String(f.id) === String(folderId));
+  if (found) return found;
+  return list[0] || (isPrivate ? DEFAULT_PRIVATE_POST_FOLDERS[0] : DEFAULT_SHARED_POST_FOLDERS[0]);
+}
+
+function getAllPostsCombined() {
+  const list = [];
+  (sharedPosts || []).forEach(p => list.push({ ...p, _isPrivate: false }));
+  (privatePosts || []).forEach(p => list.push({ ...p, _isPrivate: true }));
+  list.sort((a, b) => String(b.savedAt || b.id || '').localeCompare(String(a.savedAt || a.id || '')));
+  return list;
+}
+
+// 首頁「🔖 最新貼文收藏」縮圖預覽方塊（嚴格僅顯示 💞 雙人共享貼文，絕不外洩 🔒 個人私藏）
+function renderHomePostsPreviewCardHtml() {
+  const latestShared = (sharedPosts || []).slice(0, 4);
+  if (latestShared.length === 0) {
+    return `
+      <div class="home-posts-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <span style="font-size:17px;">🔖</span>
+            <div>
+              <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">雙人共享貼文收藏</div>
+              <div style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">在 IG / Threads / YT 按「分享」即可 3 秒收入口袋 ✨</div>
+            </div>
+          </div>
+          <button type="button" style="border:none;background:rgba(13,27,42,0.08);color:var(--plum-noir-dark);border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="switchTab('posts')">全部 ›</button>
+        </div>
+        <button type="button" class="cb-act-btn dark" style="width:100%;height:38px;margin-top:9px;" onclick="openPostSaveModal({ isPrivate: false })">
+          <span>＋</span><span>手動貼上第一篇共享貼文連結</span>
+        </button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="home-posts-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+          <span style="font-size:17px;">🔖</span>
+          <div style="min-width:0;">
+            <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);display:flex;align-items:center;gap:6px;">
+              <span>最新共享貼文</span>
+              <span style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--muted-jade-soft);color:#355244;">💞 雙人共享</span>
+            </div>
+            <div style="font-size:10px;font-weight:700;color:var(--brushed-pewter);">共 ${sharedPosts.length} 篇共享靈感（僅顯示共享，保護私藏隱私）</div>
+          </div>
+        </div>
+        <button type="button" style="border:none;background:rgba(13,27,42,0.08);color:var(--plum-noir-dark);border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="switchTab('posts')">全部 ›</button>
+      </div>
+      <div class="home-posts-grid">
+        ${latestShared.map(p => {
+          const thumb = getPostThumbSrc(p, false);
+          const fMeta = getPostFolderMeta(p.folderId, false);
+          const pCls = getPostPlatformBadgeClass(p.platform);
+          return `
+            <div class="home-post-tile" onclick="openPostDetailModal('${escJsAttr(p.id)}', false)">
+              ${thumb ? `<img src="${escHtml(thumb)}" loading="lazy" decoding="async" alt="">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;opacity:0.45;">${escHtml(fMeta.icon || '🔖')}</div>`}
+              <div class="home-post-overlay">
+                <span class="post-plat-badge ${pCls}">${escHtml(p.platform || '其他')}</span>
+                <div style="color:#FAF9F0;font-size:11px;font-weight:900;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 4px rgba(0,0,0,0.45);">
+                  ${escHtml(p.title || p.note || p.url || '未命名貼文')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// 頁面 ⑤：跨平台貼文收藏夾主畫面（液態毛玻璃口袋資料夾 ＋ 全域搜尋 ＋ 雙欄卡片）
+function setPostViewMode(m) {
+  postViewMode = (m === 'all') ? 'all' : 'folders';
+  postOpenFolderId = null;
+  nativeHaptic('light');
+  renderScreen();
+}
+
+function setPostFilterScope(sc) {
+  postFilterScope = sc || 'ALL';
+  if (postFilterScope !== 'ALL' && postFilterScope !== 'shared' && postFilterScope !== 'private') {
+    postOpenFolderId = null;
+  }
+  nativeHaptic('light');
+  renderScreen();
+}
+
+function openPostFolder(folderId, isPrivate) {
+  postOpenFolderId = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
+  nativeHaptic('light');
+  pushBackHistory('postFolder');
+  renderScreen();
+}
+
+function exitPostFolder() {
+  postOpenFolderId = null;
+  nativeHaptic('light');
+  renderScreen();
+}
+
+// 三星注音 IME 安全：僅局部重繪 #psDynamicBody，絕不重建搜尋框
+function handlePostSearch(val) {
+  postSearchKeyword = String(val || '');
+  const bodyEl = document.getElementById('psDynamicBody');
+  if (bodyEl) bodyEl.innerHTML = renderPostsBodyHtml();
+  const clearBtn = document.getElementById('psSearchClearBtn');
+  if (clearBtn) clearBtn.style.display = postSearchKeyword ? 'inline-flex' : 'none';
+}
+
+function clearPostSearch() {
+  postSearchKeyword = '';
+  const inp = document.getElementById('psGlobalSearchInput');
+  if (inp) { inp.value = ''; inp.focus(); }
+  handlePostSearch('');
+}
+
+function renderSinglePostCardHtml(p) {
+  const isPriv = !!p._isPrivate;
+  const thumb = getPostThumbSrc(p, isPriv);
+  const fMeta = getPostFolderMeta(p.folderId, isPriv);
+  const pCls = getPostPlatformBadgeClass(p.platform);
+  const shortDate = String(p.savedAt || '').slice(5, 10) || '';
+  return `
+    <div class="ps-post-card" onclick="openPostDetailModal('${escJsAttr(p.id)}', ${isPriv ? 'true' : 'false'})">
+      <div class="ps-post-thumb">
+        ${thumb ? `<img src="${escHtml(thumb)}" loading="lazy" decoding="async" alt="">` : `<span style="opacity:0.45;">${escHtml(fMeta.icon || '🔖')}</span>`}
+        <div class="ps-post-thumb-badges">
+          <span class="post-plat-badge ${pCls}">${escHtml(p.platform || '其他')}</span>
+          ${isPriv ? `<span class="post-plat-badge" style="background:rgba(13,27,42,0.82);color:#F4F1DE;">🔒 私藏</span>` : ''}
+        </div>
+      </div>
+      <div class="ps-post-body">
+        <div class="ps-post-title">${escHtml(p.title || p.summary || p.url || '未命名貼文')}</div>
+        ${p.note ? `<div class="ps-post-note"># ${escHtml(p.note)}</div>` : ''}
+        <div class="ps-post-foot">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(fMeta.icon || '📁')} ${escHtml(fMeta.name)}${shortDate ? ' · ' + escHtml(shortDate) : ''}</span>
+          ${p.url ? `<button type="button" style="border:none;background:rgba(13,27,42,0.08);color:var(--plum-noir-dark);border-radius:8px;padding:3px 7px;font-size:10px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="event.stopPropagation();nativeOpenExternalUrl('${escJsAttr(p.url)}')">↗</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPostsBodyHtml() {
+  const kw = postSearchKeyword.trim().toLowerCase();
+  const isPlatformFilter = !['ALL', 'shared', 'private'].includes(postFilterScope);
+  const showFlatList = Boolean(kw) || postViewMode === 'all' || isPlatformFilter || Boolean(postOpenFolderId);
+
+  if (showFlatList) {
+    let list = getAllPostsCombined();
+    let folderHeaderHtml = '';
+
+    if (postOpenFolderId && !kw) {
+      const isPrivFolder = postOpenFolderId.startsWith('priv:');
+      const rawFid = postOpenFolderId.slice(5);
+      const fMeta = getPostFolderMeta(rawFid, isPrivFolder);
+      list = list.filter(p => (!!p._isPrivate === isPrivFolder) && String(p.folderId) === String(rawFid));
+      const folderArr = isPrivFolder ? privatePostFolders : sharedPostFolders;
+      const canDeleteFolder = folderArr.length > 1;
+      folderHeaderHtml = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:20px;background:rgba(255,255,255,0.68);border:1px solid rgba(255,255,255,0.88);box-shadow:0 6px 16px rgba(13,27,42,0.06);margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <button type="button" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(13,27,42,0.09);color:var(--plum-noir-dark);font-size:16px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="exitPostFolder()">‹</button>
+            <div style="min-width:0;">
+              <div style="font-size:14px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(fMeta.icon || '📁')} ${escHtml(fMeta.name)}</div>
+              <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);">${isPrivFolder ? '🔒 個人本機私藏（絕不上傳雲端）' : '💞 雲端雙人共享資料夾'} · ${list.length} 篇</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            ${canDeleteFolder ? `<button type="button" style="border:none;background:rgba(168,82,72,0.14);color:#843830;border-radius:12px;padding:6px 9px;font-size:11px;font-weight:900;cursor:pointer;" onclick="askDeletePostFolder('${escJsAttr(rawFid)}', ${isPrivFolder ? 'true' : 'false'})">🗑️</button>` : ''}
+            <button type="button" style="border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);border-radius:12px;padding:6px 11px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">＋ 收藏</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (postFilterScope === 'shared') list = list.filter(p => !p._isPrivate);
+    else if (postFilterScope === 'private') list = list.filter(p => p._isPrivate);
+    else if (isPlatformFilter) list = list.filter(p => String(p.platform || '其他') === postFilterScope);
+
+    if (kw) {
+      list = list.filter(p => {
+        const fMeta = getPostFolderMeta(p.folderId, p._isPrivate);
+        const hay = `${p.title || ''} ${p.summary || ''} ${p.note || ''} ${p.platform || ''} ${p.url || ''} ${fMeta.name || ''}`.toLowerCase();
+        return hay.includes(kw);
+      });
+    }
+
+    if (list.length === 0) {
+      return `
+        ${folderHeaderHtml}
+        <div style="text-align:center;padding:38px 18px;border-radius:24px;background:rgba(255,255,255,0.52);border:1.2px dashed rgba(65,90,119,0.28);color:var(--brushed-pewter);">
+          <div style="font-size:32px;margin-bottom:6px;">🔖</div>
+          <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">${kw ? '找不到符合關鍵字的貼文' : '這裡還沒有收藏任何貼文'}</div>
+          <div style="font-size:11px;font-weight:700;margin-top:4px;line-height:1.45;">在 IG / Threads / YouTube 按「分享」選本 App，<br>或點右上角「＋」手動貼上連結即可秒存！</div>
+        </div>
+      `;
+    }
+
+    return `
+      ${folderHeaderHtml}
+      ${kw ? `<div style="font-size:11px;font-weight:800;color:var(--brushed-pewter);margin-bottom:9px;padding-left:4px;">🔍 找到 ${list.length} 篇符合「${escHtml(postSearchKeyword.trim())}」的貼文</div>` : ''}
+      <div class="ps-posts-grid">
+        ${list.map(renderSinglePostCardHtml).join('')}
+      </div>
+    `;
+  }
+
+  // 資料夾 2-Column 液態毛玻璃口袋網格
+  const folderEntries = [];
+  if (postFilterScope === 'ALL' || postFilterScope === 'shared') {
+    (sharedPostFolders || []).forEach(f => folderEntries.push({ ...f, _isPrivate: false }));
+  }
+  if (postFilterScope === 'ALL' || postFilterScope === 'private') {
+    (privatePostFolders || []).forEach(f => folderEntries.push({ ...f, _isPrivate: true }));
+  }
+
+  const folderCardsHtml = folderEntries.map(f => {
+    const isPriv = !!f._isPrivate;
+    const pool = isPriv ? privatePosts : sharedPosts;
+    const matched = (pool || []).filter(p => String(p.folderId) === String(f.id));
+    const peekThumbs = [];
+    for (let i = 0; i < matched.length && peekThumbs.length < 2; i++) {
+      const src = getPostThumbSrc(matched[i], isPriv);
+      if (src) peekThumbs.push(src);
+    }
+    const toneObj = POST_FOLDER_TONE_STYLES[f.tone] || (isPriv ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand);
+
+    let peekHtml = '';
+    if (peekThumbs.length === 2) {
+      peekHtml = `
+        <div class="ps-peek-card p1"><img src="${escHtml(peekThumbs[1])}" loading="lazy" decoding="async" alt=""></div>
+        <div class="ps-peek-card p2"><img src="${escHtml(peekThumbs[0])}" loading="lazy" decoding="async" alt=""></div>
+      `;
+    } else if (peekThumbs.length === 1) {
+      peekHtml = `
+        <div class="ps-peek-card p1" style="left:20%;width:60%;transform:rotate(-2.5deg);"><img src="${escHtml(peekThumbs[0])}" loading="lazy" decoding="async" alt=""></div>
+      `;
+    } else {
+      peekHtml = `<div class="ps-peek-empty">${escHtml(f.icon || '📁')}</div>`;
+    }
+
+    return `
+      <div class="ps-folder-item" onclick="openPostFolder('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'})">
+        <div class="ps-pocket-stage">
+          <div class="ps-folder-tab" style="background:${toneObj.tab};"></div>
+          <div class="ps-folder-back" style="background:${toneObj.back};"></div>
+          ${peekHtml}
+          <div class="ps-pocket-front ${isPriv ? 'is-private' : ''}">
+            <div class="ps-pocket-top">
+              <span class="ps-pocket-scope">${isPriv ? '🔒 私藏' : '💞 共享'}</span>
+              <button type="button" style="width:24px;height:24px;border-radius:50%;border:none;background:${isPriv ? 'rgba(255,255,255,0.18)' : 'rgba(13,27,42,0.10)'};color:${isPriv ? '#FAF9F0' : 'var(--plum-noir-dark)'};font-size:14px;font-weight:900;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" onclick="event.stopPropagation();openPostSaveModal({ folderId:'${escJsAttr(f.id)}', isPrivate:${isPriv ? 'true' : 'false'} })" title="快速存入此資料夾">＋</button>
+            </div>
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+              <span style="font-size:22px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.16));">${escHtml(f.icon || '📁')}</span>
+              <span style="font-size:10px;font-weight:900;opacity:0.78;">${matched.length} 篇 ›</span>
+            </div>
+          </div>
+        </div>
+        <div class="ps-folder-meta">
+          <div class="ps-folder-name">${escHtml(f.name)}</div>
+          <span class="ps-folder-cnt">${matched.length} 篇貼文</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="ps-folders-grid">
+      ${folderCardsHtml}
+      <div class="ps-folder-item" onclick="openPostFolderModal()">
+        <div class="ps-folder-add-card">
+          <span style="font-size:24px;">＋</span>
+          <span>新增資料夾</span>
+        </div>
+        <div class="ps-folder-meta">
+          <div class="ps-folder-name" style="color:var(--brushed-pewter);">共享 / 私藏</div>
+          <span class="ps-folder-cnt">自訂色票</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPostsTab() {
+  const totalShared = (sharedPosts || []).length;
+  const totalPrivate = (privatePosts || []).length;
+  const totalAll = totalShared + totalPrivate;
+  const filterChips = [
+    { key: 'ALL', label: '全部' },
+    { key: 'shared', label: '💞 共享' },
+    { key: 'private', label: '🔒 私藏' },
+    { key: 'IG', label: 'IG' },
+    { key: 'Threads', label: 'Threads' },
+    { key: 'YouTube', label: 'YouTube' },
+    { key: '蝦皮', label: '蝦皮' },
+    { key: 'Maps', label: 'Maps' },
+    { key: '其他', label: '其他' }
+  ];
+
+  return `
+    <div class="ps-top-row">
+      <div style="min-width:0;">
+        <div style="font-size:19px;font-weight:900;color:var(--plum-noir-dark);letter-spacing:-0.3px;">🔖 貼文收藏夾</div>
+        <div style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">共 ${totalAll} 篇 · 💞 共享 ${totalShared} · 🔒 私藏 ${totalPrivate}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <div class="ps-mode-seg">
+          <button type="button" class="ps-mode-btn ${postViewMode === 'folders' ? 'active' : ''}" onclick="setPostViewMode('folders')">📂 資料夾</button>
+          <button type="button" class="ps-mode-btn ${postViewMode === 'all' ? 'active' : ''}" onclick="setPostViewMode('all')">📋 全部</button>
+        </div>
+        <button type="button" style="width:34px;height:34px;border-radius:50%;border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(13,27,42,0.22);display:inline-flex;align-items:center;justify-content:center;" onclick="openPostSaveModal()" title="新增貼文收藏">＋</button>
+      </div>
+    </div>
+
+    <div class="ps-search-box">
+      <span style="font-size:14px;opacity:0.65;">🔍</span>
+      <input type="text" id="psGlobalSearchInput" value="${escHtml(postSearchKeyword)}" placeholder="跨資料夾搜尋標題、備註關鍵字、平台..." oninput="handlePostSearch(this.value)">
+      <button type="button" id="psSearchClearBtn" style="display:${postSearchKeyword ? 'inline-flex' : 'none'};width:20px;height:20px;border-radius:50%;border:none;background:rgba(13,27,42,0.12);color:var(--plum-noir-dark);font-size:11px;font-weight:900;align-items:center;justify-content:center;cursor:pointer;" onclick="clearPostSearch()">✕</button>
+    </div>
+
+    <div class="ps-filter-row">
+      ${filterChips.map(c => `
+        <button type="button" class="ps-chip ${postFilterScope === c.key ? 'active' : ''}" onclick="setPostFilterScope('${c.key}')">${c.label}</button>
+      `).join('')}
+    </div>
+
+    <div id="psDynamicBody">
+      ${renderPostsBodyHtml()}
+    </div>
+  `;
+}
+
+// ====== 3 秒快速收藏 / 編輯貼文彈窗引擎 ======
+let psEditingPostId = null;
+let psEditingWasPrivate = false;
+let psTargetFolderId = 'f_food';
+let psTargetIsPrivate = false;
+let psTempThumbDataUrl = '';
+let psTempThumbUrl = '';
+let psFetchReqCounter = 0;
+let psPendingFetchReqId = '';
+
+function updatePostThumbPreviewUI() {
+  const box = document.getElementById('psThumbPreviewBox');
+  if (!box) return;
+  const src = psTempThumbDataUrl || psTempThumbUrl || '';
+  if (src) {
+    box.innerHTML = `<img src="${escHtml(src)}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+  } else {
+    box.innerHTML = '🔖';
+  }
+}
+
+function setPostFetchStatus(msg, isWarn = false) {
+  const el = document.getElementById('psFetchStatus');
+  if (!el) return;
+  if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
+  el.style.display = 'block';
+  el.style.color = isWarn ? 'var(--unread-terra-deep)' : 'var(--muted-jade)';
+  el.textContent = msg;
+}
+
+function renderPostFolderPickers() {
+  const wrap = document.getElementById('psFolderPickContainer');
+  if (!wrap) return;
+  const sharedBtns = (sharedPostFolders || []).map(f => {
+    const active = !psTargetIsPrivate && String(psTargetFolderId) === String(f.id);
+    return `<button type="button" class="ev-leave-pill ${active ? 'active' : ''}" style="padding:6px 10px;" onclick="selectPostTargetFolder('${escJsAttr(f.id)}', false)">${escHtml(f.icon || '📁')} ${escHtml(f.name)}</button>`;
+  }).join('');
+  const privBtns = (privatePostFolders || []).map(f => {
+    const active = psTargetIsPrivate && String(psTargetFolderId) === String(f.id);
+    return `<button type="button" class="ev-leave-pill ${active ? 'active' : ''}" style="padding:6px 10px;" onclick="selectPostTargetFolder('${escJsAttr(f.id)}', true)">${escHtml(f.icon || '🔒')} ${escHtml(f.name)}</button>`;
+  }).join('');
+  wrap.innerHTML = `
+    <div style="background:rgba(119,141,122,0.12);padding:8px 9px;border-radius:14px;">
+      <div style="font-size:10px;font-weight:900;color:#355244;margin-bottom:6px;">💞 雙人共享資料夾（同步雲端＋5TB縮圖備份）</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">${sharedBtns}</div>
+    </div>
+    <div style="background:rgba(13,27,42,0.08);padding:8px 9px;border-radius:14px;">
+      <div style="font-size:10px;font-weight:900;color:var(--plum-noir-dark);margin-bottom:6px;">🔒 本機私藏資料夾（僅存此手機，絕不上傳雲端）</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">${privBtns}<button type="button" class="ev-leave-pill" style="padding:6px 10px;border-style:dashed;" onclick="openPostFolderModal()">＋ 新資料夾</button></div>
+    </div>
+  `;
+}
+
+function selectPostTargetFolder(folderId, isPrivate) {
+  psTargetFolderId = String(folderId);
+  psTargetIsPrivate = !!isPrivate;
+  nativeHaptic('light');
+  renderPostFolderPickers();
+}
+
+function openPostSaveModal(opts = {}) {
+  psEditingPostId = null;
+  psEditingWasPrivate = false;
+  psTempThumbDataUrl = '';
+  psTempThumbUrl = '';
+  psPendingFetchReqId = '';
+  setPostFetchStatus('');
+
+  let initUrl = opts.url || '';
+  let initPlatform = opts.platform || (initUrl ? detectPostPlatform(initUrl) : 'IG');
+  let initTitle = opts.title || '';
+  let initNote = opts.note || '';
+  let initSummary = opts.summary || '';
+
+  if (opts.editId) {
+    const isPriv = !!opts.isPrivate;
+    const pool = isPriv ? privatePosts : sharedPosts;
+    const found = (pool || []).find(x => String(x.id) === String(opts.editId));
+    if (found) {
+      psEditingPostId = String(found.id);
+      psEditingWasPrivate = isPriv;
+      psTargetIsPrivate = isPriv;
+      psTargetFolderId = String(found.folderId || (isPriv ? privatePostFolders[0].id : sharedPostFolders[0].id));
+      initUrl = found.url || '';
+      initPlatform = found.platform || detectPostPlatform(initUrl);
+      initTitle = found.title || '';
+      initNote = found.note || '';
+      initSummary = found.summary || '';
+      const existingThumb = getPostThumbSrc(found, isPriv);
+      if (existingThumb.startsWith('data:image')) psTempThumbDataUrl = existingThumb;
+      else if (existingThumb.startsWith('http')) psTempThumbUrl = existingThumb;
+    }
+  } else {
+    if (opts.folderId) {
+      psTargetFolderId = String(opts.folderId);
+      psTargetIsPrivate = !!opts.isPrivate;
+    } else if (postOpenFolderId) {
+      psTargetIsPrivate = postOpenFolderId.startsWith('priv:');
+      psTargetFolderId = postOpenFolderId.slice(5);
+    } else {
+      psTargetIsPrivate = !!opts.isPrivate;
+      psTargetFolderId = psTargetIsPrivate
+        ? (privatePostFolders[0] ? privatePostFolders[0].id : 'pf_secret')
+        : (sharedPostFolders[0] ? sharedPostFolders[0].id : 'f_food');
+    }
+  }
+
+  document.getElementById('postSaveModalTitle').textContent = psEditingPostId ? '✏️ 編輯貼文收藏' : '🔖 快速收藏貼文';
+  document.getElementById('ps_url').value = initUrl;
+  document.getElementById('ps_platform').value = ['IG', 'Threads', 'YouTube', '蝦皮', 'Maps', '其他'].includes(initPlatform) ? initPlatform : '其他';
+  document.getElementById('ps_title').value = initTitle;
+  document.getElementById('ps_note').value = initNote;
+  document.getElementById('ps_summary').value = initSummary;
+  updatePostThumbPreviewUI();
+  renderPostFolderPickers();
+
+  document.getElementById('postSaveModal').classList.add('open');
+  pushBackHistory('postSaveModal');
+
+  if (initUrl && !psEditingPostId && !psTempThumbDataUrl && !psTempThumbUrl) {
+    setTimeout(() => triggerFetchPostPreview(), 120);
+  }
+}
+
+function closePostSaveModal() {
+  const m = document.getElementById('postSaveModal');
+  if (m) m.classList.remove('open');
+}
+
+function onPostUrlManualInput(val) {
+  const detected = detectPostPlatform(val);
+  const sel = document.getElementById('ps_platform');
+  if (sel && val && val.trim().startsWith('http')) sel.value = detected;
+}
+
+function extractYoutubeThumbFallback(urlStr) {
+  const m = String(urlStr || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m && m[1] ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : '';
+}
+
+function triggerFetchPostPreview() {
+  const rawUrl = (document.getElementById('ps_url').value || '').trim();
+  if (!rawUrl) { setPostFetchStatus('⚠️ 請先貼上貼文網址', true); return; }
+  const plat = detectPostPlatform(rawUrl);
+  const sel = document.getElementById('ps_platform');
+  if (sel) sel.value = plat;
+
+  if (hasVaultNative() && window.VaultNative.fetchLinkPreview) {
+    psFetchReqCounter += 1;
+    psPendingFetchReqId = 'req_' + Date.now() + '_' + psFetchReqCounter;
+    setPostFetchStatus('🔍 正在從手機端抓取公開縮圖與文字...');
+    try {
+      window.VaultNative.fetchLinkPreview(psPendingFetchReqId, rawUrl);
+    } catch (e) {
+      setPostFetchStatus('⚠️ 原生抓取失敗，可點下方從相簿補選截圖', true);
+    }
+    return;
+  }
+
+  const ytThumb = extractYoutubeThumbFallback(rawUrl);
+  if (ytThumb) {
+    psTempThumbUrl = ytThumb;
+    psTempThumbDataUrl = '';
+    updatePostThumbPreviewUI();
+    setPostFetchStatus('✅ 已自動帶入 YouTube 影片縮圖！');
+  } else {
+    setPostFetchStatus('ℹ️ 安裝 v4.0 APK 後可自動抓 IG/Threads 縮圖，或點下方補選截圖', true);
+  }
+}
+
+window.__onNativeLinkPreview = function(reqId, jsonStr) {
+  if (psPendingFetchReqId && String(reqId) !== String(psPendingFetchReqId)) return;
+  try {
+    const res = (typeof jsonStr === 'string') ? JSON.parse(jsonStr) : jsonStr;
+    if (!res) return;
+    if (res.platform) {
+      const sel = document.getElementById('ps_platform');
+      if (sel && ['IG', 'Threads', 'YouTube', '蝦皮', 'Maps', '其他'].includes(res.platform)) sel.value = res.platform;
+    }
+    const titleEl = document.getElementById('ps_title');
+    if (titleEl && !titleEl.value.trim() && res.title) titleEl.value = String(res.title).trim().slice(0, 140);
+    const sumEl = document.getElementById('ps_summary');
+    if (sumEl && !sumEl.value.trim() && res.description) sumEl.value = String(res.description).trim().slice(0, 420);
+
+    if (res.imageDataUrl && String(res.imageDataUrl).startsWith('data:image')) {
+      psTempThumbDataUrl = res.imageDataUrl;
+      psTempThumbUrl = res.imageUrl || '';
+      updatePostThumbPreviewUI();
+      setPostFetchStatus('✅ 已自動抓到高清縮圖與貼文摘要！');
+    } else if (res.imageUrl && String(res.imageUrl).startsWith('http')) {
+      psTempThumbUrl = res.imageUrl;
+      updatePostThumbPreviewUI();
+      setPostFetchStatus('✅ 已抓到貼文縮圖與摘要！');
+    } else if (res.title || res.description) {
+      setPostFetchStatus('ℹ️ 已帶入文字；若為私密帳號可點下方補選截圖當封面', true);
+    } else {
+      setPostFetchStatus('ℹ️ 此貼文可能為私人帳號，可手動輸入標題並補選截圖', true);
+    }
+  } catch (e) {
+    setPostFetchStatus('⚠️ 縮圖解析異常，可點下方補選截圖', true);
+  }
+};
+
+function handlePostCustomThumbPick(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxW = 720;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      psTempThumbDataUrl = canvas.toDataURL('image/jpeg', 0.80);
+      updatePostThumbPreviewUI();
+      setPostFetchStatus('✅ 已載入相簿自訂封面圖');
+    };
+    img.src = evt.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+async function confirmSavePost() {
+  const urlVal = (document.getElementById('ps_url').value || '').trim();
+  const titleVal = (document.getElementById('ps_title').value || '').trim();
+  const noteVal = (document.getElementById('ps_note').value || '').trim();
+  const sumVal = (document.getElementById('ps_summary').value || '').trim();
+  const platVal = document.getElementById('ps_platform').value || detectPostPlatform(urlVal);
+
+  if (!urlVal && !titleVal && !noteVal) {
+    showAutoPopup('⚠️', '請至少填寫連結或標題', '', 1300);
+    return;
+  }
+
+  const now = new Date();
+  const savedAtStr = `${getLocalTodayStr()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const postId = psEditingPostId || ('post_' + Date.now());
+  const finalTitle = titleVal || noteVal || (platVal + ' 貼文收藏');
+
+  const basePost = {
+    id: postId,
+    folderId: psTargetFolderId,
+    platform: platVal,
+    title: finalTitle,
+    summary: sumVal,
+    url: urlVal,
+    thumb: '',
+    note: noteVal,
+    author: myUserIdentity,
+    savedAt: savedAtStr
+  };
+
+  // 若切換了共享 <-> 私藏，先清掉舊陣列裡的同一筆
+  if (psEditingPostId && psEditingWasPrivate !== psTargetIsPrivate) {
+    if (psEditingWasPrivate) {
+      privatePosts = privatePosts.filter(x => String(x.id) !== postId);
+      await idbDeletePrivateThumb(postId);
+    } else {
+      sharedPosts = sharedPosts.filter(x => String(x.id) !== postId);
+      if (gasUrl) {
+        fetchCloudJsonWithRetry(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'deletePost', id: postId })
+        }).catch(() => {});
+      }
+    }
+  }
+
+  if (psTargetIsPrivate) {
+    if (psTempThumbDataUrl) {
+      await idbPutPrivateThumb(postId, psTempThumbDataUrl);
+      basePost.thumb = '';
+    } else if (psTempThumbUrl) {
+      basePost.thumb = psTempThumbUrl;
+    }
+    const idx = privatePosts.findIndex(x => String(x.id) === postId);
+    if (idx > -1) privatePosts[idx] = basePost;
+    else privatePosts.unshift(basePost);
+    saveLocal();
+    nativeHaptic('confirm');
+    closePostSaveModal();
+    renderScreen();
+    showAutoPopup('🔒', '已存入本機私藏', finalTitle, 1500);
+    return;
+  }
+
+  // 💞 雙人共享：立即更新本機畫面，並把縮圖永久備份至 5TB Google 雲端硬碟
+  basePost.thumb = psTempThumbDataUrl || psTempThumbUrl || '';
+  const idx = sharedPosts.findIndex(x => String(x.id) === postId);
+  if (idx > -1) sharedPosts[idx] = basePost;
+  else sharedPosts.unshift(basePost);
+  saveLocal();
+  nativeHaptic('confirm');
+  closePostSaveModal();
+  renderScreen();
+
+  if (gasUrl) {
+    showAutoPopup('🔄', '正在同步至雙人共享...', '縮圖同步備份至 5TB 雲端防破圖', 0);
+    try {
+      const payloadPost = {
+        ...basePost,
+        thumb: (psTempThumbUrl && psTempThumbUrl.startsWith('http')) ? psTempThumbUrl : ''
+      };
+      const data = await fetchCloudJsonWithRetry(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'savePost',
+          post: payloadPost,
+          imageBase64: psTempThumbDataUrl || null,
+          postFolders: sharedPostFolders
+        })
+      }, 30000);
+      if (data.status === 'success') {
+        if (Array.isArray(data.posts)) sharedPosts = data.posts;
+        if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+        saveLocal();
+        renderScreen();
+        showAutoPopup('✅', '已儲存至共享貼文夾', finalTitle, 1600);
+      } else {
+        showAutoPopup('⚠️', '已暫存本機 (雲端異常)', data.message || '', 0);
+      }
+    } catch (e) {
+      showAutoPopup('⚠️', '已暫存本機', '雲端同步失敗：' + e.message, 0);
+    }
+  } else {
+    showAutoPopup('✅', '已儲存貼文', finalTitle, 1500);
+  }
+}
+
+// ====== 新增 / 刪除貼文資料夾 ======
+let pfNewScope = 'shared';
+let pfNewTone = 'jade';
+
+function openPostFolderModal(defaultScope) {
+  pfNewScope = (defaultScope === 'private') ? 'private' : 'shared';
+  pfNewTone = (pfNewScope === 'private') ? 'noir' : 'jade';
+  const iconEl = document.getElementById('pf_folder_icon');
+  const nameEl = document.getElementById('pf_folder_name');
+  if (iconEl) iconEl.value = (pfNewScope === 'private') ? '🔒' : '📁';
+  if (nameEl) nameEl.value = '';
+  setNewFolderScope(pfNewScope);
+  setNewFolderTone(pfNewTone);
+  document.getElementById('postFolderModal').classList.add('open');
+  pushBackHistory('postFolderModal');
+  setTimeout(() => { if (nameEl) nameEl.focus(); }, 80);
+}
+
+function closePostFolderModal() {
+  const m = document.getElementById('postFolderModal');
+  if (m) m.classList.remove('open');
+}
+
+function setNewFolderScope(sc) {
+  pfNewScope = (sc === 'private') ? 'private' : 'shared';
+  const sBtn = document.getElementById('pfScopeSharedBtn');
+  const pBtn = document.getElementById('pfScopePrivateBtn');
+  if (sBtn) sBtn.classList.toggle('active', pfNewScope === 'shared');
+  if (pBtn) pBtn.classList.toggle('active', pfNewScope === 'private');
+  if (pfNewScope === 'private') setNewFolderTone('noir');
+}
+
+function setNewFolderTone(tone) {
+  pfNewTone = tone || 'jade';
+  document.querySelectorAll('#pfTonePickRow button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-tone') === pfNewTone);
+  });
+}
+
+async function confirmCreatePostFolder() {
+  const name = (document.getElementById('pf_folder_name').value || '').trim();
+  const icon = (document.getElementById('pf_folder_icon').value || '').trim() || (pfNewScope === 'private' ? '🔒' : '📁');
+  if (!name) { showAutoPopup('⚠️', '請輸入資料夾名稱', '', 1200); return; }
+
+  const newFolder = {
+    id: (pfNewScope === 'private' ? 'pf_' : 'f_') + Date.now(),
+    name,
+    icon,
+    tone: pfNewTone
+  };
+
+  if (pfNewScope === 'private') {
+    privatePostFolders.push(newFolder);
+    psTargetFolderId = newFolder.id;
+    psTargetIsPrivate = true;
+    saveLocal();
+    closePostFolderModal();
+    if (document.getElementById('postSaveModal').classList.contains('open')) renderPostFolderPickers();
+    renderScreen();
+    showAutoPopup('🔒', '已建立私藏資料夾', `${icon} ${name}`, 1400);
+    return;
+  }
+
+  sharedPostFolders.push(newFolder);
+  psTargetFolderId = newFolder.id;
+  psTargetIsPrivate = false;
+  saveLocal();
+  closePostFolderModal();
+  if (document.getElementById('postSaveModal').classList.contains('open')) renderPostFolderPickers();
+  renderScreen();
+
+  if (gasUrl) {
+    try {
+      const data = await fetchCloudJsonWithRetry(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'savePostFolders', postFolders: sharedPostFolders })
+      }, 20000);
+      if (data.status === 'success' && Array.isArray(data.postFolders)) {
+        sharedPostFolders = data.postFolders;
+        saveLocal();
+        renderScreen();
+      }
+    } catch (e) {}
+  }
+  showAutoPopup('✅', '已建立共享資料夾', `${icon} ${name}`, 1400);
+}
+
+function askDeletePostFolder(folderId, isPrivate) {
+  const arr = isPrivate ? privatePostFolders : sharedPostFolders;
+  if (arr.length <= 1) {
+    showAutoPopup('⚠️', '至少需保留一個資料夾', '', 1400);
+    return;
+  }
+  const f = arr.find(x => String(x.id) === String(folderId));
+  const fallback = arr.find(x => String(x.id) !== String(folderId));
+  openConfirmModal(
+    `確定刪除「${f ? f.name : '此資料夾'}」？`,
+    `裡面的貼文將安全移至「${fallback.icon} ${fallback.name}」，不會遺失。`,
+    async () => {
+      if (isPrivate) {
+        privatePosts.forEach(p => { if (String(p.folderId) === String(folderId)) p.folderId = fallback.id; });
+        privatePostFolders = privatePostFolders.filter(x => String(x.id) !== String(folderId));
+      } else {
+        sharedPosts.forEach(p => { if (String(p.folderId) === String(folderId)) p.folderId = fallback.id; });
+        sharedPostFolders = sharedPostFolders.filter(x => String(x.id) !== String(folderId));
+        if (gasUrl) {
+          fetchCloudJsonWithRetry(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'savePostFolders', postFolders: sharedPostFolders })
+          }).catch(() => {});
+        }
+      }
+      postOpenFolderId = null;
+      saveLocal();
+      renderScreen();
+      showAutoPopup('🗑️', '已刪除資料夾', `貼文已移至 ${fallback.name}`, 1500);
+    }
+  );
+}
+
+// ====== 貼文詳情彈窗 & 刪除 ======
+function openPostDetailModal(postId, isPrivate) {
+  const pool = isPrivate ? privatePosts : sharedPosts;
+  const p = (pool || []).find(x => String(x.id) === String(postId));
+  if (!p) return;
+  const thumb = getPostThumbSrc(p, isPrivate);
+  const fMeta = getPostFolderMeta(p.folderId, isPrivate);
+  const pCls = getPostPlatformBadgeClass(p.platform);
+  const box = document.getElementById('postDetailModalContent');
+  if (!box) return;
+
+  box.innerHTML = `
+    <div style="position:relative;">
+      ${thumb
+        ? `<div style="width:100%;max-height:280px;overflow:hidden;background:#0D1B2A;cursor:pointer;" onclick="openFullLightbox(['${escJsAttr(thumb)}'], 0)">
+             <img src="${escHtml(thumb)}" style="width:100%;max-height:280px;object-fit:cover;display:block;">
+           </div>`
+        : `<div style="height:120px;background:linear-gradient(135deg, rgba(212,196,168,0.45), rgba(119,141,122,0.28));display:flex;align-items:center;justify-content:center;font-size:40px;">${escHtml(fMeta.icon || '🔖')}</div>`}
+      <button type="button" class="diary-modal-close" style="position:absolute;top:10px;right:10px;border:none;cursor:pointer;" onclick="closePostDetailModal()">✕</button>
+      <div style="position:absolute;top:10px;left:10px;display:flex;gap:6px;">
+        <span class="post-plat-badge ${pCls}">${escHtml(p.platform || '其他')}</span>
+        <span class="post-plat-badge" style="background:${isPrivate ? 'rgba(13,27,42,0.84)' : 'rgba(250,249,240,0.92)'};color:${isPrivate ? '#FAF9F0' : '#355244'};">${isPrivate ? '🔒 僅存本機私藏' : '💞 雙人共享'}</span>
+      </div>
+    </div>
+    <div style="padding:14px 16px 16px;overflow-y:auto;">
+      <div style="font-size:15.5px;font-weight:900;color:var(--plum-noir-dark);line-height:1.35;margin-bottom:6px;">${escHtml(p.title || '未命名貼文')}</div>
+      <div style="font-size:11px;font-weight:800;color:var(--brushed-pewter);margin-bottom:9px;">
+        ${escHtml(fMeta.icon || '📁')} ${escHtml(fMeta.name)} · ${escHtml(formatAuthorDisplay(p.author))}${p.savedAt ? ' · ' + escHtml(p.savedAt) : ''}
+      </div>
+      ${p.note ? `<div style="display:inline-block;padding:4px 10px;border-radius:10px;background:var(--muted-jade-soft);color:#355244;font-size:11.5px;font-weight:900;margin-bottom:10px;"># ${escHtml(p.note)}</div>` : ''}
+      ${p.summary ? `<div style="font-size:12.5px;line-height:1.55;color:var(--plum-noir);background:rgba(244,241,222,0.55);padding:10px 12px;border-radius:14px;margin-bottom:11px;white-space:pre-wrap;word-break:break-word;">${escHtml(p.summary)}</div>` : ''}
+      ${p.url ? `<div style="font-size:10.5px;color:var(--brushed-pewter);word-break:break-all;margin-bottom:12px;opacity:0.85;">🔗 ${escHtml(p.url)}</div>` : ''}
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${p.url ? `<button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="nativeOpenExternalUrl('${escJsAttr(p.url)}')">🚀 前往原 App 開啟貼文 (${escHtml(p.platform || '連結')})</button>` : ''}
+        <div style="display:flex;gap:8px;">
+          ${thumb ? `<button type="button" class="ev-leave-pill" style="flex:1;padding:9px 6px;" onclick="nativeSaveImage('${escJsAttr(thumb)}', 'post_${escJsAttr(p.id)}.jpg')">📥 存相簿</button>` : ''}
+          <button type="button" class="ev-leave-pill" style="flex:1;padding:9px 6px;" onclick="closePostDetailModal();openPostSaveModal({ editId:'${escJsAttr(p.id)}', isPrivate:${isPrivate ? 'true' : 'false'} })">✏️ 編輯/移動</button>
+          <button type="button" class="ev-leave-pill" style="flex:0.8;padding:9px 6px;color:#843830;background:rgba(168,82,72,0.12);" onclick="askDeletePost('${escJsAttr(p.id)}', ${isPrivate ? 'true' : 'false'})">🗑️ 刪除</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('postDetailModal').classList.add('open');
+  pushBackHistory('postDetailModal');
+}
+
+function closePostDetailModal() {
+  const m = document.getElementById('postDetailModal');
+  if (m) m.classList.remove('open');
+}
+
+function askDeletePost(postId, isPrivate) {
+  const pool = isPrivate ? privatePosts : sharedPosts;
+  const p = (pool || []).find(x => String(x.id) === String(postId));
+  openConfirmModal(
+    '確定刪除此篇貼文收藏？',
+    `即將移除「${p ? p.title : '此貼文'}」${isPrivate ? '（僅本機私藏）' : '（將同步從雲端試算表移除）'}。`,
+    async () => {
+      if (isPrivate) {
+        privatePosts = privatePosts.filter(x => String(x.id) !== String(postId));
+        await idbDeletePrivateThumb(postId);
+      } else {
+        sharedPosts = sharedPosts.filter(x => String(x.id) !== String(postId));
+        if (gasUrl) {
+          fetchCloudJsonWithRetry(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'deletePost', id: postId })
+          }).catch(() => {});
+        }
+      }
+      saveLocal();
+      closePostDetailModal();
+      renderScreen();
+      showAutoPopup('🗑️', '已刪除貼文收藏', '', 1300);
+    }
+  );
+}
+
+// ====== v4.0 原生 ACTION_SEND 跨 App 分享接收 ＆ 桌面長按快捷選單 ======
+function handleIncomingNativeShare(rawJson) {
+  if (!rawJson) return;
+  try {
+    const info = (typeof rawJson === 'string') ? JSON.parse(rawJson) : rawJson;
+    if (!info || (!info.url && !info.text && !info.rawText)) return;
+    if (activeTab !== 'posts') switchTab('posts', true);
+    const cleanedTitle = String(info.subject || '').trim() || String(info.text || '').split('\n')[0].trim().slice(0, 60);
+    openPostSaveModal({
+      url: info.url || '',
+      platform: info.platform || detectPostPlatform(info.url || ''),
+      title: cleanedTitle,
+      summary: info.text || ''
+    });
+  } catch (e) {}
+}
+
+function handleIncomingNativeShortcut(action) {
+  const act = String(action || '').trim();
+  if (!act) return;
+  if (act === 'budget_add') {
+    switchTab('budget', true);
+    setTimeout(() => { if (typeof openBudgetEntry === 'function') openBudgetEntry(); }, 140);
+  } else if (act === 'chalkboard') {
+    openChalkboardNew(getLocalTodayStr());
+  } else if (act === 'posts') {
+    switchTab('posts', true);
+  } else if (act === 'diary') {
+    openNewDiaryForDate(getLocalTodayStr());
+  }
+}
+
+window.__onNativeShareReceived = function(argJson) {
+  try {
+    const consumed = (hasVaultNative() && window.VaultNative.consumePendingShare)
+      ? window.VaultNative.consumePendingShare() : '';
+    const payload = consumed || argJson;
+    if (payload) handleIncomingNativeShare(payload);
+  } catch (e) {}
+};
+
+window.__onNativeShortcut = function(argAction) {
+  try {
+    const consumed = (hasVaultNative() && window.VaultNative.consumePendingShortcut)
+      ? window.VaultNative.consumePendingShortcut() : '';
+    const act = consumed || argAction;
+    if (act) handleIncomingNativeShortcut(act);
+  } catch (e) {}
+};
+
+function initNativeV4Hooks() {
+  syncNativeStatusBar(activeTab !== 'home' && activeTab !== 'detail');
+  try {
+    if (hasVaultNative() && window.VaultNative.consumePendingShare) {
+      const pendingShare = window.VaultNative.consumePendingShare();
+      if (pendingShare) {
+        setTimeout(() => handleIncomingNativeShare(pendingShare), 180);
+        return;
+      }
+    }
+    if (hasVaultNative() && window.VaultNative.consumePendingShortcut) {
+      const pendingSc = window.VaultNative.consumePendingShortcut();
+      if (pendingSc) setTimeout(() => handleIncomingNativeShortcut(pendingSc), 180);
+    }
+  } catch (e) {}
+}
+
 function renderScreen() {
   const container = document.getElementById('screenContent');
   if (activeTab === 'home') container.innerHTML = renderHomeTab();
@@ -7158,6 +8721,7 @@ function renderScreen() {
     const initialTime = document.getElementById('d_time') ? document.getElementById('d_time').value : '19:00';
     initDiaryTimeWheelsFromValue(initialTime);
   }
+  else if (activeTab === 'posts') container.innerHTML = renderPostsTab();
   else container.innerHTML = renderAllTab();
   updateDockUnreadBadge();
 }
@@ -7263,6 +8827,8 @@ async function saveCollectible() {
         if (Array.isArray(data.events)) events = normalizeServerEvents(data.events);
         if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
         if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
+        if (Array.isArray(data.posts)) sharedPosts = data.posts;
+        if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
         const latestSaved = items[items.length - 1];
         if (latestSaved && viewingDetailId === id && !items.some(x => String(x.id) === String(id))) {
           viewingDetailId = latestSaved.id;
@@ -7310,11 +8876,13 @@ async function triggerDirectSync() {
       if (Array.isArray(data.events)) events = normalizeServerEvents(data.events);
       if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
       if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
+      if (Array.isArray(data.posts)) sharedPosts = data.posts;
+      if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
       saveLocal(); renderScreen();
       const unreadCnt = getUnreadDiaries().length;
       const subMsg = unreadCnt > 0
-        ? `已同步 ${items.length} 收藏 · ${events.length} 行程 · ${unreadCnt} 篇未讀日記`
-        : `已同步 ${items.length} 收藏 · ${events.length} 行程 · ${diaries.length} 篇日記`;
+        ? `已同步 ${items.length} 收藏 · ${events.length} 行程 · ${sharedPosts.length} 貼文 · ${unreadCnt} 未讀`
+        : `已同步 ${items.length} 收藏 · ${events.length} 行程 · ${sharedPosts.length} 貼文`;
       showAutoPopup('✅', '資料更新完成', subMsg, 1800);
     } else { showAutoPopup('❌', '資料更新失敗', data.message || '雲端回傳格式異常', 0); }
   } catch (e) { showAutoPopup('❌', '資料更新失敗', '請檢查網路或雲端部署權限：' + e.message, 0); }
@@ -7324,7 +8892,7 @@ async function triggerDirectSync() {
 async function silentStartupSync() {
   if (!gasUrl) return;
   try {
-    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles);
+    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles) + '|' + JSON.stringify(sharedPosts) + '|' + JSON.stringify(sharedPostFolders);
     const data = await fetchCloudJsonWithRetry(gasUrl + '?t=' + Date.now(), {}, 20000, 1);
     if (data.status === 'success' && Array.isArray(data.items)) {
       const nextItems = normalizeServerItems(data.items);
@@ -7333,11 +8901,13 @@ async function silentStartupSync() {
       if (Array.isArray(data.brands) && data.brands.length > 0) cloudBrands = data.brands;
       if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
       if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
+      if (Array.isArray(data.posts)) sharedPosts = data.posts;
+      if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
       items = nextItems;
       diaries = nextDiaries;
       events = nextEvents;
       saveLocal();
-      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles);
+      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles) + '|' + JSON.stringify(sharedPosts) + '|' + JSON.stringify(sharedPostFolders);
       if (prevSnapshot !== nextSnapshot && activeTab !== 'diary' && activeTab !== 'add') {
         renderScreen();
       }
@@ -7354,6 +8924,8 @@ async function saveAndPullCloud() {
 
 syncEventLeaveLabels();
 renderScreen();
+idbLoadAllPrivateThumbs();
+initNativeV4Hooks();
 setTimeout(silentStartupSync, 350);
 </script>
 </body>
