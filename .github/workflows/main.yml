@@ -1,15 +1,17 @@
-name: Build Android APK
+name: Build Android APK (v4.0)
 
 on:
   push:
     branches: [ "main", "master" ]
+    paths:
+      - '.github/workflows/main.yml'
   workflow_dispatch:
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: 1. 讀取您的 index.html
+      - name: 1. 讀取專案檔案
         uses: actions/checkout@v4
 
       - name: 2. 啟動雲端 Java 17 環境
@@ -23,13 +25,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 4. 自動生成支援「相簿一次多選 + 全透明狀態列 + 熱更新」的 Android 專案
+      - name: 4. 自動生成 v4.0 全能 Android 原生專案（分享接收 + 原生抓圖 + 快捷選單 + 震動 + 存相簿）
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/xml
           mkdir -p app/src/main/java/com/collection/vault
 
-          cp index.html app/src/main/assets/index.html
+          cp index.html app/src/main/assets/index.html || true
+          cp DSC00224.jpg app/src/main/assets/DSC00224.jpg || true
+          cp budget_bg.jpg app/src/main/assets/budget_bg.jpg || true
 
           cat << 'EOF' > settings.gradle
           pluginManagement {
@@ -75,8 +81,8 @@ jobs:
                   applicationId "com.collection.vault"
                   minSdk 26
                   targetSdk 34
-                  versionCode 3
-                  versionName "3.0"
+                  versionCode 4
+                  versionName "4.0"
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -88,6 +94,8 @@ jobs:
           }
           dependencies {
               implementation 'androidx.activity:activity-ktx:1.8.2'
+              implementation 'androidx.core:core-ktx:1.12.0'
+              implementation 'androidx.browser:browser:1.8.0'
           }
           EOF
 
@@ -98,9 +106,112 @@ jobs:
               android:viewportWidth="108"
               android:viewportHeight="108">
               <path android:fillColor="#0D1B2A" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#D4C4A8" android:pathData="M24,36h60v36h-60z"/>
-              <path android:fillColor="#F4F1DE" android:pathData="M34,46h40v16h-40z"/>
+              <path android:fillColor="#1B263B" android:pathData="M18,22 Q18,16 24,16 L84,16 Q90,16 90,22 L90,86 Q90,92 84,92 L24,92 Q18,92 18,86 Z"/>
+              <path android:fillColor="#D4C4A8" android:pathData="M28,36 Q28,30 34,30 L50,30 L56,36 L74,36 Q80,36 80,42 L80,72 Q80,78 74,78 L34,78 Q28,78 28,72 Z"/>
+              <path android:fillColor="#F4F1DE" android:pathData="M34,46 Q34,42 38,42 L70,42 Q74,42 74,46 L74,69 Q74,73 70,73 L38,73 Q34,73 34,69 Z"/>
+              <path android:fillColor="#778D7A" android:pathData="M43,54 L65,54 L65,58 L43,58 Z"/>
+              <path android:fillColor="#B85248" android:pathData="M43,62 L58,62 L58,66 L43,66 Z"/>
           </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_shortcut_dot.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp"
+              android:height="24dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path android:fillColor="#0D1B2A" android:pathData="M12,2 A10,10 0 1,1 11.99,2 Z"/>
+              <path android:fillColor="#F4F1DE" android:pathData="M8,11 L16,11 L16,13 L8,13 Z"/>
+              <path android:fillColor="#D4C4A8" android:pathData="M11,8 L13,8 L13,16 L11,16 Z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/values/strings.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">實實與寶寶收藏庫</string>
+              <string name="sc_budget_short">記一筆</string>
+              <string name="sc_budget_long">💳 個人記帳：立即記一筆</string>
+              <string name="sc_board_short">畫黑板</string>
+              <string name="sc_board_long">🖍️ 用 S Pen 畫留言黑板</string>
+              <string name="sc_posts_short">貼文收藏</string>
+              <string name="sc_posts_long">🔖 開啟貼文收藏夾</string>
+              <string name="sc_diary_short">寫日記</string>
+              <string name="sc_diary_long">✍️ 寫今天雙人日記</string>
+          </resources>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/values/styles.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="Theme.VaultApp" parent="android:Theme.DeviceDefault.Light.NoActionBar">
+                  <item name="android:windowBackground">@color/cream_bg</item>
+                  <item name="android:statusBarColor">@android:color/transparent</item>
+                  <item name="android:navigationBarColor">@android:color/transparent</item>
+              </style>
+              <color name="cream_bg">#F4F1DE</color>
+          </resources>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/file_paths.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <paths>
+              <cache-path name="shared_exports" path="exports/" />
+          </paths>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/shortcuts.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+              <shortcut
+                  android:shortcutId="sc_budget"
+                  android:enabled="true"
+                  android:icon="@drawable/ic_shortcut_dot"
+                  android:shortcutShortLabel="@string/sc_budget_short"
+                  android:shortcutLongLabel="@string/sc_budget_long">
+                  <intent
+                      android:action="android.intent.action.VIEW"
+                      android:data="vault://shortcut/budget_add"
+                      android:targetPackage="com.collection.vault"
+                      android:targetClass="com.collection.vault.MainActivity" />
+              </shortcut>
+              <shortcut
+                  android:shortcutId="sc_board"
+                  android:enabled="true"
+                  android:icon="@drawable/ic_shortcut_dot"
+                  android:shortcutShortLabel="@string/sc_board_short"
+                  android:shortcutLongLabel="@string/sc_board_long">
+                  <intent
+                      android:action="android.intent.action.VIEW"
+                      android:data="vault://shortcut/chalkboard"
+                      android:targetPackage="com.collection.vault"
+                      android:targetClass="com.collection.vault.MainActivity" />
+              </shortcut>
+              <shortcut
+                  android:shortcutId="sc_posts"
+                  android:enabled="true"
+                  android:icon="@drawable/ic_shortcut_dot"
+                  android:shortcutShortLabel="@string/sc_posts_short"
+                  android:shortcutLongLabel="@string/sc_posts_long">
+                  <intent
+                      android:action="android.intent.action.VIEW"
+                      android:data="vault://shortcut/posts"
+                      android:targetPackage="com.collection.vault"
+                      android:targetClass="com.collection.vault.MainActivity" />
+              </shortcut>
+              <shortcut
+                  android:shortcutId="sc_diary"
+                  android:enabled="true"
+                  android:icon="@drawable/ic_shortcut_dot"
+                  android:shortcutShortLabel="@string/sc_diary_short"
+                  android:shortcutLongLabel="@string/sc_diary_long">
+                  <intent
+                      android:action="android.intent.action.VIEW"
+                      android:data="vault://shortcut/diary"
+                      android:targetPackage="com.collection.vault"
+                      android:targetClass="com.collection.vault.MainActivity" />
+              </shortcut>
+          </shortcuts>
           EOF
 
           cat << 'EOF' > app/src/main/AndroidManifest.xml
@@ -110,18 +221,37 @@ jobs:
               <application
                   android:allowBackup="true"
                   android:icon="@drawable/ic_launcher"
-                  android:label="實實與寶寶收藏庫"
+                  android:label="@string/app_name"
                   android:supportsRtl="true"
                   android:usesCleartextTraffic="true"
-                  android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+                  android:theme="@style/Theme.VaultApp">
                   <activity
                       android:name=".MainActivity"
-                      android:exported="true">
+                      android:exported="true"
+                      android:launchMode="singleTask"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
+                      <intent-filter>
+                          <action android:name="android.intent.action.SEND" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                          <data android:mimeType="text/plain" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.app.shortcuts"
+                          android:resource="@xml/shortcuts" />
                   </activity>
+                  <provider
+                      android:name="androidx.core.content.FileProvider"
+                      android:authorities="com.collection.vault.fileprovider"
+                      android:exported="false"
+                      android:grantUriPermissions="true">
+                      <meta-data
+                          android:name="android.support.FILE_PROVIDER_PATHS"
+                          android:resource="@xml/file_paths" />
+                  </provider>
               </application>
           </manifest>
           EOF
@@ -130,13 +260,20 @@ jobs:
           package com.collection.vault
 
           import android.app.Activity
+          import android.content.ContentValues
           import android.content.Intent
+          import android.graphics.Bitmap
+          import android.graphics.BitmapFactory
           import android.graphics.Color
           import android.net.Uri
           import android.os.Build
           import android.os.Bundle
-          import android.view.View
+          import android.os.Environment
+          import android.provider.MediaStore
+          import android.util.Base64
+          import android.view.HapticFeedbackConstants
           import android.view.WindowManager
+          import android.webkit.JavascriptInterface
           import android.webkit.ValueCallback
           import android.webkit.WebChromeClient
           import android.webkit.WebResourceError
@@ -144,15 +281,32 @@ jobs:
           import android.webkit.WebSettings
           import android.webkit.WebView
           import android.webkit.WebViewClient
+          import android.widget.Toast
           import androidx.activity.ComponentActivity
           import androidx.activity.OnBackPressedCallback
           import androidx.activity.result.contract.ActivityResultContracts
+          import androidx.browser.customtabs.CustomTabColorSchemeParams
+          import androidx.browser.customtabs.CustomTabsIntent
+          import androidx.core.content.FileProvider
+          import androidx.core.view.WindowCompat
+          import androidx.core.view.WindowInsetsControllerCompat
+          import org.json.JSONObject
+          import java.io.ByteArrayOutputStream
+          import java.io.File
+          import java.io.FileOutputStream
+          import java.net.HttpURLConnection
+          import java.net.URL
+          import java.net.URLEncoder
+          import java.util.regex.Pattern
 
           class MainActivity : ComponentActivity() {
               private lateinit var webView: WebView
               private var filePathCallback: ValueCallback<Array<Uri>>? = null
+              private var isWebPageLoaded = false
+              private var pendingShareJson: String? = null
+              private var pendingShortcutAction: String? = null
 
-              // 支援三星相簿「一次勾選多張照片 (clipData)」與單張照片回傳
+              // 支援三星相簿「一次勾選多張照片 (clipData)」與單張照片／JSON 備份檔回傳
               private val fileChooserLauncher = registerForActivityResult(
                   ActivityResultContracts.StartActivityForResult()
               ) { result ->
@@ -174,33 +328,40 @@ jobs:
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
 
-                  // 開啟三星 S25U / S26U 前鏡頭挖孔區與頂部狀態列全透明延伸模式
+                  // #11 全面開啟無邊框 Edge-to-Edge（頂部挖孔區＋底部手勢條全透明無白閃）
+                  WindowCompat.setDecorFitsSystemWindows(window, false)
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                       window.attributes.layoutInDisplayCutoutMode =
                           WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
                   }
-                  @Suppress("DEPRECATION")
-                  window.decorView.systemUiVisibility = (
-                      View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                      or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                  )
                   window.statusBarColor = Color.TRANSPARENT
-                  window.navigationBarColor = Color.parseColor("#0D1B2A")
+                  window.navigationBarColor = Color.TRANSPARENT
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                      window.isNavigationBarContrastEnforced = false
+                  }
 
                   webView = WebView(this)
+                  webView.setBackgroundColor(Color.parseColor("#F4F1DE"))
                   setContentView(webView)
 
                   webView.settings.apply {
                       javaScriptEnabled = true
                       domStorageEnabled = true
+                      databaseEnabled = true
                       allowFileAccess = true
                       allowContentAccess = true
                       cacheMode = WebSettings.LOAD_DEFAULT
+                      mediaPlaybackRequiresUserGesture = false
                   }
+
+                  // 註冊 v4.0 原生橋樑：window.VaultNative
+                  webView.addJavascriptInterface(VaultNativeBridge(), "VaultNative")
 
                   webView.webViewClient = object : WebViewClient() {
                       override fun onPageFinished(view: WebView?, url: String?) {
+                          isWebPageLoaded = true
                           view?.evaluateJavascript("document.body.classList.add('fullscreen-mode');", null)
+                          flushPendingNativeEvents()
                       }
                       override fun onReceivedError(
                           view: WebView?,
@@ -221,17 +382,27 @@ jobs:
                       ): Boolean {
                           this@MainActivity.filePathCallback?.onReceiveValue(null)
                           this@MainActivity.filePathCallback = filePathCallback
+                          val accepts = fileChooserParams?.acceptTypes ?: emptyArray()
+                          val wantsJsonOrAny = accepts.any {
+                              it.contains("json", ignoreCase = true) || it == "*/*"
+                          }
                           val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
                               addCategory(Intent.CATEGORY_OPENABLE)
-                              type = "image/*"
-                              // 開啟 Android 相簿一次勾選多張照片權限
-                              putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                              if (wantsJsonOrAny) {
+                                  type = "*/*"
+                                  putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
+                              } else {
+                                  type = "image/*"
+                                  putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                              }
                           }
-                          fileChooserLauncher.launch(Intent.createChooser(intent, "選擇照片（長按可一次勾選多張）"))
+                          val title = if (wantsJsonOrAny) "選擇備份檔案 (.json)" else "選擇照片（長按可一次勾選多張）"
+                          fileChooserLauncher.launch(Intent.createChooser(intent, title))
                           return true
                       }
                   }
 
+                  handleIncomingIntent(intent)
                   webView.loadUrl("https://littlejoker0606.github.io/my_car_app/?t=" + System.currentTimeMillis())
 
                   onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -240,14 +411,480 @@ jobs:
                       }
                   })
               }
+
+              override fun onNewIntent(intent: Intent) {
+                  super.onNewIntent(intent)
+                  setIntent(intent)
+                  handleIncomingIntent(intent)
+                  if (isWebPageLoaded) {
+                      flushPendingNativeEvents()
+                  }
+              }
+
+              // 接收 #10 桌面長按快捷選單 與 #12 跨 App 分享 (IG / Threads / YT / 蝦皮 / Maps / Chrome)
+              private fun handleIncomingIntent(intent: Intent?) {
+                  if (intent == null) return
+                  val uriData = intent.data
+                  if (uriData != null && uriData.scheme == "vault" && uriData.host == "shortcut") {
+                      val seg = uriData.lastPathSegment
+                      if (!seg.isNullOrBlank()) pendingShortcutAction = seg
+                  }
+                  val scAction = intent.getStringExtra("shortcut_action")
+                  if (!scAction.isNullOrBlank()) {
+                      pendingShortcutAction = scAction
+                  }
+                  if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
+                      val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT) ?: ""
+                      val sharedSubject = intent.getStringExtra(Intent.EXTRA_SUBJECT) ?: ""
+                      if (sharedText.isNotBlank() || sharedSubject.isNotBlank()) {
+                          val extractedUrl = extractFirstUrl(sharedText) ?: ""
+                          val cleanNoteText = sharedText.replace(extractedUrl, "").trim()
+                          val obj = JSONObject().apply {
+                              put("url", extractedUrl)
+                              put("rawText", sharedText)
+                              put("text", cleanNoteText)
+                              put("subject", sharedSubject)
+                              put("platform", detectPlatform(extractedUrl))
+                          }
+                          pendingShareJson = obj.toString()
+                      }
+                  }
+              }
+
+              private fun flushPendingNativeEvents() {
+                  pendingShortcutAction?.let { act ->
+                      val jsArg = JSONObject.quote(act)
+                      webView.post {
+                          webView.evaluateJavascript(
+                              "if(window.__onNativeShortcut){window.__onNativeShortcut($jsArg);}",
+                              null
+                          )
+                      }
+                  }
+                  pendingShareJson?.let { jsonStr ->
+                      val jsArg = JSONObject.quote(jsonStr)
+                      webView.post {
+                          webView.evaluateJavascript(
+                              "if(window.__onNativeShareReceived){window.__onNativeShareReceived($jsArg);}",
+                              null
+                          )
+                      }
+                  }
+              }
+
+              private fun extractFirstUrl(text: String): String? {
+                  val matcher = Pattern.compile("https?://[^\\s\\u3000\"'<>]+", Pattern.CASE_INSENSITIVE).matcher(text)
+                  return if (matcher.find()) matcher.group() else null
+              }
+
+              private fun detectPlatform(url: String): String {
+                  val u = url.lowercase()
+                  return when {
+                      u.contains("instagram.com") || u.contains("instagr.am") -> "IG"
+                      u.contains("threads.net") || u.contains("threads.com") -> "Threads"
+                      u.contains("youtube.com") || u.contains("youtu.be") -> "YouTube"
+                      u.contains("shopee.") || u.contains("shp.ee") -> "蝦皮"
+                      u.contains("maps.app.goo.gl") || u.contains("google.com/maps") || u.contains("maps.google.") -> "Maps"
+                      else -> "其他"
+                  }
+              }
+
+              private fun extractYoutubeId(url: String): String? {
+                  val patterns = listOf(
+                      "(?:v=|/shorts/|youtu\\.be/|/embed/)([A-Za-z0-9_-]{11})"
+                  )
+                  for (p in patterns) {
+                      val m = Pattern.compile(p).matcher(url)
+                      if (m.find()) return m.group(1)
+                  }
+                  return null
+              }
+
+              private fun unescapeHtmlEntities(raw: String): String {
+                  var s = raw
+                      .replace("&amp;", "&")
+                      .replace("&quot;", "\"")
+                      .replace("&#39;", "'")
+                      .replace("&apos;", "'")
+                      .replace("&lt;", "<")
+                      .replace("&gt;", ">")
+                      .replace("&nbsp;", " ")
+                  val hexMatcher = Pattern.compile("&#x([0-9a-fA-F]+);").matcher(s)
+                  val sbHex = StringBuffer()
+                  while (hexMatcher.find()) {
+                      val code = hexMatcher.group(1)?.toIntOrNull(16)
+                      val rep = if (code != null) String(Character.toChars(code)) else hexMatcher.group(0)
+                      hexMatcher.appendReplacement(sbHex, java.util.regex.Matcher.quoteReplacement(rep))
+                  }
+                  hexMatcher.appendTail(sbHex)
+                  s = sbHex.toString()
+
+                  val decMatcher = Pattern.compile("&#([0-9]+);").matcher(s)
+                  val sbDec = StringBuffer()
+                  while (decMatcher.find()) {
+                      val code = decMatcher.group(1)?.toIntOrNull(10)
+                      val rep = if (code != null) String(Character.toChars(code)) else decMatcher.group(0)
+                      decMatcher.appendReplacement(sbDec, java.util.regex.Matcher.quoteReplacement(rep))
+                  }
+                  decMatcher.appendTail(sbDec)
+                  return sbDec.toString().trim()
+              }
+
+              private fun fetchHtmlWithUa(urlStr: String, userAgent: String): String? {
+                  var conn: HttpURLConnection? = null
+                  return try {
+                      conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
+                          instanceFollowRedirects = true
+                          connectTimeout = 9000
+                          readTimeout = 9000
+                          setRequestProperty("User-Agent", userAgent)
+                          setRequestProperty("Accept-Language", "zh-TW,zh;q=0.9,en;q=0.8")
+                      }
+                      if (conn.responseCode in 200..399) {
+                          val bytes = conn.inputStream.use { it.readBytes() }
+                          val cap = bytes.size.coerceAtMost(350_000)
+                          String(bytes, 0, cap, Charsets.UTF_8)
+                      } else null
+                  } catch (e: Exception) {
+                      null
+                  } finally {
+                      conn?.disconnect()
+                  }
+              }
+
+              private fun extractMetaContent(html: String, key: String): String {
+                  val p1 = Pattern.compile(
+                      "<meta[^>]+(?:property|name)=[\"']$key[\"'][^>]+content=[\"']([^\"']+)[\"']",
+                      Pattern.CASE_INSENSITIVE
+                  ).matcher(html)
+                  if (p1.find()) return unescapeHtmlEntities(p1.group(1) ?: "")
+                  val p2 = Pattern.compile(
+                      "<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+(?:property|name)=[\"']$key[\"']",
+                      Pattern.CASE_INSENSITIVE
+                  ).matcher(html)
+                  if (p2.find()) return unescapeHtmlEntities(p2.group(1) ?: "")
+                  return ""
+              }
+
+              private fun downloadAndCompressImageToDataUrl(imgUrl: String): String {
+                  if (imgUrl.isBlank()) return ""
+                  var conn: HttpURLConnection? = null
+                  return try {
+                      conn = (URL(imgUrl).openConnection() as HttpURLConnection).apply {
+                          instanceFollowRedirects = true
+                          connectTimeout = 10000
+                          readTimeout = 10000
+                          setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36")
+                      }
+                      if (conn.responseCode !in 200..399) return ""
+                      val rawBytes = conn.inputStream.use { it.readBytes() }
+                      val orig = BitmapFactory.decodeByteArray(rawBytes, 0, rawBytes.size) ?: return ""
+                      val maxDim = 640
+                      val scale = minOf(1f, maxDim.toFloat() / maxOf(orig.width, orig.height).toFloat())
+                      val bmp = if (scale < 1f) {
+                          Bitmap.createScaledBitmap(
+                              orig,
+                              (orig.width * scale).toInt().coerceAtLeast(1),
+                              (orig.height * scale).toInt().coerceAtLeast(1),
+                              true
+                          )
+                      } else orig
+                      val out = ByteArrayOutputStream()
+                      bmp.compress(Bitmap.CompressFormat.JPEG, 82, out)
+                      if (bmp !== orig) bmp.recycle()
+                      orig.recycle()
+                      "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                  } catch (e: Exception) {
+                      ""
+                  } finally {
+                      conn?.disconnect()
+                  }
+              }
+
+              inner class VaultNativeBridge {
+                  @JavascriptInterface
+                  fun getAppVersion(): String = "4.0"
+
+                  @JavascriptInterface
+                  fun consumePendingShare(): String {
+                      val v = pendingShareJson ?: ""
+                      pendingShareJson = null
+                      return v
+                  }
+
+                  @JavascriptInterface
+                  fun consumePendingShortcut(): String {
+                      val v = pendingShortcutAction ?: ""
+                      pendingShortcutAction = null
+                      return v
+                  }
+
+                  // #2 原生狀態列與導覽列圖示自動黑白切換
+                  @JavascriptInterface
+                  fun setStatusBarDarkIcons(isDark: Boolean) {
+                      runOnUiThread {
+                          try {
+                              val controller = WindowInsetsControllerCompat(window, window.decorView)
+                              controller.isAppearanceLightStatusBars = isDark
+                              controller.isAppearanceLightNavigationBars = isDark
+                          } catch (_: Exception) {}
+                      }
+                  }
+
+                  // #3 三星線性馬達微震動回饋
+                  @JavascriptInterface
+                  fun haptic(type: String) {
+                      runOnUiThread {
+                          try {
+                              val code = when (type) {
+                                  "tick" -> HapticFeedbackConstants.CLOCK_TICK
+                                  "confirm", "success" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                                      HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY
+                                  "error", "reject" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                                      HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
+                                  else -> HapticFeedbackConstants.KEYBOARD_TAP
+                              }
+                              webView.performHapticFeedback(code)
+                          } catch (_: Exception) {}
+                      }
+                  }
+
+                  // #4 原生一鍵存圖進三星媒體瀏覽器 (Pictures/實實與寶寶收藏庫)
+                  @JavascriptInterface
+                  fun saveImageToGallery(src: String, filename: String) {
+                      Thread {
+                          try {
+                              val imgBytes: ByteArray = if (src.startsWith("data:image")) {
+                                  val comma = src.indexOf(',')
+                                  val b64 = if (comma > -1) src.substring(comma + 1) else src
+                                  Base64.decode(b64, Base64.DEFAULT)
+                              } else {
+                                  val conn = (URL(src).openConnection() as HttpURLConnection).apply {
+                                      instanceFollowRedirects = true
+                                      connectTimeout = 15000
+                                      readTimeout = 15000
+                                  }
+                                  conn.inputStream.use { it.readBytes() }
+                              }
+                              val safeName = (if (filename.isBlank()) "vault_${System.currentTimeMillis()}.jpg" else filename)
+                                  .replace(Regex("[^a-zA-Z0-9._\\-\\u4e00-\\u9fa5]"), "_")
+                              val values = ContentValues().apply {
+                                  put(MediaStore.Images.Media.DISPLAY_NAME, safeName)
+                                  put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                      put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/實實與寶寶收藏庫")
+                                      put(MediaStore.Images.Media.IS_PENDING, 1)
+                                  }
+                              }
+                              val resolver = contentResolver
+                              val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                                  ?: throw IllegalStateException("無法建立相簿檔案")
+                              resolver.openOutputStream(uri)?.use { it.write(imgBytes) }
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                  values.clear()
+                                  values.put(MediaStore.Images.Media.IS_PENDING, 0)
+                                  resolver.update(uri, values, null, null)
+                              }
+                              runOnUiThread {
+                                  webView.evaluateJavascript(
+                                      "if(window.__onNativeImageSaved){window.__onNativeImageSaved(true, ${JSONObject.quote(safeName)});}",
+                                      null
+                                  )
+                                  Toast.makeText(this@MainActivity, "✅ 已儲存至三星相簿", Toast.LENGTH_SHORT).show()
+                              }
+                          } catch (e: Exception) {
+                              val err = e.message ?: "儲存失敗"
+                              runOnUiThread {
+                                  webView.evaluateJavascript(
+                                      "if(window.__onNativeImageSaved){window.__onNativeImageSaved(false, ${JSONObject.quote(err)});}",
+                                      null
+                                  )
+                                  Toast.makeText(this@MainActivity, "⚠️ 存圖失敗：$err", Toast.LENGTH_SHORT).show()
+                              }
+                          }
+                      }.start()
+                  }
+
+                  // #7 原生檔案匯出（存進下載資料夾＋選擇性開啟系統分享）
+                  @JavascriptInterface
+                  fun exportFile(content: String, filename: String, mimeType: String, openShare: Boolean) {
+                      Thread {
+                          try {
+                              val safeName = (if (filename.isBlank()) "backup_${System.currentTimeMillis()}.json" else filename)
+                                  .replace(Regex("[\\\\/:*?\"<>|]"), "_")
+                              val mime = if (mimeType.isBlank()) "application/json" else mimeType
+                              val bytes = content.toByteArray(Charsets.UTF_8)
+
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                  val values = ContentValues().apply {
+                                      put(MediaStore.Downloads.DISPLAY_NAME, safeName)
+                                      put(MediaStore.Downloads.MIME_TYPE, mime)
+                                      put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/實實與寶寶收藏庫")
+                                  }
+                                  val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                                  if (uri != null) {
+                                      contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+                                  }
+                              }
+
+                              if (openShare) {
+                                  val dir = File(cacheDir, "exports").apply { mkdirs() }
+                                  val outFile = File(dir, safeName)
+                                  FileOutputStream(outFile).use { it.write(bytes) }
+                                  val shareUri = FileProvider.getUriForFile(
+                                      this@MainActivity,
+                                      "com.collection.vault.fileprovider",
+                                      outFile
+                                  )
+                                  runOnUiThread {
+                                      val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                          type = mime
+                                          putExtra(Intent.EXTRA_STREAM, shareUri)
+                                          putExtra(Intent.EXTRA_SUBJECT, safeName)
+                                          addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                      }
+                                      startActivity(Intent.createChooser(shareIntent, "分享或備份檔案"))
+                                  }
+                              } else {
+                                  runOnUiThread {
+                                      Toast.makeText(this@MainActivity, "✅ 已匯出至「下載/實實與寶寶收藏庫」", Toast.LENGTH_SHORT).show()
+                                  }
+                              }
+                          } catch (e: Exception) {
+                              runOnUiThread {
+                                  Toast.makeText(this@MainActivity, "⚠️ 匯出失敗：${e.message}", Toast.LENGTH_SHORT).show()
+                              }
+                          }
+                      }.start()
+                  }
+
+                  // #12 原生抓取公開貼文縮圖、標題與內文摘要（支援 YouTube / IG / Threads / 各網站）
+                  @JavascriptInterface
+                  fun fetchLinkPreview(requestId: String, rawUrl: String) {
+                      Thread {
+                          val res = JSONObject()
+                          try {
+                              val url = extractFirstUrl(rawUrl) ?: rawUrl.trim()
+                              val platform = detectPlatform(url)
+                              var title = ""
+                              var desc = ""
+                              var imageUrl = ""
+
+                              if (platform == "YouTube") {
+                                  val vid = extractYoutubeId(url)
+                                  if (!vid.isNullOrBlank()) {
+                                      imageUrl = "https://i.ytimg.com/vi/$vid/hqdefault.jpg"
+                                      val oembedJson = fetchHtmlWithUa(
+                                          "https://www.youtube.com/oembed?url=" + URLEncoder.encode(url, "UTF-8") + "&format=json",
+                                          "Mozilla/5.0"
+                                      )
+                                      if (!oembedJson.isNullOrBlank()) {
+                                          try {
+                                              val o = JSONObject(oembedJson)
+                                              title = o.optString("title", "")
+                                              desc = o.optString("author_name", "")
+                                          } catch (_: Exception) {}
+                                      }
+                                  }
+                              }
+
+                              if (imageUrl.isBlank() || title.isBlank()) {
+                                  val uas = listOf(
+                                      "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+                                      "Twitterbot/1.0",
+                                      "Mozilla/5.0 (Linux; Android 14; SM-S928B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+                                  )
+                                  for (ua in uas) {
+                                      val html = fetchHtmlWithUa(url, ua) ?: continue
+                                      if (title.isBlank()) {
+                                          title = extractMetaContent(html, "og:title")
+                                              .ifBlank { extractMetaContent(html, "twitter:title") }
+                                      }
+                                      if (title.isBlank()) {
+                                          val tm = Pattern.compile("<title[^>]*>([^<]+)</title>", Pattern.CASE_INSENSITIVE).matcher(html)
+                                          if (tm.find()) title = unescapeHtmlEntities(tm.group(1) ?: "")
+                                      }
+                                      if (desc.isBlank()) {
+                                          desc = extractMetaContent(html, "og:description")
+                                              .ifBlank { extractMetaContent(html, "description") }
+                                      }
+                                      if (imageUrl.isBlank()) {
+                                          imageUrl = extractMetaContent(html, "og:image")
+                                              .ifBlank { extractMetaContent(html, "twitter:image") }
+                                      }
+                                      if (imageUrl.isNotBlank() && title.isNotBlank()) break
+                                  }
+                              }
+
+                              val imageDataUrl = if (imageUrl.startsWith("http")) {
+                                  downloadAndCompressImageToDataUrl(imageUrl)
+                              } else ""
+
+                              res.put("ok", true)
+                              res.put("url", url)
+                              res.put("platform", platform)
+                              res.put("title", title)
+                              res.put("description", desc)
+                              res.put("imageUrl", imageUrl)
+                              res.put("imageDataUrl", imageDataUrl)
+                          } catch (e: Exception) {
+                              res.put("ok", false)
+                              res.put("error", e.message ?: "fetch_failed")
+                          }
+                          val reqArg = JSONObject.quote(requestId)
+                          val resArg = JSONObject.quote(res.toString())
+                          runOnUiThread {
+                              webView.evaluateJavascript(
+                                  "if(window.__onNativeLinkPreview){window.__onNativeLinkPreview($reqArg, $resArg);}",
+                                  null
+                              )
+                          }
+                      }.start()
+                  }
+
+                  // #16 外部連結直開原 App（IG / Threads / YT / 蝦皮 / Maps）或 Chrome Custom Tabs
+                  @JavascriptInterface
+                  fun openExternalUrl(rawUrl: String) {
+                      runOnUiThread {
+                          try {
+                              val clean = rawUrl.trim()
+                              if (!clean.startsWith("http://") && !clean.startsWith("https://")) return@runOnUiThread
+                              val uri = Uri.parse(clean)
+                              val platform = detectPlatform(clean)
+                              val preferNativeApp = platform in listOf("IG", "Threads", "YouTube", "蝦皮", "Maps")
+                              if (preferNativeApp) {
+                                  try {
+                                      val viewIntent = Intent(Intent.ACTION_VIEW, uri).apply {
+                                          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                      }
+                                      startActivity(viewIntent)
+                                      return@runOnUiThread
+                                  } catch (_: Exception) {}
+                              }
+                              val colorScheme = CustomTabColorSchemeParams.Builder()
+                                  .setToolbarColor(Color.parseColor("#F4F1DE"))
+                                  .build()
+                              val customTabs = CustomTabsIntent.Builder()
+                                  .setDefaultColorSchemeParams(colorScheme)
+                                  .setShowTitle(true)
+                                  .build()
+                              customTabs.launchUrl(this@MainActivity, uri)
+                          } catch (e: Exception) {
+                              try {
+                                  startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(rawUrl)))
+                              } catch (_: Exception) {}
+                          }
+                      }
+                  }
+              }
           }
           EOF
 
-      - name: 5. 雲端編譯打包 APK
+      - name: 5. 雲端編譯打包 APK (v4.0)
         run: gradle assembleDebug
 
       - name: 6. 輸出 APK 安裝檔供下載
         uses: actions/upload-artifact@v4
         with:
-          name: 實實與寶寶收藏庫-APK
+          name: 實實與寶寶收藏庫-v4.0-APK
           path: app/build/outputs/apk/debug/app-debug.apk
