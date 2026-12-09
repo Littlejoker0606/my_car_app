@@ -2560,7 +2560,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.2.2';
+const APP_WEB_VERSION = '4.2.3';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let hapticLevel = localStorage.getItem('my_haptic_level_v1') || 'crisp'; // 'off' | 'soft' | 'crisp'
@@ -10152,9 +10152,13 @@ function mountHomeHeroFlutedEngine() {
     }
   `;
 
-  // 直接在 Fragment Shader 中同時驅動：三層 FBM 兩階段 Domain-Warped 明顯流動流體 ＋ 12 條長虹玻璃即時光學折射（同時折射 DSC00224 實景與流體光波）
+  // 高精度 highp Ashima 2D Simplex Noise 三層 FBM ＋ 兩階段 Domain Warping ＋ 12 條長虹玻璃光學折射（徹底解決手機 Adreno GPU mediump 方塊失真）
   const fsSrc = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
     precision mediump float;
+    #endif
     varying vec2 v_uv;
     uniform float u_time;
     uniform vec2 u_res;
@@ -10163,26 +10167,46 @@ function mountHomeHeroFlutedEngine() {
     uniform float u_mode; // 0 = fluted_photo, 1 = fluted_frame, 2 = fluted_pure
     uniform sampler2D u_photo;
 
-    float hash(vec2 p) {
-      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-    }
-    float noise(vec2 p) {
-      vec2 i = floor(p);
-      vec2 f = fract(p);
-      vec2 u = f * f * (3.0 - 2.0 * f);
-      return mix(
-        mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
-        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-        u.y
+    vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+    vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+    vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }
+
+    float snoise(vec2 v) {
+      const vec4 C = vec4(
+        0.211324865405187,
+        0.366025403784439,
+       -0.577350269189626,
+        0.024390243902439
       );
+      vec2 i  = floor(v + dot(v, C.yy));
+      vec2 x0 = v - i + dot(i, C.xx);
+      vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+      vec4 x12 = x0.xyxy + C.xxzz;
+      x12.xy -= i1;
+      i = mod289(i);
+      vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+      vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+      m = m * m;
+      m = m * m;
+      vec3 x = 2.0 * fract(p * C.www) - 1.0;
+      vec3 h = abs(x) - 0.5;
+      vec3 ox = floor(x + 0.5);
+      vec3 a0 = x - ox;
+      m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+      vec3 g;
+      g.x  = a0.x * x0.x + h.x * x0.y;
+      g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+      return 130.0 * dot(m, g);
     }
+
+    // 三層旋轉 Simplex FBM（絲滑無任何方格接縫）
     float fbm(vec2 p) {
       float v = 0.0;
-      float a = 0.54;
+      float a = 0.52;
       mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
       for (int i = 0; i < 3; i++) {
-        v += a * noise(p);
-        p = rot * p * 2.05 + vec2(1.7, 9.2);
+        v += a * (snoise(p) * 0.5 + 0.5);
+        p = rot * p * 1.92 + vec2(3.1, 1.7);
         a *= 0.5;
       }
       return v;
@@ -10203,37 +10227,39 @@ function mountHomeHeroFlutedEngine() {
     }
 
     void evalFluid(vec2 uv, float rawT, out vec3 fluidCol, out float waveVal) {
-      float t = rawT * 0.52;
-      vec2 p = uv * 2.35;
-      // 兩階段 Domain Warping，持續向上右緩慢滾動演變
+      float t = rawT * 0.22;
+      vec2 p = uv * vec2(1.85, 1.50);
+
+      // 兩階段 Domain Warping：自然絲滑流體漸層、持續演變無往返
       vec2 q = vec2(
-        fbm(p + vec2(t * 0.52, -t * 0.34)),
-        fbm(p + vec2(5.2 - t * 0.40, 1.3 - t * 0.48))
+        fbm(p + vec2(t * 0.78, -t * 0.46)),
+        fbm(p + vec2(5.2 - t * 0.58, 1.3 + t * 0.64))
       );
       vec2 r = vec2(
-        fbm(p + 3.6 * q + vec2(1.7 + t * 0.38, 9.2 - t * 0.30)),
-        fbm(p + 3.6 * q + vec2(8.3 - t * 0.34, 2.8 - t * 0.42))
+        fbm(p + 2.5 * q + vec2(1.7 + t * 0.52, 9.2 - t * 0.38)),
+        fbm(p + 2.5 * q + vec2(8.3 - t * 0.44, 2.8 + t * 0.54))
       );
-      float f = fbm(p + 3.0 * r + vec2(t * 0.18, -t * 0.14));
+      float f = fbm(p + 2.1 * r + vec2(t * 0.24, -t * 0.18));
 
-      // 拉開 FBM 動態對比範圍，讓流動煙霧與光波一眼可見！
-      float fContrast = smoothstep(0.28, 0.68, f);
-      float ribbon = 0.5 + 0.5 * sin(r.x * 6.0 + r.y * 4.5 - t * 1.4);
-      waveVal = (fContrast - 0.5) + (ribbon - 0.5) * 0.45;
+      float fSmooth = smoothstep(0.24, 0.74, f);
+      float qGlow = smoothstep(0.28, 0.78, length(q) * 0.75);
+      waveVal = (fSmooth - 0.5) + (r.x - 0.5) * 0.45;
 
-      // 右上亮、左下暗的方向漸層
-      float diag = clamp(uv.x * 0.62 + uv.y * 0.55, 0.0, 1.0);
-      vec3 cDeep = vec3(0.035, 0.085, 0.145);   // 深午夜牛津藍
-      vec3 cSage = vec3(0.165, 0.385, 0.365);   // 霧青鼠尾草
-      vec3 cAqua = vec3(0.260, 0.485, 0.840);   // 水族流光藍
-      vec3 cMist = vec3(0.840, 0.935, 0.915);   // 柔亮霧光
+      // 整體右上亮、左下暗的柔和霧青北歐流體配色
+      float diag = clamp(uv.x * 0.62 + uv.y * 0.58, 0.0, 1.0);
+      vec3 cShadow = vec3(0.043, 0.118, 0.133); // 左下深墨青
+      vec3 cMid    = vec3(0.145, 0.335, 0.320); // 中調森青
+      vec3 cSage   = vec3(0.365, 0.565, 0.530); // 鼠尾草霧青
+      vec3 cLight  = vec3(0.845, 0.915, 0.895); // 右上柔亮晨霧
 
-      vec3 col = mix(cDeep, cSage, fContrast);
-      col = mix(col, cAqua, smoothstep(0.32, 0.78, ribbon) * 0.45);
-      col = mix(col, cMist, smoothstep(0.34, 0.88, diag * 0.58 + fContrast * 0.54 + ribbon * 0.18) * 0.86);
+      vec3 col = mix(cShadow, cMid, smoothstep(0.15, 0.62, fSmooth));
+      col = mix(col, cSage, smoothstep(0.32, 0.82, fSmooth * 0.65 + qGlow * 0.45));
+      col = mix(col, cLight, smoothstep(0.36, 0.96, diag * 0.64 + fSmooth * 0.48) * 0.85);
 
-      float topLeftDim = 1.0 - 0.28 * exp(-length(uv - vec2(0.08, 0.92)) * 2.8);
-      fluidCol = col * topLeftDim;
+      // 固定壓暗左上版本標章區與底部文案區，保護字體可讀性
+      float topLeftDim = 1.0 - 0.30 * exp(-length((uv - vec2(0.08, 0.92)) * vec2(1.4, 1.8)) * 2.4);
+      float bottomDim = 1.0 - 0.18 * smoothstep(0.38, 0.0, uv.y);
+      fluidCol = col * topLeftDim * bottomDim;
     }
 
     void main() {
@@ -10242,42 +10268,44 @@ function mountHomeHeroFlutedEngine() {
       float localX = fract(v_uv.x * ribs);
       float lensCurve = (localX - 0.5) * 2.0;
 
-      // 兩側光幕模式：中央愛心區 glassStrength 降為低值，兩側維持 100% 長虹折射
+      // 兩側光幕模式：中央愛心區域保持清晰
       float centerDist = abs(v_uv.x - 0.5) * 2.0;
       float glassStrength = (u_mode > 0.5 && u_mode < 1.5)
         ? smoothstep(0.24, 0.74, centerDist)
         : 1.0;
 
-      // 獨立橫向長虹折射錯位 ＋ 緩慢流動液態光波位移
-      float baseShift = (sin(ribIdx * 1.42) * 0.022 + lensCurve * 0.034) * glassStrength;
-      vec2 fluidUv = vec2(clamp(v_uv.x + baseShift, 0.0, 1.0), v_uv.y);
+      // 每條長虹玻璃獨立的橫向取樣錯位 ＋ 圓柱透鏡微彎曲
+      float perRibShift = (fract(ribIdx * 0.381966) - 0.5) * 0.055;
+      float cylShift = lensCurve * 0.026;
+      float totalShift = (perRibShift + cylShift) * glassStrength;
+      vec2 fluidUv = vec2(clamp(v_uv.x + totalShift, 0.0, 1.0), v_uv.y);
 
       vec3 fluidCol;
       float waveVal;
       evalFluid(fluidUv, u_time, fluidCol, waveVal);
 
-      // 單條長虹玻璃的圓柱立體明暗與細邊水晶高光
-      float ribShade = mix(1.0, mix(0.84, 1.12, smoothstep(0.0, 0.40, localX)) * mix(1.0, 0.82, smoothstep(0.68, 1.0, localX)), glassStrength);
-      float edgeHi = (smoothstep(0.08, 0.0, localX) * 0.28 + smoothstep(0.93, 1.0, localX) * 0.12) * glassStrength;
+      // 克制的長虹玻璃圓柱明暗漸層 ＋ 細邊水晶高光
+      float ribGrad = mix(0.92, 1.06, smoothstep(0.0, 0.38, localX)) * mix(1.0, 0.89, smoothstep(0.68, 1.0, localX));
+      float ribShade = mix(1.0, ribGrad, glassStrength);
+      float edgeHi = (smoothstep(0.055, 0.0, localX) * 0.22 + smoothstep(0.95, 1.0, localX) * 0.08) * glassStrength;
 
       vec3 finalCol;
       if (u_mode > 1.5 || u_hasPhoto < 0.5) {
-        // 模式 C：純 WebGL 長虹玻璃流體
-        finalCol = fluidCol * ribShade + vec3(edgeHi * 0.85, edgeHi * 0.94, edgeHi);
+        // 模式 C：純 WebGL 絲滑流體 × 12 條長虹玻璃
+        finalCol = fluidCol * ribShade + vec3(edgeHi * 0.88, edgeHi * 0.95, edgeHi);
       } else {
-        // 模式 A / B：DSC00224 實景照直接穿過 12 條長虹玻璃 ＋ 動態液態波紋折射 ＋ 流動水光融色
-        vec2 liquidRipple = vec2(baseShift * 0.88 + waveVal * 0.016 * glassStrength, waveVal * 0.011 * glassStrength);
-        vec2 pUv = coverUv(v_uv + liquidRipple);
+        // 模式 A / B：DSC00224 實景照穿過長虹玻璃 ＋ 絲滑水波光澤
+        vec2 photoShift = vec2(totalShift * 0.55 + waveVal * 0.010 * glassStrength, waveVal * 0.008 * glassStrength);
+        vec2 pUv = coverUv(v_uv + photoShift);
         vec3 photoCol = texture2D(u_photo, pUv).rgb;
 
-        // 柔和融合流動光霧（同時保留真實暗部與流動亮帶，絕不被白掉）
-        float blendAmt = (u_mode > 0.5) ? (0.14 + 0.42 * glassStrength) : 0.36;
-        vec3 mixed = mix(photoCol, fluidCol, blendAmt);
-        // 疊加流動的水光高光絲帶
-        float shimmer = smoothstep(0.08, 0.58, waveVal) * (0.20 + 0.14 * glassStrength);
-        mixed += fluidCol * shimmer;
+        // 輕盈融合流體光影，保持照片原色清透不發灰
+        float fluidMix = (u_mode > 0.5) ? (0.08 + 0.34 * glassStrength) : 0.24;
+        vec3 mixed = mix(photoCol, fluidCol, fluidMix);
+        float auroraGlow = smoothstep(0.05, 0.55, waveVal) * (0.14 + 0.12 * glassStrength);
+        mixed += vec3(0.75, 0.88, 0.96) * auroraGlow;
 
-        finalCol = mixed * ribShade + vec3(edgeHi * 0.82, edgeHi * 0.90, edgeHi);
+        finalCol = mixed * ribShade + vec3(edgeHi * 0.85, edgeHi * 0.92, edgeHi);
       }
 
       gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), 1.0);
@@ -10359,7 +10387,7 @@ function mountHomeHeroFlutedEngine() {
       _heroWebglRaf = null;
       return;
     }
-    if (!document.hidden && now - lastFrame >= 33) {
+    if (!document.hidden && now - lastFrame >= 31) {
       lastFrame = now;
       const elapsedSec = ((now - _heroWebglStartTime) * 0.001) + 6.0;
       gl.uniform1f(uTime, elapsedSec);
