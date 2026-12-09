@@ -1,4 +1,4 @@
-name: Build Android APK (v4.0)
+name: Build Android APK (v4.1)
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 4. 自動生成 v4.0 全能 Android 原生專案（分享接收 + 原生抓圖 + 快捷選單 + 震動 + 存相簿）
+      - name: 4. 自動生成 v4.1 全能 Android 原生專案（三星線性馬達震動 + 固定簽章 + 分享接收 + 原生抓圖 + 快捷選單）
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/drawable
@@ -77,12 +77,29 @@ jobs:
           android {
               namespace 'com.collection.vault'
               compileSdk 34
+              signingConfigs {
+                  vaultFixed {
+                      storeFile file("vault-signing.jks")
+                      storePassword "vault2026key"
+                      keyAlias "vaultkey"
+                      keyPassword "vault2026key"
+                  }
+              }
               defaultConfig {
                   applicationId "com.collection.vault"
                   minSdk 26
                   targetSdk 34
-                  versionCode 4
-                  versionName "4.0"
+                  versionCode 5
+                  versionName "4.1"
+              }
+              buildTypes {
+                  debug {
+                      signingConfig signingConfigs.vaultFixed
+                  }
+                  release {
+                      signingConfig signingConfigs.vaultFixed
+                      minifyEnabled false
+                  }
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -218,6 +235,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.VIBRATE" />
               <application
                   android:allowBackup="true"
                   android:icon="@drawable/ic_launcher"
@@ -261,6 +279,7 @@ jobs:
 
           import android.app.Activity
           import android.content.ContentValues
+          import android.content.Context
           import android.content.Intent
           import android.graphics.Bitmap
           import android.graphics.BitmapFactory
@@ -269,6 +288,10 @@ jobs:
           import android.os.Build
           import android.os.Bundle
           import android.os.Environment
+          import android.os.VibrationAttributes
+          import android.os.VibrationEffect
+          import android.os.Vibrator
+          import android.os.VibratorManager
           import android.provider.MediaStore
           import android.util.Base64
           import android.view.HapticFeedbackConstants
@@ -601,9 +624,86 @@ jobs:
                   }
               }
 
+              private fun getDeviceVibrator(): Vibrator? {
+                  return try {
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                          val vm = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+                          vm?.defaultVibrator
+                      } else {
+                          @Suppress("DEPRECATION")
+                          getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+                      }
+                  } catch (_: Exception) {
+                      null
+                  }
+              }
+
+              private fun triggerLinearHaptic(type: String, level: String) {
+                  if (level == "off") return
+                  val isSoft = (level == "soft")
+                  val vibrator = getDeviceVibrator()
+                  if (vibrator != null && vibrator.hasVibrator()) {
+                      try {
+                          val hasAmp = vibrator.hasAmplitudeControl()
+                          val effect: VibrationEffect = when (type) {
+                              "tick" -> {
+                                  val ms = if (isSoft) 10L else 14L
+                                  val amp = if (!hasAmp) VibrationEffect.DEFAULT_AMPLITUDE else (if (isSoft) 95 else 195)
+                                  VibrationEffect.createOneShot(ms, amp)
+                              }
+                              "confirm", "success" -> {
+                                  val timings = if (isSoft) longArrayOf(0, 14, 48, 22) else longArrayOf(0, 18, 45, 28)
+                                  if (hasAmp) {
+                                      val amps = if (isSoft) intArrayOf(0, 115, 0, 165) else intArrayOf(0, 190, 0, 255)
+                                      VibrationEffect.createWaveform(timings, amps, -1)
+                                  } else {
+                                      VibrationEffect.createWaveform(timings, -1)
+                                  }
+                              }
+                              "error", "reject" -> {
+                                  val timings = if (isSoft) longArrayOf(0, 22, 40, 22) else longArrayOf(0, 32, 42, 36)
+                                  if (hasAmp) {
+                                      val amps = if (isSoft) intArrayOf(0, 150, 0, 150) else intArrayOf(0, 235, 0, 245)
+                                      VibrationEffect.createWaveform(timings, amps, -1)
+                                  } else {
+                                      VibrationEffect.createWaveform(timings, -1)
+                                  }
+                              }
+                              else -> {
+                                  val ms = if (isSoft) 14L else 20L
+                                  val amp = if (!hasAmp) VibrationEffect.DEFAULT_AMPLITUDE else (if (isSoft) 125 else 230)
+                                  VibrationEffect.createOneShot(ms, amp)
+                              }
+                          }
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                              val attrs = VibrationAttributes.Builder()
+                                  .setUsage(VibrationAttributes.USAGE_MEDIA)
+                                  .build()
+                              vibrator.vibrate(effect, attrs)
+                          } else {
+                              vibrator.vibrate(effect)
+                          }
+                          return
+                      } catch (_: Exception) {}
+                  }
+                  runOnUiThread {
+                      try {
+                          val code = when (type) {
+                              "tick" -> HapticFeedbackConstants.CLOCK_TICK
+                              "confirm", "success" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                                  HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY
+                              "error", "reject" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                                  HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
+                              else -> HapticFeedbackConstants.KEYBOARD_TAP
+                          }
+                          webView.performHapticFeedback(code, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING)
+                      } catch (_: Exception) {}
+                  }
+              }
+
               inner class VaultNativeBridge {
                   @JavascriptInterface
-                  fun getAppVersion(): String = "4.0"
+                  fun getAppVersion(): String = "4.1"
 
                   @JavascriptInterface
                   fun consumePendingShare(): String {
@@ -631,22 +731,15 @@ jobs:
                       }
                   }
 
-                  // #3 三星線性馬達微震動回饋
+                  // #3 三星線性馬達直驅微震動回饋（支援自訂 3 段強度：off / soft / crisp）
                   @JavascriptInterface
                   fun haptic(type: String) {
-                      runOnUiThread {
-                          try {
-                              val code = when (type) {
-                                  "tick" -> HapticFeedbackConstants.CLOCK_TICK
-                                  "confirm", "success" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                                      HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY
-                                  "error", "reject" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                                      HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
-                                  else -> HapticFeedbackConstants.KEYBOARD_TAP
-                              }
-                              webView.performHapticFeedback(code)
-                          } catch (_: Exception) {}
-                      }
+                      triggerLinearHaptic(type, "crisp")
+                  }
+
+                  @JavascriptInterface
+                  fun hapticLevel(type: String, level: String) {
+                      triggerLinearHaptic(type, level)
                   }
 
                   // #4 原生一鍵存圖進三星媒體瀏覽器 (Pictures/實實與寶寶收藏庫)
@@ -880,11 +973,40 @@ jobs:
           }
           EOF
 
-      - name: 5. 雲端編譯打包 APK (v4.0)
-        run: gradle assembleDebug
+      - name: 5. 準備固定簽章金鑰（首次自動生成並匯出；之後自動讀取 GitHub Secrets 實現免移除覆蓋安裝）
+        env:
+          VAULT_KEYSTORE_BASE64: ${{ secrets.VAULT_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p app
+          if [ -n "$VAULT_KEYSTORE_BASE64" ]; then
+            echo "$VAULT_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > app/vault-signing.jks
+            echo "HAS_SECRET=true" >> "$GITHUB_ENV"
+            echo "✅ 已載入 GitHub Secrets 固定簽章金鑰！"
+          else
+            keytool -genkeypair -v \
+              -keystore app/vault-signing.jks \
+              -alias vaultkey \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass vault2026key -keypass vault2026key \
+              -dname "CN=CollectionVault, OU=CoupleApp, O=CollectionVault, L=Taipei, ST=Taiwan, C=TW"
+            base64 -w 0 app/vault-signing.jks > vault-keystore-base64.txt
+            echo "HAS_SECRET=false" >> "$GITHUB_ENV"
+            echo "ℹ️ 首次建立固定簽章金鑰完成，已匯出供您存進 GitHub Secrets！"
+          fi
 
-      - name: 6. 輸出 APK 安裝檔供下載
+      - name: 6. 雲端編譯打包固定簽章 APK (v4.1)
+        run: gradle assembleRelease
+
+      - name: 7. 輸出 APK 安裝檔供下載
         uses: actions/upload-artifact@v4
         with:
-          name: 實實與寶寶收藏庫-v4.0-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: 實實與寶寶收藏庫-v4.1-APK
+          path: app/build/outputs/apk/release/app-release.apk
+
+      - name: 8. 首次匯出固定簽章金鑰（請複製存進 GitHub Secrets 後刪除此暫存檔）
+        if: env.HAS_SECRET != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: 固定簽章金鑰-貼進GitHub-Secrets一次即可
+          path: vault-keystore-base64.txt
+          retention-days: 1
