@@ -2560,7 +2560,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.2.3';
+const APP_WEB_VERSION = '4.2.4';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let hapticLevel = localStorage.getItem('my_haptic_level_v1') || 'crisp'; // 'off' | 'soft' | 'crisp'
@@ -10227,23 +10227,23 @@ function mountHomeHeroFlutedEngine() {
     }
 
     void evalFluid(vec2 uv, float rawT, out vec3 fluidCol, out float waveVal) {
-      float t = rawT * 0.22;
-      vec2 p = uv * vec2(1.85, 1.50);
+      float t = rawT * 0.13;
+      vec2 p = uv * vec2(1.20, 1.02);
 
-      // 兩階段 Domain Warping：自然絲滑流體漸層、持續演變無往返
+      // 兩階段 Domain Warping：寬廣絲滑、緩慢演變無往返的北歐霧面流體
       vec2 q = vec2(
         fbm(p + vec2(t * 0.78, -t * 0.46)),
         fbm(p + vec2(5.2 - t * 0.58, 1.3 + t * 0.64))
       );
       vec2 r = vec2(
-        fbm(p + 2.5 * q + vec2(1.7 + t * 0.52, 9.2 - t * 0.38)),
-        fbm(p + 2.5 * q + vec2(8.3 - t * 0.44, 2.8 + t * 0.54))
+        fbm(p + 1.55 * q + vec2(1.7 + t * 0.52, 9.2 - t * 0.38)),
+        fbm(p + 1.55 * q + vec2(8.3 - t * 0.44, 2.8 + t * 0.54))
       );
-      float f = fbm(p + 2.1 * r + vec2(t * 0.24, -t * 0.18));
+      float f = fbm(p + 1.35 * r + vec2(t * 0.24, -t * 0.18));
 
-      float fSmooth = smoothstep(0.24, 0.74, f);
-      float qGlow = smoothstep(0.28, 0.78, length(q) * 0.75);
-      waveVal = (fSmooth - 0.5) + (r.x - 0.5) * 0.45;
+      float fSmooth = smoothstep(0.18, 0.84, f);
+      float qGlow = smoothstep(0.22, 0.82, length(q) * 0.72);
+      waveVal = (fSmooth - 0.5) + (r.x - 0.5) * 0.38;
 
       // 整體右上亮、左下暗的柔和霧青北歐流體配色
       float diag = clamp(uv.x * 0.62 + uv.y * 0.58, 0.0, 1.0);
@@ -10252,9 +10252,9 @@ function mountHomeHeroFlutedEngine() {
       vec3 cSage   = vec3(0.365, 0.565, 0.530); // 鼠尾草霧青
       vec3 cLight  = vec3(0.845, 0.915, 0.895); // 右上柔亮晨霧
 
-      vec3 col = mix(cShadow, cMid, smoothstep(0.15, 0.62, fSmooth));
-      col = mix(col, cSage, smoothstep(0.32, 0.82, fSmooth * 0.65 + qGlow * 0.45));
-      col = mix(col, cLight, smoothstep(0.36, 0.96, diag * 0.64 + fSmooth * 0.48) * 0.85);
+      vec3 col = mix(cShadow, cMid, smoothstep(0.14, 0.62, fSmooth));
+      col = mix(col, cSage, smoothstep(0.30, 0.84, fSmooth * 0.64 + qGlow * 0.44));
+      col = mix(col, cLight, smoothstep(0.34, 0.96, diag * 0.65 + fSmooth * 0.46) * 0.86);
 
       // 固定壓暗左上版本標章區與底部文案區，保護字體可讀性
       float topLeftDim = 1.0 - 0.30 * exp(-length((uv - vec2(0.08, 0.92)) * vec2(1.4, 1.8)) * 2.4);
@@ -10274,9 +10274,9 @@ function mountHomeHeroFlutedEngine() {
         ? smoothstep(0.24, 0.74, centerDist)
         : 1.0;
 
-      // 每條長虹玻璃獨立的橫向取樣錯位 ＋ 圓柱透鏡微彎曲
-      float perRibShift = (fract(ribIdx * 0.381966) - 0.5) * 0.055;
-      float cylShift = lensCurve * 0.026;
+      // 每條長虹玻璃獨立的橫向折射錯位 ＋ 圓柱透鏡彎曲（強化光學立體感）
+      float perRibShift = (fract(ribIdx * 0.381966) - 0.5) * 0.095;
+      float cylShift = lensCurve * 0.044;
       float totalShift = (perRibShift + cylShift) * glassStrength;
       vec2 fluidUv = vec2(clamp(v_uv.x + totalShift, 0.0, 1.0), v_uv.y);
 
@@ -10284,10 +10284,11 @@ function mountHomeHeroFlutedEngine() {
       float waveVal;
       evalFluid(fluidUv, u_time, fluidCol, waveVal);
 
-      // 克制的長虹玻璃圓柱明暗漸層 ＋ 細邊水晶高光
-      float ribGrad = mix(0.92, 1.06, smoothstep(0.0, 0.38, localX)) * mix(1.0, 0.89, smoothstep(0.68, 1.0, localX));
-      float ribShade = mix(1.0, ribGrad, glassStrength);
-      float edgeHi = (smoothstep(0.055, 0.0, localX) * 0.22 + smoothstep(0.95, 1.0, localX) * 0.08) * glassStrength;
+      // 立體長虹玻璃圓柱明暗漸層 ＋ 玻璃接縫微暗溝 ＋ 細邊水晶高光
+      float ribGrad = mix(0.84, 1.14, smoothstep(0.0, 0.30, localX)) * mix(1.0, 0.78, smoothstep(0.60, 0.96, localX));
+      float ribGroove = 1.0 - smoothstep(0.91, 1.0, localX) * 0.24;
+      float ribShade = mix(1.0, ribGrad * ribGroove, glassStrength);
+      float edgeHi = (smoothstep(0.10, 0.0, localX) * 0.36 + smoothstep(0.94, 1.0, localX) * 0.11) * glassStrength;
 
       vec3 finalCol;
       if (u_mode > 1.5 || u_hasPhoto < 0.5) {
@@ -10295,17 +10296,17 @@ function mountHomeHeroFlutedEngine() {
         finalCol = fluidCol * ribShade + vec3(edgeHi * 0.88, edgeHi * 0.95, edgeHi);
       } else {
         // 模式 A / B：DSC00224 實景照穿過長虹玻璃 ＋ 絲滑水波光澤
-        vec2 photoShift = vec2(totalShift * 0.55 + waveVal * 0.010 * glassStrength, waveVal * 0.008 * glassStrength);
+        vec2 photoShift = vec2(totalShift * 0.82 + waveVal * 0.012 * glassStrength, waveVal * 0.009 * glassStrength);
         vec2 pUv = coverUv(v_uv + photoShift);
         vec3 photoCol = texture2D(u_photo, pUv).rgb;
 
         // 輕盈融合流體光影，保持照片原色清透不發灰
-        float fluidMix = (u_mode > 0.5) ? (0.08 + 0.34 * glassStrength) : 0.24;
+        float fluidMix = (u_mode > 0.5) ? (0.06 + 0.32 * glassStrength) : 0.22;
         vec3 mixed = mix(photoCol, fluidCol, fluidMix);
-        float auroraGlow = smoothstep(0.05, 0.55, waveVal) * (0.14 + 0.12 * glassStrength);
+        float auroraGlow = smoothstep(0.05, 0.55, waveVal) * (0.12 + 0.12 * glassStrength);
         mixed += vec3(0.75, 0.88, 0.96) * auroraGlow;
 
-        finalCol = mixed * ribShade + vec3(edgeHi * 0.85, edgeHi * 0.92, edgeHi);
+        finalCol = mixed * ribShade + vec3(edgeHi * 0.86, edgeHi * 0.93, edgeHi);
       }
 
       gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), 1.0);
