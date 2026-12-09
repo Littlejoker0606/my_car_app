@@ -1,10 +1,12 @@
-name: Build Android APK (v4.1)
+name: Build Android APK (v4.2)
 
 on:
   push:
     branches: [ "main", "master" ]
     paths:
       - '.github/workflows/main.yml'
+      - 'app_icon.jpg'
+      - 'app_icon.png'
   workflow_dispatch:
 
 jobs:
@@ -25,10 +27,12 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 4. 自動生成 v4.1 全能 Android 原生專案（三星線性馬達震動 + 固定簽章 + 分享接收 + 原生抓圖 + 快捷選單）
+      - name: 4. 自動生成 v4.2 全能 Android 原生專案（北歐長虹玻璃手帳 ICON + 線性馬達 + 固定簽章）
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/drawable-nodpi
+          mkdir -p app/src/main/res/mipmap-anydpi-v26
           mkdir -p app/src/main/res/values
           mkdir -p app/src/main/res/xml
           mkdir -p app/src/main/java/com/collection/vault
@@ -89,8 +93,8 @@ jobs:
                   applicationId "com.collection.vault"
                   minSdk 26
                   targetSdk 34
-                  versionCode 5
-                  versionName "4.1"
+                  versionCode 6
+                  versionName "4.2"
               }
               buildTypes {
                   debug {
@@ -116,7 +120,7 @@ jobs:
           }
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/ic_launcher.xml
+          cat << 'EOF' > app/src/main/res/drawable/ic_launcher_fallback.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp"
               android:height="108dp"
@@ -130,6 +134,51 @@ jobs:
               <path android:fillColor="#B85248" android:pathData="M43,62 L58,62 L58,66 L43,66 Z"/>
           </vector>
           EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_launcher_fg_clear.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+              <path android:fillColor="#00000000" android:pathData="M0,0h1v1h-1z"/>
+          </vector>
+          EOF
+
+          ICON_SRC=""
+          if [ -f "app_icon.jpg" ]; then
+            ICON_SRC="app_icon.jpg"
+          elif [ -f "app_icon.png" ]; then
+            ICON_SRC="app_icon.png"
+          else
+            for f in icon_preview_*.jpg icon_preview_*.png; do
+              if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
+            done
+          fi
+
+          if [ -n "$ICON_SRC" ]; then
+            EXT="${ICON_SRC##*.}"
+            cp "$ICON_SRC" "app/src/main/res/drawable-nodpi/ic_launcher_art.${EXT}"
+            echo "✅ 已載入專屬高畫質 App ICON：$ICON_SRC"
+            cat << 'EOF' > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@drawable/ic_launcher_art" />
+              <foreground android:drawable="@drawable/ic_launcher_fg_clear" />
+          </adaptive-icon>
+          EOF
+            cp app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          else
+            echo "ℹ️ 尚未上傳 app_icon.jpg，暫時使用內建向量圖示"
+            cat << 'EOF' > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@drawable/ic_launcher_fallback" />
+              <foreground android:drawable="@drawable/ic_launcher_fg_clear" />
+          </adaptive-icon>
+          EOF
+            cp app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          fi
 
           cat << 'EOF' > app/src/main/res/drawable/ic_shortcut_dot.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -238,7 +287,8 @@ jobs:
               <uses-permission android:name="android.permission.VIBRATE" />
               <application
                   android:allowBackup="true"
-                  android:icon="@drawable/ic_launcher"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
                   android:label="@string/app_name"
                   android:supportsRtl="true"
                   android:usesCleartextTraffic="true"
@@ -703,7 +753,7 @@ jobs:
 
               inner class VaultNativeBridge {
                   @JavascriptInterface
-                  fun getAppVersion(): String = "4.1"
+                  fun getAppVersion(): String = "4.2"
 
                   @JavascriptInterface
                   fun consumePendingShare(): String {
@@ -994,13 +1044,13 @@ jobs:
             echo "ℹ️ 首次建立固定簽章金鑰完成，已匯出供您存進 GitHub Secrets！"
           fi
 
-      - name: 6. 雲端編譯打包固定簽章 APK (v4.1)
+      - name: 6. 雲端編譯打包固定簽章 APK (v4.2)
         run: gradle assembleRelease
 
       - name: 7. 輸出 APK 安裝檔供下載
         uses: actions/upload-artifact@v4
         with:
-          name: 實實與寶寶收藏庫-v4.1-APK
+          name: 實實與寶寶收藏庫-v4.2-APK
           path: app/build/outputs/apk/release/app-release.apk
 
       - name: 8. 首次匯出固定簽章金鑰（請複製存進 GitHub Secrets 後刪除此暫存檔）
