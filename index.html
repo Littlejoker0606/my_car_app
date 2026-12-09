@@ -163,6 +163,14 @@
   .home-hero-banner { margin: 0 -18px 8px; min-height: 335px; background-color: #D4C4A8; background-image: linear-gradient(180deg, rgba(244,241,222,0.02) 0%, rgba(244,241,222,0.18) 44%, rgba(244,241,222,0.86) 79%, #F4F1DE 100%), var(--hero-bg-img); background-size: cover; background-position: center 22%; padding: 46px 18px 6px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
   .home-hero-top { display: flex; justify-content: space-between; align-items: center; }
   .hero-quote-mark { font-size: 34px; font-weight: 900; color: rgba(255,255,255,0.9); line-height: 1; text-shadow: 0 2px 10px rgba(13,27,42,0.4); user-select: none; }
+  .hero-ver-pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 99px;
+    background: linear-gradient(135deg, rgba(13, 27, 42, 0.38), rgba(27, 38, 59, 0.24));
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.34); color: rgba(250, 249, 240, 0.92);
+    font-size: 10px; font-weight: 800; letter-spacing: 0.3px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.14);
+  }
   .home-hero-bottom { margin-top: 118px; }
   .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .greet-title { font-size: 22px; font-weight: 900; color: var(--plum-noir-dark); margin: 0; letter-spacing: -0.3px; text-shadow: 0 2px 12px rgba(244,241,222,0.9); }
@@ -1792,7 +1800,7 @@
       <button type="button" class="event-modal-close" onclick="closeBudgetCatModal()">✕</button>
     </div>
     <div class="f-group">
-      <label class="f-label">分類名稱（將存於手機本機）</label>
+      <label class="f-label">分類名稱</label>
       <input type="text" class="f-input" id="bdNewCatInput" placeholder="例：美甲 / 寵物 / 模型 / 咖啡" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddBudgetCategory();}">
     </div>
     <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmAddBudgetCategory()">✓ 加入分類</button>
@@ -1811,7 +1819,7 @@
     </p>
 
     <div class="f-group" style="margin-bottom:10px;">
-      <label class="f-label">請確認這支手機的備份身份（檔名自動區分）</label>
+      <label class="f-label">選擇備份身份</label>
       <div style="display:flex;gap:8px;">
         <button type="button" id="bkOwnerBtnA" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="selectBudgetBackupOwner('帥氣實實')"></button>
         <button type="button" id="bkOwnerBtnB" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="selectBudgetBackupOwner('可愛寶寶')"></button>
@@ -1841,7 +1849,7 @@
     </div>
 
     <div class="f-group">
-      <label class="f-label">貼文連結（支援 IG / Threads / YT / 蝦皮 / Maps / 網頁）</label>
+      <label class="f-label">貼文連結</label>
       <div style="display:flex;gap:6px;">
         <input type="url" class="f-input" id="ps_url" placeholder="貼上分享連結..." style="flex:1;padding:9px 11px;font-size:12px;" oninput="onPostUrlManualInput(this.value)">
         <button type="button" class="ev-custom-cat-btn" style="background:var(--plum-noir-dark);padding:0 12px;" onclick="triggerFetchPostPreview()">🔍 抓縮圖</button>
@@ -1850,7 +1858,7 @@
     </div>
 
     <div class="f-group">
-      <label class="f-label">封面縮圖（共享將自動永久備份至 5TB 雲端）</label>
+      <label class="f-label">封面縮圖</label>
       <div style="display:flex;gap:10px;align-items:center;">
         <div id="psThumbPreviewBox" style="width:86px;height:74px;border-radius:14px;overflow:hidden;background:rgba(212,196,168,0.35);border:1.2px solid rgba(13,27,42,0.12);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🔖</div>
         <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
@@ -1879,17 +1887,17 @@
     </div>
 
     <div class="f-group">
-      <label class="f-label">自訂關鍵字備註（方便之後秒搜）</label>
+      <label class="f-label">自訂關鍵字備註</label>
       <input type="text" class="f-input" id="ps_note" placeholder="例：台北必吃拉麵、週末約會、想買給寶寶" style="padding:9px 11px;font-size:12.5px;">
     </div>
 
     <div class="f-group">
-      <label class="f-label">內文摘要（選填）</label>
+      <label class="f-label">內文摘要</label>
       <textarea class="f-textarea" id="ps_summary" style="min-height:56px;font-size:12px;padding:8px 10px;" placeholder="自動帶入貼文內文或自行補充..."></textarea>
     </div>
 
     <div class="f-group" style="margin-bottom:14px;">
-      <label class="f-label">收進哪個資料夾？（💞 雲端雙人共享 vs 🔒 僅存本機私藏）</label>
+      <label class="f-label">選擇資料夾</label>
       <div id="psFolderPickContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
@@ -1908,8 +1916,8 @@
     <div class="f-group">
       <label class="f-label">資料夾隱私模式</label>
       <div style="display:flex;gap:8px;">
-        <button type="button" id="pfScopeSharedBtn" class="ev-leave-pill active" style="flex:1;padding:8px;" onclick="setNewFolderScope('shared')">💞 雙人共享（雲端）</button>
-        <button type="button" id="pfScopePrivateBtn" class="ev-leave-pill" style="flex:1;padding:8px;" onclick="setNewFolderScope('private')">🔒 本機私藏（僅自己）</button>
+        <button type="button" id="pfScopeSharedBtn" class="ev-leave-pill active" style="flex:1;padding:8px;" onclick="setNewFolderScope('shared')">💞 雙人共享</button>
+        <button type="button" id="pfScopePrivateBtn" class="ev-leave-pill" style="flex:1;padding:8px;" onclick="setNewFolderScope('private')">🔒 本機私藏</button>
       </div>
     </div>
 
@@ -2034,7 +2042,7 @@
       <button type="button" class="event-modal-close" onclick="closeProfileModal()">✕</button>
     </div>
     <p style="font-size:11px;color:var(--brushed-pewter);margin:0 0 12px;line-height:1.45;">
-      修改後會同步到兩支手機，且包含過往日記悄悄話、黑板、愛心與收藏紀錄都會立刻套用新名稱與新 ICON（完全不影響試算表舊資料）。
+      修改後將同步套用至兩支手機。
     </p>
 
     <div class="f-group" style="background:rgba(255,255,255,0.55);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
@@ -2073,11 +2081,23 @@
       </div>
     </div>
 
-    <div class="f-group" style="margin-bottom:14px;">
-      <label class="f-label">這支手機目前的互動身份（按愛心／悄悄話／畫黑板）</label>
+    <div class="f-group" style="margin-bottom:12px;">
+      <label class="f-label">目前互動身份</label>
       <div style="display:flex;gap:8px;">
         <button type="button" id="pfIdBtnA" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="setMyIdentityFromProfile('帥氣實實')"></button>
         <button type="button" id="pfIdBtnB" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="setMyIdentityFromProfile('可愛寶寶')"></button>
+      </div>
+    </div>
+
+    <div class="f-group" style="margin-bottom:14px;background:rgba(255,255,255,0.55);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+        <label class="f-label" style="margin-bottom:0;">📳 震動回饋強度</label>
+        <span id="pfNativeVerBadge" style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--muted-jade-soft);color:#355244;"></span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" id="pfHapOff" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setHapticLevel('off')">🔇 關閉</button>
+        <button type="button" id="pfHapSoft" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setHapticLevel('soft')">🫧 輕柔</button>
+        <button type="button" id="pfHapCrisp" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setHapticLevel('crisp')">⚡ 扎實清脆</button>
       </div>
     </div>
 
@@ -2284,12 +2304,54 @@ let postOpenFolderId = null;
 let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' | 'YouTube' | '蝦皮' | 'Maps' | '其他'
 let postSearchKeyword = '';
 
-// ====== v4.0 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
+// ====== v4.0 / v4.1 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
+const APP_WEB_VERSION = '4.1.2';
+let hapticLevel = localStorage.getItem('my_haptic_level_v1') || 'crisp'; // 'off' | 'soft' | 'crisp'
+if (!['off', 'soft', 'crisp'].includes(hapticLevel)) hapticLevel = 'crisp';
+
 function hasVaultNative() {
   return typeof window.VaultNative !== 'undefined' && window.VaultNative !== null;
 }
+function getAppVersionBadgeText() {
+  let nativeVer = '';
+  try {
+    if (hasVaultNative() && window.VaultNative.getAppVersion) {
+      nativeVer = String(window.VaultNative.getAppVersion() || '').trim();
+    }
+  } catch (e) {}
+  return nativeVer ? `v${nativeVer} · Web ${APP_WEB_VERSION}` : `Web v${APP_WEB_VERSION}`;
+}
 function nativeHaptic(type = 'light') {
-  try { if (hasVaultNative() && window.VaultNative.haptic) window.VaultNative.haptic(type); } catch (e) {}
+  if (hapticLevel === 'off') return;
+  try {
+    if (hasVaultNative()) {
+      if (window.VaultNative.hapticLevel) {
+        window.VaultNative.hapticLevel(type, hapticLevel);
+      } else if (window.VaultNative.haptic) {
+        window.VaultNative.haptic(type);
+      }
+    }
+  } catch (e) {}
+}
+function syncHapticLevelButtons() {
+  const bOff = document.getElementById('pfHapOff');
+  const bSoft = document.getElementById('pfHapSoft');
+  const bCrisp = document.getElementById('pfHapCrisp');
+  if (bOff) bOff.classList.toggle('active', hapticLevel === 'off');
+  if (bSoft) bSoft.classList.toggle('active', hapticLevel === 'soft');
+  if (bCrisp) bCrisp.classList.toggle('active', hapticLevel === 'crisp');
+  const verEl = document.getElementById('pfNativeVerBadge');
+  if (verEl) {
+    let ver = '';
+    try { if (hasVaultNative() && window.VaultNative.getAppVersion) ver = String(window.VaultNative.getAppVersion()); } catch (e) {}
+    verEl.textContent = ver ? `原生 v${ver}` : '網頁模式';
+  }
+}
+function setHapticLevel(lvl) {
+  hapticLevel = ['off', 'soft', 'crisp'].includes(lvl) ? lvl : 'crisp';
+  try { localStorage.setItem('my_haptic_level_v1', hapticLevel); } catch (e) {}
+  syncHapticLevelButtons();
+  if (hapticLevel !== 'off') nativeHaptic('confirm');
 }
 function syncNativeStatusBar(isDarkIcons) {
   try {
@@ -2482,6 +2544,7 @@ function openProfileModal() {
   document.getElementById('pf_icon_b').value = coupleProfiles.b.icon;
   document.getElementById('pf_name_b').value = coupleProfiles.b.name;
   syncProfileModalIdentityButtons();
+  syncHapticLevelButtons();
   document.getElementById('profileModal').classList.add('open');
   pushBackHistory('profileModal');
 }
@@ -2492,6 +2555,7 @@ function closeProfileModal() {
 function setMyIdentityFromProfile(roleId) {
   myUserIdentity = (roleId === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
   try { localStorage.setItem('my_diary_identity_v1', myUserIdentity); } catch (e) {}
+  nativeHaptic('light');
   syncProfileModalIdentityButtons();
   renderScreen();
 }
@@ -2502,6 +2566,7 @@ async function saveCoupleProfiles() {
   const iB = (document.getElementById('pf_icon_b').value || '').trim() || '🧸';
   coupleProfiles = { a: { name: nA, icon: iA }, b: { name: nB, icon: iB } };
   saveLocal();
+  nativeHaptic('confirm');
   syncEventLeaveLabels();
   closeProfileModal();
   if (document.getElementById('diaryViewModal').classList.contains('open') && window._viewingDiaryId) {
@@ -2658,6 +2723,7 @@ window.addEventListener('popstate', function() {
 // ====== 二次確認刪除防誤觸彈窗 ======
 function openConfirmModal(title, desc, onConfirmFn) {
   pendingConfirmAction = onConfirmFn;
+  nativeHaptic('reject');
   document.getElementById('confirmModalTitle').textContent = title || '確定要刪除嗎？';
   document.getElementById('confirmModalDesc').textContent = desc || '此操作無法復原。';
   document.getElementById('confirmModal').classList.add('open');
@@ -3223,6 +3289,7 @@ function showAutoPopup(icon, title, sub, duration = 1600) {
 
   const isError = (icon === '⚠️' || icon === '❌');
   if (isError) {
+    nativeHaptic('reject');
     if (closePill) closePill.style.display = 'inline-block';
   } else {
     if (closePill) closePill.style.display = 'none';
@@ -3686,7 +3753,7 @@ function renderHomeTab() {
   return `
     <div class="home-hero-banner">
       <div class="home-hero-top">
-        <div class="hero-quote-mark">“</div>
+        <div class="hero-ver-pill" onclick="openProfileModal()" title="目前 App 與網頁版本">${escHtml(getAppVersionBadgeText())}</div>
         <div class="header-icons">
           <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
           <div class="bell-btn" onclick="openProfileModal()" title="自訂雙方名稱與 ICON">${escHtml(coupleProfiles.b.icon)}</div>
@@ -3987,6 +4054,7 @@ function selectHolstBrand(brandVal, skipClose) {
 }
 
 function selectHolstRating(starsVal, labelHtml) {
+  nativeHaptic('light');
   document.getElementById('f_rating').value = starsVal;
   document.getElementById('ratingTriggerLabel').innerHTML = labelHtml;
   document.getElementById('ratingSelectWrap').classList.remove('open');
@@ -4160,7 +4228,7 @@ function renderAddTab() {
       </div>
 
       <div class="f-group" style="margin-bottom:0;">
-        <label class="f-label">收藏照片 (點擊開啟 S25U/S26U 相簿或相機)</label>
+        <label class="f-label">收藏照片</label>
         <label class="photo-upload-box">
           <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoPick(event)">
           <div id="photoPreviewHolder">${it && it.photo ? `<img src="${escHtml(it.photo)}">` : '<span style="font-size:24px;">📸</span>'}</div>
@@ -4516,6 +4584,7 @@ function layoutTimedEvents(timed) {
 function setCalDaySubTab(tabName) {
   if (tabName !== 'timeline' && tabName !== 'diary') return;
   calDaySubTab = tabName;
+  nativeHaptic('light');
   if (tabName === 'timeline') calTimelineShouldAutoScroll = true;
   renderScreen();
 }
@@ -4766,6 +4835,7 @@ async function saveCalendarEvent() {
   else events.push(newEvent);
 
   saveLocal();
+  nativeHaptic('confirm');
   closeEventModal();
   renderScreen();
 
@@ -5021,7 +5091,7 @@ function renderCalendarTab() {
           <div class="banff-title-row">
             <h3 class="banff-title">
               <span>${escHtml(dr.location || '未命名草稿')}</span>
-              <span class="diary-read-badge draft">📝 本機草稿 (未同步雲端)</span>
+              <span class="diary-read-badge draft">📝 草稿</span>
             </h3>
             <span class="banff-outlined-badge">${escHtml(dr.withWho || '實實 & 寶寶')}</span>
           </div>
@@ -5029,7 +5099,7 @@ function renderCalendarTab() {
           <p class="banff-desc">${escHtml(dr.content || '（草稿尚未填寫完畢，點擊繼續編寫...）')}</p>
         </div>
         <div class="banff-footer">
-          <div class="banff-foot-left"><span style="color:var(--brushed-pewter);">📝 僅存於本機</span> <small>/ 點擊繼續打字</small></div>
+          <div class="banff-foot-left"><span style="color:var(--brushed-pewter);">📝 草稿</span> <small>/ 點擊繼續打字</small></div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="banff-action-btn" style="background:var(--unread-terra);padding:6px 12px;" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}', event)"><span>刪除草稿</span></button>
             <button type="button" class="banff-action-btn" onclick="event.stopPropagation();openDraftForContinue('${escHtml(dr.draftId)}')"><span>繼續編寫</span><span class="arr-cir">↗</span></button>
@@ -5083,7 +5153,7 @@ function renderCalendarTab() {
             </h3>
             <span class="banff-outlined-badge">${escHtml(formatWithWhoDisplay(d.withWho))}</span>
           </div>
-          <div class="banff-meta">${escHtml(d.date)} · ${escHtml(d.timePoint || '美好時刻')} ${photos.length > 1 ? `· 📷 共 ${photos.length} 張照片 (可左右滑動)` : ''}</div>
+          <div class="banff-meta">${escHtml(d.date)} · ${escHtml(d.timePoint || '美好時刻')} ${photos.length > 1 ? `· 📷 ${photos.length} 張照片` : ''}</div>
           <p class="banff-desc">${escHtml(d.content || '（尚未填寫詳細內容）')}</p>
         </div>
         <div class="diary-inter-bar">
@@ -5100,7 +5170,7 @@ function renderCalendarTab() {
         <div class="banff-footer">
           <div class="banff-foot-left" onclick="openDiaryViewModal('${escHtml(d.id)}')">
             ${!isRead
-              ? `<span style="color:var(--unread-terra);">● 點此閱讀全文</span> <small>(自動標為已讀)</small>`
+              ? `<span style="color:var(--unread-terra);">● 點此閱讀全文</span>`
               : `${escHtml(d.timePoint || 'Memory')} <small>/ 點擊檢視全文</small>`
             }
           </div>
@@ -5153,7 +5223,7 @@ function renderCalendarTab() {
     ${diaryDrafts.length > 0 ? `
       <div class="draft-box-panel">
         <div class="draft-box-header">
-          <span>📝 本機暫存草稿箱 (${diaryDrafts.length} 篇 · 僅存手機未同步雲端)</span>
+          <span>📝 草稿箱 (${diaryDrafts.length} 篇)</span>
         </div>
         ${diaryDrafts.map(dr => `
           <div class="draft-item-row" onclick="openDraftForContinue('${escHtml(dr.draftId)}')">
@@ -5315,7 +5385,7 @@ function openDiaryViewModal(id, skipPushHistory = false) {
 
   box.innerHTML = `
     <div class="diary-modal-gallery">
-      ${photos.length > 0 ? `<div class="diary-modal-counter" id="modalPhotoCounter">📷 1 / ${photos.length} (點照片可全螢幕放大)</div>` : ''}
+      ${photos.length > 0 ? `<div class="diary-modal-counter" id="modalPhotoCounter">📷 1 / ${photos.length}</div>` : ''}
       <div class="diary-modal-close" onclick="closeDiaryViewModal()">✕</div>
       ${photos.length > 0 ? `
         <div class="diary-carousel-track" onscroll="updateCarouselDots(this, 'modalPhotoCounter')">
@@ -5416,6 +5486,7 @@ async function toggleDiaryLike(diaryId, ev) {
 
   markDiaryAsRead(d, false);
   saveLocal();
+  nativeHaptic(nowLiked ? 'light' : 'tick');
   if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(diaryId)) {
     openDiaryViewModal(diaryId, true);
   } else {
@@ -5464,6 +5535,7 @@ async function addDiaryWhisper(diaryId) {
   d.notes.push(noteObj);
   markDiaryAsRead(d, false);
   saveLocal();
+  nativeHaptic('confirm');
   openDiaryViewModal(diaryId, true);
   showAutoPopup('💬', '悄悄話已送出', text, 1300);
 
@@ -5645,11 +5717,13 @@ function changeCalMonth(delta) {
   calMonth += delta;
   if (calMonth > 12) { calMonth = 1; calYear++; }
   if (calMonth < 1) { calMonth = 12; calYear--; }
+  nativeHaptic('tick');
   renderScreen();
 }
 function selectCalendarDate(dateStr) {
   selectedCalDate = dateStr;
   calTimelineShouldAutoScroll = (calDaySubTab === 'timeline');
+  nativeHaptic('tick');
   renderScreen();
 }
 function openNewDiaryForDate(dateStr) {
@@ -5716,7 +5790,7 @@ function renderDiaryTab() {
     <div class="header-row">
       <div>
         <h1 class="greet-title">${dr ? '📝 繼續編寫日記草稿' : (d ? '✏️ 編輯日記回憶' : '📖 新增雙人日記')}</h1>
-        <p class="greet-sub">${dr ? '目前為本機草稿狀態 · 寫完後可按下方正式同步雲端' : '支援先暫存手機草稿，或完成後同步至雙機雲端'}</p>
+        <p class="greet-sub">${dr ? '編輯完成後可點擊下方正式發佈' : '記錄今天的回憶與照片'}</p>
       </div>
       <div class="bell-btn" onclick="switchTab('calendar')">✕</div>
     </div>
@@ -5726,7 +5800,7 @@ function renderDiaryTab() {
     ${diaryDrafts.length > 0 && !dr ? `
       <div class="draft-box-panel">
         <div class="draft-box-header">
-          <span>📝 我的本機草稿箱 (${diaryDrafts.length} 篇 · 點擊可載入繼續寫)</span>
+          <span>📝 草稿箱 (${diaryDrafts.length} 篇)</span>
         </div>
         ${diaryDrafts.map(item => `
           <div class="draft-item-row" onclick="openDraftForContinue('${escHtml(item.draftId)}')">
@@ -5817,7 +5891,7 @@ function renderDiaryTab() {
     <div class="form-card dark-part">
       <div class="f-group"><label class="f-label">📝 做什麼 / 今日心情日記</label><textarea class="f-textarea" id="d_content" placeholder="寫下今天發生的事情、心情、吃了什麼好料（可隨時按下方先暫存草稿）..." oninput="autoBackupTypingDiary()">${escHtml(d ? d.content : '')}</textarea></div>
       <div class="f-group" style="margin-bottom:0;">
-        <label class="f-label">📸 回憶照片（支援長按一次勾選多張，或重複點擊新增！）</label>
+        <label class="f-label">📸 回憶照片</label>
         <label class="photo-upload-box">
           <input type="file" accept="image/*" multiple style="display:none;" onchange="handleDiaryPhotoPick(event)">
           <span style="font-size:24px;">➕</span>
@@ -5837,7 +5911,7 @@ function renderDiaryTab() {
     </div>
 
     <button type="button" class="draft-save-pill-btn" onclick="saveDiaryAsDraft()">
-      <span>📝 ${dr ? '更新本機草稿（暫不同步雲端）' : '先暫存為草稿（僅存手機・不同步雲端）'}</span>
+      <span>📝 ${dr ? '更新草稿' : '先暫存為草稿'}</span>
     </button>
 
     <button type="button" class="submit-pill-btn" onclick="saveDiaryEntry()">
@@ -5940,6 +6014,7 @@ async function saveDiaryEntry() {
   const idx = diaries.findIndex(x => String(x.id) === String(id));
   if (idx > -1) diaries[idx] = newDiary; else diaries.push(newDiary);
   saveLocal();
+  nativeHaptic('confirm');
   editingDiaryId = null; editingDraftId = null; tempDiaryPhotos = []; tempDiaryBoards = []; selectedCalDate = dateVal;
   calDaySubTab = 'diary';
   const parts = dateVal.split('/');
@@ -6120,6 +6195,7 @@ function toggleBudgetMonthPicker() {
 
 function shiftBudgetPickerYear(delta) {
   bdViewYear += delta;
+  nativeHaptic('tick');
   renderScreen();
 }
 
@@ -6127,6 +6203,7 @@ function pickBudgetAllMonths() {
   bdFilterMode = 'all';
   bdMonthPickerOpen = false;
   bdLineShouldAutoScroll = true;
+  nativeHaptic('tick');
   renderScreen();
 }
 
@@ -6136,17 +6213,20 @@ function pickBudgetMonth(m) {
   bdMonthPickerOpen = false;
   bdSelectedLineDay = 1;
   bdLineShouldAutoScroll = true;
+  nativeHaptic('tick');
   renderScreen();
 }
 
 function toggleBudgetHideMoney() {
   budgetHideMoney = !budgetHideMoney;
+  nativeHaptic('tick');
   saveBudgetLocal();
   renderScreen();
 }
 
 function toggleBudgetRingMode() {
   bdRingMode = (bdRingMode === 'balance') ? 'category' : 'balance';
+  nativeHaptic('tick');
   renderScreen();
 }
 
@@ -6155,6 +6235,7 @@ function pickBudgetLineDay(dayNum) {
   if (lc) bdSavedLineScrollLeft = lc.scrollLeft;
   bdLineShouldAutoScroll = false;
   bdSelectedLineDay = Number(dayNum) || 1;
+  nativeHaptic('tick');
   renderScreen();
 }
 
@@ -6163,6 +6244,7 @@ function pickBudgetLineMonth(monthNum) {
   if (lc) bdSavedLineScrollLeft = lc.scrollLeft;
   bdLineShouldAutoScroll = false;
   bdSelectedLineMonth = Number(monthNum) || 1;
+  nativeHaptic('tick');
   renderScreen();
 }
 
@@ -6401,7 +6483,7 @@ function renderBudgetTab() {
     ? `<div class="bd-glass-card" style="text-align:center;padding:30px 16px;">
          <div style="font-size:28px;margin-bottom:8px;">🪙</div>
          <div style="font-size:14px;font-weight:900;color:#18242E;margin-bottom:4px;">${isAllMode ? '目前尚無任何記帳紀錄' : `${bdViewYear}年 ${bdViewMonth}月尚無記帳紀錄`}</div>
-         <div style="font-size:11px;color:#435966;margin-bottom:14px;">資料僅存在這支手機本機，點右下角「＋」立即記下第一筆！</div>
+         <div style="font-size:11px;color:#435966;margin-bottom:14px;">點右下角「＋」立即記下第一筆！</div>
          <button type="button" class="bd-icon-pill" style="background:#18242E;color:#FAF9F0;border:none;padding:9px 18px;font-size:12px;font-weight:900;" onclick="openBudgetEntry()">＋ 開始記第一筆</button>
        </div>`
     : sortedDates.map(dt => {
@@ -6464,7 +6546,6 @@ function renderBudgetTab() {
 
     <div style="font-size:11.5px;font-weight:900;color:#FAF9F0;text-shadow:0 1px 6px rgba(24,36,46,0.68);padding:2px 4px 8px;display:flex;justify-content:space-between;">
       <span>🧾 ${isAllMode ? '全部收支明細' : '本月收支明細'} (${filteredTxs.length} 筆)</span>
-      <span style="font-size:10px;opacity:0.92;">僅存於本機</span>
     </div>
     ${listHtml}
 
@@ -6501,11 +6582,13 @@ function setBudgetEntryType(type) {
   bdEntryType = (type === 'income') ? 'income' : 'expense';
   const list = budgetCats[bdEntryType] || BD_DEFAULT_CATS[bdEntryType];
   if (!list.includes(bdEntryCat)) bdEntryCat = list[0] || '其他';
+  nativeHaptic('tick');
   syncBudgetEntryUI();
 }
 
 function pickBudgetCategory(catName) {
   bdEntryCat = catName;
+  nativeHaptic('tick');
   syncBudgetEntryUI();
 }
 
@@ -6635,6 +6718,7 @@ function bdSubmitCalc() {
     const p = txObj.date.split('/').map(Number);
     bdViewYear = p[0]; bdViewMonth = p[1]; bdSelectedLineDay = p[2]; bdSelectedLineMonth = p[1];
     saveBudgetLocal();
+    nativeHaptic('confirm');
     closeBudgetEntry();
     renderScreen();
     showAutoPopup('✅', bdEditingTxId ? '已更新記帳' : '記帳完成', `${txObj.category} · ${txObj.note} $${finalAmt.toLocaleString()}`, 1300);
@@ -7252,11 +7336,13 @@ function cbToggleIdentity() {
 function cbSetBrushSize(v) { cbBrushSize = Number(v) || 11; }
 function cbToggleBrushStyle() {
   cbBrushStyle = cbBrushStyle === 'chalk' ? 'marker' : 'chalk';
+  nativeHaptic('tick');
   const btn = document.getElementById('cbBrushStyleBtn');
   if (btn) btn.textContent = cbBrushStyle === 'chalk' ? '🖍️ 粉筆' : '🖊️ 馬克筆';
 }
 function cbPickColor(hex, btn) {
   cbIsEraser = false; cbPanMode = false;
+  nativeHaptic('tick');
   const pBtn = document.getElementById('cbPanModeBtn');
   const st = document.getElementById('cbStage');
   const eBtn = document.getElementById('cbEraserBtn');
@@ -7276,6 +7362,7 @@ function cbPickCustomColor(hex) {
 }
 function cbToggleEraser() {
   cbIsEraser = !cbIsEraser; cbPanMode = false;
+  nativeHaptic('tick');
   const pBtn = document.getElementById('cbPanModeBtn');
   const st = document.getElementById('cbStage');
   const eBtn = document.getElementById('cbEraserBtn');
@@ -7285,6 +7372,7 @@ function cbToggleEraser() {
 }
 function cbPickBg(bgKey, btn) {
   cbCurrentBg = bgKey;
+  nativeHaptic('tick');
   document.querySelectorAll('.cb-bg-swatch').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   if (CB_BG_THEMES[bgKey] && CB_BG_THEMES[bgKey].isLight && cbBrushColor === '#FAF9F0') {
@@ -7295,6 +7383,7 @@ function cbPickBg(bgKey, btn) {
 }
 function cbTogglePanMode() {
   cbPanMode = !cbPanMode;
+  nativeHaptic('tick');
   const pBtn = document.getElementById('cbPanModeBtn');
   const st = document.getElementById('cbStage');
   if (pBtn) pBtn.classList.toggle('active', cbPanMode);
@@ -7302,6 +7391,7 @@ function cbTogglePanMode() {
 }
 function cbToggleSpenOnly() {
   cbSpenOnly = !cbSpenOnly;
+  nativeHaptic('tick');
   const sBtn = document.getElementById('cbSpenOnlyBtn');
   if (sBtn) sBtn.classList.toggle('spen-on', cbSpenOnly);
   showAutoPopup(cbSpenOnly ? '🔒' : '👆', cbSpenOnly ? '防手掌誤觸 ON' : '手指與筆皆可畫', cbSpenOnly ? '僅 S Pen 出墨，手指專門滑動縮放' : '隨時可自由塗鴉', 1300);
@@ -7311,11 +7401,13 @@ function cbUndo() {
     if (cbBaseStrokes.length > 0) showAutoPopup('💡', '已退回本次起點', '為保護對方筆跡，復原不會誤刪原本的畫', 1300);
     return;
   }
+  nativeHaptic('tick');
   cbRedoStack.push(cbSessionStrokes.pop());
   cbRedrawAll();
 }
 function cbRedo() {
   if (cbRedoStack.length === 0) return;
+  nativeHaptic('tick');
   cbSessionStrokes.push(cbRedoStack.pop());
   cbRedrawAll();
 }
@@ -7619,6 +7711,7 @@ function shiftHomeChalkboard(delta) {
   const todayBoards = getBoardsForDate(getLocalTodayStr());
   if (todayBoards.length <= 1) return;
   homeBoardIdx = (homeBoardIdx + delta + todayBoards.length) % todayBoards.length;
+  nativeHaptic('light');
   renderScreen();
 }
 
@@ -7668,7 +7761,7 @@ function renderHomeTodayChalkboardCardHtml() {
               <span>今日留言黑板</span>
               ${hasUnread ? `<span style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--unread-terra-soft);color:var(--unread-terra-deep);">● 新塗鴉</span>` : ''}
             </div>
-            <div style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">${escHtml(todayStr)} · 共 ${todayBoards.length} 張（已收錄進今日日記）</div>
+            <div style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">${escHtml(todayStr)} · 共 ${todayBoards.length} 張</div>
           </div>
         </div>
         <span style="font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:99px;background:var(--unread-terra-soft);color:var(--unread-terra-deep);flex-shrink:0;">${homeBoardIdx + 1} / ${todayBoards.length}</span>
@@ -7697,7 +7790,7 @@ function renderDateChalkboardsStripHtml(dateStr) {
   return `
     <div style="margin-bottom:12px;">
       <div class="cal-sub-header">
-        <span>🖍️ 當日留言黑板（點擊即可接力回畫）</span>
+        <span>🖍️ 當日留言黑板</span>
         <span class="cal-sub-count">${boards.length} 張</span>
       </div>
       <div class="cb-strip-wrap">
@@ -7800,7 +7893,7 @@ function renderHomePostsPreviewCardHtml() {
               <span>最新共享貼文</span>
               <span style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--muted-jade-soft);color:#355244;">💞 雙人共享</span>
             </div>
-            <div style="font-size:10px;font-weight:700;color:var(--brushed-pewter);">共 ${sharedPosts.length} 篇共享靈感（僅顯示共享，保護私藏隱私）</div>
+            <div style="font-size:10px;font-weight:700;color:var(--brushed-pewter);">共 ${sharedPosts.length} 篇共享貼文</div>
           </div>
         </div>
         <button type="button" style="border:none;background:rgba(13,27,42,0.08);color:var(--plum-noir-dark);border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="switchTab('posts')">全部 ›</button>
@@ -7922,7 +8015,7 @@ function renderPostsBodyHtml() {
             <button type="button" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(13,27,42,0.09);color:var(--plum-noir-dark);font-size:16px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="exitPostFolder()">‹</button>
             <div style="min-width:0;">
               <div style="font-size:14px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(fMeta.icon || '📁')} ${escHtml(fMeta.name)}</div>
-              <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);">${isPrivFolder ? '🔒 個人本機私藏（絕不上傳雲端）' : '💞 雲端雙人共享資料夾'} · ${list.length} 篇</div>
+              <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);">${isPrivFolder ? '🔒 本機私藏' : '💞 雙人共享'} · ${list.length} 篇</div>
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-shrink:0;">
@@ -8133,11 +8226,11 @@ function renderPostFolderPickers() {
   }).join('');
   wrap.innerHTML = `
     <div style="background:rgba(119,141,122,0.12);padding:8px 9px;border-radius:14px;">
-      <div style="font-size:10px;font-weight:900;color:#355244;margin-bottom:6px;">💞 雙人共享資料夾（同步雲端＋5TB縮圖備份）</div>
+      <div style="font-size:10px;font-weight:900;color:#355244;margin-bottom:6px;">💞 雙人共享</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;">${sharedBtns}</div>
     </div>
     <div style="background:rgba(13,27,42,0.08);padding:8px 9px;border-radius:14px;">
-      <div style="font-size:10px;font-weight:900;color:var(--plum-noir-dark);margin-bottom:6px;">🔒 本機私藏資料夾（僅存此手機，絕不上傳雲端）</div>
+      <div style="font-size:10px;font-weight:900;color:var(--plum-noir-dark);margin-bottom:6px;">🔒 本機私藏</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;">${privBtns}<button type="button" class="ev-leave-pill" style="padding:6px 10px;border-style:dashed;" onclick="openPostFolderModal()">＋ 新資料夾</button></div>
     </div>
   `;
@@ -8568,7 +8661,7 @@ function openPostDetailModal(postId, isPrivate) {
       <button type="button" class="diary-modal-close" style="position:absolute;top:10px;right:10px;border:none;cursor:pointer;" onclick="closePostDetailModal()">✕</button>
       <div style="position:absolute;top:10px;left:10px;display:flex;gap:6px;">
         <span class="post-plat-badge ${pCls}">${escHtml(p.platform || '其他')}</span>
-        <span class="post-plat-badge" style="background:${isPrivate ? 'rgba(13,27,42,0.84)' : 'rgba(250,249,240,0.92)'};color:${isPrivate ? '#FAF9F0' : '#355244'};">${isPrivate ? '🔒 僅存本機私藏' : '💞 雙人共享'}</span>
+        <span class="post-plat-badge" style="background:${isPrivate ? 'rgba(13,27,42,0.84)' : 'rgba(250,249,240,0.92)'};color:${isPrivate ? '#FAF9F0' : '#355244'};">${isPrivate ? '🔒 私藏' : '💞 共享'}</span>
       </div>
     </div>
     <div style="padding:14px 16px 16px;overflow-y:auto;">
@@ -8726,12 +8819,12 @@ function renderScreen() {
   updateDockUnreadBadge();
 }
 
-function showBarDetail(dateStr, cnt, sum) { selectedBarInfo = `📅 ${dateStr.length>=10?dateStr.slice(5):dateStr} 共 ${cnt} 件 ($${sum.toLocaleString()})`; renderScreen(); }
-function setChartMode(m) { chartMode = m; selectedBarInfo = ''; renderScreen(); }
-function setHomeRecentMode(m) { homeRecentMode = m; renderScreen(); }
-function setOwnerFilter(o) { ownerFilter = o; renderScreen(); }
-function setCat(c) { catFilter = (catFilter === c && c !== 'ALL') ? 'ALL' : c; renderScreen(); }
-function setStat(s) { statusFilter = (statusFilter === s && s !== 'ALL') ? 'ALL' : s; renderScreen(); }
+function showBarDetail(dateStr, cnt, sum) { nativeHaptic('tick'); selectedBarInfo = `📅 ${dateStr.length>=10?dateStr.slice(5):dateStr} 共 ${cnt} 件 ($${sum.toLocaleString()})`; renderScreen(); }
+function setChartMode(m) { nativeHaptic('tick'); chartMode = m; selectedBarInfo = ''; renderScreen(); }
+function setHomeRecentMode(m) { nativeHaptic('tick'); homeRecentMode = m; renderScreen(); }
+function setOwnerFilter(o) { nativeHaptic('tick'); ownerFilter = o; renderScreen(); }
+function setCat(c) { nativeHaptic('tick'); catFilter = (catFilter === c && c !== 'ALL') ? 'ALL' : c; renderScreen(); }
+function setStat(s) { nativeHaptic('tick'); statusFilter = (statusFilter === s && s !== 'ALL') ? 'ALL' : s; renderScreen(); }
 function jumpToAllWithStatus(st) { statusFilter = st; switchTab('all'); }
 function openEditItem(id) { editingId = id; tempPhotoBase64 = ''; switchTab('add'); }
 
@@ -8803,6 +8896,7 @@ async function saveCollectible() {
   const idx = items.findIndex(x => String(x.id) === String(id));
   if (idx > -1) items[idx] = newItem; else items.push(newItem);
   saveLocal();
+  nativeHaptic('confirm');
   const uploadImg = tempPhotoBase64 || (localPhoto && localPhoto.startsWith('data:image') ? localPhoto : '');
   editingId = null; tempPhotoBase64 = ''; viewingDetailId = id;
   switchTab('detail');
@@ -8879,6 +8973,7 @@ async function triggerDirectSync() {
       if (Array.isArray(data.posts)) sharedPosts = data.posts;
       if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
       saveLocal(); renderScreen();
+      nativeHaptic('confirm');
       const unreadCnt = getUnreadDiaries().length;
       const subMsg = unreadCnt > 0
         ? `已同步 ${items.length} 收藏 · ${events.length} 行程 · ${sharedPosts.length} 貼文 · ${unreadCnt} 未讀`
