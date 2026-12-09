@@ -1495,6 +1495,88 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .ps-post-foot { font-size: 9.5px; font-weight: 700; color: var(--brushed-pewter); margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 3px; }
+
+  /* ====== v4.2 多帳本（方案A）與台股投資＋自選清單（山嵐液態毛玻璃 × 紅漲綠跌） ====== */
+  .bd-ledger-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .bd-ledger-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 99px;
+    background: linear-gradient(135deg, rgba(24,36,46,0.82), rgba(38,54,68,0.72));
+    backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.42); color: #FAF9F0;
+    font-size: 12.5px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(24,36,46,0.22); transition: transform 0.14s;
+  }
+  .bd-ledger-pill:active { transform: scale(0.96); }
+  .bd-ledger-drawer {
+    background: linear-gradient(145deg, rgba(255,255,255,0.86), rgba(244,241,222,0.76));
+    backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1.2px solid rgba(255,255,255,0.92); border-radius: 22px; padding: 10px;
+    box-shadow: 0 14px 32px rgba(13,27,42,0.18); margin-bottom: 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .bd-ledger-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 11px; border-radius: 15px; cursor: pointer;
+    background: rgba(255,255,255,0.52); border: 1px solid rgba(13,27,42,0.06);
+    transition: all 0.14s;
+  }
+  .bd-ledger-row.active { background: #18242E; color: #FAF9F0; border-color: #18242E; }
+  .st-up { color: #B84A42; }
+  .st-down { color: #2F6F54; }
+  .st-flat { color: #435966; }
+  .st-pill-up { background: rgba(184,74,66,0.15); color: #A63C35; }
+  .st-pill-down { background: rgba(47,111,84,0.15); color: #245B44; }
+  .st-pill-flat { background: rgba(67,89,102,0.13); color: #435966; }
+  .st-seg-bar {
+    display: flex; gap: 4px; padding: 4px; border-radius: 99px; margin-bottom: 12px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.68), rgba(244,241,222,0.44));
+    backdrop-filter: blur(18px) saturate(190%); -webkit-backdrop-filter: blur(18px) saturate(190%);
+    border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 6px 16px rgba(13,27,42,0.09);
+  }
+  .st-seg-btn {
+    flex: 1; border: none; background: transparent; border-radius: 99px; padding: 7px 6px;
+    font-size: 11.5px; font-weight: 900; color: #2F414E; cursor: pointer; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .st-seg-btn.active { background: #18242E; color: #FAF9F0; box-shadow: 0 4px 10px rgba(24,36,46,0.22); }
+  .st-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(244,241,222,0.58));
+    backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%);
+    border: 1.2px solid rgba(255,255,255,0.88); border-radius: 22px; padding: 12px 13px;
+    margin-bottom: 10px; box-shadow: 0 10px 24px rgba(13,27,42,0.10);
+  }
+  .st-code-tag {
+    display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 8px;
+    background: #18242E; color: #FAF9F0; font-size: 11px; font-weight: 900;
+    font-variant-numeric: tabular-nums; letter-spacing: 0.3px;
+  }
+  .st-mini-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px;
+    padding: 8px 9px; border-radius: 14px; background: rgba(255,255,255,0.52);
+    border: 1px solid rgba(24,36,46,0.06);
+  }
+  .st-mini-lbl { font-size: 9.5px; font-weight: 800; color: #546975; }
+  .st-mini-val { font-size: 12px; font-weight: 900; color: #18242E; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .st-act-row { display: flex; gap: 6px; margin-top: 9px; }
+  .st-act-btn {
+    flex: 1; border: none; border-radius: 11px; padding: 6px 4px; font-size: 10.5px; font-weight: 900;
+    cursor: pointer; font-family: inherit; background: rgba(24,36,46,0.08); color: #18242E;
+  }
+  .st-act-btn.buy { background: rgba(184,74,66,0.14); color: #9E342D; }
+  .st-act-btn.sell { background: rgba(47,111,84,0.14); color: #245B44; }
+  .st-act-btn.div { background: rgba(166,134,88,0.18); color: #6E5840; }
+  .st-watch-add-row {
+    display: flex; gap: 6px; margin-bottom: 10px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.78), rgba(244,241,222,0.58));
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1.2px solid rgba(255,255,255,0.9); border-radius: 18px; padding: 6px 7px;
+    box-shadow: 0 8px 18px rgba(13,27,42,0.08);
+  }
+  .st-watch-add-row input {
+    flex: 1; border: none; background: transparent; outline: none; padding: 6px 8px;
+    font-size: 13px; font-weight: 800; color: #18242E; font-family: inherit; min-width: 0;
+  }
+  .st-spin { display: inline-block; animation: spinSync 0.8s linear infinite; }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -1804,6 +1886,145 @@
       <input type="text" class="f-input" id="bdNewCatInput" placeholder="例：美甲 / 寵物 / 模型 / 咖啡" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddBudgetCategory();}">
     </div>
     <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmAddBudgetCategory()">✓ 加入分類</button>
+  </div>
+</div>
+
+<!-- 新增自訂一般帳本彈窗 -->
+<div class="modal-overlay" id="ledgerCreateModal" style="z-index:2260;" onclick="if(event.target===this)closeLedgerCreateModal()">
+  <div class="modal-panel" style="max-width:340px;">
+    <div class="event-modal-head">
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">📚 新增一般帳本</h3>
+      <button type="button" class="event-modal-close" onclick="closeLedgerCreateModal()">✕</button>
+    </div>
+    <div class="f-group">
+      <label class="f-label">圖示與帳本名稱</label>
+      <div style="display:flex;gap:8px;">
+        <input type="text" class="f-input" id="ldg_new_icon" value="📒" maxlength="6" style="width:54px;text-align:center;font-size:18px;padding:6px;">
+        <input type="text" class="f-input" id="ldg_new_name" placeholder="例：旅遊基金 / 車車預算" style="flex:1;padding:9px 11px;font-size:13px;" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmCreateBudgetLedger();}">
+      </div>
+      <div class="chip-row" style="margin-top:7px;">
+        <span class="mini-chip" onclick="document.getElementById('ldg_new_icon').value='✈️'">✈️</span>
+        <span class="mini-chip" onclick="document.getElementById('ldg_new_icon').value='🏎️'">🏎️</span>
+        <span class="mini-chip" onclick="document.getElementById('ldg_new_icon').value='🧸'">🧸</span>
+        <span class="mini-chip" onclick="document.getElementById('ldg_new_icon').value='🏠'">🏠</span>
+        <span class="mini-chip" onclick="document.getElementById('ldg_new_icon').value='💍'">💍</span>
+        <span class="mini-chip" onclick="document.getElementById('ldg_new_icon').value='🐾'">🐾</span>
+        <span class="mini-chip" onclick="document.getElementById('ldg_new_icon').value='🛍️'">🛍️</span>
+        <span class="mini-chip" onclick="document.getElementById('ldg_new_icon').value='💳'">💳</span>
+      </div>
+    </div>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmCreateBudgetLedger()">✓ 建立帳本</button>
+  </div>
+</div>
+
+<!-- 台股交易／領股息紀錄彈窗 -->
+<div class="modal-overlay" id="stockTxModal" style="z-index:2270;" onclick="if(event.target===this)closeStockTxModal()">
+  <div class="modal-panel" style="max-width:368px;max-height:88vh;overflow-y:auto;">
+    <div class="event-modal-head">
+      <h3 id="stockTxModalTitle" style="margin:0;font-size:15.5px;font-weight:900;">📈 記錄台股交易</h3>
+      <button type="button" class="event-modal-close" onclick="closeStockTxModal()">✕</button>
+    </div>
+
+    <div class="f-group">
+      <div style="display:flex;gap:6px;">
+        <button type="button" id="stxTypeBuy" class="ev-leave-pill active" style="flex:1;padding:8px 4px;" onclick="setStockTxType('buy')">🔴 買進</button>
+        <button type="button" id="stxTypeSell" class="ev-leave-pill" style="flex:1;padding:8px 4px;" onclick="setStockTxType('sell')">🟢 賣出</button>
+        <button type="button" id="stxTypeDiv" class="ev-leave-pill" style="flex:1;padding:8px 4px;" onclick="setStockTxType('dividend')">💰 領股息</button>
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">股票代號與名稱</label>
+      <div style="display:flex;gap:6px;">
+        <input type="text" class="f-input" id="stx_code" placeholder="例：0050 / 2330" style="width:124px;padding:9px 10px;font-size:13px;text-transform:uppercase;" oninput="onStockTxCodeInput(this.value)">
+        <input type="text" class="f-input" id="stx_name" placeholder="股票名稱" style="flex:1;padding:9px 10px;font-size:13px;">
+        <button type="button" class="ev-custom-cat-btn" style="background:var(--plum-noir-dark);padding:0 10px;font-size:11px;" onclick="lookupSingleStockInModal()">🔍 查價</button>
+      </div>
+      <div id="stxQuickCodesRow" class="chip-row" style="margin-top:6px;"></div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">交易日期</label>
+      <input type="date" class="f-input" id="stx_date" style="padding:8px 10px;font-size:12.5px;">
+    </div>
+
+    <div id="stxTradeFieldsBox">
+      <div class="f-grid-2 f-group">
+        <div>
+          <label class="f-label">成交股數</label>
+          <input type="number" class="f-input" id="stx_shares" placeholder="1000" min="1" step="1" style="padding:9px 10px;font-size:13px;" oninput="recalcStockTxAmounts(true)">
+        </div>
+        <div>
+          <label class="f-label">成交單價 (NT$)</label>
+          <input type="number" class="f-input" id="stx_price" placeholder="195.5" min="0" step="0.01" style="padding:9px 10px;font-size:13px;" oninput="recalcStockTxAmounts(true)">
+        </div>
+      </div>
+      <div class="chip-row" style="margin:-4px 0 10px;" id="stxShareChipsRow">
+        <span class="mini-chip" onclick="addStockTxShares(1000)">+1張 (1000股)</span>
+        <span class="mini-chip" onclick="addStockTxShares(100)">+100股</span>
+        <span class="mini-chip" onclick="addStockTxShares(10)">+10股</span>
+        <span class="mini-chip" id="stxSellAllChip" style="display:none;background:rgba(47,111,84,0.16);color:#245B44;" onclick="fillAllHoldingShares()">全部賣出</span>
+      </div>
+
+      <div class="f-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <label class="f-label" style="margin-bottom:0;">券商手續費折數</label>
+          <div style="display:flex;gap:4px;" id="stxDiscChips">
+            <button type="button" class="mini-chip" data-disc="0.28" onclick="setStockFeeDiscount(0.28)">2.8折</button>
+            <button type="button" class="mini-chip" data-disc="0.3" onclick="setStockFeeDiscount(0.3)">3折</button>
+            <button type="button" class="mini-chip" data-disc="0.6" onclick="setStockFeeDiscount(0.6)">6折</button>
+            <button type="button" class="mini-chip" data-disc="1" onclick="setStockFeeDiscount(1)">無折</button>
+          </div>
+        </div>
+        <div class="f-grid-2">
+          <div>
+            <label class="f-label">手續費 (NT$)</label>
+            <input type="number" class="f-input" id="stx_fee" placeholder="0" min="0" step="1" style="padding:8px 10px;font-size:12.5px;" oninput="recalcStockTxAmounts(false)">
+          </div>
+          <div id="stxTaxWrap" style="display:none;">
+            <label class="f-label">證交稅 (NT$)</label>
+            <input type="number" class="f-input" id="stx_tax" placeholder="0" min="0" step="1" style="padding:8px 10px;font-size:12.5px;" oninput="recalcStockTxAmounts(false)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stxDivFieldsBox" style="display:none;">
+      <div class="f-group">
+        <label class="f-label">實領股息金額 (NT$)</label>
+        <input type="number" class="f-input" id="stx_div_amount" placeholder="例：1250" min="1" step="1" style="padding:10px 12px;font-size:15px;font-weight:900;" oninput="recalcStockTxAmounts(false)">
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">備註</label>
+      <input type="text" class="f-input" id="stx_note" placeholder="例：定期定額 / Q4配息 / 逢低加碼" style="padding:8px 10px;font-size:12.5px;">
+    </div>
+
+    <div id="stxTotalPreviewBar" style="padding:10px 12px;border-radius:14px;background:rgba(24,36,46,0.08);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span id="stxTotalPreviewLabel" style="font-size:11.5px;font-weight:800;color:var(--brushed-pewter);">總買進成本</span>
+      <span id="stxTotalPreviewVal" style="font-size:16px;font-weight:900;color:var(--plum-noir-dark);font-variant-numeric:tabular-nums;">$0</span>
+    </div>
+
+    <div style="display:flex;gap:8px;">
+      <button type="button" id="stxDeleteBtn" class="submit-pill-btn" style="display:none;width:auto;padding:0 16px;height:42px;font-size:13px;margin-bottom:0;background:var(--unread-terra);" onclick="askDeleteStockTx()">刪除</button>
+      <button type="button" class="submit-pill-btn" style="flex:1;height:42px;font-size:13px;margin-bottom:0;" onclick="confirmSaveStockTx()">✓ 儲存紀錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- 手動修改台股現價彈窗 -->
+<div class="modal-overlay" id="stockManualPriceModal" style="z-index:2280;" onclick="if(event.target===this)closeStockManualPriceModal()">
+  <div class="modal-panel" style="max-width:320px;">
+    <div class="event-modal-head">
+      <h3 id="stManPriceTitle" style="margin:0;font-size:15px;font-weight:900;">✏️ 更新股價</h3>
+      <button type="button" class="event-modal-close" onclick="closeStockManualPriceModal()">✕</button>
+    </div>
+    <div class="f-group">
+      <label class="f-label">目前股價 (NT$)</label>
+      <input type="number" class="f-input" id="stManPriceInput" step="0.01" min="0" placeholder="輸入最新股價" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmStockManualPrice();}">
+    </div>
+    <button type="button" class="submit-pill-btn" style="height:40px;font-size:13px;margin-bottom:0;" onclick="confirmStockManualPrice()">✓ 更新現價</button>
   </div>
 </div>
 
@@ -2305,7 +2526,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.1.2';
+const APP_WEB_VERSION = '4.2.0';
 let hapticLevel = localStorage.getItem('my_haptic_level_v1') || 'crisp'; // 'off' | 'soft' | 'crisp'
 if (!['off', 'soft', 'crisp'].includes(hapticLevel)) hapticLevel = 'crisp';
 
@@ -2660,6 +2881,18 @@ window.addEventListener('popstate', function() {
     closePostDetailModal();
     return;
   }
+  if (document.getElementById('stockManualPriceModal').classList.contains('open')) {
+    closeStockManualPriceModal();
+    return;
+  }
+  if (document.getElementById('stockTxModal').classList.contains('open')) {
+    closeStockTxModal();
+    return;
+  }
+  if (document.getElementById('ledgerCreateModal').classList.contains('open')) {
+    closeLedgerCreateModal();
+    return;
+  }
   if (document.getElementById('budgetCatModal').classList.contains('open')) {
     closeBudgetCatModal();
     return;
@@ -2674,6 +2907,11 @@ window.addEventListener('popstate', function() {
   }
   if (document.getElementById('budgetEntrySheet').classList.contains('open')) {
     closeBudgetEntry();
+    return;
+  }
+  if (typeof bdLedgerPickerOpen !== 'undefined' && bdLedgerPickerOpen) {
+    bdLedgerPickerOpen = false;
+    renderScreen();
     return;
   }
   if (typeof bdMonthPickerOpen !== 'undefined' && bdMonthPickerOpen) {
@@ -6125,6 +6363,44 @@ if (Array.isArray(budgetCats.income) && budgetCats.income.join(',') === '薪水,
 let budgetQuickNotes = JSON.parse(localStorage.getItem('my_local_budget_notes_v1') || 'null') || JSON.parse(JSON.stringify(BD_DEFAULT_QUICK_NOTES));
 let budgetHideMoney = localStorage.getItem('my_local_budget_hide_v1') === '1';
 
+const DEFAULT_BUDGET_LEDGERS = [
+  { id: 'default', name: '日常生活', icon: '💰', type: 'general' },
+  { id: 'tw_stock', name: '台股投資', icon: '📈', type: 'stock' }
+];
+let budgetLedgers = (function loadBudgetLedgers() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('my_local_budget_ledgers_v1') || 'null');
+    if (Array.isArray(raw) && raw.length > 0) {
+      const hasDef = raw.some(l => l && l.id === 'default');
+      const hasStk = raw.some(l => l && l.id === 'tw_stock');
+      const out = raw.filter(l => l && l.id && l.name);
+      if (!hasDef) out.unshift(DEFAULT_BUDGET_LEDGERS[0]);
+      if (!hasStk) out.splice(1, 0, DEFAULT_BUDGET_LEDGERS[1]);
+      return out;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_BUDGET_LEDGERS));
+})();
+let activeLedgerId = localStorage.getItem('my_local_active_ledger_v1') || 'default';
+if (!budgetLedgers.some(l => l.id === activeLedgerId)) activeLedgerId = 'default';
+let bdLedgerPickerOpen = false;
+
+let stockTxs = JSON.parse(localStorage.getItem('my_local_stock_txs_v1') || '[]');
+let stockWatchlist = JSON.parse(localStorage.getItem('my_local_stock_watchlist_v1') || '[]');
+let stockQuotes = JSON.parse(localStorage.getItem('my_local_stock_quotes_v1') || '{}');
+let stockFeeDiscount = parseFloat(localStorage.getItem('my_local_stock_fee_disc_v1') || '0.28');
+if (isNaN(stockFeeDiscount) || stockFeeDiscount <= 0 || stockFeeDiscount > 1) stockFeeDiscount = 0.28;
+let stockSubTab = 'holdings'; // 'holdings' | 'watchlist' | 'history'
+let stockShowAllocRing = false;
+let stockQuotesRefreshing = false;
+
+function getCurrentLedger() {
+  return budgetLedgers.find(l => l.id === activeLedgerId) || budgetLedgers[0] || DEFAULT_BUDGET_LEDGERS[0];
+}
+function getTxLedgerId(tx) {
+  return (tx && tx.ledgerId) ? String(tx.ledgerId) : 'default';
+}
+
 const _bdTodayParts = getLocalTodayStr().split('/').map(Number);
 let bdViewYear = _bdTodayParts[0] || new Date().getFullYear();
 let bdViewMonth = _bdTodayParts[1] || (new Date().getMonth() + 1);
@@ -6150,6 +6426,12 @@ function saveBudgetLocal() {
     localStorage.setItem('my_local_budget_cats_v1', JSON.stringify(budgetCats));
     localStorage.setItem('my_local_budget_notes_v1', JSON.stringify(budgetQuickNotes));
     localStorage.setItem('my_local_budget_hide_v1', budgetHideMoney ? '1' : '0');
+    localStorage.setItem('my_local_budget_ledgers_v1', JSON.stringify(budgetLedgers));
+    localStorage.setItem('my_local_active_ledger_v1', activeLedgerId);
+    localStorage.setItem('my_local_stock_txs_v1', JSON.stringify(stockTxs));
+    localStorage.setItem('my_local_stock_watchlist_v1', JSON.stringify(stockWatchlist));
+    localStorage.setItem('my_local_stock_quotes_v1', JSON.stringify(stockQuotes));
+    localStorage.setItem('my_local_stock_fee_disc_v1', String(stockFeeDiscount));
   } catch (e) {}
 }
 
@@ -6189,7 +6471,11 @@ function getQuickNotesForCat(catName) {
 
 function toggleBudgetMonthPicker() {
   bdMonthPickerOpen = !bdMonthPickerOpen;
-  if (bdMonthPickerOpen) pushBackHistory('budgetMonthPicker');
+  if (bdMonthPickerOpen) {
+    bdLedgerPickerOpen = false;
+    pushBackHistory('budgetMonthPicker');
+  }
+  nativeHaptic('tick');
   renderScreen();
 }
 
@@ -6329,7 +6615,7 @@ function buildBudgetTrendChartHtml(filteredTxs) {
     const monthMap = {};
     const monthCntMap = {};
     const yearPrefix = `${bdViewYear}/`;
-    budgetTxs.filter(t => t.type === 'expense' && normEvDate(t.date || '').startsWith(yearPrefix)).forEach(t => {
+    filteredTxs.filter(t => t.type === 'expense' && normEvDate(t.date || '').startsWith(yearPrefix)).forEach(t => {
       const mNum = Number(normEvDate(t.date || '').split('/')[1]) || 0;
       if (mNum >= 1 && mNum <= 12) {
         monthMap[mNum] = (monthMap[mNum] || 0) + (Number(t.amount) || 0);
@@ -6441,12 +6727,960 @@ function buildBudgetTrendChartHtml(filteredTxs) {
   `;
 }
 
+// ====== v4.2 多帳本切換與台股投資＋自選清單引擎 ======
+function toggleBudgetLedgerPicker() {
+  bdLedgerPickerOpen = !bdLedgerPickerOpen;
+  if (bdLedgerPickerOpen) {
+    bdMonthPickerOpen = false;
+    pushBackHistory('budgetLedgerPicker');
+  }
+  nativeHaptic('tick');
+  renderScreen();
+}
+
+function selectBudgetLedger(ledgerId) {
+  if (!budgetLedgers.some(l => l.id === ledgerId)) return;
+  activeLedgerId = ledgerId;
+  bdLedgerPickerOpen = false;
+  bdMonthPickerOpen = false;
+  bdLineShouldAutoScroll = true;
+  saveBudgetLocal();
+  nativeHaptic('light');
+  renderScreen();
+}
+
+function openLedgerCreateModal() {
+  bdLedgerPickerOpen = false;
+  const iEl = document.getElementById('ldg_new_icon');
+  const nEl = document.getElementById('ldg_new_name');
+  if (iEl) iEl.value = '📒';
+  if (nEl) nEl.value = '';
+  document.getElementById('ledgerCreateModal').classList.add('open');
+  pushBackHistory('ledgerCreateModal');
+  setTimeout(() => { if (nEl) nEl.focus(); }, 80);
+}
+
+function closeLedgerCreateModal() {
+  const m = document.getElementById('ledgerCreateModal');
+  if (m) m.classList.remove('open');
+}
+
+function confirmCreateBudgetLedger() {
+  const name = (document.getElementById('ldg_new_name').value || '').trim();
+  const icon = (document.getElementById('ldg_new_icon').value || '').trim() || '📒';
+  if (!name) { showAutoPopup('⚠️', '請輸入帳本名稱', '', 1200); return; }
+  const newLdg = { id: 'ldg_' + Date.now(), name, icon, type: 'general' };
+  budgetLedgers.push(newLdg);
+  activeLedgerId = newLdg.id;
+  bdLineShouldAutoScroll = true;
+  saveBudgetLocal();
+  nativeHaptic('confirm');
+  closeLedgerCreateModal();
+  renderScreen();
+  showAutoPopup('✅', '已建立新帳本', `${icon} ${name}`, 1400);
+}
+
+function askDeleteBudgetLedger(ledgerId, ev) {
+  if (ev) ev.stopPropagation();
+  if (ledgerId === 'default' || ledgerId === 'tw_stock') return;
+  const ldg = budgetLedgers.find(l => l.id === ledgerId);
+  if (!ldg) return;
+  const cnt = budgetTxs.filter(t => getTxLedgerId(t) === ledgerId).length;
+  openConfirmModal(
+    `確定刪除「${ldg.icon} ${ldg.name}」？`,
+    `此帳本內的 ${cnt} 筆記帳將一併移除且無法復原。`,
+    () => {
+      budgetLedgers = budgetLedgers.filter(l => l.id !== ledgerId);
+      budgetTxs = budgetTxs.filter(t => getTxLedgerId(t) !== ledgerId);
+      if (activeLedgerId === ledgerId) activeLedgerId = 'default';
+      bdLedgerPickerOpen = false;
+      saveBudgetLocal();
+      renderScreen();
+      showAutoPopup('🗑️', '已刪除帳本', ldg.name, 1400);
+    }
+  );
+}
+
+function normalizeStockCode(raw) {
+  return String(raw || '').trim().toUpperCase().replace(/\.(TW|TWO)$/i, '').replace(/[^A-Z0-9]/g, '');
+}
+
+function isTwEtfCode(code) {
+  return /^00\d/.test(normalizeStockCode(code));
+}
+
+function fmtStockPrice(v) {
+  const n = Number(v);
+  if (!isFinite(n) || n <= 0) return '-';
+  return n >= 100 ? n.toFixed(1).replace(/\.0$/, '') : n.toFixed(2).replace(/\.?0+$/, '');
+}
+
+function fmtSignedMoney(n) {
+  if (budgetHideMoney) return '****';
+  const r = Math.round(Number(n) || 0);
+  if (r > 0) return '+$' + r.toLocaleString();
+  if (r < 0) return '-$' + Math.abs(r).toLocaleString();
+  return '$0';
+}
+
+function computeStockPortfolio() {
+  const sorted = (stockTxs || []).slice().sort((a, b) => {
+    const dCmp = String(a.date || '').localeCompare(String(b.date || ''));
+    if (dCmp !== 0) return dCmp;
+    return String(a.id || '').localeCompare(String(b.id || ''));
+  });
+
+  const map = {};
+  sorted.forEach(tx => {
+    const code = normalizeStockCode(tx.code);
+    if (!code) return;
+    if (!map[code]) {
+      map[code] = { code, name: tx.name || '', shares: 0, costBasis: 0, realizedPnl: 0, dividends: 0, txCount: 0 };
+    }
+    const h = map[code];
+    if (tx.name && tx.name !== code) h.name = tx.name;
+    h.txCount += 1;
+    const amt = Number(tx.amount) || 0;
+    const sh = Number(tx.shares) || 0;
+    if (tx.type === 'buy') {
+      h.shares += sh;
+      h.costBasis += amt;
+    } else if (tx.type === 'sell') {
+      const avgBefore = h.shares > 0 ? (h.costBasis / h.shares) : 0;
+      const sellSh = Math.min(h.shares, sh);
+      const soldCost = avgBefore * sellSh;
+      h.realizedPnl += (amt - soldCost);
+      h.shares = Math.max(0, h.shares - sh);
+      h.costBasis = h.shares > 0 ? Math.max(0, h.costBasis - soldCost) : 0;
+    } else if (tx.type === 'dividend') {
+      h.dividends += amt;
+    }
+  });
+
+  let totalCost = 0, totalMarketValue = 0, totalUnrealizedPnl = 0, totalRealizedPnl = 0, totalDividends = 0;
+  const holdings = [];
+  Object.values(map).forEach(h => {
+    const q = stockQuotes[h.code] || null;
+    if (q && q.name && (!h.name || h.name === h.code)) h.name = q.name;
+    totalRealizedPnl += h.realizedPnl;
+    totalDividends += h.dividends;
+    if (h.shares > 0) {
+      const avgCost = h.costBasis / h.shares;
+      const curPrice = (q && Number(q.price) > 0) ? Number(q.price) : avgCost;
+      const marketValue = Math.round(curPrice * h.shares);
+      const unrealizedPnl = Math.round(marketValue - h.costBasis);
+      const unrealizedPct = h.costBasis > 0 ? (unrealizedPnl / h.costBasis) * 100 : 0;
+      const withDivPnl = unrealizedPnl + h.dividends;
+      const withDivPct = h.costBasis > 0 ? (withDivPnl / h.costBasis) * 100 : 0;
+      totalCost += h.costBasis;
+      totalMarketValue += marketValue;
+      totalUnrealizedPnl += unrealizedPnl;
+      holdings.push({
+        ...h,
+        avgCost,
+        curPrice,
+        hasLiveQuote: !!(q && Number(q.price) > 0),
+        quote: q,
+        marketValue,
+        unrealizedPnl,
+        unrealizedPct,
+        withDivPnl,
+        withDivPct
+      });
+    }
+  });
+
+  holdings.sort((a, b) => b.marketValue - a.marketValue);
+  const totalUnrealizedPct = totalCost > 0 ? (totalUnrealizedPnl / totalCost) * 100 : 0;
+  const totalAllInPnl = Math.round(totalUnrealizedPnl + totalRealizedPnl + totalDividends);
+  const totalAllInPct = totalCost > 0 ? (totalAllInPnl / totalCost) * 100 : 0;
+
+  return {
+    holdings,
+    byCode: map,
+    totalCost: Math.round(totalCost),
+    totalMarketValue: Math.round(totalMarketValue),
+    totalUnrealizedPnl: Math.round(totalUnrealizedPnl),
+    totalUnrealizedPct,
+    totalRealizedPnl: Math.round(totalRealizedPnl),
+    totalDividends: Math.round(totalDividends),
+    totalAllInPnl,
+    totalAllInPct
+  };
+}
+
+function getAllTrackedStockCodes(extraCodes = []) {
+  const set = new Set();
+  const port = computeStockPortfolio();
+  port.holdings.forEach(h => set.add(h.code));
+  (stockWatchlist || []).forEach(w => { const c = normalizeStockCode(w.code || w); if (c) set.add(c); });
+  (extraCodes || []).forEach(c => { const n = normalizeStockCode(c); if (n) set.add(n); });
+  return Array.from(set);
+}
+
+async function refreshTaiwanStockQuotes(extraCodes = [], silent = false) {
+  if (!gasUrl) {
+    if (!silent) showAutoPopup('⚠️', '尚未設定雲端網址', '請先到首頁右上角 ☁️ 設定網址', 0);
+    return null;
+  }
+  const codes = getAllTrackedStockCodes(extraCodes);
+  if (codes.length === 0) {
+    if (!silent) showAutoPopup('💡', '尚無持股或自選股', '先加入自選股或記一筆買進就能自動查價囉', 1500);
+    return null;
+  }
+  stockQuotesRefreshing = true;
+  if (activeTab === 'budget') renderScreen();
+  if (!silent) showAutoPopup('🔄', '正在更新台股報價...', `查詢 ${codes.length} 檔上市／上櫃最新行情`, 0);
+  try {
+    const data = await fetchCloudJsonWithRetry(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'fetchTwStocks', codes })
+    }, 30000);
+    if (data.status === 'success' && data.quotes) {
+      let updatedCnt = 0;
+      Object.entries(data.quotes).forEach(([code, q]) => {
+        if (q && Number(q.price) > 0) {
+          stockQuotes[code] = { ...q, isManual: false };
+          updatedCnt += 1;
+          stockWatchlist.forEach(w => {
+            if (normalizeStockCode(w.code) === code && q.name) w.name = q.name;
+          });
+          stockTxs.forEach(tx => {
+            if (normalizeStockCode(tx.code) === code && (!tx.name || tx.name === code) && q.name) tx.name = q.name;
+          });
+        }
+      });
+      saveBudgetLocal();
+      if (!silent) {
+        nativeHaptic('confirm');
+        showAutoPopup('✅', '台股報價已更新', `成功更新 ${updatedCnt} 檔 · ${data.updatedAt || ''}`, 1500);
+      }
+      return data.quotes;
+    } else {
+      if (!silent) showAutoPopup('⚠️', '報價更新失敗', data.message || '請確認 Apps Script 已更新部署', 0);
+    }
+  } catch (e) {
+    if (!silent) showAutoPopup('❌', '報價查詢失敗', e.message, 0);
+  } finally {
+    stockQuotesRefreshing = false;
+    if (activeTab === 'budget') renderScreen();
+  }
+  return null;
+}
+
+function setStockSubTab(tabName) {
+  stockSubTab = tabName;
+  nativeHaptic('light');
+  renderScreen();
+}
+
+function toggleStockAllocRing() {
+  stockShowAllocRing = !stockShowAllocRing;
+  nativeHaptic('tick');
+  renderScreen();
+}
+
+async function addStockToWatchlist(presetCode, presetName) {
+  const inp = document.getElementById('stWatchInput');
+  const raw = presetCode || (inp ? inp.value : '');
+  const code = normalizeStockCode(raw);
+  if (code.length < 4) {
+    showAutoPopup('⚠️', '請輸入正確台股代號', '例如：2330、0050、00878、00679B', 1400);
+    return;
+  }
+  if (stockWatchlist.some(w => normalizeStockCode(w.code) === code)) {
+    showAutoPopup('💡', '已在自選清單中', code, 1100);
+    if (inp) inp.value = '';
+    return;
+  }
+  const knownName = presetName || (stockQuotes[code] && stockQuotes[code].name) || '';
+  stockWatchlist.unshift({ code, name: knownName });
+  if (inp) inp.value = '';
+  saveBudgetLocal();
+  nativeHaptic('confirm');
+  renderScreen();
+  await refreshTaiwanStockQuotes([code], true);
+}
+
+function removeStockFromWatchlist(code, ev) {
+  if (ev) ev.stopPropagation();
+  const norm = normalizeStockCode(code);
+  stockWatchlist = stockWatchlist.filter(w => normalizeStockCode(w.code) !== norm);
+  saveBudgetLocal();
+  nativeHaptic('tick');
+  renderScreen();
+}
+
+// ====== 台股交易／領股息彈窗引擎 ======
+let stxEditingId = null;
+let stxCurrentType = 'buy';
+
+function setStockTxType(tp) {
+  stxCurrentType = ['buy', 'sell', 'dividend'].includes(tp) ? tp : 'buy';
+  nativeHaptic('tick');
+  const bBuy = document.getElementById('stxTypeBuy');
+  const bSell = document.getElementById('stxTypeSell');
+  const bDiv = document.getElementById('stxTypeDiv');
+  if (bBuy) bBuy.classList.toggle('active', stxCurrentType === 'buy');
+  if (bSell) bSell.classList.toggle('active', stxCurrentType === 'sell');
+  if (bDiv) bDiv.classList.toggle('active', stxCurrentType === 'dividend');
+
+  const tradeBox = document.getElementById('stxTradeFieldsBox');
+  const divBox = document.getElementById('stxDivFieldsBox');
+  const taxWrap = document.getElementById('stxTaxWrap');
+  const sellAllChip = document.getElementById('stxSellAllChip');
+  if (tradeBox) tradeBox.style.display = stxCurrentType === 'dividend' ? 'none' : 'block';
+  if (divBox) divBox.style.display = stxCurrentType === 'dividend' ? 'block' : 'none';
+  if (taxWrap) taxWrap.style.display = stxCurrentType === 'sell' ? 'block' : 'none';
+  if (sellAllChip) sellAllChip.style.display = stxCurrentType === 'sell' ? 'inline-block' : 'none';
+  recalcStockTxAmounts(true);
+}
+
+function syncStockFeeDiscChips() {
+  document.querySelectorAll('#stxDiscChips button').forEach(btn => {
+    const v = parseFloat(btn.getAttribute('data-disc'));
+    const isAct = Math.abs(v - stockFeeDiscount) < 0.01;
+    btn.style.background = isAct ? 'var(--plum-noir-dark)' : '';
+    btn.style.color = isAct ? 'var(--cloud-cream-pure)' : '';
+  });
+}
+
+function setStockFeeDiscount(d) {
+  stockFeeDiscount = Number(d) || 0.28;
+  saveBudgetLocal();
+  nativeHaptic('tick');
+  syncStockFeeDiscChips();
+  recalcStockTxAmounts(true);
+}
+
+function renderStockTxQuickCodes() {
+  const row = document.getElementById('stxQuickCodesRow');
+  if (!row) return;
+  const port = computeStockPortfolio();
+  const seen = new Set();
+  const chips = [];
+  port.holdings.forEach(h => { if (!seen.has(h.code)) { seen.add(h.code); chips.push({ code: h.code, name: h.name }); } });
+  (stockWatchlist || []).forEach(w => { const c = normalizeStockCode(w.code); if (c && !seen.has(c)) { seen.add(c); chips.push({ code: c, name: w.name || (stockQuotes[c] && stockQuotes[c].name) || '' }); } });
+  if (chips.length === 0) {
+    ['0050', '00878', '00919', '2330'].forEach(c => chips.push({ code: c, name: '' }));
+  }
+  row.innerHTML = chips.slice(0, 8).map(ch => `
+    <span class="mini-chip" onclick="pickQuickStockCode('${escJsAttr(ch.code)}', '${escJsAttr(ch.name)}')">${escHtml(ch.code)}${ch.name ? ' ' + escHtml(ch.name) : ''}</span>
+  `).join('');
+}
+
+function pickQuickStockCode(code, name) {
+  const c = normalizeStockCode(code);
+  document.getElementById('stx_code').value = c;
+  const q = stockQuotes[c];
+  if (name || (q && q.name)) document.getElementById('stx_name').value = name || q.name;
+  const pEl = document.getElementById('stx_price');
+  if (pEl && q && Number(q.price) > 0 && stxCurrentType !== 'dividend') pEl.value = q.price;
+  nativeHaptic('tick');
+  recalcStockTxAmounts(true);
+}
+
+function onStockTxCodeInput(val) {
+  const c = normalizeStockCode(val);
+  const q = stockQuotes[c];
+  if (q) {
+    const nEl = document.getElementById('stx_name');
+    if (nEl && !nEl.value.trim() && q.name) nEl.value = q.name;
+    const pEl = document.getElementById('stx_price');
+    if (pEl && !pEl.value && Number(q.price) > 0) pEl.value = q.price;
+  }
+  recalcStockTxAmounts(true);
+}
+
+async function lookupSingleStockInModal() {
+  const code = normalizeStockCode(document.getElementById('stx_code').value);
+  if (code.length < 4) { showAutoPopup('⚠️', '請先輸入股票代號', '例如：0050 或 2330', 1200); return; }
+  const res = await refreshTaiwanStockQuotes([code], false);
+  const q = (res && res[code]) || stockQuotes[code];
+  if (q) {
+    if (q.name) document.getElementById('stx_name').value = q.name;
+    if (Number(q.price) > 0 && stxCurrentType !== 'dividend') document.getElementById('stx_price').value = q.price;
+    recalcStockTxAmounts(true);
+  }
+}
+
+function addStockTxShares(delta) {
+  const el = document.getElementById('stx_shares');
+  if (!el) return;
+  const cur = parseInt(el.value, 10) || 0;
+  el.value = cur + delta;
+  nativeHaptic('tick');
+  recalcStockTxAmounts(true);
+}
+
+function fillAllHoldingShares() {
+  const code = normalizeStockCode(document.getElementById('stx_code').value);
+  const port = computeStockPortfolio();
+  const h = port.holdings.find(x => x.code === code);
+  if (!h || h.shares <= 0) { showAutoPopup('⚠️', '目前查無此股庫存', '', 1200); return; }
+  document.getElementById('stx_shares').value = h.shares;
+  nativeHaptic('tick');
+  recalcStockTxAmounts(true);
+}
+
+function recalcStockTxAmounts(autoCalcFees) {
+  const lblEl = document.getElementById('stxTotalPreviewLabel');
+  const valEl = document.getElementById('stxTotalPreviewVal');
+  if (stxCurrentType === 'dividend') {
+    const dAmt = Math.max(0, Math.round(Number(document.getElementById('stx_div_amount').value) || 0));
+    if (lblEl) lblEl.textContent = '實領股息入帳';
+    if (valEl) valEl.textContent = '+$' + dAmt.toLocaleString();
+    return;
+  }
+  const code = normalizeStockCode(document.getElementById('stx_code').value);
+  const shares = Math.max(0, parseInt(document.getElementById('stx_shares').value, 10) || 0);
+  const price = Math.max(0, parseFloat(document.getElementById('stx_price').value) || 0);
+  const gross = Math.round(shares * price);
+
+  const feeEl = document.getElementById('stx_fee');
+  const taxEl = document.getElementById('stx_tax');
+  if (autoCalcFees) {
+    const autoFee = gross > 0 ? Math.max(1, Math.floor(gross * 0.001425 * stockFeeDiscount)) : 0;
+    if (feeEl) feeEl.value = autoFee;
+    if (stxCurrentType === 'sell') {
+      const taxRate = isTwEtfCode(code) ? 0.001 : 0.003;
+      const autoTax = gross > 0 ? Math.floor(gross * taxRate) : 0;
+      if (taxEl) taxEl.value = autoTax;
+    } else if (taxEl) {
+      taxEl.value = 0;
+    }
+  }
+  const fee = Math.max(0, Math.round(Number(feeEl && feeEl.value) || 0));
+  const tax = (stxCurrentType === 'sell') ? Math.max(0, Math.round(Number(taxEl && taxEl.value) || 0)) : 0;
+  const total = stxCurrentType === 'buy' ? (gross + fee) : Math.max(0, gross - fee - tax);
+  if (lblEl) lblEl.textContent = stxCurrentType === 'buy' ? '總買進成本（含手續費）' : '賣出淨入帳（扣費稅）';
+  if (valEl) valEl.textContent = '$' + total.toLocaleString();
+}
+
+function openStockTxModal(opts = {}) {
+  stxEditingId = null;
+  let tp = opts.type || 'buy';
+  let code = normalizeStockCode(opts.code || '');
+  let name = opts.name || (code && stockQuotes[code] ? stockQuotes[code].name : '');
+  let dateStr = getLocalTodayStr();
+  let shares = '';
+  let price = (opts.price && Number(opts.price) > 0) ? opts.price : (code && stockQuotes[code] && Number(stockQuotes[code].price) > 0 ? stockQuotes[code].price : '');
+  let fee = 0, tax = 0, divAmt = '', note = '';
+
+  if (opts.editId) {
+    const found = stockTxs.find(x => String(x.id) === String(opts.editId));
+    if (found) {
+      stxEditingId = String(found.id);
+      tp = found.type || 'buy';
+      code = found.code || '';
+      name = found.name || '';
+      dateStr = normEvDate(found.date || getLocalTodayStr());
+      shares = found.shares || '';
+      price = found.price || '';
+      fee = found.fee || 0;
+      tax = found.tax || 0;
+      divAmt = tp === 'dividend' ? (found.amount || '') : '';
+      note = found.note || '';
+    }
+  }
+
+  document.getElementById('stockTxModalTitle').textContent = stxEditingId ? '✏️ 編輯台股紀錄' : '📈 記錄台股交易';
+  document.getElementById('stx_code').value = code;
+  document.getElementById('stx_name').value = name;
+  document.getElementById('stx_date').value = slashToDashDate(dateStr);
+  document.getElementById('stx_shares').value = shares;
+  document.getElementById('stx_price').value = price;
+  document.getElementById('stx_fee').value = fee;
+  document.getElementById('stx_tax').value = tax;
+  document.getElementById('stx_div_amount').value = divAmt;
+  document.getElementById('stx_note').value = note;
+  document.getElementById('stxDeleteBtn').style.display = stxEditingId ? 'inline-flex' : 'none';
+
+  renderStockTxQuickCodes();
+  syncStockFeeDiscChips();
+  setStockTxType(tp);
+  if (stxEditingId) recalcStockTxAmounts(false);
+
+  document.getElementById('stockTxModal').classList.add('open');
+  pushBackHistory('stockTxModal');
+}
+
+function closeStockTxModal() {
+  const m = document.getElementById('stockTxModal');
+  if (m) m.classList.remove('open');
+}
+
+function confirmSaveStockTx() {
+  const code = normalizeStockCode(document.getElementById('stx_code').value);
+  if (code.length < 4) { showAutoPopup('⚠️', '請輸入正確台股代號', '例如：0050 或 2330', 1300); return; }
+  const nameVal = (document.getElementById('stx_name').value || '').trim() || (stockQuotes[code] && stockQuotes[code].name) || code;
+  const dateVal = normEvDate(document.getElementById('stx_date').value || getLocalTodayStr());
+  const noteVal = (document.getElementById('stx_note').value || '').trim();
+
+  let txObj;
+  if (stxCurrentType === 'dividend') {
+    const divAmt = Math.round(Number(document.getElementById('stx_div_amount').value) || 0);
+    if (divAmt <= 0) { showAutoPopup('⚠️', '請輸入實領股息金額', '', 1200); return; }
+    txObj = {
+      id: stxEditingId || ('stx_' + Date.now()),
+      date: dateVal,
+      type: 'dividend',
+      code, name: nameVal,
+      shares: 0, price: 0, fee: 0, tax: 0,
+      amount: divAmt,
+      note: noteVal
+    };
+  } else {
+    const shares = parseInt(document.getElementById('stx_shares').value, 10) || 0;
+    const price = parseFloat(document.getElementById('stx_price').value) || 0;
+    if (shares <= 0 || price <= 0) { showAutoPopup('⚠️', '請填寫成交股數與單價', '', 1300); return; }
+    const gross = Math.round(shares * price);
+    const fee = Math.max(0, Math.round(Number(document.getElementById('stx_fee').value) || 0));
+    const tax = stxCurrentType === 'sell' ? Math.max(0, Math.round(Number(document.getElementById('stx_tax').value) || 0)) : 0;
+    const amount = stxCurrentType === 'buy' ? (gross + fee) : Math.max(0, gross - fee - tax);
+    txObj = {
+      id: stxEditingId || ('stx_' + Date.now()),
+      date: dateVal,
+      type: stxCurrentType,
+      code, name: nameVal,
+      shares, price, fee, tax, amount,
+      note: noteVal
+    };
+  }
+
+  const idx = stockTxs.findIndex(x => String(x.id) === String(txObj.id));
+  if (idx > -1) stockTxs[idx] = txObj;
+  else stockTxs.unshift(txObj);
+
+  const needQuote = !(stockQuotes[code] && Number(stockQuotes[code].price) > 0);
+  saveBudgetLocal();
+  nativeHaptic('confirm');
+  closeStockTxModal();
+  renderScreen();
+  const typeLabel = txObj.type === 'buy' ? '買進' : (txObj.type === 'sell' ? '賣出' : '領股息');
+  showAutoPopup('✅', `已記錄${typeLabel}`, `${code} ${nameVal} · $${txObj.amount.toLocaleString()}`, 1400);
+  if (needQuote && gasUrl) refreshTaiwanStockQuotes([code], true);
+}
+
+function askDeleteStockTx() {
+  if (!stxEditingId) return;
+  const targetId = stxEditingId;
+  const tx = stockTxs.find(x => String(x.id) === String(targetId));
+  openConfirmModal(
+    '確定刪除此筆台股紀錄？',
+    `即將移除「${tx ? (tx.code + ' ' + tx.name) : '此筆紀錄'}」，刪除後將重新計算持股均價與損益。`,
+    () => {
+      stockTxs = stockTxs.filter(x => String(x.id) !== String(targetId));
+      saveBudgetLocal();
+      closeStockTxModal();
+      renderScreen();
+      showAutoPopup('🗑️', '已刪除台股紀錄', '', 1200);
+    }
+  );
+}
+
+let stManualPriceCode = '';
+function openStockManualPriceModal(code, name, curPrice, ev) {
+  if (ev) ev.stopPropagation();
+  stManualPriceCode = normalizeStockCode(code);
+  document.getElementById('stManPriceTitle').textContent = `✏️ ${stManualPriceCode} ${name || ''} 現價`;
+  document.getElementById('stManPriceInput').value = curPrice > 0 ? curPrice : '';
+  document.getElementById('stockManualPriceModal').classList.add('open');
+  pushBackHistory('stockManualPriceModal');
+  setTimeout(() => { const el = document.getElementById('stManPriceInput'); if (el) el.focus(); }, 80);
+}
+function closeStockManualPriceModal() {
+  const m = document.getElementById('stockManualPriceModal');
+  if (m) m.classList.remove('open');
+}
+function confirmStockManualPrice() {
+  const p = parseFloat(document.getElementById('stManPriceInput').value);
+  if (!(p > 0)) { showAutoPopup('⚠️', '請輸入大於 0 的股價', '', 1200); return; }
+  const old = stockQuotes[stManualPriceCode] || {};
+  const prevC = Number(old.prevClose) || 0;
+  const chg = prevC > 0 ? Math.round((p - prevC) * 100) / 100 : 0;
+  const chgPct = prevC > 0 ? Math.round(((p - prevC) / prevC) * 10000) / 100 : 0;
+  const now = new Date();
+  const ts = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  stockQuotes[stManualPriceCode] = {
+    ...old,
+    code: stManualPriceCode,
+    price: p,
+    change: chg,
+    changePct: chgPct,
+    updatedAt: ts + ' 手動',
+    isManual: true
+  };
+  saveBudgetLocal();
+  nativeHaptic('confirm');
+  closeStockManualPriceModal();
+  renderScreen();
+  showAutoPopup('✅', '已更新現價', `${stManualPriceCode} $${fmtStockPrice(p)}`, 1200);
+}
+
+function buildStockAllocDonutHtml(port) {
+  if (!port.holdings.length || port.totalMarketValue <= 0) return '';
+  const r = 56, cx = 74, cy = 74, circ = 2 * Math.PI * r;
+  const top5 = port.holdings.slice(0, 5);
+  const otherVal = port.holdings.slice(5).reduce((s, h) => s + h.marketValue, 0);
+  const segs = top5.map((h, i) => ({
+    pct: h.marketValue / port.totalMarketValue,
+    color: BD_CAT_COLORS[i % BD_CAT_COLORS.length],
+    label: `${h.code} ${Math.round((h.marketValue / port.totalMarketValue) * 100)}%`
+  }));
+  if (otherVal > 0) {
+    segs.push({
+      pct: otherVal / port.totalMarketValue,
+      color: '#7D8B99',
+      label: `其他 ${Math.round((otherVal / port.totalMarketValue) * 100)}%`
+    });
+  }
+  let offset = 0;
+  const circles = segs.map(seg => {
+    const dash = seg.pct * circ;
+    const gap = circ - dash;
+    const sd = segs.length > 1 ? Math.max(0, dash - 2.5) : dash;
+    const out = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${seg.color}" stroke-width="14" stroke-dasharray="${sd} ${gap + 2.5}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" stroke-linecap="${segs.length > 1 ? 'round' : 'butt'}"/>`;
+    offset += dash;
+    return out;
+  }).join('');
+  return `
+    <div style="display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(24,36,46,0.08);">
+      <svg width="148" height="148" viewBox="0 0 148 148" style="flex-shrink:0;">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(24,36,46,0.10)" stroke-width="14"/>
+        ${circles}
+        <text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#435966" font-size="9.5" font-weight="800">持股檔數</text>
+        <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#18242E" font-size="16" font-weight="900">${port.holdings.length} 檔</text>
+      </svg>
+      <div style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0;">
+        ${segs.map(s => `
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#18242E;">
+            <span style="width:8px;height:8px;border-radius:50%;background:${s.color};flex-shrink:0;"></span>
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(s.label)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderLedgerSwitcherBarHtml(curLedger) {
+  const port = computeStockPortfolio();
+  const isStock = curLedger.type === 'stock';
+  const quickTarget = isStock ? 'default' : 'tw_stock';
+  const quickLabel = isStock ? '💰 日常' : '📈 台股';
+
+  const drawerHtml = bdLedgerPickerOpen ? `
+    <div class="bd-ledger-drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px 4px;">
+        <span style="font-size:11px;font-weight:900;color:#435966;">📚 切換我的帳本</span>
+        <button type="button" style="border:none;background:rgba(24,36,46,0.10);color:#18242E;border-radius:99px;padding:4px 10px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openLedgerCreateModal()">＋ 新增帳本</button>
+      </div>
+      ${budgetLedgers.map(ldg => {
+        const isAct = ldg.id === curLedger.id;
+        let subText = '';
+        if (ldg.type === 'stock') {
+          subText = `${port.holdings.length} 檔持股 · ${stockWatchlist.length} 自選`;
+        } else {
+          const cnt = budgetTxs.filter(t => getTxLedgerId(t) === ldg.id).length;
+          subText = `${cnt} 筆紀錄`;
+        }
+        const canDel = ldg.id !== 'default' && ldg.id !== 'tw_stock';
+        return `
+          <div class="bd-ledger-row ${isAct ? 'active' : ''}" onclick="selectBudgetLedger('${escJsAttr(ldg.id)}')">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span style="font-size:17px;">${escHtml(ldg.icon || '📒')}</span>
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(ldg.name)}</div>
+                <div style="font-size:10px;font-weight:700;opacity:0.74;">${escHtml(subText)}</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              ${canDel ? `<button type="button" style="border:none;background:rgba(184,74,66,0.18);color:${isAct ? '#FFD2CE' : '#9E342D'};border-radius:8px;padding:4px 7px;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="askDeleteBudgetLedger('${escJsAttr(ldg.id)}', event)">🗑️</button>` : ''}
+              <span style="font-size:12px;font-weight:900;opacity:0.8;">${isAct ? '✓' : '›'}</span>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : '';
+
+  return `
+    <div class="bd-ledger-bar">
+      <button type="button" class="bd-ledger-pill" onclick="toggleBudgetLedgerPicker()">
+        <span>${escHtml(curLedger.icon || '💰')} ${escHtml(curLedger.name)}</span>
+        <span style="font-size:10px;opacity:0.8;">${bdLedgerPickerOpen ? '▴' : '▾'}</span>
+      </button>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="bd-icon-pill" onclick="selectBudgetLedger('${quickTarget}')">${quickLabel}</button>
+        ${isStock ? `<button type="button" class="bd-icon-pill" onclick="refreshTaiwanStockQuotes([], false)"><span class="${stockQuotesRefreshing ? 'st-spin' : ''}">🔄</span> 股價</button>` : ''}
+        <button type="button" class="bd-icon-pill" onclick="openBudgetBackupModal()" title="備份與還原">💾 備份</button>
+      </div>
+    </div>
+    ${drawerHtml}
+  `;
+}
+
+function renderStockLedgerBodyHtml() {
+  const port = computeStockPortfolio();
+  const pnlCls = port.totalAllInPnl > 0 ? 'st-up' : (port.totalAllInPnl < 0 ? 'st-down' : 'st-flat');
+  const pnlPillCls = port.totalAllInPnl > 0 ? 'st-pill-up' : (port.totalAllInPnl < 0 ? 'st-pill-down' : 'st-pill-flat');
+  const unCls = port.totalUnrealizedPnl > 0 ? 'st-up' : (port.totalUnrealizedPnl < 0 ? 'st-down' : 'st-flat');
+  const reCls = port.totalRealizedPnl > 0 ? 'st-up' : (port.totalRealizedPnl < 0 ? 'st-down' : 'st-flat');
+
+  let latestQuoteTs = '';
+  Object.values(stockQuotes || {}).forEach(q => {
+    if (q && q.updatedAt && q.updatedAt > latestQuoteTs) latestQuoteTs = q.updatedAt;
+  });
+
+  let subBodyHtml = '';
+  if (stockSubTab === 'holdings') {
+    if (port.holdings.length === 0) {
+      subBodyHtml = `
+        <div class="bd-glass-card" style="text-align:center;padding:30px 16px;">
+          <div style="font-size:30px;margin-bottom:8px;">📈</div>
+          <div style="font-size:14px;font-weight:900;color:#18242E;margin-bottom:4px;">目前尚無台股持股庫存</div>
+          <div style="font-size:11px;color:#435966;margin-bottom:14px;">點右下角「＋」記下第一筆買進，或先到「⭐ 自選清單」追蹤想關注的標的！</div>
+          <div style="display:flex;gap:8px;justify-content:center;">
+            <button type="button" class="bd-icon-pill" style="background:#18242E;color:#FAF9F0;border:none;padding:9px 16px;font-size:12px;font-weight:900;" onclick="openStockTxModal({ type:'buy' })">＋ 記錄買進</button>
+            <button type="button" class="bd-icon-pill" style="padding:9px 14px;font-size:12px;font-weight:900;" onclick="setStockSubTab('watchlist')">⭐ 自選清單</button>
+          </div>
+        </div>
+      `;
+    } else {
+      subBodyHtml = port.holdings.map(h => {
+        const hCls = h.unrealizedPnl > 0 ? 'st-up' : (h.unrealizedPnl < 0 ? 'st-down' : 'st-flat');
+        const hPill = h.unrealizedPnl > 0 ? 'st-pill-up' : (h.unrealizedPnl < 0 ? 'st-pill-down' : 'st-pill-flat');
+        const q = h.quote;
+        const dayChg = q ? Number(q.change || 0) : 0;
+        const dayPct = q ? Number(q.changePct || 0) : 0;
+        const dayPill = dayChg > 0 ? 'st-pill-up' : (dayChg < 0 ? 'st-pill-down' : 'st-pill-flat');
+        const dayText = q && Number(q.price) > 0
+          ? `${dayChg > 0 ? '▲' : (dayChg < 0 ? '▼' : '—')} ${dayChg > 0 ? '+' : ''}${dayPct.toFixed(2)}%`
+          : '未查價';
+        return `
+          <div class="st-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+                <span class="st-code-tag">${escHtml(h.code)}</span>
+                <span style="font-size:14px;font-weight:900;color:#18242E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(h.name || h.code)}</span>
+                ${q && q.market ? `<span style="font-size:9.5px;font-weight:800;color:#546975;">${escHtml(q.market)}</span>` : ''}
+              </div>
+              <span class="${dayPill}" style="padding:3px 8px;border-radius:99px;font-size:10px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;">${dayText}</span>
+            </div>
+
+            <div class="st-mini-grid">
+              <div>
+                <div class="st-mini-lbl">持有股數</div>
+                <div class="st-mini-val">${h.shares.toLocaleString()} 股</div>
+              </div>
+              <div>
+                <div class="st-mini-lbl">均價 → 現價</div>
+                <div class="st-mini-val">${fmtStockPrice(h.avgCost)} → <span class="${hCls}">${fmtStockPrice(h.curPrice)}</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div class="st-mini-lbl">目前市值</div>
+                <div class="st-mini-val">${fmtBdMoney(h.marketValue)}</div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 2px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:10.5px;font-weight:800;color:#546975;">未實現</span>
+                <span class="${hPill}" style="padding:2px 8px;border-radius:99px;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;">
+                  ${fmtSignedMoney(h.unrealizedPnl)} (${h.unrealizedPct >= 0 ? '+' : ''}${h.unrealizedPct.toFixed(1)}%)
+                </span>
+              </div>
+              ${h.dividends > 0 ? `<span style="font-size:10.5px;font-weight:900;color:#6E5840;">💰 股息 ${fmtBdMoney(h.dividends)}</span>` : ''}
+            </div>
+
+            <div class="st-act-row">
+              <button type="button" class="st-act-btn buy" onclick="openStockTxModal({ type:'buy', code:'${escJsAttr(h.code)}', name:'${escJsAttr(h.name)}', price:${h.curPrice} })">＋ 買進</button>
+              <button type="button" class="st-act-btn sell" onclick="openStockTxModal({ type:'sell', code:'${escJsAttr(h.code)}', name:'${escJsAttr(h.name)}', price:${h.curPrice} })">賣出</button>
+              <button type="button" class="st-act-btn div" onclick="openStockTxModal({ type:'dividend', code:'${escJsAttr(h.code)}', name:'${escJsAttr(h.name)}' })">💰 配息</button>
+              <button type="button" class="st-act-btn" onclick="openStockManualPriceModal('${escJsAttr(h.code)}', '${escJsAttr(h.name)}', ${h.curPrice}, event)">✏️ 現價</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  } else if (stockSubTab === 'watchlist') {
+    const popularChips = [
+      { c: '0050', n: '元大台灣50' }, { c: '00878', n: '國泰永續高股息' },
+      { c: '00919', n: '群益台灣精選高息' }, { c: '0056', n: '元大高股息' },
+      { c: '2330', n: '台積電' }, { c: '2317', n: '鴻海' },
+      { c: '00679B', n: '元大美債20年' }, { c: '00929', n: '復華台灣科技優息' }
+    ].filter(x => !stockWatchlist.some(w => normalizeStockCode(w.code) === x.c));
+
+    subBodyHtml = `
+      <div class="st-watch-add-row">
+        <input type="text" id="stWatchInput" placeholder="輸入台股代號加入自選（例：2330 / 00878）" style="text-transform:uppercase;" onkeydown="if(event.key==='Enter'){event.preventDefault();addStockToWatchlist();}">
+        <button type="button" style="border:none;border-radius:13px;background:#18242E;color:#FAF9F0;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="addStockToWatchlist()">＋ 加入</button>
+      </div>
+      ${popularChips.length > 0 ? `
+        <div class="chip-row" style="margin:0 0 11px;padding:0 2px;">
+          ${popularChips.slice(0, 6).map(x => `
+            <span class="mini-chip" style="background:rgba(255,255,255,0.72);" onclick="addStockToWatchlist('${x.c}', '${x.n}')">＋ ${x.c} ${x.n}</span>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${stockWatchlist.length === 0 ? `
+        <div class="bd-glass-card" style="text-align:center;padding:28px 16px;">
+          <div style="font-size:28px;margin-bottom:6px;">⭐</div>
+          <div style="font-size:13.5px;font-weight:900;color:#18242E;">還沒有加入自選觀察股</div>
+          <div style="font-size:11px;color:#435966;margin-top:4px;">點上方熱門標籤或輸入台股代號，立即追蹤最新股價與漲跌！</div>
+        </div>
+      ` : stockWatchlist.map(w => {
+        const code = normalizeStockCode(w.code);
+        const q = stockQuotes[code] || null;
+        const dispName = (q && q.name) || w.name || code;
+        const p = q ? Number(q.price || 0) : 0;
+        const chg = q ? Number(q.change || 0) : 0;
+        const pct = q ? Number(q.changePct || 0) : 0;
+        const pCls = chg > 0 ? 'st-up' : (chg < 0 ? 'st-down' : 'st-flat');
+        const pPill = chg > 0 ? 'st-pill-up' : (chg < 0 ? 'st-pill-down' : 'st-pill-flat');
+        const holdingInfo = port.holdings.find(h => h.code === code);
+        return `
+          <div class="st-card" style="padding:11px 12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="st-code-tag">${escHtml(code)}</span>
+                  <span style="font-size:13.5px;font-weight:900;color:#18242E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(dispName)}</span>
+                  ${holdingInfo ? `<span style="font-size:9px;font-weight:900;padding:2px 6px;border-radius:99px;background:rgba(78,107,92,0.16);color:#355244;flex-shrink:0;">持有 ${holdingInfo.shares.toLocaleString()}股</span>` : ''}
+                </div>
+                <div style="font-size:10px;font-weight:700;color:#546975;margin-top:3px;">
+                  ${q && q.market ? escHtml(q.market) + ' · ' : ''}${q && q.updatedAt ? '更新 ' + escHtml(q.updatedAt) : '點擊上方「🔄 股價」抓行情'}
+                </div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div class="${pCls}" style="font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;">${p > 0 ? '$' + fmtStockPrice(p) : '—'}</div>
+                <div class="${pPill}" style="display:inline-block;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums;">
+                  ${p > 0 ? `${chg > 0 ? '▲' : (chg < 0 ? '▼' : '')}${chg > 0 ? '+' : ''}${chg.toFixed(2).replace(/\.?0+$/, '')} (${chg > 0 ? '+' : ''}${pct.toFixed(2)}%)` : '待更新'}
+                </div>
+              </div>
+            </div>
+            <div class="st-act-row" style="margin-top:8px;">
+              <button type="button" class="st-act-btn buy" onclick="openStockTxModal({ type:'buy', code:'${escJsAttr(code)}', name:'${escJsAttr(dispName)}', price:${p} })">＋ 記錄買進</button>
+              <button type="button" class="st-act-btn" onclick="openStockManualPriceModal('${escJsAttr(code)}', '${escJsAttr(dispName)}', ${p}, event)">✏️ 改現價</button>
+              <button type="button" class="st-act-btn" style="flex:0.45;color:#843830;background:rgba(168,82,72,0.12);" onclick="removeStockFromWatchlist('${escJsAttr(code)}', event)">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    `;
+  } else {
+    const revTxs = (stockTxs || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.id || '').localeCompare(String(a.id || '')));
+    if (revTxs.length === 0) {
+      subBodyHtml = `
+        <div class="bd-glass-card" style="text-align:center;padding:28px 16px;">
+          <div style="font-size:28px;margin-bottom:6px;">📜</div>
+          <div style="font-size:13.5px;font-weight:900;color:#18242E;">尚無交易或配息紀錄</div>
+        </div>
+      `;
+    } else {
+      subBodyHtml = revTxs.map(tx => {
+        const isBuy = tx.type === 'buy';
+        const isSell = tx.type === 'sell';
+        const badgeCls = isBuy ? 'st-pill-up' : (isSell ? 'st-pill-down' : '');
+        const badgeStyle = (!isBuy && !isSell) ? 'background:rgba(166,134,88,0.22);color:#6E5840;' : '';
+        const badgeTxt = isBuy ? '買進' : (isSell ? '賣出' : '配息');
+        const subMeta = tx.type === 'dividend'
+          ? `${tx.date}${tx.note ? ' · ' + tx.note : ''}`
+          : `${tx.date} · ${Number(tx.shares || 0).toLocaleString()}股 × $${fmtStockPrice(tx.price)}${tx.fee ? ` · 費$${tx.fee}` : ''}${tx.tax ? ` · 稅$${tx.tax}` : ''}${tx.note ? ' · ' + tx.note : ''}`;
+        return `
+          <div class="st-card" style="padding:10px 12px;cursor:pointer;" onclick="openStockTxModal({ editId:'${escJsAttr(tx.id)}' })">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="${badgeCls}" style="${badgeStyle}padding:2px 7px;border-radius:8px;font-size:10px;font-weight:900;flex-shrink:0;">${badgeTxt}</span>
+                  <span style="font-size:13px;font-weight:900;color:#18242E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(tx.code)} ${escHtml(tx.name || '')}</span>
+                </div>
+                <div style="font-size:10px;font-weight:700;color:#546975;margin-top:3px;">${escHtml(subMeta)}</div>
+              </div>
+              <div style="font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;flex-shrink:0;color:${isBuy ? '#18242E' : (isSell ? '#245B44' : '#6E5840')};">
+                ${budgetHideMoney ? '****' : ((isBuy ? '-$' : '+$') + Math.round(Number(tx.amount) || 0).toLocaleString())}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  return `
+    <div class="bd-glass-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:10.5px;font-weight:800;color:#435966;">台股持股總市值</span>
+            <button type="button" style="border:none;background:transparent;padding:0;font-size:13px;cursor:pointer;opacity:0.75;" onclick="toggleBudgetHideMoney()">${budgetHideMoney ? '🙈' : '👁️'}</button>
+          </div>
+          <div style="font-size:26px;font-weight:900;color:#18242E;letter-spacing:-0.5px;margin-top:2px;font-variant-numeric:tabular-nums;">${fmtBdMoney(port.totalMarketValue)}</div>
+        </div>
+        <div style="text-align:right;">
+          <button type="button" class="bd-icon-pill" style="padding:4px 9px;font-size:10.5px;" onclick="toggleStockAllocRing()">${stockShowAllocRing ? '收起佔比' : '📊 持股佔比'}</button>
+          <div style="margin-top:6px;">
+            <span class="${pnlPillCls}" style="display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;">
+              含息總損益 ${fmtSignedMoney(port.totalAllInPnl)} (${port.totalAllInPct >= 0 ? '+' : ''}${port.totalAllInPct.toFixed(1)}%)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px;padding-top:10px;border-top:1px solid rgba(24,36,46,0.08);">
+        <div>
+          <div class="st-mini-lbl">投入成本</div>
+          <div class="st-mini-val">${fmtBdMoney(port.totalCost)}</div>
+        </div>
+        <div>
+          <div class="st-mini-lbl">未實現</div>
+          <div class="st-mini-val ${unCls}">${fmtSignedMoney(port.totalUnrealizedPnl)}</div>
+        </div>
+        <div>
+          <div class="st-mini-lbl">已實現</div>
+          <div class="st-mini-val ${reCls}">${fmtSignedMoney(port.totalRealizedPnl)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="st-mini-lbl">累積股息</div>
+          <div class="st-mini-val" style="color:#6E5840;">${fmtBdMoney(port.totalDividends)}</div>
+        </div>
+      </div>
+
+      ${stockShowAllocRing ? buildStockAllocDonutHtml(port) : ''}
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:10px;font-weight:700;color:#546975;">
+        <span>${latestQuoteTs ? '⏱ 報價更新：' + escHtml(latestQuoteTs) : '點上方「🔄 股價」自動抓取最新行情'}</span>
+        <span>紅漲 🔺 ／ 綠跌 🔻</span>
+      </div>
+    </div>
+
+    <div class="st-seg-bar">
+      <button type="button" class="st-seg-btn ${stockSubTab === 'holdings' ? 'active' : ''}" onclick="setStockSubTab('holdings')">📦 持股 (${port.holdings.length})</button>
+      <button type="button" class="st-seg-btn ${stockSubTab === 'watchlist' ? 'active' : ''}" onclick="setStockSubTab('watchlist')">⭐ 自選 (${stockWatchlist.length})</button>
+      <button type="button" class="st-seg-btn ${stockSubTab === 'history' ? 'active' : ''}" onclick="setStockSubTab('history')">📜 明細 (${stockTxs.length})</button>
+    </div>
+
+    ${subBodyHtml}
+
+    <button type="button" class="bd-fab-add" onclick="openStockTxModal({ type:'buy' })" title="記錄台股交易">＋</button>
+  `;
+}
+
 function renderBudgetTab() {
+  const curLedger = getCurrentLedger();
+  const ledgerHeaderHtml = renderLedgerSwitcherBarHtml(curLedger);
+  if (curLedger.type === 'stock') {
+    return `${ledgerHeaderHtml}${renderStockLedgerBodyHtml()}`;
+  }
+
   const isAllMode = (bdFilterMode === 'all');
   const prefix = `${bdViewYear}/${String(bdViewMonth).padStart(2, '0')}`;
+  const ledgerTxs = budgetTxs.filter(t => getTxLedgerId(t) === curLedger.id);
   const filteredTxs = isAllMode
-    ? budgetTxs.slice()
-    : budgetTxs.filter(t => normEvDate(t.date || '').startsWith(prefix));
+    ? ledgerTxs.slice()
+    : ledgerTxs.filter(t => normEvDate(t.date || '').startsWith(prefix));
   const totalExp = filteredTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
   const totalInc = filteredTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
 
@@ -6515,6 +7749,7 @@ function renderBudgetTab() {
       }).join('');
 
   return `
+    ${ledgerHeaderHtml}
     <div class="bd-top-bar">
       <button type="button" class="bd-month-pill" onclick="toggleBudgetMonthPicker()">
         <span>${isAllMode ? '全部帳目' : `${bdViewYear}年 ${bdViewMonth}月`}</span>
@@ -6522,7 +7757,6 @@ function renderBudgetTab() {
       </button>
       <div style="display:flex;gap:6px;align-items:center;">
         <button type="button" class="bd-icon-pill" onclick="toggleBudgetRingMode()">${bdRingMode === 'balance' ? '📊 分類佔比' : '🪙 收支結餘'}</button>
-        <button type="button" class="bd-icon-pill" onclick="openBudgetBackupModal()" title="本機備份與還原">💾 備份</button>
       </div>
     </div>
 
@@ -6694,8 +7928,11 @@ function bdSubmitCalc() {
     if (finalAmt <= 0) { showAutoPopup('⚠️', '金額需大於 0', '', 1200); return; }
 
     const noteClean = (document.getElementById('bdNoteInput').value || '').trim();
+    const existingTx = bdEditingTxId ? budgetTxs.find(x => String(x.id) === String(bdEditingTxId)) : null;
+    const curLdg = getCurrentLedger();
     const txObj = {
       id: bdEditingTxId || ('bd_' + Date.now()),
+      ledgerId: existingTx ? getTxLedgerId(existingTx) : (curLdg.type === 'general' ? curLdg.id : 'default'),
       date: normEvDate(bdEntryDate),
       type: bdEntryType,
       category: bdEntryCat,
@@ -6851,7 +8088,7 @@ function syncBudgetBackupOwnerUI() {
     const slot = (bkSelectedOwner === '可愛寶寶') ? '可愛寶寶' : '帥氣實實';
     const customName = getProfileName(slot).replace(/[\\/:*?"<>|\s]+/g, '').slice(0, 14) || slot;
     const fname = (customName === slot) ? `個人備份_${slot}.json` : `個人備份_${slot}_${customName}.json`;
-    hint.textContent = `📂 雲端檔名：${fname}（本機 ${budgetTxs.length} 筆記帳 · ${privatePosts.length} 篇私藏）`;
+    hint.textContent = `📂 雲端檔名：${fname}（${budgetTxs.length} 記帳 · ${stockTxs.length} 台股 · ${privatePosts.length} 私藏）`;
   }
 }
 
@@ -6877,13 +8114,18 @@ async function buildPersonalBackupPayload() {
   let thumbs = {};
   try { thumbs = await idbLoadAllPrivateThumbs(); } catch (e) {}
   return {
-    version: 4,
+    version: 5,
     exportedAt: new Date().toISOString(),
     ownerKey: bkSelectedOwner,
     ownerName: getProfileName(bkSelectedOwner),
+    budgetLedgers,
     budgetTxs,
     budgetCats,
     budgetQuickNotes,
+    stockTxs,
+    stockWatchlist,
+    stockQuotes,
+    stockFeeDiscount,
     privatePosts,
     privatePostFolders,
     privateThumbs: thumbs
@@ -6895,6 +8137,15 @@ async function applyPersonalBackupPayload(parsed) {
   budgetTxs = parsed.budgetTxs;
   if (parsed.budgetCats && Array.isArray(parsed.budgetCats.expense)) budgetCats = parsed.budgetCats;
   if (parsed.budgetQuickNotes && typeof parsed.budgetQuickNotes === 'object') budgetQuickNotes = parsed.budgetQuickNotes;
+  if (Array.isArray(parsed.budgetLedgers) && parsed.budgetLedgers.length > 0) {
+    budgetLedgers = parsed.budgetLedgers;
+    if (!budgetLedgers.some(l => l.id === 'default')) budgetLedgers.unshift(DEFAULT_BUDGET_LEDGERS[0]);
+    if (!budgetLedgers.some(l => l.id === 'tw_stock')) budgetLedgers.splice(1, 0, DEFAULT_BUDGET_LEDGERS[1]);
+  }
+  if (Array.isArray(parsed.stockTxs)) stockTxs = parsed.stockTxs;
+  if (Array.isArray(parsed.stockWatchlist)) stockWatchlist = parsed.stockWatchlist;
+  if (parsed.stockQuotes && typeof parsed.stockQuotes === 'object') stockQuotes = parsed.stockQuotes;
+  if (typeof parsed.stockFeeDiscount === 'number' && parsed.stockFeeDiscount > 0) stockFeeDiscount = parsed.stockFeeDiscount;
   if (Array.isArray(parsed.privatePosts)) privatePosts = parsed.privatePosts;
   if (Array.isArray(parsed.privatePostFolders) && parsed.privatePostFolders.length > 0) privatePostFolders = parsed.privatePostFolders;
   if (parsed.privateThumbs && typeof parsed.privateThumbs === 'object') {
