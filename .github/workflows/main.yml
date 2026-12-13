@@ -1,4 +1,4 @@
-name: Build Android APK (v4.2)
+name: Build Android APK (v4.3)
 
 on:
   push:
@@ -27,7 +27,7 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 4. 自動生成 v4.2 全能 Android 原生專案（北歐長虹玻璃手帳 ICON + 線性馬達 + 固定簽章）
+      - name: 4. 自動生成 v4.3 全能 Android 原生專案（系統頂部即時同步膠囊 + 前景背景上傳服務 + 固定簽章）
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/drawable
@@ -93,8 +93,8 @@ jobs:
                   applicationId "com.collection.vault"
                   minSdk 26
                   targetSdk 34
-                  versionCode 6
-                  versionName "4.2"
+                  versionCode 7
+                  versionName "4.3"
               }
               buildTypes {
                   debug {
@@ -192,6 +192,18 @@ jobs:
           </vector>
           EOF
 
+          cat << 'EOF' > app/src/main/res/drawable/ic_sync_cloud.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp"
+              android:height="24dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="#FFFFFF"
+                  android:pathData="M19.35,10.04C18.67,6.59 15.64,4 12,4 9.11,4 6.6,5.64 5.35,8.04 2.34,8.36 0,10.91 0,14c0,3.31 2.69,6 6,6h13c2.76,0 5,-2.24 5,-5 0,-2.64 -2.05,-4.78 -4.65,-4.96zM14,13v4h-4v-4H7l5,-5 5,5h-3z"/>
+          </vector>
+          EOF
+
           cat << 'EOF' > app/src/main/res/values/strings.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
@@ -285,6 +297,10 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.VIBRATE" />
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+              <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
               <application
                   android:allowBackup="true"
                   android:icon="@mipmap/ic_launcher"
@@ -311,6 +327,10 @@ jobs:
                           android:name="android.app.shortcuts"
                           android:resource="@xml/shortcuts" />
                   </activity>
+                  <service
+                      android:name=".SyncUploadService"
+                      android:exported="false"
+                      android:foregroundServiceType="dataSync" />
                   <provider
                       android:name="androidx.core.content.FileProvider"
                       android:authorities="com.collection.vault.fileprovider"
@@ -324,13 +344,340 @@ jobs:
           </manifest>
           EOF
 
+          cat << 'EOF' > app/src/main/java/com/collection/vault/SyncUploadService.kt
+          package com.collection.vault
+
+          import android.app.Notification
+          import android.app.NotificationChannel
+          import android.app.NotificationManager
+          import android.app.PendingIntent
+          import android.app.Service
+          import android.content.Context
+          import android.content.Intent
+          import android.content.pm.ServiceInfo
+          import android.graphics.Color
+          import android.os.Build
+          import android.os.Bundle
+          import android.os.IBinder
+          import org.json.JSONArray
+          import org.json.JSONObject
+          import java.net.HttpURLConnection
+          import java.net.URL
+          import java.util.concurrent.ConcurrentLinkedQueue
+          import java.util.concurrent.atomic.AtomicBoolean
+          import java.util.concurrent.atomic.AtomicReference
+
+          data class NativeUploadJob(
+              val jobId: String,
+              val label: String,
+              val url: String,
+              val bodyJson: String,
+              val timeoutMs: Int
+          )
+
+          data class NativeUploadResult(
+              val jobId: String,
+              val ok: Boolean,
+              val payload: String
+          )
+
+          object SyncUploadBus {
+              val queue = ConcurrentLinkedQueue<NativeUploadJob>()
+              val pendingResults = ConcurrentLinkedQueue<NativeUploadResult>()
+              val isRunning = AtomicBoolean(false)
+              val currentLabel = AtomicReference("資料")
+              val listener = AtomicReference<((String, Boolean, String) -> Unit)?>(null)
+
+              fun deliverResult(jobId: String, ok: Boolean, payload: String) {
+                  val cb = listener.get()
+                  if (cb != null) {
+                      try {
+                          cb.invoke(jobId, ok, payload)
+                          return
+                      } catch (_: Throwable) {}
+                  }
+                  pendingResults.add(NativeUploadResult(jobId, ok, payload))
+              }
+
+              fun drainResultsJson(): String {
+                  val arr = JSONArray()
+                  while (true) {
+                      val r = pendingResults.poll() ?: break
+                      arr.put(JSONObject().apply {
+                          put("jobId", r.jobId)
+                          put("ok", r.ok)
+                          put("payload", r.payload)
+                      })
+                  }
+                  return arr.toString()
+              }
+          }
+
+          class SyncUploadService : Service() {
+              companion object {
+                  const val CHANNEL_ID = "vault_live_sync_v1"
+                  const val ERR_CHANNEL_ID = "vault_sync_error_v1"
+                  const val NOTIF_ID = 4301
+                  const val ERR_NOTIF_ID = 4302
+              }
+
+              override fun onBind(intent: Intent?): IBinder? = null
+
+              override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+                  ensureChannels()
+                  val initLabel = SyncUploadBus.currentLabel.get() ?: "資料"
+                  val initCount = SyncUploadBus.queue.size.coerceAtLeast(1)
+                  try {
+                      startForegroundCompat(buildLiveSyncNotification(initLabel, initCount))
+                  } catch (_: Throwable) {}
+
+                  if (SyncUploadBus.isRunning.compareAndSet(false, true)) {
+                      Thread { runUploadLoop() }.start()
+                  }
+                  return START_NOT_STICKY
+              }
+
+              private fun ensureChannels() {
+                  val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                  if (nm.getNotificationChannel(CHANNEL_ID) == null) {
+                      val ch = NotificationChannel(
+                          CHANNEL_ID,
+                          "雲端即時同步狀態",
+                          NotificationManager.IMPORTANCE_DEFAULT
+                      ).apply {
+                          description = "背景上傳貼文、日記與黑板時於頂部狀態列顯示同步膠囊"
+                          setSound(null, null)
+                          enableVibration(false)
+                          setShowBadge(false)
+                      }
+                      nm.createNotificationChannel(ch)
+                  }
+                  if (nm.getNotificationChannel(ERR_CHANNEL_ID) == null) {
+                      val errCh = NotificationChannel(
+                          ERR_CHANNEL_ID,
+                          "雲端同步失敗提醒",
+                          NotificationManager.IMPORTANCE_HIGH
+                      ).apply {
+                          description = "若網路中斷導致同步失敗時提醒您重試"
+                      }
+                      nm.createNotificationChannel(errCh)
+                  }
+              }
+
+              private fun startForegroundCompat(notif: Notification) {
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                      startForeground(NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+                  } else {
+                      startForeground(NOTIF_ID, notif)
+                  }
+              }
+
+              private fun buildLiveSyncNotification(label: String, count: Int): Notification {
+                  val chipText = if (count > 1) "同步中($count)" else "同步中"
+                  val titleText = if (count > 1) "正在同步 $label 等 $count 筆..." else "正在同步 $label..."
+                  val openIntent = Intent(this, MainActivity::class.java).apply {
+                      addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                  }
+                  val piFlags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                  val contentPi = PendingIntent.getActivity(this, 0, openIntent, piFlags)
+
+                  val extras = Bundle().apply {
+                      putBoolean("android.requestPromotedOngoing", true)
+                  }
+
+                  val builder = Notification.Builder(this, CHANNEL_ID)
+                      .setSmallIcon(R.drawable.ic_sync_cloud)
+                      .setColor(Color.parseColor("#2A5D57"))
+                      .setContentTitle(titleText)
+                      .setContentText("雲端背景上傳中，可放心滑掉 App")
+                      .setOngoing(true)
+                      .setOnlyAlertOnce(true)
+                      .setProgress(0, 0, true)
+                      .setCategory(Notification.CATEGORY_PROGRESS)
+                      .setContentIntent(contentPi)
+                      .addExtras(extras)
+
+                  // Android 16 / Samsung One UI 8 即時通知狀態列膠囊 API（反射呼叫，向下相容 Android 8~15）
+                  try {
+                      builder.javaClass.getMethod("setRequestPromotedOngoing", Boolean::class.javaPrimitiveType)
+                          .invoke(builder, true)
+                  } catch (_: Throwable) {}
+                  try {
+                      builder.javaClass.getMethod("setShortCriticalText", String::class.java)
+                          .invoke(builder, chipText)
+                  } catch (_: Throwable) {}
+
+                  return builder.build()
+              }
+
+              private fun postFailureNotice(label: String) {
+                  try {
+                      val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                      val openIntent = Intent(this, MainActivity::class.java).apply {
+                          addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                      }
+                      val pi = PendingIntent.getActivity(
+                          this,
+                          1,
+                          openIntent,
+                          PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                      )
+                      val n = Notification.Builder(this, ERR_CHANNEL_ID)
+                          .setSmallIcon(R.drawable.ic_sync_cloud)
+                          .setColor(Color.parseColor("#B85248"))
+                          .setContentTitle("雲端同步未完成（$label）")
+                          .setContentText("資料已安全保存於手機，點擊開啟 App 重試同步")
+                          .setAutoCancel(true)
+                          .setContentIntent(pi)
+                          .build()
+                      nm.notify(ERR_NOTIF_ID, n)
+                  } catch (_: Throwable) {}
+              }
+
+              private fun runUploadLoop() {
+                  val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                  var hadFailure = false
+                  var lastFailLabel = "資料"
+
+                  while (true) {
+                      val job = SyncUploadBus.queue.poll()
+                      if (job == null) {
+                          SyncUploadBus.isRunning.set(false)
+                          if (SyncUploadBus.queue.isNotEmpty() && SyncUploadBus.isRunning.compareAndSet(false, true)) {
+                              continue
+                          }
+                          break
+                      }
+
+                      SyncUploadBus.currentLabel.set(job.label)
+                      val remaining = SyncUploadBus.queue.size + 1
+                      try {
+                          nm.notify(NOTIF_ID, buildLiveSyncNotification(job.label, remaining))
+                      } catch (_: Throwable) {}
+
+                      val (ok, resp) = postJsonToGasWithRetry(job.url, job.bodyJson, job.timeoutMs)
+                      if (!ok) {
+                          hadFailure = true
+                          lastFailLabel = job.label
+                      }
+                      SyncUploadBus.deliverResult(job.jobId, ok, resp)
+                  }
+
+                  try {
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                          stopForeground(STOP_FOREGROUND_REMOVE)
+                      } else {
+                          @Suppress("DEPRECATION")
+                          stopForeground(true)
+                      }
+                      nm.cancel(NOTIF_ID)
+                  } catch (_: Throwable) {}
+
+                  if (hadFailure) {
+                      postFailureNotice(lastFailLabel)
+                  }
+                  stopSelf()
+              }
+
+              private fun postJsonToGasWithRetry(urlStr: String, bodyJson: String, timeoutMs: Int): Pair<Boolean, String> {
+                  val effectiveTimeout = timeoutMs.coerceIn(10000, 45000)
+                  var lastErr = "網路連線異常"
+                  for (attempt in 0..2) {
+                      try {
+                          val text = postJsonFollowingGasRedirect(urlStr, bodyJson, effectiveTimeout)
+                          if (text.isNotBlank()) {
+                              val isTransient = text.contains("\"status\":\"error\"") && (
+                                  text.contains("無法正常運作") ||
+                                  text.contains("Service Spreadsheets") ||
+                                  text.contains("Timed out")
+                              )
+                              if (isTransient && attempt < 2) {
+                                  Thread.sleep(1200)
+                                  continue
+                              }
+                              return Pair(true, text)
+                          }
+                          lastErr = "雲端回傳空白"
+                      } catch (e: Exception) {
+                          lastErr = e.message ?: "連線逾時"
+                      }
+                      if (attempt < 2) {
+                          try { Thread.sleep(1200) } catch (_: InterruptedException) {}
+                      }
+                  }
+                  return Pair(false, lastErr)
+              }
+
+              private fun postJsonFollowingGasRedirect(urlStr: String, bodyJson: String, timeoutMs: Int): String {
+                  var conn: HttpURLConnection? = null
+                  var redirectUrl: String? = null
+                  try {
+                      conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
+                          instanceFollowRedirects = false
+                          requestMethod = "POST"
+                          doOutput = true
+                          connectTimeout = timeoutMs
+                          readTimeout = timeoutMs
+                          setRequestProperty("Content-Type", "text/plain;charset=utf-8")
+                          setRequestProperty("Accept", "application/json, text/plain, */*")
+                      }
+                      val bytes = bodyJson.toByteArray(Charsets.UTF_8)
+                      conn.setFixedLengthStreamingMode(bytes.size)
+                      conn.outputStream.use { it.write(bytes) }
+
+                      val code = conn.responseCode
+                      if (code in listOf(301, 302, 303, 307, 308)) {
+                          redirectUrl = conn.getHeaderField("Location")
+                      } else if (code in 200..299) {
+                          return conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                      } else {
+                          val errBody = try {
+                              conn.errorStream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
+                          } catch (_: Exception) { "" }
+                          throw IllegalStateException("HTTP $code ${errBody.take(120)}")
+                      }
+                  } finally {
+                      conn?.disconnect()
+                  }
+
+                  var nextUrl = redirectUrl ?: throw IllegalStateException("雲端重導向缺少 Location")
+                  for (hop in 0..4) {
+                      var getConn: HttpURLConnection? = null
+                      try {
+                          getConn = (URL(nextUrl).openConnection() as HttpURLConnection).apply {
+                              instanceFollowRedirects = false
+                              requestMethod = "GET"
+                              connectTimeout = timeoutMs
+                              readTimeout = timeoutMs
+                              setRequestProperty("Accept", "application/json, text/plain, */*")
+                          }
+                          val code = getConn.responseCode
+                          if (code in listOf(301, 302, 303, 307, 308)) {
+                              nextUrl = getConn.getHeaderField("Location") ?: break
+                              continue
+                          }
+                          if (code in 200..299) {
+                              return getConn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                          }
+                          throw IllegalStateException("Redirect HTTP $code")
+                      } finally {
+                          getConn?.disconnect()
+                      }
+                  }
+                  throw IllegalStateException("重導向次數過多")
+              }
+          }
+          EOF
+
           cat << 'EOF' > app/src/main/java/com/collection/vault/MainActivity.kt
           package com.collection.vault
 
+          import android.Manifest
           import android.app.Activity
           import android.content.ContentValues
           import android.content.Context
           import android.content.Intent
+          import android.content.pm.PackageManager
           import android.graphics.Bitmap
           import android.graphics.BitmapFactory
           import android.graphics.Color
@@ -343,6 +690,7 @@ jobs:
           import android.os.Vibrator
           import android.os.VibratorManager
           import android.provider.MediaStore
+          import android.provider.Settings
           import android.util.Base64
           import android.view.HapticFeedbackConstants
           import android.view.WindowManager
@@ -360,6 +708,7 @@ jobs:
           import androidx.activity.result.contract.ActivityResultContracts
           import androidx.browser.customtabs.CustomTabColorSchemeParams
           import androidx.browser.customtabs.CustomTabsIntent
+          import androidx.core.content.ContextCompat
           import androidx.core.content.FileProvider
           import androidx.core.view.WindowCompat
           import androidx.core.view.WindowInsetsControllerCompat
@@ -378,6 +727,10 @@ jobs:
               private var isWebPageLoaded = false
               private var pendingShareJson: String? = null
               private var pendingShortcutAction: String? = null
+
+              private val notifPermLauncher = registerForActivityResult(
+                  ActivityResultContracts.RequestPermission()
+              ) { _ -> }
 
               // 支援三星相簿「一次勾選多張照片 (clipData)」與單張照片／JSON 備份檔回傳
               private val fileChooserLauncher = registerForActivityResult(
@@ -475,6 +828,33 @@ jobs:
                       }
                   }
 
+                  // 綁定 v4.3 原生背景上傳結果回呼（滑掉 App 後重開也能無縫接回同步狀態）
+                  SyncUploadBus.listener.set { jobId, ok, payload ->
+                      if (isWebPageLoaded) {
+                          val jArg = JSONObject.quote(jobId)
+                          val pArg = JSONObject.quote(payload)
+                          runOnUiThread {
+                              try {
+                                  webView.evaluateJavascript(
+                                      "if(window.__onNativeBgUploadResult){window.__onNativeBgUploadResult($jArg, $ok, $pArg);}",
+                                      null
+                                  )
+                              } catch (_: Exception) {}
+                          }
+                      } else {
+                          SyncUploadBus.pendingResults.add(NativeUploadResult(jobId, ok, payload))
+                      }
+                  }
+
+                  // Android 13+ 主動請求通知權限以啟用系統頂部「即時同步小膠囊」
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                      if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                          != PackageManager.PERMISSION_GRANTED
+                      ) {
+                          notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                      }
+                  }
+
                   handleIncomingIntent(intent)
                   webView.loadUrl("https://littlejoker0606.github.io/my_car_app/?t=" + System.currentTimeMillis())
 
@@ -483,6 +863,11 @@ jobs:
                           if (webView.canGoBack()) webView.goBack() else finish()
                       }
                   })
+              }
+
+              override fun onDestroy() {
+                  SyncUploadBus.listener.set(null)
+                  super.onDestroy()
               }
 
               override fun onNewIntent(intent: Intent) {
@@ -753,7 +1138,55 @@ jobs:
 
               inner class VaultNativeBridge {
                   @JavascriptInterface
-                  fun getAppVersion(): String = "4.2"
+                  fun getAppVersion(): String = "4.3"
+
+                  // #17 原生系統前景服務背景上傳 ＋ Android 16 / 三星 One UI 8 狀態列即時膠囊
+                  @JavascriptInterface
+                  fun enqueueNativeUpload(jobId: String, label: String, url: String, bodyJson: String, timeoutMs: Int): Boolean {
+                      return try {
+                          SyncUploadBus.queue.add(
+                              NativeUploadJob(
+                                  jobId = jobId,
+                                  label = label.ifBlank { "資料" },
+                                  url = url,
+                                  bodyJson = bodyJson,
+                                  timeoutMs = if (timeoutMs > 0) timeoutMs else 30000
+                              )
+                          )
+                          val svcIntent = Intent(this@MainActivity, SyncUploadService::class.java)
+                          try {
+                              ContextCompat.startForegroundService(this@MainActivity, svcIntent)
+                          } catch (_: Throwable) {
+                              startService(svcIntent)
+                          }
+                          true
+                      } catch (_: Throwable) {
+                          false
+                      }
+                  }
+
+                  @JavascriptInterface
+                  fun consumeNativeUploadResults(): String = SyncUploadBus.drainResultsJson()
+
+                  @JavascriptInterface
+                  fun hasNotificationPermission(): Boolean {
+                      return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                          ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS) ==
+                              PackageManager.PERMISSION_GRANTED
+                      } else true
+                  }
+
+                  @JavascriptInterface
+                  fun openNotificationSettings() {
+                      runOnUiThread {
+                          try {
+                              val i = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                  putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                              }
+                              startActivity(i)
+                          } catch (_: Exception) {}
+                      }
+                  }
 
                   @JavascriptInterface
                   fun consumePendingShare(): String {
@@ -1044,13 +1477,13 @@ jobs:
             echo "ℹ️ 首次建立固定簽章金鑰完成，已匯出供您存進 GitHub Secrets！"
           fi
 
-      - name: 6. 雲端編譯打包固定簽章 APK (v4.2)
+      - name: 6. 雲端編譯打包固定簽章 APK (v4.3)
         run: gradle assembleRelease
 
       - name: 7. 輸出 APK 安裝檔供下載
         uses: actions/upload-artifact@v4
         with:
-          name: 實實與寶寶收藏庫-v4.2-APK
+          name: 實實與寶寶收藏庫-v4.3-APK
           path: app/build/outputs/apk/release/app-release.apk
 
       - name: 8. 首次匯出固定簽章金鑰（請複製存進 GitHub Secrets 後刪除此暫存檔）
