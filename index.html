@@ -68,6 +68,41 @@
   .auto-popup-hud .hud-sub { font-size: 11px; color: var(--frosted-blue); font-weight: 600; word-break: break-word; line-height: 1.45; }
   .hud-close-pill { margin-top: 6px; background: var(--frosted-blue); color: var(--plum-noir-dark); font-size: 11px; font-weight: 800; padding: 6px 14px; border-radius: 16px; display: none; }
 
+  /* ====== v4.2.5 頂部不擋操作：背景雲端同步迷你毛玻璃膠囊 ====== */
+  .bg-sync-pill {
+    position: fixed; top: calc(env(safe-area-inset-top, 0px) + 46px); left: 50%;
+    transform: translateX(-50%) translateY(-18px) scale(0.94);
+    z-index: 3200;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 13px; border-radius: 99px; max-width: 88vw;
+    background: linear-gradient(135deg, rgba(27, 38, 59, 0.80) 0%, rgba(13, 27, 42, 0.88) 100%);
+    backdrop-filter: blur(20px) saturate(200%); -webkit-backdrop-filter: blur(20px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 10px 26px rgba(13, 27, 42, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    color: var(--cloud-cream-pure); font-size: 11.5px; font-weight: 800; letter-spacing: 0.2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+  }
+  .bg-sync-pill.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  .bg-sync-pill.is-done {
+    background: linear-gradient(135deg, rgba(78, 107, 92, 0.90) 0%, rgba(53, 82, 68, 0.94) 100%);
+    border-color: rgba(255, 255, 255, 0.36);
+  }
+  .bg-sync-pill.is-error {
+    background: linear-gradient(135deg, rgba(168, 82, 72, 0.94) 0%, rgba(132, 56, 48, 0.96) 100%);
+    border-color: rgba(255, 255, 255, 0.42);
+    pointer-events: auto; cursor: pointer;
+  }
+  .bg-sync-spinner {
+    width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+    border: 2px solid rgba(244, 241, 222, 0.32); border-top-color: var(--cloud-cream-pure);
+    animation: spinSync 0.75s linear infinite; display: none;
+  }
+  .bg-sync-pill.is-working .bg-sync-spinner { display: inline-block; }
+  .bg-sync-pill.is-working .bg-sync-ico { display: none; }
+  .bg-sync-ico { font-size: 12px; line-height: 1; flex-shrink: 0; }
+
   /* ====== 局部 iOS 晶透毛玻璃：新增頁頂部模式切換膠囊 ====== */
   .add-mode-dock {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(244, 241, 222, 0.20) 100%);
@@ -1614,6 +1649,12 @@
   <div class="hud-close-pill" id="hudClosePill">✕ 截圖完成後，點此關閉視窗</div>
 </div>
 
+<div class="bg-sync-pill" id="bgSyncPill" onclick="retryFailedBgCloudJobs()">
+  <span class="bg-sync-spinner"></span>
+  <span class="bg-sync-ico" id="bgSyncIco">☁️</span>
+  <span id="bgSyncText">背景上傳中...</span>
+</div>
+
 <div class="lightbox-overlay" id="fullPhotoLightbox" onclick="if(event.target===this)closeFullLightbox()">
   <div class="lightbox-top-bar">
     <div class="diary-modal-counter" id="lightboxCounter" style="position:static;">📷 1 / 1</div>
@@ -2356,6 +2397,10 @@
       </div>
     </div>
 
+    <div id="pfNativeNotifRow" style="display:none;margin-bottom:12px;">
+      <button type="button" class="ev-leave-pill" style="width:100%;padding:8px 10px;background:rgba(42,93,87,0.12);color:#2A5D57;border-color:rgba(42,93,87,0.28);" onclick="openNativeSyncNotifSettings()">🔔 系統頂部同步膠囊通知設定</button>
+    </div>
+
     <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveCoupleProfiles()">💾 儲存名稱與 ICON 並同步雲端</button>
   </div>
 </div>
@@ -2560,7 +2605,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.2.4';
+const APP_WEB_VERSION = '4.2.6';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let hapticLevel = localStorage.getItem('my_haptic_level_v1') || 'crisp'; // 'off' | 'soft' | 'crisp'
@@ -2613,6 +2658,18 @@ function syncHapticLevelButtons() {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('active', homeHeroStyle === k);
   });
+  const notifRow = document.getElementById('pfNativeNotifRow');
+  if (notifRow) {
+    notifRow.style.display = (hasVaultNative() && typeof window.VaultNative.openNotificationSettings === 'function') ? 'block' : 'none';
+  }
+}
+function openNativeSyncNotifSettings() {
+  nativeHaptic('light');
+  try {
+    if (hasVaultNative() && window.VaultNative.openNotificationSettings) {
+      window.VaultNative.openNotificationSettings();
+    }
+  } catch (e) {}
 }
 function setHomeHeroStyle(st) {
   homeHeroStyle = ['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(st) ? st : 'fluted_photo';
@@ -3624,6 +3681,319 @@ async function fetchCloudJsonWithRetry(url, options = {}, timeoutMs = 25000, max
       throw err;
     }
   }
+}
+
+// ====== v4.2.6 0秒瞬存 ＋ v4.3 原生系統頂部即時同步膠囊（滑掉 App 照常續傳、傳完即滅） ======
+const bgCloudQueue = [];
+const bgCloudFailedJobs = [];
+const nativeInFlightJobs = {};
+let nativeBgJobSeq = 0;
+let bgCloudActiveJob = null;
+let bgSyncPillHideTimer = null;
+
+function hasNativeBgUpload() {
+  return hasVaultNative() && typeof window.VaultNative.enqueueNativeUpload === 'function';
+}
+
+function getNativeInFlightCount() {
+  return Object.keys(nativeInFlightJobs).length;
+}
+
+function isBgCloudSyncBusy() {
+  return !!bgCloudActiveJob || bgCloudQueue.length > 0 || bgCloudFailedJobs.length > 0 || getNativeInFlightCount() > 0;
+}
+
+function getPendingBgEntityIds(kind) {
+  const ids = new Set();
+  if (bgCloudActiveJob && bgCloudActiveJob.kind === kind && bgCloudActiveJob.entityId) {
+    ids.add(String(bgCloudActiveJob.entityId));
+  }
+  Object.values(nativeInFlightJobs).forEach(j => {
+    if (j && j.kind === kind && j.entityId) ids.add(String(j.entityId));
+  });
+  bgCloudQueue.forEach(j => {
+    if (j && j.kind === kind && j.entityId) ids.add(String(j.entityId));
+  });
+  bgCloudFailedJobs.forEach(j => {
+    if (j && j.kind === kind && j.entityId) ids.add(String(j.entityId));
+  });
+  return ids;
+}
+
+function mergeServerListPreservingPending(serverArr, localArr, pendingIds, prependNew = false) {
+  const merged = Array.isArray(serverArr) ? serverArr.slice() : [];
+  if (!pendingIds || pendingIds.size === 0 || !Array.isArray(localArr)) return merged;
+  pendingIds.forEach(pid => {
+    const localItem = localArr.find(x => x && String(x.id) === String(pid));
+    if (!localItem) return;
+    const idx = merged.findIndex(x => x && String(x.id) === String(pid));
+    if (idx > -1) merged[idx] = localItem;
+    else if (prependNew) merged.unshift(localItem);
+    else merged.push(localItem);
+  });
+  return merged;
+}
+
+function showBgSyncPill(state, text, autoHideMs = 0) {
+  const pill = document.getElementById('bgSyncPill');
+  const icoEl = document.getElementById('bgSyncIco');
+  const txtEl = document.getElementById('bgSyncText');
+  if (!pill || !txtEl) return;
+  if (bgSyncPillHideTimer) { clearTimeout(bgSyncPillHideTimer); bgSyncPillHideTimer = null; }
+
+  pill.classList.remove('is-working', 'is-done', 'is-error');
+  if (state === 'working') {
+    pill.classList.add('is-working', 'show');
+    if (icoEl) icoEl.textContent = '☁️';
+  } else if (state === 'done') {
+    pill.classList.add('is-done', 'show');
+    if (icoEl) icoEl.textContent = '✓';
+  } else if (state === 'error') {
+    pill.classList.add('is-error', 'show');
+    if (icoEl) icoEl.textContent = '⚠️';
+  } else {
+    pill.classList.remove('show');
+    return;
+  }
+  txtEl.textContent = text || '';
+  if (autoHideMs > 0) {
+    bgSyncPillHideTimer = setTimeout(() => {
+      if (!bgCloudActiveJob && bgCloudQueue.length === 0 && bgCloudFailedJobs.length === 0 && getNativeInFlightCount() === 0) {
+        pill.classList.remove('show');
+      }
+    }, autoHideMs);
+  }
+}
+
+function safeBgRenderScreen(targetTabHint) {
+  // 正在撰寫日記或新增收藏品表單時不重繪主畫面，避免中斷輸入
+  if (activeTab === 'diary' || activeTab === 'add') return;
+  const activeEl = document.activeElement;
+  if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
+    if (activeTab === 'posts' && activeEl.id === 'psGlobalSearchInput') {
+      const dyn = document.getElementById('psDynamicBody');
+      if (dyn && typeof renderPostsBodyHtml === 'function') dyn.innerHTML = renderPostsBodyHtml();
+      return;
+    }
+    if (activeTab === 'all') {
+      const listEl = document.getElementById('allListContainer');
+      if (listEl && typeof getFilteredAllItems === 'function' && typeof renderAllItemsListHtml === 'function') {
+        listEl.innerHTML = renderAllItemsListHtml(getFilteredAllItems());
+      }
+      return;
+    }
+    return;
+  }
+  if (!targetTabHint || activeTab === targetTabHint || activeTab === 'home') {
+    renderScreen();
+  }
+}
+
+function shrinkDataUrlForUpload(dataUrl, maxDim = 480, quality = 0.72) {
+  return new Promise(resolve => {
+    if (!dataUrl || !String(dataUrl).startsWith('data:image')) { resolve(dataUrl || ''); return; }
+    // 若已經小於 42KB 直接上傳免重壓
+    if (dataUrl.length < 56000) { resolve(dataUrl); return; }
+    try {
+      const img = new Image();
+      img.onload = function() {
+        try {
+          const w = img.naturalWidth || img.width || maxDim;
+          const h = img.naturalHeight || img.height || maxDim;
+          const scale = Math.min(1, maxDim / Math.max(w, h));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(w * scale));
+          canvas.height = Math.max(1, Math.round(h * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        } catch (e) { resolve(dataUrl); }
+      };
+      img.onerror = function() { resolve(dataUrl); };
+      img.src = dataUrl;
+    } catch (e) { resolve(dataUrl); }
+  });
+}
+
+async function dispatchJobToNativeService(job) {
+  nativeBgJobSeq += 1;
+  const jobId = 'nu_' + Date.now() + '_' + nativeBgJobSeq;
+  job._nativeJobId = jobId;
+  nativeInFlightJobs[jobId] = job;
+
+  const cntNow = getNativeInFlightCount();
+  showBgSyncPill('working', cntNow > 1 ? `同步中 (${cntNow})...` : `正在同步${job.label || ''}...`);
+
+  try {
+    const payloadObj = (typeof job.preparePayload === 'function')
+      ? await job.preparePayload()
+      : job.payload;
+    job._cachedPayload = payloadObj;
+    const okQueued = window.VaultNative.enqueueNativeUpload(
+      jobId,
+      String(job.label || '資料'),
+      gasUrl,
+      JSON.stringify(payloadObj),
+      Number(job.timeoutMs) || 30000
+    );
+    if (!okQueued) {
+      delete nativeInFlightJobs[jobId];
+      bgCloudQueue.push(job);
+      processBgCloudQueue();
+    }
+  } catch (e) {
+    delete nativeInFlightJobs[jobId];
+    bgCloudQueue.push(job);
+    processBgCloudQueue();
+  }
+}
+
+window.__onNativeBgUploadResult = function(jobId, ok, respText) {
+  const job = nativeInFlightJobs[String(jobId)];
+  if (!job) return;
+  delete nativeInFlightJobs[String(jobId)];
+
+  let parsed = null;
+  let succeeded = false;
+  if (ok && respText) {
+    try {
+      parsed = JSON.parse(String(respText));
+      if (parsed && parsed.status === 'success') succeeded = true;
+    } catch (e) {}
+  }
+
+  if (succeeded) {
+    const remainingSameKind = getPendingBgEntityIds(job.kind);
+    if (typeof job.onSuccess === 'function') {
+      try { job.onSuccess(parsed, remainingSameKind); } catch (e) {}
+    }
+    const leftCnt = getNativeInFlightCount() + bgCloudQueue.length + (bgCloudActiveJob ? 1 : 0);
+    if (leftCnt > 0) {
+      showBgSyncPill('working', `背景同步中 (${leftCnt})...`);
+    } else if (bgCloudFailedJobs.length > 0) {
+      showBgSyncPill('error', `同步失敗 (${bgCloudFailedJobs.length}) · 點此重試`);
+    } else {
+      showBgSyncPill('done', job.doneText || '已同步至雲端', 1500);
+    }
+  } else {
+    job._lastError = (parsed && parsed.message) ? parsed.message : String(respText || '連線逾時');
+    bgCloudFailedJobs.push(job);
+    const leftCnt = getNativeInFlightCount() + bgCloudQueue.length + (bgCloudActiveJob ? 1 : 0);
+    if (leftCnt === 0) {
+      nativeHaptic('reject');
+      showBgSyncPill('error', `已存本機 · 雲端同步失敗 (${bgCloudFailedJobs.length}) 點此重試`);
+    }
+  }
+};
+
+function drainNativeBgUploadResults() {
+  try {
+    if (!hasVaultNative() || typeof window.VaultNative.consumeNativeUploadResults !== 'function') return;
+    const raw = window.VaultNative.consumeNativeUploadResults();
+    if (!raw || raw === '[]') return;
+    const arr = JSON.parse(raw);
+    if (Array.isArray(arr)) {
+      arr.forEach(item => {
+        if (item && item.jobId) {
+          window.__onNativeBgUploadResult(item.jobId, !!item.ok, item.payload || '');
+        }
+      });
+    }
+  } catch (e) {}
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) drainNativeBgUploadResults();
+});
+
+function enqueueBgCloudJob(job) {
+  if (!gasUrl) return;
+  if (job.kind && job.entityId) {
+    const fIdx = bgCloudFailedJobs.findIndex(x => x.kind === job.kind && String(x.entityId) === String(job.entityId));
+    if (fIdx > -1) bgCloudFailedJobs.splice(fIdx, 1);
+  }
+  // v4.3 原生 APK：立即交給系統前景服務 SyncUploadService（亮起系統頂部膠囊，滑掉 App 照傳不斷線！）
+  if (hasNativeBgUpload()) {
+    dispatchJobToNativeService(job);
+    return;
+  }
+  // 舊版 APK／瀏覽器模式：沿用網頁內佇列
+  if (job.kind && job.entityId) {
+    const qIdx = bgCloudQueue.findIndex(x => x.kind === job.kind && String(x.entityId) === String(job.entityId));
+    if (qIdx > -1) bgCloudQueue.splice(qIdx, 1);
+  }
+  bgCloudQueue.push(job);
+  processBgCloudQueue();
+}
+
+async function processBgCloudQueue() {
+  if (bgCloudActiveJob) {
+    const totalPending = bgCloudQueue.length + 1;
+    showBgSyncPill('working', `背景上傳${bgCloudActiveJob.label || '資料'}中 (${totalPending})...`);
+    return;
+  }
+  if (bgCloudQueue.length === 0) {
+    if (bgCloudFailedJobs.length > 0) {
+      showBgSyncPill('error', `同步失敗 (${bgCloudFailedJobs.length}) · 點此重試`);
+    }
+    return;
+  }
+
+  const job = bgCloudQueue.shift();
+  bgCloudActiveJob = job;
+  const totalNow = bgCloudQueue.length + 1;
+  showBgSyncPill('working', totalNow > 1 ? `背景上傳${job.label || ''}中 (${totalNow})...` : `背景同步${job.label || ''}中...`);
+
+  try {
+    const payloadObj = (typeof job.preparePayload === 'function')
+      ? await job.preparePayload()
+      : job.payload;
+    const data = await fetchCloudJsonWithRetry(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payloadObj)
+    }, job.timeoutMs || 30000);
+
+    if (data && data.status === 'success') {
+      bgCloudActiveJob = null;
+      const remainingSameKind = getPendingBgEntityIds(job.kind);
+      if (typeof job.onSuccess === 'function') {
+        job.onSuccess(data, remainingSameKind);
+      }
+      if (bgCloudQueue.length > 0) {
+        processBgCloudQueue();
+      } else if (bgCloudFailedJobs.length > 0) {
+        showBgSyncPill('error', `同步失敗 (${bgCloudFailedJobs.length}) · 點此重試`);
+      } else {
+        showBgSyncPill('done', job.doneText || '已同步至雲端', 1600);
+      }
+      return;
+    }
+    throw new Error((data && data.message) || '雲端回傳異常');
+  } catch (err) {
+    bgCloudActiveJob = null;
+    job._lastError = err && err.message ? err.message : '連線逾時';
+    bgCloudFailedJobs.push(job);
+    if (bgCloudQueue.length > 0) {
+      processBgCloudQueue();
+    } else {
+      nativeHaptic('reject');
+      showBgSyncPill('error', `已存本機 · 雲端同步失敗 (${bgCloudFailedJobs.length}) 點此重試`);
+    }
+  }
+}
+
+function retryFailedBgCloudJobs() {
+  if (bgCloudFailedJobs.length === 0) return;
+  nativeHaptic('light');
+  const toRetry = bgCloudFailedJobs.splice(0, bgCloudFailedJobs.length);
+  toRetry.forEach(job => {
+    if (hasNativeBgUpload()) {
+      dispatchJobToNativeService(job);
+    } else {
+      bgCloudQueue.push(job);
+    }
+  });
+  if (!hasNativeBgUpload()) processBgCloudQueue();
 }
 
 function normalizeServerItems(rawItems) {
@@ -5136,33 +5506,32 @@ async function saveCalendarEvent() {
   renderScreen();
 
   if (gasUrl) {
-    showAutoPopup('🔄', '正在同步行程...', '寫入 Google 試算表行事曆分頁', 0);
-    try {
-      const data = await fetchCloudJsonWithRetry(gasUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'saveEvent',
-          event: newEvent,
-          customCategories: getAllEventCategories()
-        })
-      }, 25000);
-      if (data.status === 'success' && Array.isArray(data.events)) {
-        events = normalizeServerEvents(data.events);
+    const evSnapshot = { ...newEvent };
+    const catsSnapshot = getAllEventCategories();
+    enqueueBgCloudJob({
+      kind: 'event',
+      entityId: evSnapshot.id,
+      label: '行程',
+      doneText: `行程已同步：${evSnapshot.title}`,
+      timeoutMs: 25000,
+      payload: {
+        action: 'saveEvent',
+        event: evSnapshot,
+        customCategories: catsSnapshot
+      },
+      onSuccess: (data, pendingIds) => {
+        if (Array.isArray(data.events)) {
+          events = mergeServerListPreservingPending(normalizeServerEvents(data.events), events, pendingIds, false);
+        }
         if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) {
           eventCategories = data.eventCategories;
         }
         saveLocal();
-        renderScreen();
-        showAutoPopup('✅', '行程已同步雲端', newEvent.title, 1500);
-      } else {
-        showAutoPopup('⚠️', '行程已存手機 (雲端異常)', data.message || '請確認 Apps Script 已部署新版本', 0);
+        safeBgRenderScreen('calendar');
       }
-    } catch (e) {
-      showAutoPopup('⚠️', '行程已存手機', '雲端同步失敗：' + e.message, 0);
-    }
+    });
   } else {
-    showAutoPopup('✅', '行程已儲存於手機', newEvent.title, 1500);
+    showBgSyncPill('done', `行程已存手機：${newEvent.title}`, 1500);
   }
 }
 
@@ -6318,31 +6687,32 @@ async function saveDiaryEntry() {
   switchTab('calendar');
 
   if (gasUrl) {
-    showAutoPopup('🔄', '正在同步日記...', `上傳 ${photosCopy.length} 張照片至雲端`, 0);
-    try {
-      const cleanDiary = { ...newDiary, photos: [], photo: '' };
-      const data = await fetchCloudJsonWithRetry(gasUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'saveDiary',
-          diary: cleanDiary,
-          photosList: photosCopy
-        })
-      }, 35000);
-      if (data.status === 'success') {
+    const cleanDiary = { ...newDiary, photos: [], photo: '' };
+    const savedId = id;
+    const savedLabel = `${newDiary.date} · ${newDiary.location}`;
+    enqueueBgCloudJob({
+      kind: 'diary',
+      entityId: savedId,
+      label: photosCopy.length > 0 ? `日記 (${photosCopy.length}圖)` : '日記',
+      doneText: `日記已同步：${savedLabel}`,
+      timeoutMs: 35000,
+      payload: {
+        action: 'saveDiary',
+        diary: cleanDiary,
+        photosList: photosCopy
+      },
+      onSuccess: (data, pendingIds) => {
         if (Array.isArray(data.diaries)) {
-          diaries = data.diaries;
-          const savedOnServer = diaries.find(x => String(x.id) === String(id));
+          diaries = mergeServerListPreservingPending(data.diaries, diaries, pendingIds, false);
+          const savedOnServer = diaries.find(x => String(x.id) === String(savedId));
           if (savedOnServer) markDiaryAsRead(savedOnServer, false);
         }
-        saveLocal(); renderScreen(); showAutoPopup('✅', '日記同步完成', `${newDiary.date} · ${newDiary.location}`, 1500);
-      } else {
-        showAutoPopup('⚠️', '已存於手機 (雲端異常)', data.message || '請確認雲端腳本權限', 0);
+        saveLocal();
+        safeBgRenderScreen('calendar');
       }
-    } catch (e) { showAutoPopup('⚠️', '已儲存於手機', '雲端連線逾時或失敗：' + e.message, 0); }
+    });
   } else {
-    showAutoPopup('✅', '日記已儲存', `${newDiary.date} · ${newDiary.location}`, 1500);
+    showBgSyncPill('done', `日記已儲存：${newDiary.location}`, 1500);
   }
 }
 
@@ -8980,39 +9350,36 @@ async function saveChalkboardDrawing() {
   }
 
   if (gasUrl) {
-    showAutoPopup('🔄', '正在發送留言黑板...', '同步至雲端日記並通知對方', 0);
-    try {
-      const cleanDiary = { ...updatedDiary, photos: [], photo: '' };
-      const data = await fetchCloudJsonWithRetry(gasUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'saveDiary',
-          diary: cleanDiary,
-          photosList: photosCopy
-        })
-      }, 35000);
-      if (data.status === 'success') {
+    const cleanDiary = { ...updatedDiary, photos: [], photo: '' };
+    const savedId = updatedDiary.id;
+    const savedDate = targetDate;
+    enqueueBgCloudJob({
+      kind: 'diary',
+      entityId: savedId,
+      label: '留言黑板',
+      doneText: `黑板已同步至 ${savedDate} 日記`,
+      timeoutMs: 35000,
+      payload: {
+        action: 'saveDiary',
+        diary: cleanDiary,
+        photosList: photosCopy
+      },
+      onSuccess: (data, pendingIds) => {
         if (Array.isArray(data.diaries)) {
-          diaries = data.diaries;
-          const savedOnServer = diaries.find(x => String(x.id) === String(updatedDiary.id));
+          diaries = mergeServerListPreservingPending(data.diaries, diaries, pendingIds, false);
+          const savedOnServer = diaries.find(x => String(x.id) === String(savedId));
           if (savedOnServer) markDiaryAsRead(savedOnServer, false);
         }
         saveLocal();
-        if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(updatedDiary.id)) {
-          openDiaryViewModal(updatedDiary.id, true);
+        if (document.getElementById('diaryViewModal').classList.contains('open') && String(window._viewingDiaryId) === String(savedId)) {
+          openDiaryViewModal(savedId, true);
         } else {
-          renderScreen();
+          safeBgRenderScreen();
         }
-        showAutoPopup('✅', '留言黑板已送出', `已自動歸檔於 ${targetDate} 日記`, 1600);
-      } else {
-        showAutoPopup('⚠️', '已存於手機 (雲端異常)', data.message || '請確認雲端權限', 0);
       }
-    } catch (e) {
-      showAutoPopup('⚠️', '已存於手機', '雲端同步失敗：' + e.message, 0);
-    }
+    });
   } else {
-    showAutoPopup('✅', '留言黑板已儲存', `已歸檔於 ${targetDate} 日記`, 1500);
+    showBgSyncPill('done', `黑板已存於 ${targetDate} 日記`, 1500);
   }
 }
 
@@ -9501,6 +9868,7 @@ let psTempThumbDataUrl = '';
 let psTempThumbUrl = '';
 let psFetchReqCounter = 0;
 let psPendingFetchReqId = '';
+const psPendingSaveBackfills = {};
 
 function updatePostThumbPreviewUI() {
   const box = document.getElementById('psThumbPreviewBox');
@@ -9663,10 +10031,71 @@ function triggerFetchPostPreview() {
 }
 
 window.__onNativeLinkPreview = function(reqId, jsonStr) {
-  if (psPendingFetchReqId && String(reqId) !== String(psPendingFetchReqId)) return;
   try {
     const res = (typeof jsonStr === 'string') ? JSON.parse(jsonStr) : jsonStr;
     if (!res) return;
+
+    // 若使用者已經先按「儲存」關閉彈窗，背景縮圖抓完後自動無感回填該篇貼文並補同步至雲端（支援連續多篇秒存！）
+    const bf = psPendingSaveBackfills[String(reqId)];
+    if (bf) {
+      delete psPendingSaveBackfills[String(reqId)];
+      const pool = bf.isPrivate ? privatePosts : sharedPosts;
+      const targetPost = (pool || []).find(x => String(x.id) === String(bf.postId));
+      if (!targetPost) return;
+
+      let changed = false;
+      const hasThumbNow = !!(bf.isPrivate ? (privateThumbCache[bf.postId] || targetPost.thumb) : targetPost.thumb);
+      const gotDataUrl = (res.imageDataUrl && String(res.imageDataUrl).startsWith('data:image')) ? res.imageDataUrl : '';
+      const gotImgUrl = (res.imageUrl && String(res.imageUrl).startsWith('http')) ? res.imageUrl : '';
+      if (!hasThumbNow && (gotDataUrl || gotImgUrl)) {
+        if (bf.isPrivate) {
+          if (gotDataUrl) idbPutPrivateThumb(bf.postId, gotDataUrl);
+          else targetPost.thumb = gotImgUrl;
+        } else {
+          targetPost.thumb = gotDataUrl || gotImgUrl;
+        }
+        changed = true;
+      }
+      if (bf.usedDefaultTitle && res.title) {
+        targetPost.title = String(res.title).trim().slice(0, 140);
+        changed = true;
+      }
+      if (!targetPost.summary && res.description) {
+        targetPost.summary = String(res.description).trim().slice(0, 420);
+        changed = true;
+      }
+      if (changed) {
+        saveLocal();
+        safeBgRenderScreen('posts');
+        if (!bf.isPrivate && gasUrl) {
+          const postCopy = { ...targetPost, thumb: gotImgUrl || (String(targetPost.thumb || '').startsWith('http') ? targetPost.thumb : '') };
+          enqueueBgCloudJob({
+            kind: 'post',
+            entityId: postCopy.id,
+            label: '貼文縮圖',
+            doneText: `已同步：${postCopy.title}`,
+            timeoutMs: 30000,
+            preparePayload: async () => ({
+              action: 'savePost',
+              post: postCopy,
+              imageBase64: gotDataUrl ? await shrinkDataUrlForUpload(gotDataUrl, 480, 0.72) : null
+            }),
+            onSuccess: (data, pendingIds) => {
+              if (Array.isArray(data.posts)) {
+                sharedPosts = mergeServerListPreservingPending(data.posts, sharedPosts, pendingIds, true);
+              }
+              if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+              saveLocal();
+              safeBgRenderScreen('posts');
+            }
+          });
+        }
+      }
+      return;
+    }
+
+    if (psPendingFetchReqId && String(reqId) !== String(psPendingFetchReqId)) return;
+    psPendingFetchReqId = '';
     if (res.platform) {
       const sel = document.getElementById('ps_platform');
       if (sel && ['IG', 'Threads', 'YouTube', '蝦皮', 'Maps', '其他'].includes(res.platform)) sel.value = res.platform;
@@ -9703,12 +10132,12 @@ function handlePostCustomThumbPick(e) {
     const img = new Image();
     img.onload = function() {
       const canvas = document.createElement('canvas');
-      const maxW = 720;
+      const maxW = 560;
       const scale = img.width > maxW ? maxW / img.width : 1;
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);
       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      psTempThumbDataUrl = canvas.toDataURL('image/jpeg', 0.80);
+      psTempThumbDataUrl = canvas.toDataURL('image/jpeg', 0.76);
       updatePostThumbPreviewUI();
       setPostFetchStatus('✅ 已載入相簿自訂封面圖');
     };
@@ -9765,6 +10194,16 @@ async function confirmSavePost() {
     }
   }
 
+  // 若原生仍在背景抓縮圖，記錄待回填資訊，讓使用者不等抓完也能秒存
+  if (psPendingFetchReqId && !psTempThumbDataUrl && !psTempThumbUrl) {
+    psPendingSaveBackfills[String(psPendingFetchReqId)] = {
+      reqId: psPendingFetchReqId,
+      postId: postId,
+      isPrivate: !!psTargetIsPrivate,
+      usedDefaultTitle: !titleVal && !noteVal
+    };
+  }
+
   if (psTargetIsPrivate) {
     if (psTempThumbDataUrl) {
       await idbPutPrivateThumb(postId, psTempThumbDataUrl);
@@ -9779,12 +10218,14 @@ async function confirmSavePost() {
     nativeHaptic('confirm');
     closePostSaveModal();
     renderScreen();
-    showAutoPopup('🔒', '已存入本機私藏', finalTitle, 1500);
+    showBgSyncPill('done', `🔒 已存入私藏：${finalTitle}`, 1600);
     return;
   }
 
-  // 💞 雙人共享：立即更新本機畫面，並把縮圖永久備份至 5TB Google 雲端硬碟
-  basePost.thumb = psTempThumbDataUrl || psTempThumbUrl || '';
+  // 💞 雙人共享：0 秒立即顯示於本機並關閉彈窗，雲端備份交給背景佇列靜默完成
+  const rawThumbDataUrl = psTempThumbDataUrl || '';
+  const rawThumbHttpUrl = (psTempThumbUrl && psTempThumbUrl.startsWith('http')) ? psTempThumbUrl : '';
+  basePost.thumb = rawThumbDataUrl || rawThumbHttpUrl || '';
   const idx = sharedPosts.findIndex(x => String(x.id) === postId);
   if (idx > -1) sharedPosts[idx] = basePost;
   else sharedPosts.unshift(basePost);
@@ -9794,36 +10235,31 @@ async function confirmSavePost() {
   renderScreen();
 
   if (gasUrl) {
-    showAutoPopup('🔄', '正在同步至雙人共享...', '縮圖同步備份至 5TB 雲端防破圖', 0);
-    try {
-      const payloadPost = {
-        ...basePost,
-        thumb: (psTempThumbUrl && psTempThumbUrl.startsWith('http')) ? psTempThumbUrl : ''
-      };
-      const data = await fetchCloudJsonWithRetry(gasUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'savePost',
-          post: payloadPost,
-          imageBase64: psTempThumbDataUrl || null,
-          postFolders: sharedPostFolders
-        })
-      }, 30000);
-      if (data.status === 'success') {
-        if (Array.isArray(data.posts)) sharedPosts = data.posts;
-        if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+    const payloadPost = { ...basePost, thumb: rawThumbHttpUrl };
+    enqueueBgCloudJob({
+      kind: 'post',
+      entityId: postId,
+      label: '貼文',
+      doneText: `已同步貼文：${finalTitle}`,
+      timeoutMs: 30000,
+      preparePayload: async () => ({
+        action: 'savePost',
+        post: payloadPost,
+        imageBase64: rawThumbDataUrl ? await shrinkDataUrlForUpload(rawThumbDataUrl, 480, 0.72) : null
+      }),
+      onSuccess: (data, pendingIds) => {
+        if (Array.isArray(data.posts)) {
+          sharedPosts = mergeServerListPreservingPending(data.posts, sharedPosts, pendingIds, true);
+        }
+        if (Array.isArray(data.postFolders) && data.postFolders.length > 0) {
+          sharedPostFolders = data.postFolders;
+        }
         saveLocal();
-        renderScreen();
-        showAutoPopup('✅', '已儲存至共享貼文夾', finalTitle, 1600);
-      } else {
-        showAutoPopup('⚠️', '已暫存本機 (雲端異常)', data.message || '', 0);
+        safeBgRenderScreen('posts');
       }
-    } catch (e) {
-      showAutoPopup('⚠️', '已暫存本機', '雲端同步失敗：' + e.message, 0);
-    }
+    });
   } else {
-    showAutoPopup('✅', '已儲存貼文', finalTitle, 1500);
+    showBgSyncPill('done', `已儲存貼文：${finalTitle}`, 1500);
   }
 }
 
@@ -10082,6 +10518,7 @@ window.__onNativeShortcut = function(argAction) {
 
 function initNativeV4Hooks() {
   syncNativeStatusBar(activeTab !== 'home' && activeTab !== 'detail');
+  drainNativeBgUploadResults();
   try {
     if (hasVaultNative() && window.VaultNative.consumePendingShare) {
       const pendingShare = window.VaultNative.consumePendingShare();
@@ -10519,40 +10956,41 @@ async function saveCollectible() {
   switchTab('detail');
 
   if (gasUrl) {
-    showAutoPopup('🔄', '正在同步至雲端...', '寫入 Google 試算表中', 0);
-    try {
-      const cloudItemPayload = {
-        ...newItem,
-        rating: starsToSheetNum(newItem.rating),
-        photo: (localPhoto && localPhoto.startsWith('http')) ? localPhoto : ''
-      };
-      const data = await fetchCloudJsonWithRetry(gasUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'saveItem', item: cloudItemPayload, photoBase64: uploadImg || null })
-      }, 25000);
-      if (data.status === 'success' && Array.isArray(data.items)) {
-        items = normalizeServerItems(data.items);
-        if (Array.isArray(data.brands) && data.brands.length > 0) cloudBrands = data.brands;
-        if (Array.isArray(data.diaries)) diaries = data.diaries;
-        if (Array.isArray(data.events)) events = normalizeServerEvents(data.events);
-        if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
-        if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
-        if (Array.isArray(data.posts)) sharedPosts = data.posts;
-        if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
-        const latestSaved = items[items.length - 1];
-        if (latestSaved && viewingDetailId === id && !items.some(x => String(x.id) === String(id))) {
-          viewingDetailId = latestSaved.id;
+    const cloudItemPayload = {
+      ...newItem,
+      rating: starsToSheetNum(newItem.rating),
+      photo: (localPhoto && localPhoto.startsWith('http')) ? localPhoto : ''
+    };
+    const savedItemId = id;
+    const savedItemName = newItem.name;
+    enqueueBgCloudJob({
+      kind: 'item',
+      entityId: savedItemId,
+      label: '收藏',
+      doneText: `收藏已同步：${savedItemName}`,
+      timeoutMs: 28000,
+      payload: { action: 'saveItem', item: cloudItemPayload, photoBase64: uploadImg || null },
+      onSuccess: (data, pendingIds) => {
+        if (Array.isArray(data.items)) {
+          items = mergeServerListPreservingPending(normalizeServerItems(data.items), items, pendingIds, false);
+          if (Array.isArray(data.brands) && data.brands.length > 0) cloudBrands = data.brands;
+          if (Array.isArray(data.diaries)) diaries = mergeServerListPreservingPending(data.diaries, diaries, getPendingBgEntityIds('diary'), false);
+          if (Array.isArray(data.events)) events = mergeServerListPreservingPending(normalizeServerEvents(data.events), events, getPendingBgEntityIds('event'), false);
+          if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
+          if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
+          if (Array.isArray(data.posts)) sharedPosts = mergeServerListPreservingPending(data.posts, sharedPosts, getPendingBgEntityIds('post'), true);
+          if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+          const latestSaved = items[items.length - 1];
+          if (latestSaved && viewingDetailId === savedItemId && !items.some(x => String(x.id) === String(savedItemId))) {
+            viewingDetailId = latestSaved.id;
+          }
+          saveLocal();
+          safeBgRenderScreen();
         }
-        saveLocal(); renderScreen(); showAutoPopup('✅', '資料更新完成', `已儲存並同步 (${items.length} 筆)`, 1500);
-      } else {
-        showAutoPopup('⚠️', '已存於手機 (雲端異常)', data.message || '請檢查試算表驗證或部署權限', 0);
       }
-    } catch (e) {
-      showAutoPopup('⚠️', '已儲存於手機', '雲端連線逾時或失敗：' + e.message, 0);
-    }
+    });
   } else {
-    showAutoPopup('✅', '已儲存於手機', newItem.name, 1500);
+    showBgSyncPill('done', `已儲存於手機：${newItem.name}`, 1500);
   }
 }
 
@@ -10602,10 +11040,11 @@ async function triggerDirectSync() {
 }
 
 async function silentStartupSync() {
-  if (!gasUrl) return;
+  if (!gasUrl || isBgCloudSyncBusy()) return;
   try {
     const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles) + '|' + JSON.stringify(sharedPosts) + '|' + JSON.stringify(sharedPostFolders);
     const data = await fetchCloudJsonWithRetry(gasUrl + '?t=' + Date.now(), {}, 20000, 1);
+    if (isBgCloudSyncBusy()) return;
     if (data.status === 'success' && Array.isArray(data.items)) {
       const nextItems = normalizeServerItems(data.items);
       const nextDiaries = Array.isArray(data.diaries) ? data.diaries : diaries;
