@@ -2680,10 +2680,10 @@
     </div>
     <div class="cl-scroll">
       <div class="cl-block latest">
-        <div class="cl-head"><span class="cl-tag">Web 4.2.7 · 最新</span><span class="cl-date">2026/12/13</span></div>
+        <div class="cl-head"><span class="cl-tag">Web 4.2.8 · 最新</span><span class="cl-date">2026/12/13</span></div>
         <ul class="cl-list">
           <li>💧 底部導覽列升級液態滑動膠囊，支援指尖左右拖曳速切分頁＋微震回饋</li>
-          <li>🗂️ 貼文資料夾「一頁頁飛出／倒轉飛回接住」真實空間互動動畫</li>
+          <li>🗂️ 貼文資料夾「一頁頁飛出／倒轉飛回接住」空間動畫（修正長清單捲動後返回重疊並記憶捲動位置）</li>
           <li>🫧 全站彈窗果凍彈性浮出、首頁長虹玻璃視差、日曆切月滑動與愛心粒子</li>
           <li>🎄 首頁北歐聖誕裝飾（細雪、聖誕樹、小聖誕帽、導覽列小雪人與點雪橇掉禮物彩蛋）與更新日誌</li>
         </ul>
@@ -2925,7 +2925,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.2.7';
+const APP_WEB_VERSION = '4.2.8';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -10322,10 +10322,13 @@ function setPostFilterScope(sc) {
 let postFolderFlyOrigin = null;
 let postCatchingFolderKey = null;
 let postFolderAnimatingClose = false;
+let postSavedFolderScrollTop = 0;
 
 function openPostFolder(folderId, isPrivate, el) {
   if (postFolderAnimatingClose) return;
   postCatchingFolderKey = null;
+  const sc = document.getElementById('screenContent');
+  postSavedFolderScrollTop = sc ? sc.scrollTop : 0;
   const key = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
   if (el && typeof el.getBoundingClientRect === 'function') {
     const r = el.getBoundingClientRect();
@@ -10336,6 +10339,8 @@ function openPostFolder(folderId, isPrivate, el) {
       postOpenFolderId = key;
       pushBackHistory('postFolder');
       renderScreen();
+      const scAfter = document.getElementById('screenContent');
+      if (scAfter) scAfter.scrollTop = 0;
       applyPostFolderFlyOutPhysics();
     }, 105);
   } else {
@@ -10344,16 +10349,23 @@ function openPostFolder(folderId, isPrivate, el) {
     nativeHaptic('light');
     pushBackHistory('postFolder');
     renderScreen();
+    const scAfter = document.getElementById('screenContent');
+    if (scAfter) scAfter.scrollTop = 0;
   }
 }
 
 function applyPostFolderFlyOutPhysics() {
   const grid = document.getElementById('psPostsGrid');
   if (!grid) return;
-  const cards = Array.from(grid.querySelectorAll('.ps-post-card')).slice(0, 10);
+  const vh = window.innerHeight || 900;
+  const allCards = Array.from(grid.querySelectorAll('.ps-post-card'));
+  const visibleCards = allCards.filter(card => {
+    const cr = card.getBoundingClientRect();
+    return cr.bottom > -20 && cr.top < vh + 40;
+  }).slice(0, 10);
   const origin = postFolderFlyOrigin;
   const rots = [-13, 11, -8, 9, -6, 7, -5, 5, -4, 4];
-  cards.forEach((card, i) => {
+  visibleCards.forEach((card, i) => {
     let dx = 0;
     let dy = 38;
     if (origin) {
@@ -10374,18 +10386,33 @@ function exitPostFolder() {
   nativeHaptic('tick');
   const returningKey = postOpenFolderId;
   const grid = document.getElementById('psPostsGrid');
-  const cards = grid ? Array.from(grid.querySelectorAll('.ps-post-card')).slice(0, 8) : [];
-  if (cards.length === 0) {
+  const allCards = grid ? Array.from(grid.querySelectorAll('.ps-post-card')) : [];
+  const vh = window.innerHeight || 900;
+  const visibleCards = [];
+  const offscreenCards = [];
+  allCards.forEach(card => {
+    const cr = card.getBoundingClientRect();
+    if (cr.bottom > 0 && cr.top < vh) visibleCards.push(card);
+    else offscreenCards.push(card);
+  });
+
+  if (visibleCards.length === 0) {
     postOpenFolderId = null;
     postCatchingFolderKey = returningKey;
     renderScreen();
+    const scBack = document.getElementById('screenContent');
+    if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
     setTimeout(() => { postCatchingFolderKey = null; }, 420);
     return;
   }
+
   postFolderAnimatingClose = true;
+  // 先立刻隱藏螢幕外的卡片，徹底消除捲動後出現「兩層飛回」的重疊感
+  offscreenCards.forEach(card => { card.style.visibility = 'hidden'; });
+
   const origin = postFolderFlyOrigin;
-  const rots = [-13, 11, -8, 9, -6, 7, -5, 5];
-  cards.forEach((card, i) => {
+  const rots = [-13, 11, -8, 9, -6, 7, -5, 5, -4, 4];
+  visibleCards.forEach((card, i) => {
     let dx = 0;
     let dy = 38;
     if (origin) {
@@ -10398,15 +10425,17 @@ function exitPostFolder() {
     card.style.setProperty('--fly-x', dx + 'px');
     card.style.setProperty('--fly-y', dy + 'px');
     card.style.setProperty('--fly-rot', rots[i % rots.length] + 'deg');
-    card.style.setProperty('--stagger-back', ((cards.length - 1 - i) * 22) + 'ms');
+    card.style.setProperty('--stagger-back', ((visibleCards.length - 1 - i) * 22) + 'ms');
     card.classList.add('fly-out');
   });
-  const waitMs = 200 + Math.min(cards.length, 6) * 22;
+  const waitMs = 205 + Math.min(visibleCards.length, 6) * 22;
   setTimeout(() => {
     postOpenFolderId = null;
     postCatchingFolderKey = returningKey;
     postFolderAnimatingClose = false;
     renderScreen();
+    const scBack = document.getElementById('screenContent');
+    if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
     setTimeout(() => { postCatchingFolderKey = null; }, 420);
   }, waitMs);
 }
