@@ -2462,11 +2462,11 @@ jobs:
                       // Open Memo Editor in App
                       val editIntent = Intent(context, MainActivity::class.java).apply {
                           action = Intent.ACTION_VIEW
-                          data = Uri.parse("vault://shortcut/widget_memo")
+                          setData(Uri.parse("vault://shortcut/widget_memo"))
                           putExtra("shortcut_action", "widget_memo")
                           addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                       }
-                      val editPi = PendingIntent.getActivity(context, 4410, editIntent, piFlags)
+                      val editPi = PendingIntent.getActivity(context, reqBase + 10, editIntent, piFlags)
                       rv.setOnClickPendingIntent(R.id.memo_btn_edit, editPi)
                       rv.setOnClickPendingIntent(R.id.memo_title, editPi)
                       rv.setOnClickPendingIntent(R.id.memo_note_text, editPi)
@@ -2474,7 +2474,7 @@ jobs:
 
                       // Sync button
                       val syncIntent = Intent(context, providerClass).apply { action = ACTION_SYNC }
-                      val syncPi = PendingIntent.getBroadcast(context, 4411, syncIntent, piFlags)
+                      val syncPi = PendingIntent.getBroadcast(context, reqBase + 11, syncIntent, piFlags)
                       rv.setOnClickPendingIntent(R.id.memo_btn_sync, syncPi)
 
                       appWidgetManager.updateAppWidget(appWidgetId, rv)
@@ -2685,7 +2685,7 @@ jobs:
 
                       val openCalIntent = Intent(context, MainActivity::class.java).apply {
                           action = Intent.ACTION_VIEW
-                          data = Uri.parse("vault://shortcut/calendar")
+                          setData(Uri.parse("vault://shortcut/calendar"))
                           putExtra("shortcut_action", "calendar")
                           addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                       }
@@ -2693,7 +2693,7 @@ jobs:
 
                       val writeIntent = Intent(context, MainActivity::class.java).apply {
                           action = Intent.ACTION_VIEW
-                          data = Uri.parse("vault://shortcut/diary")
+                          setData(Uri.parse("vault://shortcut/diary"))
                           putExtra("shortcut_action", "diary")
                           addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                       }
@@ -2701,7 +2701,7 @@ jobs:
 
                       val chalkIntent = Intent(context, MainActivity::class.java).apply {
                           action = Intent.ACTION_VIEW
-                          data = Uri.parse("vault://shortcut/chalkboard")
+                          setData(Uri.parse("vault://shortcut/chalkboard"))
                           putExtra("shortcut_action", "chalkboard")
                           addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                       }
