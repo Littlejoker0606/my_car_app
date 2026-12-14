@@ -1,4 +1,4 @@
-name: Build Android APK (v4.3)
+name: Build Android APK (v4.4)
 
 on:
   push:
@@ -27,11 +27,12 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 4. 自動生成 v4.3 全能 Android 原生專案（系統頂部即時同步膠囊 + 前景背景上傳服務 + 固定簽章）
+      - name: 4. 自動生成 v4.4 全能 Android 原生專案（桌面小工具：備忘錄與自訂照片日記入口 + 即時同步 + 固定簽章）
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/drawable
           mkdir -p app/src/main/res/drawable-nodpi
+          mkdir -p app/src/main/res/layout
           mkdir -p app/src/main/res/mipmap-anydpi-v26
           mkdir -p app/src/main/res/values
           mkdir -p app/src/main/res/xml
@@ -93,8 +94,8 @@ jobs:
                   applicationId "com.collection.vault"
                   minSdk 26
                   targetSdk 34
-                  versionCode 7
-                  versionName "4.3"
+                  versionCode 8
+                  versionName "4.4"
               }
               buildTypes {
                   debug {
@@ -216,7 +217,1131 @@ jobs:
               <string name="sc_posts_long">🔖 開啟貼文收藏夾</string>
               <string name="sc_diary_short">寫日記</string>
               <string name="sc_diary_long">✍️ 寫今天雙人日記</string>
+              <string name="w_memo_wide_label">📝 備忘錄便利貼（4×2）</string>
+              <string name="w_memo_square_label">📝 備忘錄便利貼（2×2）</string>
+              <string name="w_memo_desc">個人本機與雙人共享便利貼，支援直接在桌面勾選待辦</string>
+              <string name="w_diary_square_label">📸 照片日記快捷（2×2）</string>
+              <string name="w_diary_wide_label">📸 照片日記快捷（4×2）</string>
+              <string name="w_diary_desc">自選最愛照片或自動顯示最新日記照，一鍵直達寫日記與畫黑板</string>
           </resources>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_memo_cream.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#F2F4F1DE" />
+              <corners android:radius="24dp" />
+              <stroke android:width="1.5dp" android:color="#E6FFFFFF" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_memo_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#D40D1B2A" />
+              <corners android:radius="24dp" />
+              <stroke android:width="1dp" android:color="#33FFFFFF" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_memo_transparent.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#54141A22" />
+              <corners android:radius="24dp" />
+              <stroke android:width="1dp" android:color="#59FFFFFF" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_note_box_cream.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#22D4A359" />
+              <corners android:radius="10dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_note_box_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#1EFFFFFF" />
+              <corners android:radius="10dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_chip_shared_cream.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#24C85A32" />
+              <corners android:radius="99dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_chip_local_cream.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#285E7461" />
+              <corners android:radius="99dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_chip_shared_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#59C85A32" />
+              <corners android:radius="99dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_chip_local_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#2EFFFFFF" />
+              <corners android:radius="99dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_icon_btn_cream.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+              <solid android:color="#140D1B2A" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_icon_btn_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+              <solid android:color="#2BFFFFFF" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_check_off_cream.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#00000000" />
+              <corners android:radius="5dp" />
+              <stroke android:width="1.5dp" android:color="#990D1B2A" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_check_off_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#00000000" />
+              <corners android:radius="5dp" />
+              <stroke android:width="1.5dp" android:color="#B3FFFFFF" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_check_on.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#5E7461" />
+              <corners android:radius="5dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_diary_polaroid.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#FAF8EE" />
+              <corners android:radius="24dp" />
+              <stroke android:width="1.5dp" android:color="#F2FFFFFF" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_diary_badge_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#960D1B2A" />
+              <corners android:radius="99dp" />
+              <stroke android:width="1dp" android:color="#42FFFFFF" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_diary_badge_unread.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#E6C85A32" />
+              <corners android:radius="99dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_diary_badge_auto.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#D65E7461" />
+              <corners android:radius="99dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_diary_cta_cream.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#F2F4F1DE" />
+              <corners android:radius="99dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_diary_cta_oxford.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#0D1B2A" />
+              <corners android:radius="99dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_diary_cta_chalk_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#B30D1B2A" />
+              <corners android:radius="99dp" />
+              <stroke android:width="1dp" android:color="#4DFFFFFF" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_diary_cta_chalk_light.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#285E7461" />
+              <corners android:radius="99dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/widget_memo.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/memo_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/bg_memo_cream"
+              android:orientation="vertical"
+              android:paddingStart="13dp"
+              android:paddingEnd="13dp"
+              android:paddingTop="11dp"
+              android:paddingBottom="10dp">
+
+              <LinearLayout
+                  android:id="@+id/memo_header"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal"
+                  android:paddingBottom="6dp">
+
+                  <TextView
+                      android:id="@+id/memo_badge"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:background="@drawable/bg_chip_shared_cream"
+                      android:paddingStart="7dp"
+                      android:paddingEnd="7dp"
+                      android:paddingTop="2dp"
+                      android:paddingBottom="2dp"
+                      android:text="💞 共享"
+                      android:textColor="#B44922"
+                      android:textSize="9.5sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/memo_title"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="6dp"
+                      android:layout_marginEnd="6dp"
+                      android:layout_weight="1"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:text="雙人共享便利貼"
+                      android:textColor="#0D1B2A"
+                      android:textSize="13sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/memo_btn_sync"
+                      android:layout_width="25dp"
+                      android:layout_height="25dp"
+                      android:layout_marginEnd="5dp"
+                      android:background="@drawable/bg_icon_btn_cream"
+                      android:gravity="center"
+                      android:text="🔄"
+                      android:textSize="11sp" />
+
+                  <TextView
+                      android:id="@+id/memo_btn_edit"
+                      android:layout_width="25dp"
+                      android:layout_height="25dp"
+                      android:background="@drawable/bg_icon_btn_cream"
+                      android:gravity="center"
+                      android:text="✎"
+                      android:textColor="#0D1B2A"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+
+              <LinearLayout
+                  android:id="@+id/memo_body"
+                  android:layout_width="match_parent"
+                  android:layout_height="0dp"
+                  android:layout_weight="1"
+                  android:orientation="vertical">
+
+                  <TextView
+                      android:id="@+id/memo_note_text"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginBottom="5dp"
+                      android:background="@drawable/bg_note_box_cream"
+                      android:ellipsize="end"
+                      android:lineSpacingExtra="2dp"
+                      android:maxLines="2"
+                      android:paddingStart="8dp"
+                      android:paddingEnd="8dp"
+                      android:paddingTop="5dp"
+                      android:paddingBottom="5dp"
+                      android:text="點擊 ✎ 開啟 App 編輯備忘錄或待辦 ✨"
+                      android:textColor="#0D1B2A"
+                      android:textSize="11.5sp" />
+
+                  <LinearLayout
+                      android:id="@+id/todo_row_0"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal"
+                      android:paddingTop="2dp"
+                      android:paddingBottom="2dp"
+                      android:visibility="gone">
+                      <TextView
+                          android:id="@+id/todo_check_0"
+                          android:layout_width="16dp"
+                          android:layout_height="16dp"
+                          android:background="@drawable/bg_check_off_cream"
+                          android:gravity="center"
+                          android:text=""
+                          android:textColor="#FFFFFF"
+                          android:textSize="10sp"
+                          android:textStyle="bold" />
+                      <TextView
+                          android:id="@+id/todo_text_0"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="7dp"
+                          android:layout_weight="1"
+                          android:ellipsize="end"
+                          android:maxLines="1"
+                          android:text=""
+                          android:textColor="#0D1B2A"
+                          android:textSize="12sp" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/todo_row_1"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal"
+                      android:paddingTop="2dp"
+                      android:paddingBottom="2dp"
+                      android:visibility="gone">
+                      <TextView
+                          android:id="@+id/todo_check_1"
+                          android:layout_width="16dp"
+                          android:layout_height="16dp"
+                          android:background="@drawable/bg_check_off_cream"
+                          android:gravity="center"
+                          android:text=""
+                          android:textColor="#FFFFFF"
+                          android:textSize="10sp"
+                          android:textStyle="bold" />
+                      <TextView
+                          android:id="@+id/todo_text_1"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="7dp"
+                          android:layout_weight="1"
+                          android:ellipsize="end"
+                          android:maxLines="1"
+                          android:text=""
+                          android:textColor="#0D1B2A"
+                          android:textSize="12sp" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/todo_row_2"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal"
+                      android:paddingTop="2dp"
+                      android:paddingBottom="2dp"
+                      android:visibility="gone">
+                      <TextView
+                          android:id="@+id/todo_check_2"
+                          android:layout_width="16dp"
+                          android:layout_height="16dp"
+                          android:background="@drawable/bg_check_off_cream"
+                          android:gravity="center"
+                          android:text=""
+                          android:textColor="#FFFFFF"
+                          android:textSize="10sp"
+                          android:textStyle="bold" />
+                      <TextView
+                          android:id="@+id/todo_text_2"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="7dp"
+                          android:layout_weight="1"
+                          android:ellipsize="end"
+                          android:maxLines="1"
+                          android:text=""
+                          android:textColor="#0D1B2A"
+                          android:textSize="12sp" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/todo_row_3"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal"
+                      android:paddingTop="2dp"
+                      android:paddingBottom="2dp"
+                      android:visibility="gone">
+                      <TextView
+                          android:id="@+id/todo_check_3"
+                          android:layout_width="16dp"
+                          android:layout_height="16dp"
+                          android:background="@drawable/bg_check_off_cream"
+                          android:gravity="center"
+                          android:text=""
+                          android:textColor="#FFFFFF"
+                          android:textSize="10sp"
+                          android:textStyle="bold" />
+                      <TextView
+                          android:id="@+id/todo_text_3"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="7dp"
+                          android:layout_weight="1"
+                          android:ellipsize="end"
+                          android:maxLines="1"
+                          android:text=""
+                          android:textColor="#0D1B2A"
+                          android:textSize="12sp" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/todo_row_4"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal"
+                      android:paddingTop="2dp"
+                      android:paddingBottom="2dp"
+                      android:visibility="gone">
+                      <TextView
+                          android:id="@+id/todo_check_4"
+                          android:layout_width="16dp"
+                          android:layout_height="16dp"
+                          android:background="@drawable/bg_check_off_cream"
+                          android:gravity="center"
+                          android:text=""
+                          android:textColor="#FFFFFF"
+                          android:textSize="10sp"
+                          android:textStyle="bold" />
+                      <TextView
+                          android:id="@+id/todo_text_4"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="7dp"
+                          android:layout_weight="1"
+                          android:ellipsize="end"
+                          android:maxLines="1"
+                          android:text=""
+                          android:textColor="#0D1B2A"
+                          android:textSize="12sp" />
+                  </LinearLayout>
+              </LinearLayout>
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal"
+                  android:paddingTop="3dp">
+
+                  <TextView
+                      android:id="@+id/memo_footer_left"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:text="點右上角 ✎ 編輯"
+                      android:textColor="#990D1B2A"
+                      android:textSize="10sp" />
+
+                  <TextView
+                      android:id="@+id/memo_footer_right"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text=""
+                      android:textColor="#990D1B2A"
+                      android:textSize="10sp" />
+              </LinearLayout>
+          </LinearLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/widget_diary_full_2x2.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/diary_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent">
+
+              <ImageView
+                  android:id="@+id/diary_bg_img"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:scaleType="fitXY"
+                  android:src="@drawable/ic_launcher_fallback" />
+
+              <RelativeLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="top"
+                  android:padding="10dp">
+
+                  <LinearLayout
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_alignParentStart="true"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal">
+
+                      <TextView
+                          android:id="@+id/diary_days_badge"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:background="@drawable/bg_diary_badge_dark"
+                          android:paddingStart="8dp"
+                          android:paddingEnd="8dp"
+                          android:paddingTop="3dp"
+                          android:paddingBottom="3dp"
+                          android:text="💞 DAYS"
+                          android:textColor="#F4F1DE"
+                          android:textSize="9.5sp"
+                          android:textStyle="bold" />
+
+                      <TextView
+                          android:id="@+id/diary_auto_badge"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="4dp"
+                          android:background="@drawable/bg_diary_badge_auto"
+                          android:paddingStart="6dp"
+                          android:paddingEnd="6dp"
+                          android:paddingTop="2dp"
+                          android:paddingBottom="2dp"
+                          android:text="🔄 最新"
+                          android:textColor="#FFFFFF"
+                          android:textSize="9sp"
+                          android:textStyle="bold"
+                          android:visibility="gone" />
+                  </LinearLayout>
+
+                  <TextView
+                      android:id="@+id/diary_unread_badge"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_alignParentEnd="true"
+                      android:background="@drawable/bg_diary_badge_unread"
+                      android:paddingStart="7dp"
+                      android:paddingEnd="7dp"
+                      android:paddingTop="3dp"
+                      android:paddingBottom="3dp"
+                      android:text="未讀"
+                      android:textColor="#FFFFFF"
+                      android:textSize="9sp"
+                      android:textStyle="bold"
+                      android:visibility="gone" />
+              </RelativeLayout>
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="bottom"
+                  android:orientation="vertical"
+                  android:paddingStart="11dp"
+                  android:paddingEnd="11dp"
+                  android:paddingBottom="11dp">
+
+                  <TextView
+                      android:id="@+id/diary_sub_text"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:shadowColor="#80000000"
+                      android:shadowDy="1"
+                      android:shadowRadius="3"
+                      android:text="今日日記"
+                      android:textColor="#E0FFFFFF"
+                      android:textSize="9.5sp" />
+
+                  <TextView
+                      android:id="@+id/diary_caption_text"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:shadowColor="#80000000"
+                      android:shadowDy="1"
+                      android:shadowRadius="4"
+                      android:text="實實 &amp; 寶寶的日記"
+                      android:textColor="#FFFFFF"
+                      android:textSize="12.5sp"
+                      android:textStyle="bold" />
+
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="6dp"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal">
+
+                      <TextView
+                          android:id="@+id/diary_btn_write"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:background="@drawable/bg_diary_cta_cream"
+                          android:paddingStart="10dp"
+                          android:paddingEnd="10dp"
+                          android:paddingTop="5dp"
+                          android:paddingBottom="5dp"
+                          android:text="✍️ 寫日記"
+                          android:textColor="#0D1B2A"
+                          android:textSize="10.5sp"
+                          android:textStyle="bold" />
+
+                      <TextView
+                          android:id="@+id/diary_btn_chalk"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="6dp"
+                          android:background="@drawable/bg_diary_cta_chalk_dark"
+                          android:paddingStart="9dp"
+                          android:paddingEnd="9dp"
+                          android:paddingTop="5dp"
+                          android:paddingBottom="5dp"
+                          android:text="🖍️"
+                          android:textColor="#F4F1DE"
+                          android:textSize="10.5sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+              </LinearLayout>
+          </FrameLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/widget_diary_full_4x2.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/diary_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent">
+
+              <ImageView
+                  android:id="@+id/diary_bg_img"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:scaleType="fitXY"
+                  android:src="@drawable/ic_launcher_fallback" />
+
+              <RelativeLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="top"
+                  android:padding="12dp">
+
+                  <LinearLayout
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_alignParentStart="true"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal">
+
+                      <TextView
+                          android:id="@+id/diary_days_badge"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:background="@drawable/bg_diary_badge_dark"
+                          android:paddingStart="9dp"
+                          android:paddingEnd="9dp"
+                          android:paddingTop="3dp"
+                          android:paddingBottom="3dp"
+                          android:text="💞 DAYS"
+                          android:textColor="#F4F1DE"
+                          android:textSize="10sp"
+                          android:textStyle="bold" />
+
+                      <TextView
+                          android:id="@+id/diary_auto_badge"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="5dp"
+                          android:background="@drawable/bg_diary_badge_auto"
+                          android:paddingStart="7dp"
+                          android:paddingEnd="7dp"
+                          android:paddingTop="3dp"
+                          android:paddingBottom="3dp"
+                          android:text="🔄 最新日記照"
+                          android:textColor="#FFFFFF"
+                          android:textSize="9.5sp"
+                          android:textStyle="bold"
+                          android:visibility="gone" />
+                  </LinearLayout>
+
+                  <TextView
+                      android:id="@+id/diary_unread_badge"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_alignParentEnd="true"
+                      android:background="@drawable/bg_diary_badge_unread"
+                      android:paddingStart="8dp"
+                      android:paddingEnd="8dp"
+                      android:paddingTop="3dp"
+                      android:paddingBottom="3dp"
+                      android:text="1 篇未讀"
+                      android:textColor="#FFFFFF"
+                      android:textSize="9.5sp"
+                      android:textStyle="bold"
+                      android:visibility="gone" />
+              </RelativeLayout>
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="bottom"
+                  android:gravity="bottom"
+                  android:orientation="horizontal"
+                  android:paddingStart="14dp"
+                  android:paddingEnd="14dp"
+                  android:paddingBottom="12dp">
+
+                  <LinearLayout
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_marginEnd="8dp"
+                      android:layout_weight="1"
+                      android:orientation="vertical">
+
+                      <TextView
+                          android:id="@+id/diary_sub_text"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:ellipsize="end"
+                          android:maxLines="1"
+                          android:shadowColor="#80000000"
+                          android:shadowDy="1"
+                          android:shadowRadius="3"
+                          android:text="今日日記"
+                          android:textColor="#E0FFFFFF"
+                          android:textSize="10sp" />
+
+                      <TextView
+                          android:id="@+id/diary_caption_text"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:ellipsize="end"
+                          android:maxLines="1"
+                          android:shadowColor="#80000000"
+                          android:shadowDy="1"
+                          android:shadowRadius="4"
+                          android:text="實實 &amp; 寶寶的今日日記"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13.5sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <TextView
+                      android:id="@+id/diary_btn_write"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:background="@drawable/bg_diary_cta_cream"
+                      android:paddingStart="11dp"
+                      android:paddingEnd="11dp"
+                      android:paddingTop="6dp"
+                      android:paddingBottom="6dp"
+                      android:text="✍️ 寫日記"
+                      android:textColor="#0D1B2A"
+                      android:textSize="11sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/diary_btn_chalk"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="6dp"
+                      android:background="@drawable/bg_diary_cta_chalk_dark"
+                      android:paddingStart="10dp"
+                      android:paddingEnd="10dp"
+                      android:paddingTop="6dp"
+                      android:paddingBottom="6dp"
+                      android:text="🖍️ 畫黑板"
+                      android:textColor="#F4F1DE"
+                      android:textSize="11sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+          </FrameLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/widget_diary_polaroid_2x2.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/diary_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/bg_diary_polaroid"
+              android:orientation="vertical"
+              android:paddingStart="7dp"
+              android:paddingEnd="7dp"
+              android:paddingTop="7dp"
+              android:paddingBottom="6dp">
+
+              <FrameLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="0dp"
+                  android:layout_weight="1">
+
+                  <ImageView
+                      android:id="@+id/diary_bg_img"
+                      android:layout_width="match_parent"
+                      android:layout_height="match_parent"
+                      android:scaleType="fitXY"
+                      android:src="@drawable/ic_launcher_fallback" />
+
+                  <RelativeLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_gravity="top"
+                      android:padding="7dp">
+
+                      <LinearLayout
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_alignParentStart="true"
+                          android:gravity="center_vertical"
+                          android:orientation="horizontal">
+
+                          <TextView
+                              android:id="@+id/diary_days_badge"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:background="@drawable/bg_diary_badge_dark"
+                              android:paddingStart="7dp"
+                              android:paddingEnd="7dp"
+                              android:paddingTop="2dp"
+                              android:paddingBottom="2dp"
+                              android:text="💞 DAYS"
+                              android:textColor="#F4F1DE"
+                              android:textSize="9sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/diary_auto_badge"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:layout_marginStart="4dp"
+                              android:background="@drawable/bg_diary_badge_auto"
+                              android:paddingStart="5dp"
+                              android:paddingEnd="5dp"
+                              android:paddingTop="2dp"
+                              android:paddingBottom="2dp"
+                              android:text="🔄"
+                              android:textColor="#FFFFFF"
+                              android:textSize="8.5sp"
+                              android:visibility="gone" />
+                      </LinearLayout>
+
+                      <TextView
+                          android:id="@+id/diary_unread_badge"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_alignParentEnd="true"
+                          android:background="@drawable/bg_diary_badge_unread"
+                          android:paddingStart="6dp"
+                          android:paddingEnd="6dp"
+                          android:paddingTop="2dp"
+                          android:paddingBottom="2dp"
+                          android:text="未讀"
+                          android:textColor="#FFFFFF"
+                          android:textSize="8.5sp"
+                          android:textStyle="bold"
+                          android:visibility="gone" />
+                  </RelativeLayout>
+              </FrameLayout>
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal"
+                  android:paddingStart="3dp"
+                  android:paddingEnd="2dp"
+                  android:paddingTop="5dp">
+
+                  <TextView
+                      android:id="@+id/diary_caption_text"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_marginEnd="5dp"
+                      android:layout_weight="1"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:text="實實 &amp; 寶寶"
+                      android:textColor="#0D1B2A"
+                      android:textSize="11sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/diary_btn_write"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:background="@drawable/bg_diary_cta_oxford"
+                      android:paddingStart="8dp"
+                      android:paddingEnd="8dp"
+                      android:paddingTop="4dp"
+                      android:paddingBottom="4dp"
+                      android:text="✍️ 寫日記"
+                      android:textColor="#F4F1DE"
+                      android:textSize="9.5sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/diary_btn_chalk"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="4dp"
+                      android:background="@drawable/bg_diary_cta_chalk_light"
+                      android:paddingStart="6dp"
+                      android:paddingEnd="6dp"
+                      android:paddingTop="4dp"
+                      android:paddingBottom="4dp"
+                      android:text="🖍️"
+                      android:textColor="#354738"
+                      android:textSize="9.5sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+          </LinearLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/widget_diary_polaroid_4x2.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/diary_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/bg_diary_polaroid"
+              android:orientation="vertical"
+              android:paddingStart="8dp"
+              android:paddingEnd="8dp"
+              android:paddingTop="8dp"
+              android:paddingBottom="7dp">
+
+              <FrameLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="0dp"
+                  android:layout_weight="1">
+
+                  <ImageView
+                      android:id="@+id/diary_bg_img"
+                      android:layout_width="match_parent"
+                      android:layout_height="match_parent"
+                      android:scaleType="fitXY"
+                      android:src="@drawable/ic_launcher_fallback" />
+
+                  <RelativeLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_gravity="top"
+                      android:padding="8dp">
+
+                      <LinearLayout
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_alignParentStart="true"
+                          android:gravity="center_vertical"
+                          android:orientation="horizontal">
+
+                          <TextView
+                              android:id="@+id/diary_days_badge"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:background="@drawable/bg_diary_badge_dark"
+                              android:paddingStart="8dp"
+                              android:paddingEnd="8dp"
+                              android:paddingTop="3dp"
+                              android:paddingBottom="3dp"
+                              android:text="💞 DAYS"
+                              android:textColor="#F4F1DE"
+                              android:textSize="9.5sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/diary_auto_badge"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:layout_marginStart="5dp"
+                              android:background="@drawable/bg_diary_badge_auto"
+                              android:paddingStart="7dp"
+                              android:paddingEnd="7dp"
+                              android:paddingTop="2dp"
+                              android:paddingBottom="2dp"
+                              android:text="🔄 最新日記照"
+                              android:textColor="#FFFFFF"
+                              android:textSize="9sp"
+                              android:visibility="gone" />
+                      </LinearLayout>
+
+                      <TextView
+                          android:id="@+id/diary_unread_badge"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_alignParentEnd="true"
+                          android:background="@drawable/bg_diary_badge_unread"
+                          android:paddingStart="7dp"
+                          android:paddingEnd="7dp"
+                          android:paddingTop="2dp"
+                          android:paddingBottom="2dp"
+                          android:text="1 篇未讀"
+                          android:textColor="#FFFFFF"
+                          android:textSize="9sp"
+                          android:textStyle="bold"
+                          android:visibility="gone" />
+                  </RelativeLayout>
+              </FrameLayout>
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal"
+                  android:paddingStart="5dp"
+                  android:paddingEnd="3dp"
+                  android:paddingTop="6dp">
+
+                  <TextView
+                      android:id="@+id/diary_caption_text"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_marginEnd="8dp"
+                      android:layout_weight="1"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:text="實實 &amp; 寶寶的今日日記"
+                      android:textColor="#0D1B2A"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/diary_btn_write"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:background="@drawable/bg_diary_cta_oxford"
+                      android:paddingStart="10dp"
+                      android:paddingEnd="10dp"
+                      android:paddingTop="5dp"
+                      android:paddingBottom="5dp"
+                      android:text="✍️ 寫日記"
+                      android:textColor="#F4F1DE"
+                      android:textSize="10sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/diary_btn_chalk"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="5dp"
+                      android:background="@drawable/bg_diary_cta_chalk_light"
+                      android:paddingStart="9dp"
+                      android:paddingEnd="9dp"
+                      android:paddingTop="5dp"
+                      android:paddingBottom="5dp"
+                      android:text="🖍️ 畫黑板"
+                      android:textColor="#354738"
+                      android:textSize="10sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+          </LinearLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/widget_info_memo_4x2.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:description="@string/w_memo_desc"
+              android:initialLayout="@layout/widget_memo"
+              android:minWidth="250dp"
+              android:minHeight="110dp"
+              android:minResizeWidth="110dp"
+              android:minResizeHeight="110dp"
+              android:previewLayout="@layout/widget_memo"
+              android:resizeMode="horizontal|vertical"
+              android:targetCellWidth="4"
+              android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000"
+              android:widgetCategory="home_screen" />
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/widget_info_memo_2x2.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:description="@string/w_memo_desc"
+              android:initialLayout="@layout/widget_memo"
+              android:minWidth="110dp"
+              android:minHeight="110dp"
+              android:minResizeWidth="110dp"
+              android:minResizeHeight="110dp"
+              android:previewLayout="@layout/widget_memo"
+              android:resizeMode="horizontal|vertical"
+              android:targetCellWidth="2"
+              android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000"
+              android:widgetCategory="home_screen" />
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/widget_info_diary_2x2.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:description="@string/w_diary_desc"
+              android:initialLayout="@layout/widget_diary_full_2x2"
+              android:minWidth="110dp"
+              android:minHeight="110dp"
+              android:minResizeWidth="110dp"
+              android:minResizeHeight="110dp"
+              android:previewLayout="@layout/widget_diary_full_2x2"
+              android:resizeMode="horizontal|vertical"
+              android:targetCellWidth="2"
+              android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000"
+              android:widgetCategory="home_screen" />
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/widget_info_diary_4x2.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:description="@string/w_diary_desc"
+              android:initialLayout="@layout/widget_diary_full_4x2"
+              android:minWidth="250dp"
+              android:minHeight="110dp"
+              android:minResizeWidth="110dp"
+              android:minResizeHeight="110dp"
+              android:previewLayout="@layout/widget_diary_full_4x2"
+              android:resizeMode="horizontal|vertical"
+              android:targetCellWidth="4"
+              android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000"
+              android:widgetCategory="home_screen" />
           EOF
 
           cat << 'EOF' > app/src/main/res/values/styles.xml
@@ -331,6 +1456,54 @@ jobs:
                       android:name=".SyncUploadService"
                       android:exported="false"
                       android:foregroundServiceType="dataSync" />
+                  <receiver
+                      android:name=".MemoWidgetWideProvider"
+                      android:exported="true"
+                      android:label="@string/w_memo_wide_label">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                          <action android:name="com.collection.vault.ACTION_MEMO_TOGGLE_TODO" />
+                          <action android:name="com.collection.vault.ACTION_MEMO_SYNC" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.appwidget.provider"
+                          android:resource="@xml/widget_info_memo_4x2" />
+                  </receiver>
+                  <receiver
+                      android:name=".MemoWidgetSquareProvider"
+                      android:exported="true"
+                      android:label="@string/w_memo_square_label">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                          <action android:name="com.collection.vault.ACTION_MEMO_TOGGLE_TODO" />
+                          <action android:name="com.collection.vault.ACTION_MEMO_SYNC" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.appwidget.provider"
+                          android:resource="@xml/widget_info_memo_2x2" />
+                  </receiver>
+                  <receiver
+                      android:name=".DiaryWidgetSquareProvider"
+                      android:exported="true"
+                      android:label="@string/w_diary_square_label">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.appwidget.provider"
+                          android:resource="@xml/widget_info_diary_2x2" />
+                  </receiver>
+                  <receiver
+                      android:name=".DiaryWidgetWideProvider"
+                      android:exported="true"
+                      android:label="@string/w_diary_wide_label">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.appwidget.provider"
+                          android:resource="@xml/widget_info_diary_4x2" />
+                  </receiver>
                   <provider
                       android:name="androidx.core.content.FileProvider"
                       android:authorities="com.collection.vault.fileprovider"
@@ -669,11 +1842,908 @@ jobs:
           }
           EOF
 
+          cat << 'EOF' > app/src/main/java/com/collection/vault/WidgetStore.kt
+          package com.collection.vault
+
+          import android.appwidget.AppWidgetManager
+          import android.content.ComponentName
+          import android.content.Context
+          import android.graphics.Bitmap
+          import android.graphics.BitmapFactory
+          import android.graphics.Canvas
+          import android.graphics.Color
+          import android.graphics.LinearGradient
+          import android.graphics.Paint
+          import android.graphics.Path
+          import android.graphics.Rect
+          import android.graphics.RectF
+          import android.graphics.Shader
+          import android.util.Base64
+          import org.json.JSONArray
+          import org.json.JSONObject
+          import java.io.File
+          import java.io.FileOutputStream
+          import java.net.HttpURLConnection
+          import java.net.URL
+          import java.util.concurrent.atomic.AtomicReference
+
+          object WidgetStore {
+              private const val PREF_NAME = "vault_widgets_v1"
+              private const val KEY_GAS_URL = "gas_url"
+              private const val KEY_USER_NAME = "user_name"
+              private const val KEY_MEMO_JSON = "memo_json"
+              private const val KEY_MEMO_DIRTY = "memo_dirty"
+              private const val KEY_DIARY_JSON = "diary_json"
+              private const val KEY_AUTO_PHOTO_URL = "auto_photo_url"
+              private const val DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwFhnIbM-fnjl4XNdLjmVf-_sB24c0Fokop1kDGz_a-ALIB57HDTOFo1XAnN6-YrCTfqg/exec"
+
+              const val FILE_CUSTOM_PHOTO = "widget_diary_custom.jpg"
+              const val FILE_AUTO_PHOTO = "widget_diary_auto.jpg"
+
+              val memoChangedListener = AtomicReference<((String) -> Unit)?>(null)
+
+              private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+
+              fun getGasUrl(ctx: Context): String {
+                  val saved = prefs(ctx).getString(KEY_GAS_URL, "") ?: ""
+                  return if (saved.startsWith("http")) saved else DEFAULT_GAS_URL
+              }
+
+              fun getUserName(ctx: Context): String {
+                  return prefs(ctx).getString(KEY_USER_NAME, "") ?: ""
+              }
+
+              fun saveMeta(ctx: Context, gasUrl: String, userName: String) {
+                  val ed = prefs(ctx).edit()
+                  if (gasUrl.startsWith("http")) ed.putString(KEY_GAS_URL, gasUrl.trim())
+                  if (userName.isNotBlank()) ed.putString(KEY_USER_NAME, userName.trim())
+                  ed.apply()
+              }
+
+              fun getMemoJson(ctx: Context): JSONObject {
+                  val raw = prefs(ctx).getString(KEY_MEMO_JSON, null)
+                  if (!raw.isNullOrBlank()) {
+                      try { return JSONObject(raw) } catch (_: Exception) {}
+                  }
+                  return JSONObject().apply {
+                      put("scope", "shared")
+                      put("mode", "mixed")
+                      put("theme", "cream")
+                      put("title", "雙人共享便利貼")
+                      put("text", "點擊 ✎ 開啟 App 編輯備忘錄或待辦 ✨")
+                      put("todos", JSONArray())
+                      put("updatedBy", "")
+                      put("updatedAt", "")
+                  }
+              }
+
+              fun saveMemoJson(ctx: Context, jsonStr: String, markDirty: Boolean = false) {
+                  try {
+                      val obj = JSONObject(jsonStr)
+                      prefs(ctx).edit()
+                          .putString(KEY_MEMO_JSON, obj.toString())
+                          .putBoolean(KEY_MEMO_DIRTY, markDirty)
+                          .apply()
+                  } catch (_: Exception) {}
+              }
+
+              fun consumeMemoStateForWeb(ctx: Context): String {
+                  val p = prefs(ctx)
+                  val dirty = p.getBoolean(KEY_MEMO_DIRTY, false)
+                  val obj = getMemoJson(ctx)
+                  obj.put("dirtyFromWidget", dirty)
+                  if (dirty) p.edit().putBoolean(KEY_MEMO_DIRTY, false).apply()
+                  return obj.toString()
+              }
+
+              fun getDiaryJson(ctx: Context): JSONObject {
+                  val raw = prefs(ctx).getString(KEY_DIARY_JSON, null)
+                  if (!raw.isNullOrBlank()) {
+                      try { return JSONObject(raw) } catch (_: Exception) {}
+                  }
+                  return JSONObject().apply {
+                      put("source", "custom")
+                      put("frame", "full")
+                      put("pos", "center")
+                      put("showDays", true)
+                      put("showChalk", true)
+                      put("showUnread", true)
+                      put("showCaption", true)
+                      put("caption", "實實 & 寶寶的今日日記")
+                      put("autoTitle", "")
+                      put("autoDate", "")
+                      put("daysCount", 0)
+                      put("unreadCount", 0)
+                      put("autoPhotoUrl", "")
+                  }
+              }
+
+              fun saveDiaryJson(ctx: Context, jsonStr: String): JSONObject {
+                  return try {
+                      val obj = JSONObject(jsonStr)
+                      prefs(ctx).edit().putString(KEY_DIARY_JSON, obj.toString()).apply()
+                      obj
+                  } catch (_: Exception) {
+                      getDiaryJson(ctx)
+                  }
+              }
+
+              fun saveBase64Photo(ctx: Context, base64DataUrl: String, fileName: String): Boolean {
+                  return try {
+                      val comma = base64DataUrl.indexOf(',')
+                      val b64 = if (comma > -1) base64DataUrl.substring(comma + 1) else base64DataUrl
+                      val bytes = Base64.decode(b64, Base64.DEFAULT)
+                      if (bytes.isEmpty()) return false
+                      val outFile = File(ctx.applicationContext.filesDir, fileName)
+                      FileOutputStream(outFile).use { it.write(bytes) }
+                      true
+                  } catch (_: Exception) {
+                      false
+                  }
+              }
+
+              fun downloadAutoPhotoIfNeeded(ctx: Context, photoUrl: String): Boolean {
+                  val clean = photoUrl.trim()
+                  if (!clean.startsWith("http")) return false
+                  val cachedUrl = prefs(ctx).getString(KEY_AUTO_PHOTO_URL, "") ?: ""
+                  val outFile = File(ctx.applicationContext.filesDir, FILE_AUTO_PHOTO)
+                  if (cachedUrl == clean && outFile.exists() && outFile.length() > 512) return false
+                  var conn: HttpURLConnection? = null
+                  return try {
+                      conn = (URL(clean).openConnection() as HttpURLConnection).apply {
+                          instanceFollowRedirects = true
+                          connectTimeout = 12000
+                          readTimeout = 12000
+                          setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14)")
+                      }
+                      if (conn.responseCode in 200..299) {
+                          val bytes = conn.inputStream.use { it.readBytes() }
+                          if (bytes.size > 256) {
+                              FileOutputStream(outFile).use { it.write(bytes) }
+                              prefs(ctx).edit().putString(KEY_AUTO_PHOTO_URL, clean).apply()
+                              true
+                          } else false
+                      } else false
+                  } catch (_: Exception) {
+                      false
+                  } finally {
+                      conn?.disconnect()
+                  }
+              }
+
+              fun renderDiaryCardBitmap(
+                  ctx: Context,
+                  sourceMode: String,
+                  pos: String,
+                  isPolaroid: Boolean,
+                  targetW: Int,
+                  targetH: Int,
+                  cornerRadiusPx: Float
+              ): Bitmap {
+                  val w = targetW.coerceIn(240, 680)
+                  val h = targetH.coerceIn(180, 680)
+                  val rawBmp = decodeDiarySourceBitmap(ctx, sourceMode, w, h)
+                  val output = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                  val canvas = Canvas(output)
+                  val clipPath = Path().apply {
+                      addRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), cornerRadiusPx, cornerRadiusPx, Path.Direction.CW)
+                  }
+                  canvas.save()
+                  canvas.clipPath(clipPath)
+
+                  if (rawBmp != null) {
+                      val srcW = rawBmp.width.toFloat()
+                      val srcH = rawBmp.height.toFloat()
+                      val scale = maxOf(w / srcW, h / srcH)
+                      val cropW = (w / scale).toInt().coerceIn(1, rawBmp.width)
+                      val cropH = (h / scale).toInt().coerceIn(1, rawBmp.height)
+                      val left = ((rawBmp.width - cropW) / 2).coerceAtLeast(0)
+                      val maxTop = (rawBmp.height - cropH).coerceAtLeast(0)
+                      val top = when {
+                          pos.contains("top", ignoreCase = true) -> (maxTop * 0.14f).toInt()
+                          pos.contains("bottom", ignoreCase = true) -> (maxTop * 0.86f).toInt()
+                          else -> maxTop / 2
+                      }.coerceIn(0, maxTop)
+                      val srcRect = Rect(left, top, left + cropW, top + cropH)
+                      val dstRect = Rect(0, 0, w, h)
+                      val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+                      canvas.drawBitmap(rawBmp, srcRect, dstRect, paint)
+                      rawBmp.recycle()
+                  } else {
+                      val fallbackPaint = Paint().apply {
+                          shader = LinearGradient(
+                              0f, 0f, w.toFloat(), h.toFloat(),
+                              intArrayOf(Color.parseColor("#194A6E"), Color.parseColor("#28769C"), Color.parseColor("#0D1B2A")),
+                              null,
+                              Shader.TileMode.CLAMP
+                          )
+                      }
+                      canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), fallbackPaint)
+                  }
+
+                  // Subtle scrim for readable badges & buttons
+                  val scrimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                      val colors = if (isPolaroid) {
+                          intArrayOf(Color.parseColor("#380D1B2A"), Color.TRANSPARENT, Color.parseColor("#440D1B2A"))
+                      } else {
+                          intArrayOf(Color.parseColor("#4A0D1B2A"), Color.parseColor("#080D1B2A"), Color.parseColor("#CC0D1B2A"))
+                      }
+                      shader = LinearGradient(
+                          0f, 0f, 0f, h.toFloat(),
+                          colors,
+                          floatArrayOf(0f, 0.42f, 1f),
+                          Shader.TileMode.CLAMP
+                      )
+                  }
+                  canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), scrimPaint)
+
+                  // Subtle crisp 1px white border
+                  if (!isPolaroid) {
+                      val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                          style = Paint.Style.STROKE
+                          strokeWidth = 2f
+                          color = Color.parseColor("#48FFFFFF")
+                      }
+                      canvas.drawRoundRect(RectF(1f, 1f, w - 1f, h - 1f), cornerRadiusPx, cornerRadiusPx, borderPaint)
+                  }
+                  canvas.restore()
+                  return output
+              }
+
+              private fun decodeDiarySourceBitmap(ctx: Context, sourceMode: String, reqW: Int, reqH: Int): Bitmap? {
+                  val appCtx = ctx.applicationContext
+                  val preferred = if (sourceMode == "auto") {
+                      listOf(File(appCtx.filesDir, FILE_AUTO_PHOTO), File(appCtx.filesDir, FILE_CUSTOM_PHOTO))
+                  } else {
+                      listOf(File(appCtx.filesDir, FILE_CUSTOM_PHOTO), File(appCtx.filesDir, FILE_AUTO_PHOTO))
+                  }
+                  for (f in preferred) {
+                      if (f.exists() && f.length() > 256) {
+                          val bmp = decodeSampledFile(f, reqW, reqH)
+                          if (bmp != null) return bmp
+                      }
+                  }
+                  // Fallback to bundled home hero photo DSC00224.jpg in assets
+                  return try {
+                      val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                      appCtx.assets.open("DSC00224.jpg").use { BitmapFactory.decodeStream(it, null, bounds) }
+                      val opts = BitmapFactory.Options().apply {
+                          inSampleSize = calcSampleSize(bounds.outWidth, bounds.outHeight, reqW, reqH)
+                      }
+                      appCtx.assets.open("DSC00224.jpg").use { BitmapFactory.decodeStream(it, null, opts) }
+                  } catch (_: Exception) {
+                      null
+                  }
+              }
+
+              private fun decodeSampledFile(file: File, reqW: Int, reqH: Int): Bitmap? {
+                  return try {
+                      val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                      BitmapFactory.decodeFile(file.absolutePath, bounds)
+                      val opts = BitmapFactory.Options().apply {
+                          inSampleSize = calcSampleSize(bounds.outWidth, bounds.outHeight, reqW, reqH)
+                      }
+                      BitmapFactory.decodeFile(file.absolutePath, opts)
+                  } catch (_: Exception) {
+                      null
+                  }
+              }
+
+              private fun calcSampleSize(w: Int, h: Int, reqW: Int, reqH: Int): Int {
+                  var s = 1
+                  if (h > reqH || w > reqW) {
+                      val halfH = h / 2
+                      val halfW = w / 2
+                      while ((halfH / s) >= reqH && (halfW / s) >= reqW) {
+                          s *= 2
+                      }
+                  }
+                  return s.coerceAtLeast(1)
+              }
+
+              fun fetchSharedMemoFromCloud(ctx: Context): JSONObject? {
+                  val base = getGasUrl(ctx)
+                  val sep = if (base.contains("?")) "&" else "?"
+                  val target = base + sep + "action=getSharedMemo&t=" + System.currentTimeMillis()
+                  val text = httpGetFollowingRedirects(target, 15000) ?: return null
+                  return try {
+                      val resp = JSONObject(text)
+                      if (resp.optString("status") == "success" && resp.has("sharedMemo")) {
+                          val remote = resp.getJSONObject("sharedMemo")
+                          val cur = getMemoJson(ctx)
+                          cur.put("title", remote.optString("title", cur.optString("title", "雙人共享便利貼")))
+                          cur.put("text", remote.optString("text", ""))
+                          cur.put("mode", remote.optString("mode", cur.optString("mode", "mixed")))
+                          cur.put("todos", remote.optJSONArray("todos") ?: JSONArray())
+                          cur.put("updatedBy", remote.optString("updatedBy", ""))
+                          cur.put("updatedAt", remote.optString("updatedAt", ""))
+                          saveMemoJson(ctx, cur.toString(), markDirty = false)
+                          cur
+                      } else null
+                  } catch (_: Exception) {
+                      null
+                  }
+              }
+
+              fun postToggleSharedTodoToCloud(ctx: Context, todoId: String, index: Int, done: Boolean): JSONObject? {
+                  val base = getGasUrl(ctx)
+                  val body = JSONObject().apply {
+                      put("action", "toggleSharedMemoTodo")
+                      put("todoId", todoId)
+                      put("index", index)
+                      put("done", done)
+                      val u = getUserName(ctx)
+                      if (u.isNotBlank()) put("updatedBy", u)
+                  }.toString()
+                  val text = httpPostGasFollowingRedirects(base, body, 15000) ?: return null
+                  return try {
+                      val resp = JSONObject(text)
+                      if (resp.optString("status") == "success" && resp.has("sharedMemo")) {
+                          val remote = resp.getJSONObject("sharedMemo")
+                          val cur = getMemoJson(ctx)
+                          cur.put("title", remote.optString("title", cur.optString("title", "雙人共享便利貼")))
+                          cur.put("text", remote.optString("text", ""))
+                          cur.put("mode", remote.optString("mode", cur.optString("mode", "mixed")))
+                          cur.put("todos", remote.optJSONArray("todos") ?: JSONArray())
+                          cur.put("updatedBy", remote.optString("updatedBy", ""))
+                          cur.put("updatedAt", remote.optString("updatedAt", ""))
+                          saveMemoJson(ctx, cur.toString(), markDirty = true)
+                          cur
+                      } else null
+                  } catch (_: Exception) {
+                      null
+                  }
+              }
+
+              private fun httpGetFollowingRedirects(urlStr: String, timeoutMs: Int): String? {
+                  var nextUrl = urlStr
+                  for (hop in 0..4) {
+                      var conn: HttpURLConnection? = null
+                      try {
+                          conn = (URL(nextUrl).openConnection() as HttpURLConnection).apply {
+                              instanceFollowRedirects = false
+                              requestMethod = "GET"
+                              connectTimeout = timeoutMs
+                              readTimeout = timeoutMs
+                              setRequestProperty("Accept", "application/json, text/plain, */*")
+                          }
+                          val code = conn.responseCode
+                          if (code in listOf(301, 302, 303, 307, 308)) {
+                              nextUrl = conn.getHeaderField("Location") ?: return null
+                              continue
+                          }
+                          if (code in 200..299) {
+                              return conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                          }
+                          return null
+                      } catch (_: Exception) {
+                          return null
+                      } finally {
+                          conn?.disconnect()
+                      }
+                  }
+                  return null
+              }
+
+              private fun httpPostGasFollowingRedirects(urlStr: String, bodyJson: String, timeoutMs: Int): String? {
+                  var conn: HttpURLConnection? = null
+                  var redirectUrl: String? = null
+                  try {
+                      conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
+                          instanceFollowRedirects = false
+                          requestMethod = "POST"
+                          doOutput = true
+                          connectTimeout = timeoutMs
+                          readTimeout = timeoutMs
+                          setRequestProperty("Content-Type", "text/plain;charset=utf-8")
+                          setRequestProperty("Accept", "application/json, text/plain, */*")
+                      }
+                      val bytes = bodyJson.toByteArray(Charsets.UTF_8)
+                      conn.setFixedLengthStreamingMode(bytes.size)
+                      conn.outputStream.use { it.write(bytes) }
+                      val code = conn.responseCode
+                      if (code in listOf(301, 302, 303, 307, 308)) {
+                          redirectUrl = conn.getHeaderField("Location")
+                      } else if (code in 200..299) {
+                          return conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                      } else {
+                          return null
+                      }
+                  } catch (_: Exception) {
+                      return null
+                  } finally {
+                      conn?.disconnect()
+                  }
+                  val next = redirectUrl ?: return null
+                  return httpGetFollowingRedirects(next, timeoutMs)
+              }
+
+              fun refreshAllMemoWidgets(ctx: Context) {
+                  val appCtx = ctx.applicationContext
+                  val mgr = AppWidgetManager.getInstance(appCtx)
+                  for (cls in listOf(MemoWidgetWideProvider::class.java, MemoWidgetSquareProvider::class.java)) {
+                      val ids = mgr.getAppWidgetIds(ComponentName(appCtx, cls))
+                      if (ids.isNotEmpty()) {
+                          for (id in ids) {
+                              BaseMemoWidgetProvider.updateSingleWidget(appCtx, mgr, id, cls)
+                          }
+                      }
+                  }
+              }
+
+              fun refreshAllDiaryWidgets(ctx: Context) {
+                  val appCtx = ctx.applicationContext
+                  val mgr = AppWidgetManager.getInstance(appCtx)
+                  for (cls in listOf(DiaryWidgetSquareProvider::class.java, DiaryWidgetWideProvider::class.java)) {
+                      val ids = mgr.getAppWidgetIds(ComponentName(appCtx, cls))
+                      if (ids.isNotEmpty()) {
+                          val defaultWide = (cls == DiaryWidgetWideProvider::class.java)
+                          for (id in ids) {
+                              BaseDiaryWidgetProvider.updateSingleWidget(appCtx, mgr, id, defaultWide)
+                          }
+                      }
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/collection/vault/MemoWidgetProvider.kt
+          package com.collection.vault
+
+          import android.app.PendingIntent
+          import android.appwidget.AppWidgetManager
+          import android.appwidget.AppWidgetProvider
+          import android.content.Context
+          import android.content.Intent
+          import android.graphics.Color
+          import android.graphics.Paint
+          import android.net.Uri
+          import android.os.Bundle
+          import android.os.Handler
+          import android.os.Looper
+          import android.view.View
+          import android.widget.RemoteViews
+          import android.widget.Toast
+          import org.json.JSONArray
+
+          abstract class BaseMemoWidgetProvider : AppWidgetProvider() {
+              companion object {
+                  const val ACTION_TOGGLE_TODO = "com.collection.vault.ACTION_MEMO_TOGGLE_TODO"
+                  const val ACTION_SYNC = "com.collection.vault.ACTION_MEMO_SYNC"
+                  const val EXTRA_TODO_INDEX = "todo_index"
+
+                  private val ROW_IDS = intArrayOf(
+                      R.id.todo_row_0, R.id.todo_row_1, R.id.todo_row_2, R.id.todo_row_3, R.id.todo_row_4
+                  )
+                  private val CHECK_IDS = intArrayOf(
+                      R.id.todo_check_0, R.id.todo_check_1, R.id.todo_check_2, R.id.todo_check_3, R.id.todo_check_4
+                  )
+                  private val TEXT_IDS = intArrayOf(
+                      R.id.todo_text_0, R.id.todo_text_1, R.id.todo_text_2, R.id.todo_text_3, R.id.todo_text_4
+                  )
+
+                  fun updateSingleWidget(
+                      context: Context,
+                      appWidgetManager: AppWidgetManager,
+                      appWidgetId: Int,
+                      providerClass: Class<*>
+                  ) {
+                      val data = WidgetStore.getMemoJson(context)
+                      val scope = data.optString("scope", "shared")
+                      val mode = data.optString("mode", "mixed")
+                      val theme = data.optString("theme", "cream")
+                      val title = data.optString("title", "雙人共享便利貼").ifBlank { "備忘錄" }
+                      val noteText = data.optString("text", "")
+                      val todos = data.optJSONArray("todos") ?: JSONArray()
+                      val updatedBy = data.optString("updatedBy", "")
+                      val updatedAt = data.optString("updatedAt", "")
+
+                      val opts = appWidgetManager.getAppWidgetOptions(appWidgetId)
+                      val minWidthDp = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
+                      val isCompact = if (minWidthDp > 0) (minWidthDp < 210) else (providerClass == MemoWidgetSquareProvider::class.java)
+
+                      val rv = RemoteViews(context.packageName, R.layout.widget_memo)
+                      val isCream = (theme == "cream")
+                      val isDark = (theme == "dark")
+                      val isShared = (scope == "shared")
+
+                      // Theme backgrounds & text colors
+                      val rootBg = when {
+                          isCream -> R.drawable.bg_memo_cream
+                          isDark -> R.drawable.bg_memo_dark
+                          else -> R.drawable.bg_memo_transparent
+                      }
+                      val primaryText = if (isCream) Color.parseColor("#0D1B2A") else Color.parseColor("#F4F1DE")
+                      val mutedText = if (isCream) Color.parseColor("#880D1B2A") else Color.parseColor("#99F4F1DE")
+                      val badgeBg = when {
+                          isCream && isShared -> R.drawable.bg_chip_shared_cream
+                          isCream && !isShared -> R.drawable.bg_chip_local_cream
+                          !isCream && isShared -> R.drawable.bg_chip_shared_dark
+                          else -> R.drawable.bg_chip_local_dark
+                      }
+                      val badgeColor = when {
+                          isCream && isShared -> Color.parseColor("#B44922")
+                          isCream && !isShared -> Color.parseColor("#435746")
+                          !isCream && isShared -> Color.parseColor("#FFD9C9")
+                          else -> Color.parseColor("#F4F1DE")
+                      }
+                      val iconBtnBg = if (isCream) R.drawable.bg_icon_btn_cream else R.drawable.bg_icon_btn_dark
+                      val checkOffBg = if (isCream) R.drawable.bg_check_off_cream else R.drawable.bg_check_off_dark
+
+                      rv.setInt(R.id.memo_root, "setBackgroundResource", rootBg)
+                      rv.setInt(R.id.memo_badge, "setBackgroundResource", badgeBg)
+                      rv.setTextColor(R.id.memo_badge, badgeColor)
+                      rv.setTextViewText(R.id.memo_badge, if (isShared) "💞 共享" else "🔒 個人")
+
+                      rv.setTextViewText(R.id.memo_title, title)
+                      rv.setTextColor(R.id.memo_title, primaryText)
+
+                      rv.setInt(R.id.memo_btn_sync, "setBackgroundResource", iconBtnBg)
+                      rv.setViewVisibility(R.id.memo_btn_sync, if (isShared) View.VISIBLE else View.GONE)
+                      rv.setInt(R.id.memo_btn_edit, "setBackgroundResource", iconBtnBg)
+                      rv.setTextColor(R.id.memo_btn_edit, primaryText)
+
+                      // Note block
+                      val showNote = (mode == "note" || (mode == "mixed" && noteText.isNotBlank()))
+                      if (showNote) {
+                          rv.setViewVisibility(R.id.memo_note_text, View.VISIBLE)
+                          rv.setTextViewText(R.id.memo_note_text, noteText.ifBlank { "點右上角 ✎ 寫下備忘..." })
+                          rv.setTextColor(R.id.memo_note_text, primaryText)
+                          if (mode == "mixed") {
+                              rv.setInt(R.id.memo_note_text, "setMaxLines", 2)
+                              rv.setInt(R.id.memo_note_text, "setBackgroundResource", if (isCream) R.drawable.bg_note_box_cream else R.drawable.bg_note_box_dark)
+                          } else {
+                              rv.setInt(R.id.memo_note_text, "setMaxLines", if (isCompact) 5 else 6)
+                              rv.setInt(R.id.memo_note_text, "setBackgroundResource", 0)
+                          }
+                      } else {
+                          rv.setViewVisibility(R.id.memo_note_text, View.GONE)
+                      }
+
+                      // Todo rows (directly checkable on Home Screen!)
+                      val showTodos = (mode == "todo" || mode == "mixed")
+                      val maxRows = when {
+                          !showTodos -> 0
+                          mode == "mixed" && showNote -> if (isCompact) 2 else 3
+                          else -> if (isCompact) 4 else 5
+                      }
+                      var doneCount = 0
+                      for (i in 0 until todos.length()) {
+                          val t = todos.optJSONObject(i)
+                          if (t != null && t.optBoolean("done", false)) doneCount++
+                      }
+
+                      val piFlags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                      val reqBase = if (providerClass == MemoWidgetWideProvider::class.java) 4400 else 4450
+                      for (i in 0 until ROW_IDS.size) {
+                          if (i < maxRows && i < todos.length()) {
+                              val item = todos.optJSONObject(i)
+                              val txt = item?.optString("text", "") ?: ""
+                              val done = item?.optBoolean("done", false) ?: false
+                              rv.setViewVisibility(ROW_IDS[i], View.VISIBLE)
+                              rv.setInt(CHECK_IDS[i], "setBackgroundResource", if (done) R.drawable.bg_check_on else checkOffBg)
+                              rv.setTextViewText(CHECK_IDS[i], if (done) "✓" else "")
+                              rv.setTextViewText(TEXT_IDS[i], txt)
+                              rv.setTextColor(TEXT_IDS[i], if (done) mutedText else primaryText)
+                              val paintFlags = if (done) {
+                                  Paint.STRIKE_THRU_TEXT_FLAG or Paint.ANTI_ALIAS_FLAG
+                              } else {
+                                  Paint.ANTI_ALIAS_FLAG
+                              }
+                              rv.setInt(TEXT_IDS[i], "setPaintFlags", paintFlags)
+
+                              val toggleIntent = Intent(context, providerClass).apply {
+                                  action = ACTION_TOGGLE_TODO
+                                  putExtra(EXTRA_TODO_INDEX, i)
+                              }
+                              val togglePi = PendingIntent.getBroadcast(context, reqBase + i, toggleIntent, piFlags)
+                              rv.setOnClickPendingIntent(ROW_IDS[i], togglePi)
+                          } else {
+                              rv.setViewVisibility(ROW_IDS[i], View.GONE)
+                          }
+                      }
+
+                      // Footer
+                      val leftFooter = if (isShared) {
+                          when {
+                              updatedBy.isNotBlank() && updatedAt.isNotBlank() -> "$updatedBy · $updatedAt"
+                              updatedAt.isNotBlank() -> "更新於 $updatedAt"
+                              else -> "雙人雲端同步"
+                          }
+                      } else {
+                          "本機即時保存"
+                      }
+                      val rightFooter = if (showTodos && todos.length() > 0) "已完成 $doneCount/${todos.length()}" else "點 ✎ 編輯"
+                      rv.setTextViewText(R.id.memo_footer_left, leftFooter)
+                      rv.setTextColor(R.id.memo_footer_left, mutedText)
+                      rv.setTextViewText(R.id.memo_footer_right, rightFooter)
+                      rv.setTextColor(R.id.memo_footer_right, mutedText)
+
+                      // Open Memo Editor in App
+                      val editIntent = Intent(context, MainActivity::class.java).apply {
+                          action = Intent.ACTION_VIEW
+                          data = Uri.parse("vault://shortcut/widget_memo")
+                          putExtra("shortcut_action", "widget_memo")
+                          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                      }
+                      val editPi = PendingIntent.getActivity(context, 4410, editIntent, piFlags)
+                      rv.setOnClickPendingIntent(R.id.memo_btn_edit, editPi)
+                      rv.setOnClickPendingIntent(R.id.memo_title, editPi)
+                      rv.setOnClickPendingIntent(R.id.memo_note_text, editPi)
+                      rv.setOnClickPendingIntent(R.id.memo_root, editPi)
+
+                      // Sync button
+                      val syncIntent = Intent(context, providerClass).apply { action = ACTION_SYNC }
+                      val syncPi = PendingIntent.getBroadcast(context, 4411, syncIntent, piFlags)
+                      rv.setOnClickPendingIntent(R.id.memo_btn_sync, syncPi)
+
+                      appWidgetManager.updateAppWidget(appWidgetId, rv)
+                  }
+              }
+
+              override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+                  for (id in appWidgetIds) {
+                      updateSingleWidget(context, appWidgetManager, id, this::class.java)
+                  }
+                  val data = WidgetStore.getMemoJson(context)
+                  if (data.optString("scope", "shared") == "shared") {
+                      val pending = goAsync()
+                      Thread {
+                          try {
+                              val fetched = WidgetStore.fetchSharedMemoFromCloud(context)
+                              if (fetched != null) WidgetStore.refreshAllMemoWidgets(context)
+                          } catch (_: Exception) {
+                          } finally {
+                              try { pending.finish() } catch (_: Exception) {}
+                          }
+                      }.start()
+                  }
+              }
+
+              override fun onAppWidgetOptionsChanged(
+                  context: Context,
+                  appWidgetManager: AppWidgetManager,
+                  appWidgetId: Int,
+                  newOptions: Bundle
+              ) {
+                  super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
+                  updateSingleWidget(context, appWidgetManager, appWidgetId, this::class.java)
+              }
+
+              override fun onReceive(context: Context, intent: Intent) {
+                  super.onReceive(context, intent)
+                  when (intent.action) {
+                      ACTION_TOGGLE_TODO -> {
+                          val idx = intent.getIntExtra(EXTRA_TODO_INDEX, -1)
+                          if (idx < 0) return
+                          val data = WidgetStore.getMemoJson(context)
+                          val todos = data.optJSONArray("todos") ?: return
+                          if (idx >= todos.length()) return
+                          val item = todos.optJSONObject(idx) ?: return
+                          val newDone = !item.optBoolean("done", false)
+                          val todoId = item.optString("id", "")
+                          item.put("done", newDone)
+                          WidgetStore.saveMemoJson(context, data.toString(), markDirty = true)
+                          WidgetStore.refreshAllMemoWidgets(context)
+                          WidgetStore.memoChangedListener.get()?.invoke(data.toString())
+
+                          if (data.optString("scope", "shared") == "shared") {
+                              val pending = goAsync()
+                              Thread {
+                                  try {
+                                      val remote = WidgetStore.postToggleSharedTodoToCloud(context, todoId, idx, newDone)
+                                      if (remote != null) {
+                                          WidgetStore.refreshAllMemoWidgets(context)
+                                          WidgetStore.memoChangedListener.get()?.invoke(remote.toString())
+                                      }
+                                  } catch (_: Exception) {
+                                  } finally {
+                                      try { pending.finish() } catch (_: Exception) {}
+                                  }
+                              }.start()
+                          }
+                      }
+                      ACTION_SYNC -> {
+                          val pending = goAsync()
+                          Thread {
+                              try {
+                                  val fetched = WidgetStore.fetchSharedMemoFromCloud(context)
+                                  if (fetched != null) {
+                                      WidgetStore.refreshAllMemoWidgets(context)
+                                      WidgetStore.memoChangedListener.get()?.invoke(fetched.toString())
+                                      Handler(Looper.getMainLooper()).post {
+                                          Toast.makeText(context.applicationContext, "🔄 已同步最新共享便利貼", Toast.LENGTH_SHORT).show()
+                                      }
+                                  } else {
+                                      Handler(Looper.getMainLooper()).post {
+                                          Toast.makeText(context.applicationContext, "⚠️ 同步失敗，請檢查網路", Toast.LENGTH_SHORT).show()
+                                      }
+                                  }
+                              } catch (_: Exception) {
+                              } finally {
+                                  try { pending.finish() } catch (_: Exception) {}
+                              }
+                          }.start()
+                      }
+                  }
+              }
+          }
+
+          class MemoWidgetWideProvider : BaseMemoWidgetProvider()
+          class MemoWidgetSquareProvider : BaseMemoWidgetProvider()
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/collection/vault/DiaryWidgetProvider.kt
+          package com.collection.vault
+
+          import android.app.PendingIntent
+          import android.appwidget.AppWidgetManager
+          import android.appwidget.AppWidgetProvider
+          import android.content.Context
+          import android.content.Intent
+          import android.net.Uri
+          import android.os.Bundle
+          import android.view.View
+          import android.widget.RemoteViews
+          import java.text.SimpleDateFormat
+          import java.util.Date
+          import java.util.Locale
+
+          abstract class BaseDiaryWidgetProvider : AppWidgetProvider() {
+              abstract val isDefaultWide: Boolean
+
+              companion object {
+                  fun updateSingleWidget(
+                      context: Context,
+                      appWidgetManager: AppWidgetManager,
+                      appWidgetId: Int,
+                      defaultWide: Boolean
+                  ) {
+                      val data = WidgetStore.getDiaryJson(context)
+                      val source = data.optString("source", "custom")
+                      val frame = data.optString("frame", "full")
+                      val pos = data.optString("pos", "center")
+                      val showDays = data.optBoolean("showDays", true)
+                      val showChalk = data.optBoolean("showChalk", true)
+                      val showUnread = data.optBoolean("showUnread", true)
+                      val showCaption = data.optBoolean("showCaption", true)
+                      val caption = data.optString("caption", "實實 & 寶寶的今日日記")
+                      val autoTitle = data.optString("autoTitle", "")
+                      val autoDate = data.optString("autoDate", "")
+                      val daysCount = data.optInt("daysCount", 0)
+                      val unreadCount = data.optInt("unreadCount", 0)
+
+                      val opts = appWidgetManager.getAppWidgetOptions(appWidgetId)
+                      val minWidthDp = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
+                      val minHeightDp = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
+                      val isWide = if (minWidthDp > 0) (minWidthDp >= 220) else defaultWide
+                      val isPolaroid = (frame == "polaroid")
+
+                      val layoutRes = when {
+                          isPolaroid && isWide -> R.layout.widget_diary_polaroid_4x2
+                          isPolaroid && !isWide -> R.layout.widget_diary_polaroid_2x2
+                          !isPolaroid && isWide -> R.layout.widget_diary_full_4x2
+                          else -> R.layout.widget_diary_full_2x2
+                      }
+                      val rv = RemoteViews(context.packageName, layoutRes)
+
+                      // Compute crisp aspect ratio from real One UI widget dimensions (safe under Binder IPC limit)
+                      val wDp = if (minWidthDp > 0) minWidthDp.toFloat() else (if (isWide) 340f else 170f)
+                      val hDp = if (minHeightDp > 0) minHeightDp.toFloat() else 170f
+                      val photoHeightRatio = if (isPolaroid) 0.78f else 1.0f
+                      val aspect = (wDp / (hDp * photoHeightRatio).coerceAtLeast(60f)).coerceIn(0.6f, 2.8f)
+                      val bmpW: Int
+                      val bmpH: Int
+                      if (aspect >= 1f) {
+                          bmpW = 580
+                          bmpH = (bmpW / aspect).toInt().coerceIn(210, 580)
+                      } else {
+                          bmpH = 520
+                          bmpW = (bmpH * aspect).toInt().coerceIn(220, 520)
+                      }
+                      val radiusPx = if (isPolaroid) 34f else (if (isWide) 46f else 54f)
+                      val bmp = WidgetStore.renderDiaryCardBitmap(context, source, pos, isPolaroid, bmpW, bmpH, radiusPx)
+                      rv.setImageViewBitmap(R.id.diary_bg_img, bmp)
+
+                      // Top Badges
+                      if (showDays && daysCount > 0) {
+                          rv.setViewVisibility(R.id.diary_days_badge, View.VISIBLE)
+                          rv.setTextViewText(R.id.diary_days_badge, "💞 $daysCount DAYS")
+                      } else if (showDays) {
+                          rv.setViewVisibility(R.id.diary_days_badge, View.VISIBLE)
+                          rv.setTextViewText(R.id.diary_days_badge, "💞 實實 & 寶寶")
+                      } else {
+                          rv.setViewVisibility(R.id.diary_days_badge, View.GONE)
+                      }
+
+                      val isAuto = (source == "auto")
+                      rv.setViewVisibility(R.id.diary_auto_badge, if (isAuto) View.VISIBLE else View.GONE)
+
+                      if (showUnread && unreadCount > 0) {
+                          rv.setViewVisibility(R.id.diary_unread_badge, View.VISIBLE)
+                          rv.setTextViewText(R.id.diary_unread_badge, "$unreadCount 篇未讀")
+                      } else {
+                          rv.setViewVisibility(R.id.diary_unread_badge, View.GONE)
+                      }
+
+                      // Caption & Subtext
+                      val todayStr = SimpleDateFormat("MM/dd EEEE", Locale.TAIWAN).format(Date())
+                      val subText = if (isAuto && autoDate.isNotBlank()) "最新日記 · $autoDate" else todayStr
+                      val mainText = if (isAuto && autoTitle.isNotBlank()) autoTitle else caption.ifBlank { "今日日記" }
+
+                      if (!isPolaroid) {
+                          rv.setViewVisibility(R.id.diary_sub_text, if (showCaption) View.VISIBLE else View.GONE)
+                          rv.setTextViewText(R.id.diary_sub_text, subText)
+                      }
+                      rv.setViewVisibility(R.id.diary_caption_text, if (showCaption) View.VISIBLE else View.INVISIBLE)
+                      rv.setTextViewText(R.id.diary_caption_text, mainText)
+
+                      // Buttons
+                      rv.setViewVisibility(R.id.diary_btn_chalk, if (showChalk) View.VISIBLE else View.GONE)
+
+                      val piFlags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+
+                      val openCalIntent = Intent(context, MainActivity::class.java).apply {
+                          action = Intent.ACTION_VIEW
+                          data = Uri.parse("vault://shortcut/calendar")
+                          putExtra("shortcut_action", "calendar")
+                          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                      }
+                      rv.setOnClickPendingIntent(R.id.diary_root, PendingIntent.getActivity(context, 4420, openCalIntent, piFlags))
+
+                      val writeIntent = Intent(context, MainActivity::class.java).apply {
+                          action = Intent.ACTION_VIEW
+                          data = Uri.parse("vault://shortcut/diary")
+                          putExtra("shortcut_action", "diary")
+                          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                      }
+                      rv.setOnClickPendingIntent(R.id.diary_btn_write, PendingIntent.getActivity(context, 4421, writeIntent, piFlags))
+
+                      val chalkIntent = Intent(context, MainActivity::class.java).apply {
+                          action = Intent.ACTION_VIEW
+                          data = Uri.parse("vault://shortcut/chalkboard")
+                          putExtra("shortcut_action", "chalkboard")
+                          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                      }
+                      rv.setOnClickPendingIntent(R.id.diary_btn_chalk, PendingIntent.getActivity(context, 4422, chalkIntent, piFlags))
+
+                      appWidgetManager.updateAppWidget(appWidgetId, rv)
+                  }
+              }
+
+              override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+                  for (id in appWidgetIds) {
+                      updateSingleWidget(context, appWidgetManager, id, isDefaultWide)
+                  }
+              }
+
+              override fun onAppWidgetOptionsChanged(
+                  context: Context,
+                  appWidgetManager: AppWidgetManager,
+                  appWidgetId: Int,
+                  newOptions: Bundle
+              ) {
+                  super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
+                  updateSingleWidget(context, appWidgetManager, appWidgetId, isDefaultWide)
+              }
+          }
+
+          class DiaryWidgetSquareProvider : BaseDiaryWidgetProvider() {
+              override val isDefaultWide: Boolean = false
+          }
+
+          class DiaryWidgetWideProvider : BaseDiaryWidgetProvider() {
+              override val isDefaultWide: Boolean = true
+          }
+          EOF
+
           cat << 'EOF' > app/src/main/java/com/collection/vault/MainActivity.kt
           package com.collection.vault
 
           import android.Manifest
           import android.app.Activity
+          import android.appwidget.AppWidgetManager
+          import android.content.ComponentName
           import android.content.ContentValues
           import android.content.Context
           import android.content.Intent
@@ -846,6 +2916,21 @@ jobs:
                       }
                   }
 
+                  // 綁定 v4.4 桌面備忘錄打勾／同步即時回呼 WebView
+                  WidgetStore.memoChangedListener.set { memoJson ->
+                      if (isWebPageLoaded) {
+                          val mArg = JSONObject.quote(memoJson)
+                          runOnUiThread {
+                              try {
+                                  webView.evaluateJavascript(
+                                      "if(window.__onNativeWidgetMemoChanged){window.__onNativeWidgetMemoChanged($mArg);}",
+                                      null
+                                  )
+                              } catch (_: Exception) {}
+                          }
+                      }
+                  }
+
                   // Android 13+ 主動請求通知權限以啟用系統頂部「即時同步小膠囊」
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                       if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
@@ -867,6 +2952,7 @@ jobs:
 
               override fun onDestroy() {
                   SyncUploadBus.listener.set(null)
+                  WidgetStore.memoChangedListener.set(null)
                   super.onDestroy()
               }
 
@@ -1138,7 +3224,76 @@ jobs:
 
               inner class VaultNativeBridge {
                   @JavascriptInterface
-                  fun getAppVersion(): String = "4.3"
+                  fun getAppVersion(): String = "4.4"
+
+                  // #18 v4.4 桌面小工具原生橋樑（備忘錄同步、照片日記設定、自選封面、直接釘選至桌面）
+                  @JavascriptInterface
+                  fun syncSharedWidgetMeta(gasUrl: String, userName: String) {
+                      WidgetStore.saveMeta(this@MainActivity, gasUrl, userName)
+                  }
+
+                  @JavascriptInterface
+                  fun updateMemoWidget(configJson: String): Boolean {
+                      return try {
+                          WidgetStore.saveMemoJson(this@MainActivity, configJson, markDirty = false)
+                          WidgetStore.refreshAllMemoWidgets(this@MainActivity)
+                          true
+                      } catch (_: Throwable) {
+                          false
+                      }
+                  }
+
+                  @JavascriptInterface
+                  fun getWidgetMemoState(): String {
+                      return WidgetStore.consumeMemoStateForWeb(this@MainActivity)
+                  }
+
+                  @JavascriptInterface
+                  fun updateDiaryWidget(configJson: String): Boolean {
+                      return try {
+                          val obj = WidgetStore.saveDiaryJson(this@MainActivity, configJson)
+                          WidgetStore.refreshAllDiaryWidgets(this@MainActivity)
+                          val autoUrl = obj.optString("autoPhotoUrl", "")
+                          if (autoUrl.startsWith("http")) {
+                              Thread {
+                                  if (WidgetStore.downloadAutoPhotoIfNeeded(this@MainActivity, autoUrl)) {
+                                      WidgetStore.refreshAllDiaryWidgets(this@MainActivity)
+                                  }
+                              }.start()
+                          }
+                          true
+                      } catch (_: Throwable) {
+                          false
+                      }
+                  }
+
+                  @JavascriptInterface
+                  fun saveDiaryWidgetPhoto(base64DataUrl: String): Boolean {
+                      return try {
+                          val ok = WidgetStore.saveBase64Photo(this@MainActivity, base64DataUrl, WidgetStore.FILE_CUSTOM_PHOTO)
+                          if (ok) WidgetStore.refreshAllDiaryWidgets(this@MainActivity)
+                          ok
+                      } catch (_: Throwable) {
+                          false
+                      }
+                  }
+
+                  @JavascriptInterface
+                  fun requestPinWidget(kind: String): Boolean {
+                      return try {
+                          val mgr = AppWidgetManager.getInstance(this@MainActivity)
+                          if (!mgr.isRequestPinAppWidgetSupported) return false
+                          val cls = when (kind) {
+                              "memo_4x2" -> MemoWidgetWideProvider::class.java
+                              "memo_2x2" -> MemoWidgetSquareProvider::class.java
+                              "diary_4x2" -> DiaryWidgetWideProvider::class.java
+                              else -> DiaryWidgetSquareProvider::class.java
+                          }
+                          mgr.requestPinAppWidget(ComponentName(this@MainActivity, cls), null, null)
+                      } catch (_: Throwable) {
+                          false
+                      }
+                  }
 
                   // #17 原生系統前景服務背景上傳 ＋ Android 16 / 三星 One UI 8 狀態列即時膠囊
                   @JavascriptInterface
@@ -1477,13 +3632,13 @@ jobs:
             echo "ℹ️ 首次建立固定簽章金鑰完成，已匯出供您存進 GitHub Secrets！"
           fi
 
-      - name: 6. 雲端編譯打包固定簽章 APK (v4.3)
+      - name: 6. 雲端編譯打包固定簽章 APK (v4.4)
         run: gradle assembleRelease
 
       - name: 7. 輸出 APK 安裝檔供下載
         uses: actions/upload-artifact@v4
         with:
-          name: 實實與寶寶收藏庫-v4.3-APK
+          name: 實實與寶寶收藏庫-v4.4-APK
           path: app/build/outputs/apk/release/app-release.apk
 
       - name: 8. 首次匯出固定簽章金鑰（請複製存進 GitHub Secrets 後刪除此暫存檔）
