@@ -1971,6 +1971,437 @@
     background: rgba(255,255,255,0.62); color: var(--plum-noir-dark);
     font-size: 11px; font-weight: 900; font-family: inherit; cursor: pointer;
   }
+
+  /* =========================================================
+     ✨ Web 4.3.1 Holst Nordic UI Audit + ScrollStack + 貼文層疊雜誌
+     ========================================================= */
+  .tab-num, .val-main, .dark-row-price, .detail-big-price, .cal-day-cell, .cal-day-badge-num,
+  .ms-days-num, .ms-cd-num, .cal-hero-date-title, .ps-folder-cnt {
+    font-variant-numeric: tabular-nums;
+  }
+  .ui-svg {
+    width: 17px; height: 17px; stroke: currentColor; fill: none;
+    stroke-width: 1.95; stroke-linecap: round; stroke-linejoin: round;
+    flex-shrink: 0; display: inline-block; vertical-align: middle;
+  }
+  .ui-svg.sm { width: 14px; height: 14px; }
+  .ui-svg.xs { width: 12px; height: 12px; }
+  .ui-svg.lg { width: 19px; height: 19px; }
+
+  /* 專為貼文層疊雜誌準備的全螢幕 3D 抽殼動畫層 */
+  .ps-peel-overlay {
+    position: absolute; inset: 0; z-index: 260; pointer-events: none; overflow: hidden;
+  }
+  body.fullscreen-mode .ps-peel-overlay {
+    position: fixed; max-width: 480px; margin: 0 auto;
+  }
+  .screen-scroll.posts-mag-mode {
+    display: flex; flex-direction: column;
+    padding-bottom: 0 !important;
+  }
+
+  /* 貼文資料夾排序模式 */
+  .ps-folder-item.sorting { animation: psSortFloat 1.9s ease-in-out infinite; }
+  @keyframes psSortFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+  .ps-folders-grid.receding { opacity: 0; transform: scale(0.92); transition: opacity 0.26s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1); }
+  .ps-sort-order-pill {
+    position: absolute; top: 6px; left: 6px; z-index: 12;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    font-size: 10px; font-weight: 900; display: grid; place-items: center;
+    box-shadow: 0 4px 10px rgba(13,27,42,0.28); font-variant-numeric: tabular-nums;
+  }
+  .ps-sort-bar {
+    position: absolute; top: 6px; right: 6px; z-index: 12;
+    display: flex; gap: 4px;
+  }
+  .ps-sort-arrow-btn {
+    width: 26px; height: 26px; border-radius: 50%; border: none;
+    background: rgba(250,249,240,0.95); color: var(--plum-noir-dark);
+    font-size: 10px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(13,27,42,0.22);
+    display: grid; place-items: center;
+  }
+  .ps-sort-arrow-btn:disabled { opacity: 0.32; cursor: default; }
+  .ps-sort-pill-btn {
+    border: 1px solid rgba(13,27,42,0.12); background: var(--cloud-cream-pure);
+    color: var(--plum-noir-dark); border-radius: 99px; padding: 6px 10px;
+    font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 4px;
+    box-shadow: 0 3px 9px rgba(13,27,42,0.06); transition: all 0.16s ease;
+  }
+  .ps-sort-pill-btn.active { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: var(--plum-noir-dark); }
+
+  /* 貼文資料夾內頁：頂部列＋純圖示切換 */
+  .ps-open-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; flex-shrink: 0;
+  }
+  .ps-open-back-pill {
+    border: 1px solid rgba(13,27,42,0.10); background: var(--cloud-cream-pure);
+    color: var(--plum-noir-dark); border-radius: 99px; padding: 7px 12px;
+    font-size: 12px; font-weight: 900; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 58%;
+    box-shadow: 0 4px 12px rgba(13,27,42,0.06);
+  }
+  .ps-open-back-pill span.name-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-open-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .ps-open-icon-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(13,27,42,0.10);
+    background: var(--cloud-cream-pure); color: var(--plum-noir-dark);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(13,27,42,0.06); transition: transform 0.14s ease;
+  }
+  .ps-open-icon-btn:active { transform: scale(0.92); }
+  .ps-open-icon-btn.danger { background: rgba(184,82,72,0.12); color: var(--unread-terra-deep); border-color: rgba(184,82,72,0.22); }
+  .ps-open-icon-btn.dark { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: var(--plum-noir-dark); }
+  .ps-mag-mode-switch {
+    display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px;
+    background: rgba(13,27,42,0.07); border: 1px solid rgba(13,27,42,0.06);
+  }
+  .ps-mag-mode-switch button {
+    width: 34px; height: 28px; padding: 0; border: none; background: transparent;
+    color: var(--brushed-pewter); border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ps-mag-mode-switch button.active {
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    box-shadow: 0 3px 8px rgba(13,27,42,0.22);
+  }
+
+  /* 3D 抽殼動畫組件 */
+  .ps-peel-assembly { position: absolute; left: 0; top: 0; transform-origin: center center; will-change: transform; }
+  .ps-peel-shell-back {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 1;
+    transform-origin: center bottom; will-change: transform, opacity;
+  }
+  .ps-peel-tab { position: absolute; top: -18px; left: 0; width: 38%; height: 24px; border-radius: 12px 12px 0 0; }
+  .ps-peel-back-panel { position: absolute; inset: 0; border-radius: 26px; box-shadow: 0 20px 44px rgba(13,27,42,0.22); }
+  .ps-peel-pages-wrap { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 2; transform-origin: center center; will-change: transform; }
+  .ps-peel-sheet-item {
+    position: absolute; left: 0; right: 0; top: 0; height: 100%; border-radius: 26px; overflow: hidden;
+    box-shadow: 0 18px 36px rgba(13,27,42,0.18); border: 1.5px solid rgba(255,255,255,0.88);
+    transform-origin: center top; will-change: transform, opacity;
+  }
+  .ps-peel-shell-front {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 70%; z-index: 3;
+    border-radius: 22px 22px 26px 26px;
+    background: linear-gradient(155deg, rgba(255,255,255,0.58), rgba(255,255,255,0.28));
+    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1.5px solid rgba(255,255,255,0.68); border-top: 2px solid rgba(255,255,255,0.88);
+    box-shadow: 0 18px 36px rgba(13,27,42,0.18);
+    padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;
+    transform-origin: center bottom; will-change: transform, opacity;
+  }
+  .ps-peel-shell-front.is-private {
+    background: linear-gradient(155deg, rgba(27,38,59,0.72), rgba(13,27,42,0.54));
+    border-color: rgba(255,255,255,0.34); color: var(--cloud-cream-pure);
+  }
+  .ps-peel-front-badge {
+    width: 48px; height: 48px; border-radius: 16px; background: rgba(250,249,240,0.88);
+    display: grid; place-items: center; font-size: 24px; box-shadow: 0 6px 14px rgba(13,27,42,0.12);
+  }
+  .ps-peel-front-title {
+    font-size: 17px; font-weight: 900; color: var(--plum-noir-dark);
+    text-shadow: 0 1px 8px rgba(255,255,255,0.75);
+  }
+  .ps-peel-shell-front.is-private .ps-peel-front-title {
+    color: var(--cloud-cream-pure); text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+  }
+
+  /* 層疊雜誌卡片堆（純手勢滑動翻頁） */
+  .ps-mag-deck-wrap {
+    position: relative; height: 432px; margin-top: 8px; flex-shrink: 0;
+    user-select: none; touch-action: pan-y;
+  }
+  .ps-mag-sheet {
+    position: absolute; left: 0; right: 0; top: 20px; height: 404px;
+    border-radius: 26px; overflow: hidden;
+    box-shadow: 0 18px 36px rgba(13,27,42,0.17);
+    border: 1.5px solid rgba(255,255,255,0.86);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease, filter 0.36s ease;
+    transform-origin: center top; will-change: transform, opacity;
+  }
+  .ps-mag-sheet.pos-0 { z-index: 4; transform: translate3d(0, 0, 0) scale(1); opacity: 1; filter: blur(0px); }
+  .ps-mag-sheet.pos-1 { z-index: 3; transform: translate3d(0, -13px, 0) scale(0.945); opacity: 0.88; filter: blur(0.4px); pointer-events: none; }
+  .ps-mag-sheet.pos-2 { z-index: 2; transform: translate3d(0, -24px, 0) scale(0.89); opacity: 0.56; filter: blur(1px); pointer-events: none; }
+  .ps-mag-sheet.pos-hide { z-index: 1; transform: translate3d(0, -30px, 0) scale(0.84); opacity: 0; pointer-events: none; }
+  .ps-mag-sheet.anim-rise { z-index: 6; animation: psMagRiseIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes psMagRiseIn {
+    0% { transform: translate3d(0, 60px, 0) scale(0.94); opacity: 0.3; }
+    100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  }
+  .ps-mag-sheet.anim-prev-in { z-index: 6; animation: psMagPrevIn 0.40s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes psMagPrevIn {
+    0% { transform: translate3d(-44px, -10px, 0) rotate(-3deg) scale(0.95); opacity: 0.4; }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+  }
+
+  /* 3 款自動套用北歐雜誌版型 */
+  .ps-mag-a { width: 100%; height: 100%; position: relative; background: var(--plum-noir-dark); color: #fff; cursor: pointer; }
+  .ps-mag-a img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ps-mag-a-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(13,27,42,0.22) 0%, rgba(13,27,42,0.06) 36%, rgba(13,27,42,0.84) 76%, rgba(13,27,42,0.96) 100%);
+  }
+  .ps-mag-a-top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .ps-mag-a-bottom { position: absolute; left: 16px; right: 16px; bottom: 16px; }
+
+  .ps-mag-b {
+    width: 100%; height: 100%; background: var(--cloud-cream-pure); color: var(--plum-noir-dark);
+    display: flex; flex-direction: column; padding: 13px; cursor: pointer;
+  }
+  .ps-mag-b-photo {
+    height: 196px; border-radius: 18px; overflow: hidden; position: relative; flex-shrink: 0;
+    background: linear-gradient(145deg, #21324A, #0D1B2A); display: flex; align-items: center; justify-content: center;
+  }
+  .ps-mag-b-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ps-mag-b-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding-top: 11px; min-height: 0; }
+
+  .ps-mag-c {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #EFE9D5 0%, #FAF9F0 65%, #E7E0CB 100%);
+    color: var(--plum-noir-dark); padding: 14px 15px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+  }
+  .ps-mag-c-polaroid {
+    background: #fff; padding: 7px 7px 20px; border-radius: 16px;
+    box-shadow: 0 10px 22px rgba(13,27,42,0.14);
+    transform: rotate(-1.4deg); width: 86%; margin: 2px auto 6px;
+  }
+  .ps-mag-c-polaroid img { width: 100%; height: 146px; object-fit: cover; border-radius: 10px; display: block; }
+  .ps-mag-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 10px; font-weight: 800; }
+  .ps-mag-chip.glass { background: rgba(13,27,42,0.52); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--cloud-cream-pure); border: 1px solid rgba(255,255,255,0.24); }
+  .ps-mag-chip.jade { background: var(--muted-jade-soft); color: #355244; }
+  .ps-mag-chip.terra { background: var(--unread-terra-soft); color: #843830; }
+  .ps-mag-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .ps-mag-cta-dark { border: none; border-radius: 999px; padding: 7px 13px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; background: var(--plum-noir-dark); color: var(--cloud-cream-pure); flex-shrink: 0; }
+  .ps-mag-cta-light { border: none; border-radius: 999px; padding: 7px 13px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; background: rgba(250,249,240,0.92); color: var(--plum-noir-dark); flex-shrink: 0; }
+  .ps-mag-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .ps-mag-page-bar { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 0 6px; }
+  .ps-mag-page-dot { width: 5px; height: 5px; border-radius: 99px; background: rgba(13,27,42,0.18); transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .ps-mag-page-dot.on { width: 18px; background: var(--plum-noir-dark); }
+
+  /* 底部無縫過渡 ＋ 10° 側置層疊液態毛玻璃資料夾快切列（一路延伸至螢幕最底緣） */
+  .ps-shelf-section {
+    flex: 1; margin: 2px -18px 0; padding: 8px 0 92px; position: relative;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    background: linear-gradient(
+      180deg,
+      rgba(244,241,222,0) 0%,
+      rgba(235,230,206,0.48) 16%,
+      rgba(223,216,186,0.80) 48%,
+      rgba(211,202,169,0.96) 100%
+    );
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    will-change: transform, opacity;
+  }
+  .ps-shelf-section::before {
+    content: ""; position: absolute; left: 16%; right: 16%; top: 14px; height: 22px;
+    background: radial-gradient(ellipse at center, rgba(13,27,42,0.055) 0%, rgba(13,27,42,0) 72%);
+    pointer-events: none;
+  }
+  .ps-shelf-track {
+    display: flex; align-items: flex-end; overflow-x: auto;
+    padding: 20px 26px 14px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 94%, transparent 100%);
+  }
+  .ps-shelf-track::-webkit-scrollbar { display: none; }
+  .ps-shelf-folder {
+    flex: 0 0 106px; height: 88px; margin-left: -10px;
+    position: relative; cursor: pointer; user-select: none;
+    transform: perspective(340px) rotateY(10deg); transform-origin: left center;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), margin 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, margin;
+  }
+  .ps-shelf-folder:first-child { margin-left: 0; }
+  .ps-shelf-folder:active { transform: perspective(340px) rotateY(5deg) scale(0.96); }
+  .ps-shelf-folder.active {
+    margin-left: 2px; margin-right: 16px;
+    transform: perspective(340px) rotateY(10deg) translateY(-10px) scale(1.03);
+  }
+  .ps-shelf-folder:first-child.active { margin-left: 0; }
+  .ps-sf-tab { position: absolute; top: 0; left: 0; width: 42%; height: 14px; border-radius: 7px 7px 0 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.30); }
+  .ps-sf-back {
+    position: absolute; top: 10px; left: 0; right: 0; bottom: 0; border-radius: 0 12px 15px 15px;
+    box-shadow: -8px 9px 18px rgba(13,27,42,0.18), 0 4px 10px rgba(13,27,42,0.10);
+    transition: box-shadow 0.28s ease;
+  }
+  .ps-shelf-folder.active .ps-sf-back {
+    box-shadow: -6px 16px 26px rgba(13,27,42,0.26), 0 0 0 1.8px var(--cloud-cream-pure), 0 0 0 3.2px var(--plum-noir-dark);
+  }
+  .ps-sf-peek {
+    position: absolute; left: 10px; right: 12px; top: 14px; height: 32px; border-radius: 8px; overflow: hidden;
+    background: var(--cloud-cream-pure); box-shadow: 0 3px 8px rgba(13,27,42,0.16); transform: rotate(-1.8deg);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); display: flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+  .ps-shelf-folder.active .ps-sf-peek { transform: rotate(-0.4deg) translateY(-4px); }
+  .ps-sf-peek img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ps-sf-glass {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 59px; border-radius: 12px 12px 15px 15px;
+    background: linear-gradient(108deg, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0.28) 58%, rgba(13,27,42,0.10) 100%);
+    backdrop-filter: blur(11px) saturate(130%); -webkit-backdrop-filter: blur(11px) saturate(130%);
+    border: 1px solid rgba(255,255,255,0.48); border-top-color: rgba(255,255,255,0.82);
+    border-left: 1.5px solid rgba(255,255,255,0.88);
+    padding: 6px 12px 6px 9px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+  }
+  .ps-sf-glass.is-private {
+    background: linear-gradient(108deg, rgba(27,38,59,0.68) 0%, rgba(13,27,42,0.52) 100%);
+    border-color: rgba(255,255,255,0.34);
+  }
+  .ps-sf-top-row { display: flex; align-items: center; gap: 5px; }
+  .ps-sf-ico {
+    width: 21px; height: 21px; border-radius: 7px; flex-shrink: 0;
+    background: rgba(250,249,240,0.92); display: grid; place-items: center; font-size: 12px;
+    box-shadow: 0 2px 6px rgba(13,27,42,0.10);
+  }
+  .ps-sf-cnt { font-size: 9px; font-weight: 800; color: rgba(250,249,240,0.94); text-shadow: 0 1px 3px rgba(13,27,42,0.40); font-variant-numeric: tabular-nums; }
+  .ps-sf-name {
+    font-size: 11px; font-weight: 900; color: var(--cloud-cream-pure);
+    line-height: 1.18; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 1px 4px rgba(13,27,42,0.45);
+  }
+
+  /* ===== 首頁相紙層疊回憶卡 (ScrollStack) ===== */
+  .home-mem-stack-card {
+    background: var(--cloud-cream-pure); border-radius: 26px; padding: 13px 14px 14px;
+    border: 1px solid rgba(13,27,42,0.08); box-shadow: 0 10px 26px rgba(13,27,42,0.07);
+    margin-bottom: 14px;
+  }
+  .mem-stack-deck {
+    position: relative; height: 226px; margin-top: 8px;
+    user-select: none; touch-action: pan-y;
+  }
+  .mem-stack-sheet {
+    position: absolute; left: 0; right: 0; top: 18px; height: 204px;
+    border-radius: 22px; overflow: hidden; cursor: pointer;
+    background: linear-gradient(145deg, #273A4F, #0D1B2A);
+    border: 1.5px solid rgba(255,255,255,0.88);
+    box-shadow: 0 14px 28px rgba(13,27,42,0.18);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease, filter 0.34s ease;
+    transform-origin: center top; will-change: transform, opacity;
+  }
+  .mem-stack-sheet.pos-0 { z-index: 4; transform: translate3d(0, 0, 0) scale(1); opacity: 1; filter: blur(0px); }
+  .mem-stack-sheet.pos-1 { z-index: 3; transform: translate3d(0, -10px, 0) scale(0.95); opacity: 0.86; filter: blur(0.4px); pointer-events: none; }
+  .mem-stack-sheet.pos-2 { z-index: 2; transform: translate3d(0, -19px, 0) scale(0.90); opacity: 0.54; filter: blur(1px); pointer-events: none; }
+  .mem-stack-sheet.pos-hide { z-index: 1; transform: translate3d(0, -24px, 0) scale(0.86); opacity: 0; pointer-events: none; }
+  .mem-stack-sheet img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mem-stack-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(13,27,42,0.16) 0%, rgba(13,27,42,0.06) 36%, rgba(13,27,42,0.82) 82%, rgba(13,27,42,0.94) 100%);
+  }
+  .mem-stack-top {
+    position: absolute; top: 11px; left: 11px; right: 11px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .mem-stack-pill {
+    padding: 3px 9px; border-radius: 99px; font-size: 10px; font-weight: 800;
+    background: rgba(13,27,42,0.54); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: var(--cloud-cream-pure); border: 1px solid rgba(255,255,255,0.24);
+    font-variant-numeric: tabular-nums;
+  }
+  .mem-stack-bottom {
+    position: absolute; left: 13px; right: 13px; bottom: 12px; color: var(--cloud-cream-pure);
+  }
+  .mem-stack-loc { font-size: 15px; font-weight: 900; line-height: 1.25; text-shadow: 0 1px 6px rgba(0,0,0,0.35); }
+  .mem-stack-sub {
+    font-size: 11px; opacity: 0.86; margin-top: 3px; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .mem-stack-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+  .mem-stack-dot { width: 5px; height: 5px; border-radius: 99px; background: rgba(13,27,42,0.18); transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+  .mem-stack-dot.on { width: 16px; background: var(--plum-noir-dark); }
+
+  /* 首頁多黑板微層疊背板 */
+  .cb-board-stack-wrap { position: relative; }
+  .cb-board-stack-wrap.has-multi::before {
+    content: ""; position: absolute; left: 10px; right: 10px; top: -7px; height: 22px;
+    border-radius: 16px 16px 0 0; background: rgba(138,116,89,0.36); z-index: 0;
+  }
+  .cb-board-stack-wrap .cb-board-frame { position: relative; z-index: 1; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* ===== Impeccable UI 體檢：所有收藏 2 列精簡篩選 ＋ 詳情頁 2×2 毛玻璃規格 ＋ 編輯感日記彈窗 ＋ 輕盈日曆 ===== */
+  .all-compact-chips {
+    display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    padding: 2px 0 6px; margin-bottom: 8px;
+  }
+  .all-compact-chips::-webkit-scrollbar { display: none; }
+  .all-chip-sep { width: 1px; height: 16px; background: rgba(13,27,42,0.14); flex-shrink: 0; margin: 0 2px; }
+  .all-search-wrap {
+    display: flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 18px;
+    background: var(--cloud-cream-pure); border: 1.2px solid rgba(13,27,42,0.10);
+    box-shadow: 0 4px 12px rgba(13,27,42,0.04); margin-bottom: 12px; color: var(--brushed-pewter);
+  }
+  .all-search-wrap input {
+    flex: 1; border: none; background: transparent; outline: none; font-family: inherit;
+    font-size: 13px; font-weight: 700; color: var(--plum-noir-dark); min-width: 0;
+  }
+
+  /* 詳情頁編輯感漸層 ＋ 2×2 毛玻璃規格卡 */
+  .detail-top-photo::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 96px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(13,27,42,0) 0%, rgba(27,38,59,0.55) 62%, #1B263B 100%);
+  }
+  .detail-specs-2x2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px;
+  }
+  .detail-spec-tile {
+    background: rgba(250,249,240,0.08); border: 1px solid rgba(250,249,240,0.14);
+    border-radius: 18px; padding: 11px 12px; display: flex; align-items: center; gap: 10px;
+  }
+  .detail-spec-ico {
+    width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+    background: rgba(250,249,240,0.12); color: var(--cloud-cream);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .detail-spec-lbl { font-size: 10px; font-weight: 700; color: rgba(212,196,168,0.82); }
+  .detail-spec-val { font-size: 12.5px; font-weight: 800; color: #fff; margin-top: 1px; word-break: break-word; }
+  .detail-extra-hairlines {
+    border-top: 1px solid rgba(244,241,222,0.12); padding-top: 12px;
+    display: flex; flex-direction: column; gap: 9px; font-size: 12px;
+  }
+  .detail-extra-hairlines .detail-extra-row {
+    display: flex; justify-content: space-between; align-items: center; color: rgba(244,241,222,0.72);
+    padding-bottom: 8px; border-bottom: 1px solid rgba(244,241,222,0.07);
+  }
+  .detail-extra-hairlines .detail-extra-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  /* 編輯感日記閱讀彈窗（漸層無縫銜接＋細線分區） */
+  .diary-modal-card {
+    border: 1.5px solid rgba(255,255,255,0.86); border-radius: 26px;
+  }
+  .diary-modal-gallery::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; pointer-events: none; z-index: 2;
+    background: linear-gradient(180deg, rgba(250,249,240,0) 0%, rgba(250,249,240,0.68) 72%, var(--cloud-cream-pure) 100%);
+  }
+  .diary-modal-fulltext {
+    background: transparent; padding: 14px 0; margin: 10px 0 14px; border-radius: 0;
+    border-top: 1px solid rgba(13,27,42,0.08); border-bottom: 1px solid rgba(13,27,42,0.08);
+    font-size: 13.5px; line-height: 1.72;
+  }
+  .diary-notes-box {
+    background: transparent; border: none; border-radius: 0; padding: 4px 0 0; margin-bottom: 14px;
+  }
+  .diary-note-item {
+    background: rgba(244,241,222,0.55); border: 1px solid rgba(13,27,42,0.06); border-radius: 14px;
+  }
+
+  /* 輕盈北歐奶油日曆總覽卡與極簡圖例 */
+  .cal-day-hero-header {
+    background: linear-gradient(180deg, #FAF9F0 0%, #F4F1DE 100%);
+    border-bottom: 1px solid rgba(13,27,42,0.08);
+  }
+  .cal-legend-row {
+    gap: 10px; border-top: 1px solid rgba(13,27,42,0.07);
+  }
+  .cal-legend-dot-min {
+    width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+  }
+
+  /* 統一彈窗圓角與視覺語彙 */
+  .modal-panel, .event-modal-panel, .vault-modal-card { border-radius: 26px; }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -2012,6 +2443,7 @@
 <div class="phone-frame">
   <div class="bd-alpine-backdrop" id="budgetAlpineBackdrop"></div>
   <div class="screen-scroll home-mode" id="screenContent"></div>
+  <div class="ps-peel-overlay" id="postPeelOverlay"></div>
 
   <div class="trantor-dock-container">
     <div class="pill-expand-dock" id="pillExpandDock">
@@ -2898,11 +3330,20 @@
         <div style="font-size:10px;opacity:0.74;font-weight:700;">目前版本</div>
         <div id="clCurrentVerText" style="font-size:15px;font-weight:900;margin-top:1px;"></div>
       </div>
-      <span style="font-size:10px;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(212,196,168,0.22);color:#FAF9F0;border:1px solid rgba(212,196,168,0.4);">🧩 桌面小工具版</span>
+      <span style="font-size:10px;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(212,196,168,0.22);color:#FAF9F0;border:1px solid rgba(212,196,168,0.4);">雜誌美學升級版</span>
     </div>
     <div class="cl-scroll">
       <div class="cl-block latest">
-        <div class="cl-head"><span class="cl-tag">v4.4 · Web 4.3.0 · 最新</span><span class="cl-date">2026/12/14</span></div>
+        <div class="cl-head"><span class="cl-tag">Web 4.3.1 · 最新</span><span class="cl-date">2026/12/14</span></div>
+        <ul class="cl-list">
+          <li>貼文資料夾全面升級「層疊雜誌模式」：自動套用 3 款北歐雜誌版型、純手勢滑動翻頁、連續 3D 抽殼進出動畫、純圖示模式切換與手動自訂資料夾排序</li>
+          <li>底部新增 10° 側置層疊毛玻璃資料夾快切列，柔和漸層延伸至螢幕底緣，一鍵抽換資料夾並支援與 2 欄全部攤開流暢銜接</li>
+          <li>首頁回憶膠卷升級「相紙層疊」互動翻頁卡，多黑板同步支援左右滑動切換</li>
+          <li>全 App 北歐質感 UI 體檢：單色線條圖示統一、收藏詳情 2×2 毛玻璃規格與編輯感漸層、日記閱讀細線排版、所有收藏雙列精簡篩選、輕盈奶油日曆與等寬數字對齊</li>
+        </ul>
+      </div>
+      <div class="cl-block">
+        <div class="cl-head"><span class="cl-tag">v4.4 · Web 4.3.0</span><span class="cl-date">2026/12/14</span></div>
         <ul class="cl-list">
           <li>📝 全新「備忘錄小工具」（4×2 橫幅／2×2 方塊）：支援雙人共享便利貼＋個人本機切換、奶油／深色／透明三風格，且可直接在手機桌面打勾待辦！</li>
           <li>📸 全新「照片日記快捷小工具」（2×2／4×2）：支援自選最愛照片或自動同步最新日記照、滿版／拍立得白邊、DAYS 天數與一鍵寫日記／畫黑板</li>
@@ -3151,11 +3592,16 @@ let privatePostFolders = JSON.parse(localStorage.getItem('my_local_private_post_
 let privateThumbCache = {};
 let postViewMode = 'folders'; // 'folders' | 'all'
 let postOpenFolderId = null;
+let postFolderDisplayMode = 'stack'; // 'stack' | 'grid'
+let postMagDeckIdx = 0;
+let postSortMode = false;
+let postPeelAnimating = false;
+let postLastTappedFolderRect = null;
 let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' | 'YouTube' | '蝦皮' | 'Maps' | '其他'
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.3.0';
+const APP_WEB_VERSION = '4.3.1';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -3530,6 +3976,31 @@ let tpIsAllDay = false;
 let tpScrollLock = false;
 
 const SYNC_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`;
+
+// ====== Holst Nordic 單色線條 SVG 圖示集（與底部毛玻璃導覽列視覺語言統一） ======
+const UI_SVG = {
+  search: `<svg class="ui-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>`,
+  cloud: `<svg class="ui-svg" viewBox="0 0 24 24"><path d="M17.5 19H7a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18.2 8.5 3.8 3.8 0 0 1 17.5 19z"/></svg>`,
+  plus: `<svg class="ui-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  settings: `<svg class="ui-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+  calendar: `<svg class="ui-svg sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+  pen: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+  chalk: `<svg class="ui-svg sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7.5 11.5c1.5-2 3.5-2 5 0s3.5 2 4-1"/></svg>`,
+  clock: `<svg class="ui-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
+  book: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  trash: `<svg class="ui-svg sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
+  sort: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M7 15l5 5 5-5"/><path d="M7 9l5-5 5 5"/></svg>`,
+  gallery: `<svg class="ui-svg sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`,
+  shuffle: `<svg class="ui-svg sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`,
+  tag: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
+  ruler: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M21.3 8.7L8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/></svg>`,
+  check: `<svg class="ui-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`,
+  bookmark: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+  folder: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+  box: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+  stack: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.2" y="3.2" width="12.6" height="10.2" rx="2.1" fill="currentColor"/><path d="M15.4 6.2H16.8C17.85 6.2 18.7 7.05 18.7 8.1V14.8C18.7 15.85 17.85 16.7 16.8 16.7H7.3C6.25 16.7 5.4 15.85 5.4 14.8V14.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.3 9.4H20.1C21.15 9.4 22.0 10.25 22.0 11.3V18.0C22.0 19.05 21.15 19.9 20.1 19.9H10.6C9.55 19.9 8.7 19.05 8.7 18.0V17.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  grid: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="1.8"/></svg>`
+};
 
 // ====== 三星手機「側滑返回手勢」原生級體驗連動（免重裝 APK！） ======
 try { history.replaceState({ appLayer: 'home' }, ''); } catch (e) {}
@@ -4966,6 +5437,13 @@ function switchTab(tab, fromPopState = false, fromScrub = false) {
     bdLineShouldAutoScroll = true;
   }
 
+  if (tab !== 'posts') {
+    postPeelAnimating = false;
+    postSortMode = false;
+    const peelOv = document.getElementById('postPeelOverlay');
+    if (peelOv) peelOv.innerHTML = '';
+  }
+
   const prevTab = activeTab;
   activeTab = tab;
 
@@ -5150,73 +5628,192 @@ function renderHomeMilestoneCardHtml() {
   `;
 }
 
-function pickHomeMemoryDiary() {
-  if (!Array.isArray(diaries) || diaries.length === 0) return null;
+let homeMemDeckIds = [];
+let homeMemDeckIdx = 0;
+
+function getHomeMemoryDeck() {
+  if (!Array.isArray(diaries) || diaries.length === 0) return [];
   const todayStr = getLocalTodayStr();
   const todayMD = todayStr.slice(5);
   const todayYear = todayStr.slice(0, 4);
 
-  // 優先檢查「去年／往年今日」
-  if (!randomMemoryDiaryId) {
-    const onThisDay = diaries.find(d => {
+  const byId = new Map(diaries.map(d => [String(d.id), d]));
+  let deck = homeMemDeckIds.map(id => byId.get(String(id))).filter(Boolean);
+
+  if (deck.length === 0) {
+    const anniv = [];
+    const withPhotos = [];
+    const textOnly = [];
+    diaries.forEach(d => {
       const dt = normEvDate(d.date || '');
-      return dt.length >= 10 && dt.slice(5) === todayMD && dt.slice(0, 4) !== todayYear;
+      const isAnniv = dt.length >= 10 && dt.slice(5) === todayMD && dt.slice(0, 4) !== todayYear;
+      if (isAnniv) anniv.push(d);
+      else if (getDiaryPhotos(d).length > 0) withPhotos.push(d);
+      else textOnly.push(d);
     });
-    if (onThisDay) {
-      randomMemoryDiaryId = String(onThisDay.id);
-      return { diary: onThisDay, isOnThisDay: true };
-    }
+    const shuffleArr = (arr) => arr.slice().sort(() => Math.random() - 0.5);
+    deck = anniv.concat(shuffleArr(withPhotos)).concat(shuffleArr(textOnly)).slice(0, 8);
+    homeMemDeckIds = deck.map(d => String(d.id));
+    homeMemDeckIdx = 0;
   }
 
-  let chosen = diaries.find(d => String(d.id) === String(randomMemoryDiaryId));
-  if (!chosen) {
-    chosen = diaries[Math.floor(Math.random() * diaries.length)];
-    randomMemoryDiaryId = String(chosen.id);
-  }
-  const cDt = normEvDate(chosen.date || '');
-  const isAnniv = cDt.length >= 10 && cDt.slice(5) === todayMD && cDt.slice(0, 4) !== todayYear;
-  return { diary: chosen, isOnThisDay: isAnniv };
+  return deck.map(d => {
+    const dt = normEvDate(d.date || '');
+    const isOnThisDay = dt.length >= 10 && dt.slice(5) === todayMD && dt.slice(0, 4) !== todayYear;
+    return { diary: d, isOnThisDay };
+  });
 }
 
 function shuffleHomeMemory() {
-  if (!Array.isArray(diaries) || diaries.length <= 1) {
-    showAutoPopup('📖', '目前日記篇數較少', '多寫幾篇日記就能隨機抽取不同回憶囉！', 1400);
+  if (!Array.isArray(diaries) || diaries.length <= 1) return;
+  flipHomeMemDeck(1);
+}
+
+function flipHomeMemDeck(delta) {
+  const deck = getHomeMemoryDeck();
+  if (deck.length <= 1) return;
+  nativeHaptic('tick');
+  const wrap = document.getElementById('homeMemStackDeck');
+  const sheets = wrap ? Array.from(wrap.querySelectorAll('.mem-stack-sheet')) : [];
+  if (sheets.length <= 1) {
+    homeMemDeckIdx = (homeMemDeckIdx + delta + deck.length) % deck.length;
+    renderScreen();
     return;
   }
-  const pool = diaries.filter(d => String(d.id) !== String(randomMemoryDiaryId));
-  const next = pool[Math.floor(Math.random() * pool.length)] || diaries[0];
-  randomMemoryDiaryId = String(next.id);
-  renderScreen();
+  const oldTop = sheets[homeMemDeckIdx];
+  if (delta > 0) {
+    homeMemDeckIdx = (homeMemDeckIdx + 1) % deck.length;
+    if (oldTop) {
+      oldTop.style.transition = 'transform 0.30s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.24s ease';
+      oldTop.style.transform = 'translate3d(-108%, -12px, 0) rotate(-7deg)';
+      oldTop.style.opacity = '0';
+    }
+    setTimeout(() => {
+      if (oldTop) { oldTop.style.transition = ''; oldTop.style.transform = ''; oldTop.style.opacity = ''; }
+      applyHomeMemDeckClasses(sheets, deck);
+    }, 145);
+  } else {
+    homeMemDeckIdx = (homeMemDeckIdx - 1 + deck.length) % deck.length;
+    if (oldTop) { oldTop.style.transition = ''; oldTop.style.transform = ''; oldTop.style.opacity = ''; }
+    applyHomeMemDeckClasses(sheets, deck);
+  }
+}
+
+function applyHomeMemDeckClasses(sheets, deck) {
+  const total = deck.length;
+  sheets.forEach((el, i) => {
+    const rel = (i - homeMemDeckIdx + total) % total;
+    el.className = 'mem-stack-sheet';
+    if (rel === 0) el.classList.add('pos-0');
+    else if (rel === 1 && total >= 2) el.classList.add('pos-1');
+    else if (rel === 2 && total >= 3) el.classList.add('pos-2');
+    else el.classList.add('pos-hide');
+  });
+  const tagEl = document.getElementById('homeMemTagBadge');
+  const cur = deck[homeMemDeckIdx];
+  if (tagEl && cur) {
+    tagEl.className = `mem-tag ${cur.isOnThisDay ? 'anniv' : 'random'}`;
+    tagEl.textContent = cur.isOnThisDay ? '去年今日' : '回憶膠卷';
+  }
+  const dots = document.querySelectorAll('#homeMemStackDots .mem-stack-dot');
+  dots.forEach((dot, i) => dot.classList.toggle('on', i === homeMemDeckIdx));
+}
+
+function bindHomeMemoryStackSwipe() {
+  const wrap = document.getElementById('homeMemStackDeck');
+  if (!wrap || wrap.dataset.swipeBound === '1') return;
+  wrap.dataset.swipeBound = '1';
+  let sx = 0, sy = 0, dx = 0, down = false, lockedX = false, moved = false;
+
+  wrap.addEventListener('pointerdown', e => {
+    down = true; lockedX = false; moved = false; sx = e.clientX; sy = e.clientY; dx = 0;
+  });
+  wrap.addEventListener('pointermove', e => {
+    if (!down) return;
+    dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    if (!lockedX && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      lockedX = true; moved = true;
+      try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    if (!lockedX) return;
+    const top = wrap.querySelector('.mem-stack-sheet.pos-0');
+    if (top) {
+      top.style.transition = 'none';
+      top.style.transform = `translate3d(${(dx * 0.65).toFixed(1)}px, ${(-Math.abs(dx) * 0.05).toFixed(1)}px, 0) rotate(${(dx * 0.025).toFixed(2)}deg)`;
+    }
+  });
+  function endSwipe(e) {
+    if (!down) return;
+    down = false;
+    try { wrap.releasePointerCapture(e.pointerId); } catch (_) {}
+    const top = wrap.querySelector('.mem-stack-sheet.pos-0');
+    if (lockedX && Math.abs(dx) > 38) {
+      flipHomeMemDeck(dx < 0 ? 1 : -1);
+    } else if (top && moved) {
+      top.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+      top.style.transform = '';
+    }
+    if (moved) {
+      const suppressClick = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+      wrap.addEventListener('click', suppressClick, { capture: true, once: true });
+      setTimeout(() => wrap.removeEventListener('click', suppressClick, true), 120);
+    }
+  }
+  wrap.addEventListener('pointerup', endSwipe);
+  wrap.addEventListener('pointercancel', endSwipe);
 }
 
 function renderHomeMemoryCardHtml() {
-  const picked = pickHomeMemoryDiary();
-  if (!picked || !picked.diary) return '';
-  const d = picked.diary;
-  const photos = getDiaryPhotos(d);
-  const likes = getDiaryLikes(d);
-  const notes = getDiaryNotes(d);
+  const deck = getHomeMemoryDeck();
+  if (deck.length === 0) return '';
+  if (homeMemDeckIdx >= deck.length || homeMemDeckIdx < 0) homeMemDeckIdx = 0;
+  const topEntry = deck[homeMemDeckIdx];
   return `
-    <div class="home-memory-card">
-      <div class="mem-head-row">
-        <span class="mem-tag ${picked.isOnThisDay ? 'anniv' : 'random'}">
-          ${picked.isOnThisDay ? '✨ 去年今日回憶' : '🎞️ 隨機回憶膠卷'}
+    <div class="home-mem-stack-card">
+      <div class="mem-head-row" style="margin-bottom:4px;">
+        <span id="homeMemTagBadge" class="mem-tag ${topEntry.isOnThisDay ? 'anniv' : 'random'}">
+          ${topEntry.isOnThisDay ? '去年今日' : '回憶膠卷'}
         </span>
         <div style="display:flex;gap:6px;">
-          <button type="button" class="mem-shuffle-btn" onclick="openMemoryVault('gallery')">🖼️ 照片牆</button>
-          ${diaries.length > 1 ? `<button type="button" class="mem-shuffle-btn" onclick="shuffleHomeMemory()">🎲 換一篇</button>` : ''}
+          <button type="button" class="mem-shuffle-btn" style="display:inline-flex;align-items:center;gap:4px;" onclick="openMemoryVault('gallery')">${UI_SVG.gallery}<span>照片牆</span></button>
+          ${deck.length > 1 ? `<button type="button" class="mem-shuffle-btn" style="display:inline-flex;align-items:center;gap:4px;" onclick="flipHomeMemDeck(1)">${UI_SVG.shuffle}<span>換一篇</span></button>` : ''}
         </div>
       </div>
-      <div class="mem-body" onclick="openDiaryViewModal('${escJsAttr(d.id)}')">
-        <div class="mem-thumb">
-          ${photos.length > 0 ? `<img src="${escHtml(photos[0])}" loading="lazy" decoding="async" alt="memory">` : '📖'}
-        </div>
-        <div class="mem-info">
-          <div class="mem-loc">📍 ${escHtml(d.location || '美好回憶')}</div>
-          <div class="mem-meta">📅 ${escHtml(d.date)} · 👥 ${escHtml(formatWithWhoDisplay(d.withWho))}${(likes.length || notes.length) ? ` · ❤️${likes.length} 💬${notes.length}` : ''}</div>
-          <p class="mem-excerpt">${escHtml(d.content || '點擊重溫當天的完整日記與照片 ✨')}</p>
-        </div>
+      <div class="mem-stack-deck" id="homeMemStackDeck">
+        ${deck.map((entry, idx) => {
+          const d = entry.diary;
+          const photos = getDiaryPhotos(d);
+          const likes = getDiaryLikes(d);
+          const notes = getDiaryNotes(d);
+          const rel = (idx - homeMemDeckIdx + deck.length) % deck.length;
+          let cls = 'pos-hide';
+          if (rel === 0) cls = 'pos-0';
+          else if (rel === 1 && deck.length >= 2) cls = 'pos-1';
+          else if (rel === 2 && deck.length >= 3) cls = 'pos-2';
+          return `
+            <div class="mem-stack-sheet ${cls}" onclick="openDiaryViewModal('${escJsAttr(d.id)}')">
+              ${photos.length > 0
+                ? `<img src="${escHtml(photos[0])}" loading="lazy" decoding="async" alt="">`
+                : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.22;color:#FAF9F0;padding-bottom:48px;">${UI_SVG.book}</div>`}
+              <div class="mem-stack-scrim"></div>
+              <div class="mem-stack-top">
+                <span class="mem-stack-pill">${escHtml(d.date || '')}</span>
+                <span class="mem-stack-pill">${escHtml(formatWithWhoDisplay(d.withWho))}${(likes.length || notes.length) ? ` · ♥${likes.length}` : ''}</span>
+              </div>
+              <div class="mem-stack-bottom">
+                <div class="mem-stack-loc">${escHtml(d.location || '美好回憶')}</div>
+                ${d.content ? `<div class="mem-stack-sub">${escHtml(d.content)}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
       </div>
+      ${deck.length > 1 ? `
+        <div class="mem-stack-dots" id="homeMemStackDots">
+          ${deck.map((_, i) => `<span class="mem-stack-dot ${i === homeMemDeckIdx ? 'on' : ''}"></span>`).join('')}
+        </div>
+      ` : ''}
     </div>
   `;
 }
@@ -5358,11 +5955,11 @@ function renderHomeTab() {
       ${renderXmasSnowHtml()}
       ${xmasDecorEnabled ? `<div class="xmas-sleigh-sky" id="xmasSleighSky"><button type="button" class="xmas-sleigh-btn" id="xmasSleighBtn" onclick="dropGiftFromSleigh(event)" title="點一下聖誕老人掉禮物 🎁">${XMAS_SLEIGH_SVG}</button></div>` : ''}
       <div class="home-hero-top">
-        <div class="hero-ver-pill" onclick="openChangelogModal()" title="點擊查看版本更新日誌">${escHtml(getAppVersionBadgeText())} ›</div>
+        <div class="hero-ver-pill" onclick="openChangelogModal()">${escHtml(getAppVersionBadgeText())} ›</div>
         <div class="header-icons">
           <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
-          <div class="bell-btn" style="position:relative;overflow:visible;" onclick="openProfileModal()" title="自訂雙方名稱與 ICON">${escHtml(coupleProfiles.b.icon)}${xmasDecorEnabled ? `<span class="xmas-hat-badge xmas-hat-avatar">${XMAS_HAT_SVG}</span>` : ''}</div>
-          <div class="bell-btn" onclick="openCloudModal()">☁️</div>
+          <div class="bell-btn" style="position:relative;overflow:visible;" onclick="openProfileModal()">${escHtml(coupleProfiles.b.icon)}${xmasDecorEnabled ? `<span class="xmas-hat-badge xmas-hat-avatar">${XMAS_HAT_SVG}</span>` : ''}</div>
+          <div class="bell-btn" onclick="openCloudModal()">${UI_SVG.cloud}</div>
           <div class="user-avatar" onclick="switchTab('all')">🏎️</div>
         </div>
       </div>
@@ -5421,8 +6018,8 @@ function renderHomeTab() {
         </div>
       </div>
       <div class="chart-legend">
-        <div class="legend-dots"><span class="peak-dot">左右滑動查看 (${chartDates.length}天)</span></div>
-        <span>${selectedBarInfo || (bestDay ? '🏆 最高：' + escHtml(bestDay[0].length>=10?bestDay[0].slice(5):bestDay[0]) + ' (' + bestDay[1].count + '件)' : '-')}</span>
+        <div class="legend-dots"><span class="peak-dot tab-num">${chartDates.length} 天紀錄</span></div>
+        <span class="tab-num">${selectedBarInfo || (bestDay ? '最高 · ' + escHtml(bestDay[0].length>=10?bestDay[0].slice(5):bestDay[0]) + ' (' + bestDay[1].count + '件)' : '-')}</span>
       </div>
     </div>
     <div class="dark-Showcase-box">
@@ -5465,15 +6062,15 @@ function renderDetailTab() {
   window._currentDetailPhoto = it.photo ? [it.photo] : [];
 
   const descHtml = (it.store || it.orderDate)
-    ? `此收藏由 <u>${escHtml(getProfileFull(it.buyer))}</u> ${it.orderDate ? `於 ${escHtml(it.orderDate)}` : ''} ${it.store ? `向 <u>${escHtml(it.store)}</u>` : ''} 購買，目前狀態為 <u>${escHtml(it.status)}</u>。`
-    : `此現有收藏由 <u>${escHtml(getProfileFull(it.buyer))}</u> 收錄珍藏，目前狀態為 <u>${escHtml(it.status)}</u>。`;
+    ? `由 <strong style="color:#fff;">${escHtml(getProfileFull(it.buyer))}</strong> ${it.orderDate ? `於 ${escHtml(it.orderDate)}` : ''} ${it.store ? `購自 <strong style="color:#fff;">${escHtml(it.store)}</strong>` : ''} · <strong style="color:${isGot ? '#B8D4BE' : '#E8D5B5'};">${escHtml(it.status)}</strong>`
+    : `由 <strong style="color:#fff;">${escHtml(getProfileFull(it.buyer))}</strong> 珍藏收錄 · <strong style="color:${isGot ? '#B8D4BE' : '#E8D5B5'};">${escHtml(it.status)}</strong>`;
 
   return `
     <div class="detail-page-wrap">
       <div class="detail-top-photo" onclick="${it.photo ? `openFullLightbox(window._currentDetailPhoto, 0)` : ''}">
         <div class="detail-floating-nav" onclick="event.stopPropagation()">
           <div class="detail-glass-btn" onclick="switchTab('${previousTab}')">‹</div>
-          <div class="detail-glass-btn" onclick="openEditItem('${escHtml(it.id)}')">⚙️</div>
+          <div class="detail-glass-btn" onclick="openEditItem('${escHtml(it.id)}')">${UI_SVG.settings}</div>
         </div>
         ${it.photo ? `<img src="${escHtml(it.photo)}" alt="${escHtml(it.name)}">` : `<span class="fallback-emoji">${icon}</span>`}
       </div>
@@ -5487,25 +6084,34 @@ function renderDetailTab() {
         <p class="detail-desc-text">${descHtml}</p>
         <div class="detail-hero-metric">
           <div class="detail-big-price">$${Number(it.price || 0).toLocaleString()}<small>TWD</small></div>
-          <div class="detail-stars">${isGot ? stars : '⏳ 預購等待中'}</div>
+          <div class="detail-stars">${isGot ? stars : '預購等待中'}</div>
         </div>
         <div class="detail-sec-head" onclick="openEditItem('${escHtml(it.id)}')" style="cursor:pointer;">
-          <span>收藏規格資訊 (Specifications)</span><span style="font-size:18px;opacity:0.7;">›</span>
+          <span>收藏規格資訊</span><span style="font-size:18px;opacity:0.7;">›</span>
         </div>
-        <div class="detail-capsules-grid">
-          <div class="spec-capsule"><div class="spec-cap-circle">🏷️</div><div class="spec-cap-label">品牌/系列</div><div class="spec-cap-val">${escHtml(it.brand || '-')}</div></div>
+        <div class="detail-specs-2x2">
+          <div class="detail-spec-tile">
+            <div class="detail-spec-ico">${UI_SVG.tag}</div>
+            <div style="min-width:0;"><div class="detail-spec-lbl">品牌 / 系列</div><div class="detail-spec-val">${escHtml(it.brand || '-')}</div></div>
+          </div>
           ${isDoll
-            ? `<div class="spec-capsule"><div class="spec-cap-circle">🧸</div><div class="spec-cap-label">分類</div><div class="spec-cap-val">娃娃/公仔</div></div>`
-            : `<div class="spec-capsule"><div class="spec-cap-circle">📐</div><div class="spec-cap-label">比例</div><div class="spec-cap-val">${escHtml(it.scale || '1/64')}</div></div>`
+            ? `<div class="detail-spec-tile"><div class="detail-spec-ico">${UI_SVG.box}</div><div style="min-width:0;"><div class="detail-spec-lbl">收藏分類</div><div class="detail-spec-val">娃娃 / 公仔</div></div></div>`
+            : `<div class="detail-spec-tile"><div class="detail-spec-ico">${UI_SVG.ruler}</div><div style="min-width:0;"><div class="detail-spec-lbl">模型比例</div><div class="detail-spec-val tab-num">${escHtml(it.scale || '1/64')}</div></div></div>`
           }
-          <div class="spec-capsule"><div class="spec-cap-circle">${isGot ? '✅' : '📅'}</div><div class="spec-cap-label">${isGot ? '收藏狀態' : '預計到貨'}</div><div class="spec-cap-val">${isGot ? '現有入庫' : escHtml(it.estDate || '待定')}</div></div>
-          <div class="spec-capsule"><div class="spec-cap-circle">${it.buyer === '可愛寶寶' ? '🥰' : '😎'}</div><div class="spec-cap-label">購買人</div><div class="spec-cap-val">${escHtml(it.buyer)}</div></div>
+          <div class="detail-spec-tile">
+            <div class="detail-spec-ico">${isGot ? UI_SVG.check : UI_SVG.clock}</div>
+            <div style="min-width:0;"><div class="detail-spec-lbl">${isGot ? '收藏狀態' : '預計到貨'}</div><div class="detail-spec-val tab-num">${isGot ? '現有入庫' : escHtml(it.estDate || '待定')}</div></div>
+          </div>
+          <div class="detail-spec-tile">
+            <div class="detail-spec-ico">${escHtml(getProfileIcon(it.buyer))}</div>
+            <div style="min-width:0;"><div class="detail-spec-lbl">購買人</div><div class="detail-spec-val">${escHtml(getProfileName(it.buyer))}</div></div>
+          </div>
         </div>
-        <div class="detail-extra-box">
-          ${it.store ? `<div class="detail-extra-row"><span>🏪 預購 / 購買店家</span><strong>${escHtml(it.store)}</strong></div>` : ''}
-          ${it.orderDate ? `<div class="detail-extra-row"><span>🗓️ 預購下單日期</span><strong>${escHtml(it.orderDate)}</strong></div>` : ''}
-          ${it.estDate && !isGot ? `<div class="detail-extra-row"><span>⏳ 預計到貨日期</span><strong>${escHtml(it.estDate)}</strong></div>` : ''}
-          <div class="detail-extra-row"><span>🗂️ 收藏品分類</span><strong>${escHtml(it.category || '模型車')}</strong></div>
+        <div class="detail-extra-hairlines">
+          ${it.store ? `<div class="detail-extra-row"><span>購買店家</span><strong>${escHtml(it.store)}</strong></div>` : ''}
+          ${it.orderDate ? `<div class="detail-extra-row"><span>預購日期</span><strong class="tab-num">${escHtml(it.orderDate)}</strong></div>` : ''}
+          ${it.estDate && !isGot ? `<div class="detail-extra-row"><span>預計到貨</span><strong class="tab-num">${escHtml(it.estDate)}</strong></div>` : ''}
+          <div class="detail-extra-row"><span>收藏品分類</span><strong>${escHtml(it.category || '模型車')}</strong></div>
         </div>
       </div>
     </div>
@@ -5917,37 +6523,37 @@ function renderAllTab() {
   const subTotal = filtered.reduce((s, x) => s + (Number(x.price) || 0), 0);
 
   return `
-    <div class="header-row">
+    <div class="header-row" style="margin-bottom:10px;">
       <div>
-        <h1 class="greet-title">📦 所有收藏品總覽</h1>
-        <p class="greet-sub" id="allSubTotalText">目前檢視共 ${filtered.length} 件 · 合計 $${subTotal.toLocaleString()}</p>
+        <h1 class="greet-title">所有收藏品</h1>
+        <p class="greet-sub tab-num" id="allSubTotalText">共 ${filtered.length} 件 · 合計 $${subTotal.toLocaleString()}</p>
       </div>
       <div class="header-icons">
         <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
-        <div class="bell-btn" onclick="openCloudModal()">☁️</div>
-        <div class="bell-btn" onclick="switchTab('add')">＋</div>
+        <div class="bell-btn" onclick="openCloudModal()">${UI_SVG.cloud}</div>
+        <div class="bell-btn" onclick="switchTab('add')">${UI_SVG.plus}</div>
       </div>
     </div>
     <div class="owner-tabs-box">
-      <div class="owner-tab ${ownerFilter==='ALL'?'active':''}" onclick="setOwnerFilter('ALL')">👥 兩人一起 (${countAll})</div>
-      <div class="owner-tab ${ownerFilter==='帥氣實實'?'active':''}" onclick="setOwnerFilter('帥氣實實')">${escHtml(getProfileFull('a'))} (${countShi})</div>
-      <div class="owner-tab ${ownerFilter==='可愛寶寶'?'active':''}" onclick="setOwnerFilter('可愛寶寶')">${escHtml(getProfileFull('b'))} (${countBao})</div>
+      <div class="owner-tab tab-num ${ownerFilter==='ALL'?'active':''}" onclick="setOwnerFilter('ALL')">全部 (${countAll})</div>
+      <div class="owner-tab tab-num ${ownerFilter==='帥氣實實'?'active':''}" onclick="setOwnerFilter('帥氣實實')">${escHtml(getProfileFull('a'))} (${countShi})</div>
+      <div class="owner-tab tab-num ${ownerFilter==='可愛寶寶'?'active':''}" onclick="setOwnerFilter('可愛寶寶')">${escHtml(getProfileFull('b'))} (${countBao})</div>
     </div>
 
-    <div class="filter-status-grid">
-      <span class="f-pill status-pill ${statusFilter==='ALL'?'active':''}" onclick="setStat('ALL')">📦 全部狀態 (${baseForStatusCount.length})</span>
-      <span class="f-pill status-pill ${statusFilter==='等待中'?'active':''}" onclick="setStat('等待中')">⏳ 預購中 (${waitCnt})</span>
-      <span class="f-pill status-pill ${statusFilter==='拿到了'?'active':''}" onclick="setStat('拿到了')">✅ 現有收藏 (${gotCnt})</span>
+    <div class="all-compact-chips">
+      <span class="f-pill status-pill tab-num ${statusFilter==='ALL'?'active':''}" style="padding:6px 11px;" onclick="setStat('ALL')">全部 (${baseForStatusCount.length})</span>
+      <span class="f-pill status-pill tab-num ${statusFilter==='等待中'?'active':''}" style="padding:6px 11px;" onclick="setStat('等待中')">預購中 (${waitCnt})</span>
+      <span class="f-pill status-pill tab-num ${statusFilter==='拿到了'?'active':''}" style="padding:6px 11px;" onclick="setStat('拿到了')">現有 (${gotCnt})</span>
+      <span class="all-chip-sep"></span>
+      <span class="f-pill ${catFilter==='模型車'?'active':''}" style="padding:6px 11px;" onclick="setCat('模型車')">模型車</span>
+      <span class="f-pill ${catFilter==='娃娃/公仔'?'active':''}" style="padding:6px 11px;" onclick="setCat('娃娃/公仔')">娃娃 / 公仔</span>
+      <span class="f-pill ${catFilter==='周邊/其他'?'active':''}" style="padding:6px 11px;" onclick="setCat('周邊/其他')">周邊</span>
     </div>
 
-    <div class="filter-cat-grid">
-      <span class="f-pill ${catFilter==='ALL'?'active':''}" onclick="setCat('ALL')">全部類型</span>
-      <span class="f-pill ${catFilter==='模型車'?'active':''}" onclick="setCat('模型車')">🚗 模型車</span>
-      <span class="f-pill ${catFilter==='娃娃/公仔'?'active':''}" onclick="setCat('娃娃/公仔')">🧸 娃娃/公仔</span>
-      <span class="f-pill ${catFilter==='周邊/其他'?'active':''}" onclick="setCat('周邊/其他')">🏞️ 周邊</span>
+    <div class="all-search-wrap">
+      ${UI_SVG.search}
+      <input type="text" placeholder="搜尋車名、品牌、店家或預計到貨日..." value="${escHtml(searchKeyword)}" oninput="handleAllSearch(this.value)">
     </div>
-
-    <input type="text" class="f-input" style="margin-bottom:12px;" placeholder="🔍 搜尋車名、品牌、店家或預計到貨日 (如 2027/Q1)..." value="${escHtml(searchKeyword)}" oninput="handleAllSearch(this.value)">
     <div class="dark-Showcase-box" id="allListContainer">
       ${renderAllItemsListHtml(filtered)}
     </div>
@@ -6667,7 +7273,7 @@ function renderCalendarTab() {
   // 日記分頁上半部：當日毛玻璃事件清單
   const combinedAgendaEvs = dayAllDayEvs.concat(dayTimedEvs.slice().sort((a, b) => a._s - b._s));
   const agendaListHtml = combinedAgendaEvs.length === 0
-    ? `<div class="cal-empty-mini">當日尚無排定行程（可點上方「＋ 新增行程」安排）</div>`
+    ? `<div class="cal-empty-mini">當日尚無行程</div>`
     : `<div class="cal-agenda-list">${combinedAgendaEvs.map(ev => {
         const st = getEventCategoryStyle(ev.category);
         return `
@@ -6703,9 +7309,9 @@ function renderCalendarTab() {
           <p class="banff-desc">${escHtml(dr.content || '（草稿尚未填寫完畢，點擊繼續編寫...）')}</p>
         </div>
         <div class="banff-footer">
-          <div class="banff-foot-left"><span style="color:var(--brushed-pewter);">📝 草稿</span> <small>/ 點擊繼續打字</small></div>
+          <div class="banff-foot-left"><span style="color:var(--brushed-pewter);">草稿</span></div>
           <div style="display:flex;gap:6px;">
-            <button type="button" class="banff-action-btn" style="background:var(--unread-terra);padding:6px 12px;" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}', event)"><span>刪除草稿</span></button>
+            <button type="button" class="banff-action-btn" style="background:var(--unread-terra);padding:6px 12px;" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}', event)"><span>刪除</span></button>
             <button type="button" class="banff-action-btn" onclick="event.stopPropagation();openDraftForContinue('${escHtml(dr.draftId)}')"><span>繼續編寫</span><span class="arr-cir">↗</span></button>
           </div>
         </div>
@@ -6772,38 +7378,38 @@ function renderCalendarTab() {
           </div>
         </div>
         <div class="banff-footer">
-          <div class="banff-foot-left" onclick="openDiaryViewModal('${escHtml(d.id)}')">
+          <div class="banff-foot-left tab-num" onclick="openDiaryViewModal('${escHtml(d.id)}')">
             ${!isRead
-              ? `<span style="color:var(--unread-terra);">● 點此閱讀全文</span>`
-              : `${escHtml(d.timePoint || 'Memory')} <small>/ 點擊檢視全文</small>`
+              ? `<span style="color:var(--unread-terra);">● 未讀</span>`
+              : `${escHtml(d.timePoint || 'Memory')}`
             }
           </div>
-          <button class="banff-action-btn" onclick="openEditDiary('${escHtml(d.id)}')"><span>編輯日記</span><span class="arr-cir">↗</span></button>
+          <button class="banff-action-btn" onclick="openEditDiary('${escHtml(d.id)}')"><span>編輯</span><span class="arr-cir">↗</span></button>
         </div>
       </div>`;
     }).join('');
 
   return `
     <div class="cal-top-bar">
-      <div class="cal-month-pill">
+      <div class="cal-month-pill tab-num">
         <span class="cal-month-arrow" onclick="changeCalMonth(-1)">‹</span>
-        <span>📅 ${monthNames[calMonth - 1]} ${calYear}</span>
+        <span>${monthNames[calMonth - 1]} ${calYear}</span>
         <span class="cal-month-arrow" onclick="changeCalMonth(1)">›</span>
       </div>
       <div class="header-icons">
-        <div class="bell-btn" onclick="openMemoryVault('search')" title="搜尋日記與照片牆">🔍</div>
+        <div class="bell-btn" onclick="openMemoryVault('search')">${UI_SVG.search}</div>
         <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
-        <div class="bell-btn" onclick="openCloudModal()">☁️</div>
-        <div class="bell-btn" onclick="openNewEventModal()">＋</div>
+        <div class="bell-btn" onclick="openCloudModal()">${UI_SVG.cloud}</div>
+        <div class="bell-btn" onclick="openNewEventModal()">${UI_SVG.plus}</div>
       </div>
     </div>
 
     ${sharedOffDatesInMonth.length > 0 ? `
       <div class="shared-off-banner">
-        <div class="shared-off-title"><span>💞</span><span>本月共同休假日（${sharedOffDatesInMonth.length} 天可排約會，點日期跳轉）</span></div>
+        <div class="shared-off-title"><span>💞</span><span class="tab-num">本月共同休假日 · ${sharedOffDatesInMonth.length} 天</span></div>
         <div class="shared-off-chips">
           ${sharedOffDatesInMonth.map(item => `
-            <button type="button" class="shared-off-chip" onclick="jumpToCalendarDate('${escHtml(item.dateStr)}', 'timeline')">💞 ${escHtml(item.dateStr.slice(5))} (${escHtml(item.weekShort)})</button>
+            <button type="button" class="shared-off-chip tab-num" onclick="jumpToCalendarDate('${escHtml(item.dateStr)}', 'timeline')">${escHtml(item.dateStr.slice(5))} (${escHtml(item.weekShort)})</button>
           `).join('')}
         </div>
       </div>
@@ -6812,13 +7418,13 @@ function renderCalendarTab() {
     ${unreadList.length > 0 ? `
       <div class="unread-alert-banner">
         <div class="unread-alert-top">
-          <div class="unread-alert-title"><span class="unread-alert-dot"></span><span>尚有 ${unreadList.length} 篇未讀日記（點擊日期立即查看）</span></div>
-          <button type="button" class="unread-markall-btn" onclick="markAllDiariesAsRead()">✓ 全部已讀</button>
+          <div class="unread-alert-title"><span class="unread-alert-dot"></span><span class="tab-num">${unreadList.length} 篇未讀日記</span></div>
+          <button type="button" class="unread-markall-btn" onclick="markAllDiariesAsRead()">全部已讀</button>
         </div>
         <div class="unread-date-chips">
           ${unreadDateEntries.map(([dtStr, cnt]) => {
             const shortDt = dtStr.length >= 10 ? dtStr.slice(5) : dtStr;
-            return `<span class="unread-date-chip" onclick="jumpToCalendarDate('${escHtml(dtStr)}', 'diary')">📅 ${escHtml(shortDt)} (${cnt}篇未讀)</span>`;
+            return `<span class="unread-date-chip tab-num" onclick="jumpToCalendarDate('${escHtml(dtStr)}', 'diary')">${escHtml(shortDt)} · ${cnt} 篇</span>`;
           }).join('')}
         </div>
       </div>
@@ -6827,15 +7433,15 @@ function renderCalendarTab() {
     ${diaryDrafts.length > 0 ? `
       <div class="draft-box-panel">
         <div class="draft-box-header">
-          <span>📝 草稿箱 (${diaryDrafts.length} 篇)</span>
+          <span class="tab-num">草稿箱 (${diaryDrafts.length})</span>
         </div>
         ${diaryDrafts.map(dr => `
           <div class="draft-item-row" onclick="openDraftForContinue('${escHtml(dr.draftId)}')">
             <div class="draft-item-info">
-              <div class="draft-item-title">📅 ${escHtml(dr.date)} · 📍 ${escHtml(dr.location)}</div>
-              <div class="draft-item-sub">${dr.content ? escHtml(dr.content) : '（尚無內文）'} ${(dr.photos && dr.photos.length) ? `· 📷 ${dr.photos.length}張` : ''}</div>
+              <div class="draft-item-title tab-num">${escHtml(dr.date)} · ${escHtml(dr.location)}</div>
+              <div class="draft-item-sub">${dr.content ? escHtml(dr.content) : '（尚無內文）'} ${(dr.photos && dr.photos.length) ? `· ${dr.photos.length} 張` : ''}</div>
             </div>
-            <button type="button" class="draft-resume-btn">✏️ 繼續寫</button>
+            <button type="button" class="draft-resume-btn">繼續寫</button>
             <button type="button" class="draft-del-btn" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}', event)">✕</button>
           </div>
         `).join('')}
@@ -6846,16 +7452,15 @@ function renderCalendarTab() {
       <div class="cal-weekdays"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
       <div class="cal-days-grid${calMonthSlideDir ? (' ' + calMonthSlideDir) : ''}">${cellsHtml.join('')}</div>
       <div class="cal-legend-row">
-        <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--unread-terra);color:var(--cloud-cream-pure);">未</i> 未讀日記</span>
-        <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--muted-jade);color:var(--cloud-cream);">✦</i> 已讀日記</span>
-        <span class="cal-legend-item"><i class="cal-legend-dot" style="background:var(--brushed-pewter);color:var(--cloud-cream-pure);">稿</i> 草稿</span>
-        <span class="cal-legend-item"><span class="cal-ev-span-bar" style="background:#6B5B95;display:inline-block;"></span> 跨日／休假</span>
-        <span class="cal-legend-item"><span class="cal-ev-dot" style="background:var(--brushed-pewter);display:inline-block;"></span> 行程</span>
+        <span class="cal-legend-item"><i class="cal-legend-dot-min" style="background:var(--unread-terra);"></i> 未讀</span>
+        <span class="cal-legend-item"><i class="cal-legend-dot-min" style="background:var(--muted-jade);"></i> 已讀</span>
+        <span class="cal-legend-item"><i class="cal-legend-dot-min" style="background:var(--brushed-pewter);"></i> 草稿</span>
+        <span class="cal-legend-item"><span class="cal-ev-span-bar" style="background:#6B5B95;display:inline-block;"></span> 跨日</span>
         <span class="cal-legend-item">💞 共同休假</span>
       </div>
     </div>
 
-    <!-- 加大當日日期 ＋ 毛玻璃 24H 時間軸 / 日記 雙分頁大卡片 -->
+    <!-- 輕盈奶油北歐當日總覽 ＋ 毛玻璃 24H 時間軸 / 日記 -->
     <div class="cal-day-hero-card">
       <div class="cal-day-hero-header">
         <div class="cal-hero-top">
@@ -6864,30 +7469,30 @@ function renderCalendarTab() {
             <span class="cal-day-badge-num">${escHtml(selDayNum)}</span>
           </div>
           <div class="cal-hero-info">
-            <div class="cal-hero-eyebrow">SELECTED DATE · 當日總覽</div>
+            <div class="cal-hero-eyebrow">SELECTED DATE</div>
             <div class="cal-hero-date-title">${selWeekName} · ${escHtml(selectedCalDate)}${isSelSharedOff ? `<span class="cal-hero-shared-pill">💞 共同休假</span>` : ''}</div>
-            <div class="cal-hero-stats">
-              <span>🗓️ ${dayTotalEvents} 個行程</span>
+            <div class="cal-hero-stats tab-num">
+              <span>${dayTotalEvents} 行程</span>
               <span>·</span>
-              <span>📖 ${dayDiaries.length} 篇日記${dayDrafts.length > 0 ? ` (${dayDrafts.length}草稿)` : ''}</span>
-              ${dayUnreadCount > 0 ? `<span style="color:var(--unread-terra);">· ● ${dayUnreadCount} 篇未讀</span>` : ''}
+              <span>${dayDiaries.length} 日記${dayDrafts.length > 0 ? ` (${dayDrafts.length} 草稿)` : ''}</span>
+              ${dayUnreadCount > 0 ? `<span style="color:var(--unread-terra);">· ${dayUnreadCount} 未讀</span>` : ''}
             </div>
           </div>
         </div>
 
         <div class="cal-hero-actions">
-          <button type="button" class="cal-hero-btn-primary" onclick="openNewEventModal()"><span>🗓️</span><span>新增行程</span></button>
-          <button type="button" class="cal-hero-btn-glass" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')"><span>✍️</span><span>寫日記</span></button>
-          <button type="button" class="cal-hero-btn-glass" onclick="openChalkboardNew('${escJsAttr(selectedCalDate)}')"><span>🖍️</span><span>畫黑板</span></button>
+          <button type="button" class="cal-hero-btn-primary" onclick="openNewEventModal()">${UI_SVG.calendar}<span>新增行程</span></button>
+          <button type="button" class="cal-hero-btn-glass" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')">${UI_SVG.pen}<span>寫日記</span></button>
+          <button type="button" class="cal-hero-btn-glass" onclick="openChalkboardNew('${escJsAttr(selectedCalDate)}')">${UI_SVG.chalk}<span>畫黑板</span></button>
         </div>
 
         <div class="cal-seg-bar">
           <button type="button" class="cal-seg-btn ${calDaySubTab === 'timeline' ? 'active' : ''}" onclick="setCalDaySubTab('timeline')">
-            <span>🕒 24H 時間軸</span>
+            ${UI_SVG.clock}<span>24H 時間軸</span>
           </button>
           <button type="button" class="cal-seg-btn ${calDaySubTab === 'diary' ? 'active' : ''}" onclick="setCalDaySubTab('diary')">
-            <span>📖 日記${dayDiaries.length > 0 ? ` (${dayDiaries.length})` : ''}</span>
-            ${dayUnreadCount > 0 ? `<span class="cal-seg-unread-pill">${dayUnreadCount}未讀</span>` : ''}
+            ${UI_SVG.book}<span class="tab-num">日記${dayDiaries.length > 0 ? ` (${dayDiaries.length})` : ''}</span>
+            ${dayUnreadCount > 0 ? `<span class="cal-seg-unread-pill">${dayUnreadCount}</span>` : ''}
           </button>
         </div>
       </div>
@@ -6906,10 +7511,6 @@ function renderCalendarTab() {
             }).join('')}
           </div>
         ` : ''}
-        <div class="cal-timeline-hint">
-          <span>💡 點擊任一空白時段新增事件</span>
-          <span>00:00 – 23:00</span>
-        </div>
         <div class="cal-timeline-scroll" id="calTimelineScroll">
           <div class="cal-timeline-canvas">
             ${timelineRowsHtml}
@@ -6921,14 +7522,14 @@ function renderCalendarTab() {
         <div class="cal-diary-panel">
           ${renderDateChalkboardsStripHtml(selectedCalDate)}
           <div class="cal-sub-header">
-            <span>📋 當日事件清單</span>
-            <span class="cal-sub-count">${combinedAgendaEvs.length} 個行程</span>
+            <span>當日行程</span>
+            <span class="cal-sub-count tab-num">${combinedAgendaEvs.length} 個</span>
           </div>
           ${agendaListHtml}
           <div class="cal-diary-divider">
             <div class="cal-sub-header">
-              <span>📖 當日日記紀錄</span>
-              <span class="cal-sub-count">${dayDiaries.length} 篇日記${dayDrafts.length > 0 ? ` · ${dayDrafts.length} 草稿` : ''}</span>
+              <span>當日日記</span>
+              <span class="cal-sub-count tab-num">${dayDiaries.length} 篇${dayDrafts.length > 0 ? ` · ${dayDrafts.length} 草稿` : ''}</span>
             </div>
             ${dayDraftCardsHtml}
             ${dayDiaryCardsHtml}
@@ -6970,7 +7571,7 @@ function openDiaryViewModal(id, skipPushHistory = false) {
   const modalBoardsHtml = dBoards.length > 0 ? `
     <div style="margin-bottom:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
-        <span style="font-size:11.5px;font-weight:900;color:var(--brushed-pewter);">🖍️ 本篇留言黑板 (${dBoards.length} 張 · 點擊接著畫)</span>
+        <span style="font-size:11.5px;font-weight:900;color:var(--brushed-pewter);">本篇留言黑板 (${dBoards.length} 張)</span>
         <button type="button" class="diary-id-pill" onclick="openChalkboardNew('${escJsAttr(d.date)}')">＋ 再畫一張</button>
       </div>
       <div class="cb-strip-wrap">
@@ -7003,58 +7604,58 @@ function openDiaryViewModal(id, skipPushHistory = false) {
 
     <div class="diary-modal-body">
       <div class="banff-title-row">
-        <h2 class="banff-title" style="font-size:21px;">
-          <span>📍 ${escHtml(d.location || '美好回憶')}</span>
-          <span class="diary-read-badge read">✓ 已讀</span>
+        <h2 class="banff-title" style="font-size:20px;">
+          <span>${escHtml(d.location || '美好回憶')}</span>
+          <span class="diary-read-badge read">已讀</span>
         </h2>
-        <span class="banff-outlined-badge">👥 ${escHtml(formatWithWhoDisplay(d.withWho))}</span>
+        <span class="banff-outlined-badge">${escHtml(formatWithWhoDisplay(d.withWho))}</span>
       </div>
-      <div class="banff-meta" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;">
-        <span>📅 ${escHtml(d.date)} ｜ 🕒 ${escHtml(d.timePoint || '全天')}</span>
-        <span style="color:var(--unread-terra);cursor:pointer;text-decoration:underline;font-weight:800;" onclick="markDiaryAsUnread('${escHtml(d.id)}')">● 標回未讀</span>
+      <div class="banff-meta tab-num" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;">
+        <span>${escHtml(d.date)} · ${escHtml(d.timePoint || '全天')}</span>
+        <span style="color:var(--unread-terra);cursor:pointer;font-weight:800;" onclick="markDiaryAsUnread('${escHtml(d.id)}')">標回未讀</span>
       </div>
 
       <div class="diary-modal-fulltext">${escHtml(d.content || '（無文字內容）')}</div>
 
       ${modalBoardsHtml}
 
-      <!-- #5 愛心與雙人悄悄話互動區 -->
+      <!-- 愛心與雙人悄悄話互動區（開放細線排版） -->
       <div class="diary-notes-box">
         <div class="diary-notes-head">
           <button type="button" class="diary-heart-btn ${likedByMe ? 'liked' : 'unliked'}" onclick="toggleDiaryLike('${escJsAttr(d.id)}', event)">
             <span>${likedByMe ? '❤️' : '🤍'}</span>
-            <span>${likedByMe ? '已按愛心' : '點個愛心'} (${dLikes.length})</span>
+            <span class="tab-num">${likedByMe ? '已按愛心' : '愛心'} (${dLikes.length})</span>
           </button>
           <div style="display:inline-flex;align-items:center;gap:5px;">
             <button type="button" class="diary-id-pill" onclick="toggleMyUserIdentity('${escJsAttr(d.id)}')">
-              身份：${escHtml(getProfileFull(myUserIdentity))} ⇄
+              ${escHtml(getProfileFull(myUserIdentity))} ⇄
             </button>
-            <button type="button" class="diary-id-pill" style="padding:5px 8px;" onclick="openProfileModal()" title="自訂名稱與 ICON">⚙️</button>
+            <button type="button" class="diary-id-pill" style="padding:5px 7px;display:inline-flex;align-items:center;" onclick="openProfileModal()">${UI_SVG.settings}</button>
           </div>
         </div>
-        ${dLikes.length > 0 ? `<div style="font-size:10.5px;font-weight:800;color:var(--unread-terra-deep);margin-bottom:8px;">❤️ ${dLikes.map(x => escHtml(getProfileFull(x))).join('、')} 覺得這篇超棒</div>` : ''}
-        <div style="font-size:11px;font-weight:900;color:var(--brushed-pewter);margin-bottom:6px;">💬 雙人悄悄話 (${dNotes.length})</div>
-        ${dNotes.length === 0 ? `<div style="font-size:11px;color:var(--brushed-pewter);opacity:0.8;margin-bottom:6px;">還沒有悄悄話，留一句可愛的話給對方吧 ✨</div>` : dNotes.map(n => `
+        ${dLikes.length > 0 ? `<div style="font-size:10.5px;font-weight:800;color:var(--unread-terra-deep);margin-bottom:8px;">❤️ ${dLikes.map(x => escHtml(getProfileFull(x))).join('、')}</div>` : ''}
+        <div class="tab-num" style="font-size:11px;font-weight:900;color:var(--brushed-pewter);margin-bottom:6px;">悄悄話 (${dNotes.length})</div>
+        ${dNotes.length === 0 ? `<div style="font-size:11px;color:var(--brushed-pewter);opacity:0.75;margin-bottom:6px;">尚無悄悄話</div>` : dNotes.map(n => `
           <div class="diary-note-item">
             <div class="diary-note-top">
               <strong style="color:var(--plum-noir-dark);">${escHtml(formatAuthorDisplay(n.author))}</strong>
-              <span style="display:inline-flex;align-items:center;gap:5px;color:var(--brushed-pewter);font-size:9.5px;font-weight:700;">
+              <span class="tab-num" style="display:inline-flex;align-items:center;gap:5px;color:var(--brushed-pewter);font-size:9.5px;font-weight:700;">
                 <span>${escHtml(n.time || '')}</span>
-                <button type="button" class="diary-note-del" onclick="askDeleteDiaryWhisper('${escJsAttr(d.id)}', '${escJsAttr(n.id)}')" title="刪除留言">✕</button>
+                <button type="button" class="diary-note-del" onclick="askDeleteDiaryWhisper('${escJsAttr(d.id)}', '${escJsAttr(n.id)}')">✕</button>
               </span>
             </div>
             <div class="diary-note-text">${escHtml(n.text)}</div>
           </div>
         `).join('')}
         <div class="diary-note-input-row">
-          <input type="text" class="f-input" id="diaryWhisperInput" placeholder="以${escHtml(getProfileName(myUserIdentity))}身分留一句悄悄話..." style="padding:8px 11px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addDiaryWhisper('${escJsAttr(d.id)}');}">
+          <input type="text" class="f-input" id="diaryWhisperInput" placeholder="以${escHtml(getProfileName(myUserIdentity))}身分留言..." style="padding:8px 11px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addDiaryWhisper('${escJsAttr(d.id)}');}">
           <button type="button" class="diary-note-send-btn" onclick="addDiaryWhisper('${escJsAttr(d.id)}')">送出</button>
         </div>
       </div>
 
       <div style="display:flex;gap:10px;">
-        <button class="submit-pill-btn" style="height:44px;font-size:13px;margin-bottom:0;background:var(--brushed-pewter);flex:0.8;" onclick="closeDiaryViewModal()">關閉</button>
-        <button class="submit-pill-btn" style="height:44px;font-size:13px;margin-bottom:0;flex:1.2;" onclick="closeDiaryViewModal();openEditDiary('${escHtml(d.id)}')">✏️ 編輯此篇日記 / 新增照片</button>
+        <button class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;background:var(--brushed-pewter);flex:0.8;" onclick="closeDiaryViewModal()">關閉</button>
+        <button class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;flex:1.2;" onclick="closeDiaryViewModal();openEditDiary('${escHtml(d.id)}')">${UI_SVG.pen}<span>編輯日記</span></button>
       </div>
     </div>
   `;
@@ -10342,6 +10943,32 @@ function getBoardPreviewSrc(b) {
   return '';
 }
 
+function bindHomeChalkboardSwipe() {
+  const frame = document.getElementById('homeChalkboardFrame');
+  if (!frame || frame.dataset.swipeBound === '1') return;
+  frame.dataset.swipeBound = '1';
+  let sx = 0, sy = 0, dx = 0, down = false, lockedX = false;
+  frame.addEventListener('pointerdown', e => {
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    down = true; lockedX = false; sx = e.clientX; sy = e.clientY; dx = 0;
+  });
+  frame.addEventListener('pointermove', e => {
+    if (!down) return;
+    dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    if (!lockedX && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) lockedX = true;
+  });
+  function endCbSwipe() {
+    if (!down) return;
+    down = false;
+    if (lockedX && Math.abs(dx) > 42) {
+      shiftHomeChalkboard(dx < 0 ? 1 : -1);
+    }
+  }
+  frame.addEventListener('pointerup', endCbSwipe);
+  frame.addEventListener('pointercancel', endCbSwipe);
+}
+
 function renderHomeTodayChalkboardCardHtml() {
   const todayStr = getLocalTodayStr();
   const todayBoards = getBoardsForDate(todayStr);
@@ -10351,16 +10978,13 @@ function renderHomeTodayChalkboardCardHtml() {
       <div class="cb-home-card">
         <div class="cb-home-head" style="margin-bottom:8px;">
           <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:18px;">🖍️</span>
-            <div>
-              <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">今日雙人留言黑板</div>
-              <div style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">拿起 S Pen 畫張小塗鴉或寫句早安給對方 ✨</div>
-            </div>
+            <span style="color:var(--plum-noir-dark);display:inline-flex;">${UI_SVG.chalk}</span>
+            <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">今日留言黑板</div>
           </div>
-          <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:var(--muted-jade-soft);color:var(--plum-noir-dark);">${escHtml(todayStr.slice(5))}</span>
+          <span class="tab-num" style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:var(--muted-jade-soft);color:var(--plum-noir-dark);">${escHtml(todayStr.slice(5))}</span>
         </div>
         <button type="button" class="cb-act-btn jade" style="width:100%;height:40px;" onclick="openChalkboardNew('${escJsAttr(todayStr)}')">
-          <span>🖍️</span><span>立即畫下今日第一塊黑板</span>
+          ${UI_SVG.pen}<span>畫下今日黑板</span>
         </button>
       </div>
     `;
@@ -10376,30 +11000,32 @@ function renderHomeTodayChalkboardCardHtml() {
     <div class="cb-home-card">
       <div class="cb-home-head">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-          <span style="font-size:18px;">🖍️</span>
+          <span style="color:var(--plum-noir-dark);display:inline-flex;">${UI_SVG.chalk}</span>
           <div style="min-width:0;">
             <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);display:flex;align-items:center;gap:6px;">
               <span>今日留言黑板</span>
               ${hasUnread ? `<span style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--unread-terra-soft);color:var(--unread-terra-deep);">● 新塗鴉</span>` : ''}
             </div>
-            <div style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">${escHtml(todayStr)} · 共 ${todayBoards.length} 張</div>
+            <div class="tab-num" style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">${escHtml(todayStr)} · 共 ${todayBoards.length} 張</div>
           </div>
         </div>
-        <span style="font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:99px;background:var(--unread-terra-soft);color:var(--unread-terra-deep);flex-shrink:0;">${homeBoardIdx + 1} / ${todayBoards.length}</span>
+        <span class="tab-num" style="font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:99px;background:var(--unread-terra-soft);color:var(--unread-terra-deep);flex-shrink:0;">${homeBoardIdx + 1} / ${todayBoards.length}</span>
       </div>
 
-      <div class="cb-board-frame">
-        <img src="${escHtml(src)}" alt="今日留言黑板" onclick="openFullLightbox(['${escJsAttr(src)}'], 0)">
-        ${todayBoards.length > 1 ? `
-          <button type="button" class="cb-nav-arrow" style="left:8px;" onclick="shiftHomeChalkboard(-1)">‹</button>
-          <button type="button" class="cb-nav-arrow" style="right:8px;" onclick="shiftHomeChalkboard(1)">›</button>
-        ` : ''}
-        <div class="cb-author-tag">${escHtml(formatAuthorDisplay(cur.author))}${cur.time ? ' · ' + escHtml(cur.time) : ''}</div>
+      <div class="cb-board-stack-wrap ${todayBoards.length > 1 ? 'has-multi' : ''}">
+        <div class="cb-board-frame" id="homeChalkboardFrame">
+          <img src="${escHtml(src)}" alt="今日留言黑板" onclick="openFullLightbox(['${escJsAttr(src)}'], 0)">
+          ${todayBoards.length > 1 ? `
+            <button type="button" class="cb-nav-arrow" style="left:8px;" onclick="shiftHomeChalkboard(-1)">‹</button>
+            <button type="button" class="cb-nav-arrow" style="right:8px;" onclick="shiftHomeChalkboard(1)">›</button>
+          ` : ''}
+          <div class="cb-author-tag">${escHtml(formatAuthorDisplay(cur.author))}${cur.time ? ' · ' + escHtml(cur.time) : ''}</div>
+        </div>
       </div>
 
       <div class="cb-home-actions">
-        <button type="button" class="cb-act-btn dark" onclick="openChalkboardContinue('${escJsAttr(cur.diaryId)}', '${escJsAttr(cur.boardId)}')">✏️ 在這張接著畫</button>
-        <button type="button" class="cb-act-btn jade" onclick="openChalkboardNew('${escJsAttr(todayStr)}')">＋ 再畫一張黑板</button>
+        <button type="button" class="cb-act-btn dark" onclick="openChalkboardContinue('${escJsAttr(cur.diaryId)}', '${escJsAttr(cur.boardId)}')">${UI_SVG.pen}<span>接著畫</span></button>
+        <button type="button" class="cb-act-btn jade" onclick="openChalkboardNew('${escJsAttr(todayStr)}')">${UI_SVG.plus}<span>再畫一張</span></button>
       </div>
     </div>
   `;
@@ -10489,16 +11115,13 @@ function renderHomePostsPreviewCardHtml() {
       <div class="home-posts-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div style="display:flex;align-items:center;gap:7px;">
-            <span style="font-size:17px;">🔖</span>
-            <div>
-              <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">雙人共享貼文收藏</div>
-              <div style="font-size:10.5px;font-weight:700;color:var(--brushed-pewter);">在 IG / Threads / YT 按「分享」即可 3 秒收入口袋 ✨</div>
-            </div>
+            <span style="color:var(--plum-noir-dark);display:inline-flex;">${UI_SVG.bookmark}</span>
+            <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">雙人共享貼文</div>
           </div>
           <button type="button" style="border:none;background:rgba(13,27,42,0.08);color:var(--plum-noir-dark);border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="switchTab('posts')">全部 ›</button>
         </div>
         <button type="button" class="cb-act-btn dark" style="width:100%;height:38px;margin-top:9px;" onclick="openPostSaveModal({ isPrivate: false })">
-          <span>＋</span><span>手動貼上第一篇共享貼文連結</span>
+          ${UI_SVG.plus}<span>新增共享貼文</span>
         </button>
       </div>
     `;
@@ -10508,13 +11131,12 @@ function renderHomePostsPreviewCardHtml() {
     <div class="home-posts-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <div style="display:flex;align-items:center;gap:7px;min-width:0;">
-          <span style="font-size:17px;">🔖</span>
+          <span style="color:var(--plum-noir-dark);display:inline-flex;">${UI_SVG.bookmark}</span>
           <div style="min-width:0;">
             <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);display:flex;align-items:center;gap:6px;">
               <span>最新共享貼文</span>
-              <span style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--muted-jade-soft);color:#355244;">💞 雙人共享</span>
+              <span class="tab-num" style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--muted-jade-soft);color:#355244;">${sharedPosts.length} 篇</span>
             </div>
-            <div style="font-size:10px;font-weight:700;color:var(--brushed-pewter);">共 ${sharedPosts.length} 篇共享貼文</div>
           </div>
         </div>
         <button type="button" style="border:none;background:rgba(13,27,42,0.08);color:var(--plum-noir-dark);border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="switchTab('posts')">全部 ›</button>
@@ -10541,10 +11163,11 @@ function renderHomePostsPreviewCardHtml() {
   `;
 }
 
-// 頁面 ⑤：跨平台貼文收藏夾主畫面（液態毛玻璃口袋資料夾 ＋ 全域搜尋 ＋ 雙欄卡片）
+// 頁面 ⑤：跨平台貼文收藏夾主畫面（液態毛玻璃口袋 ＋ 層疊雜誌 3D 抽殼 ＋ 10° 底部資料夾列 ＋ 手動排序）
 function setPostViewMode(m) {
   postViewMode = (m === 'all') ? 'all' : 'folders';
   postOpenFolderId = null;
+  postSortMode = false;
   nativeHaptic('light');
   renderScreen();
 }
@@ -10553,9 +11176,51 @@ function setPostFilterScope(sc) {
   postFilterScope = sc || 'ALL';
   if (postFilterScope !== 'ALL' && postFilterScope !== 'shared' && postFilterScope !== 'private') {
     postOpenFolderId = null;
+    postSortMode = false;
   }
   nativeHaptic('light');
   renderScreen();
+}
+
+function togglePostSortMode() {
+  if (postPeelAnimating) return;
+  postSortMode = !postSortMode;
+  nativeHaptic('tick');
+  renderScreen();
+}
+
+function movePostFolder(folderId, isPrivate, dir, ev) {
+  if (ev) ev.stopPropagation();
+  const arr = isPrivate ? privatePostFolders : sharedPostFolders;
+  if (!Array.isArray(arr) || arr.length <= 1) return;
+  const idx = arr.findIndex(f => String(f.id) === String(folderId));
+  const next = idx + dir;
+  if (idx < 0 || next < 0 || next >= arr.length) return;
+  const tmp = arr[idx];
+  arr[idx] = arr[next];
+  arr[next] = tmp;
+  nativeHaptic('tick');
+  saveLocal();
+  const dyn = document.getElementById('psDynamicBody');
+  if (dyn) dyn.innerHTML = renderPostsBodyHtml();
+  else renderScreen();
+
+  if (!isPrivate && gasUrl) {
+    enqueueBgCloudJob({
+      kind: 'postFolders',
+      entityId: 'shared_post_folders_order',
+      label: '資料夾排序',
+      doneText: '資料夾排序已同步',
+      timeoutMs: 20000,
+      payload: { action: 'savePostFolders', postFolders: sharedPostFolders },
+      onSuccess: (data) => {
+        if (Array.isArray(data.postFolders) && data.postFolders.length > 0) {
+          sharedPostFolders = data.postFolders;
+          saveLocal();
+        }
+      }
+    });
+  }
 }
 
 let postFolderFlyOrigin = null;
@@ -10563,79 +11228,403 @@ let postCatchingFolderKey = null;
 let postFolderAnimatingClose = false;
 let postSavedFolderScrollTop = 0;
 
-function openPostFolder(folderId, isPrivate, el) {
-  if (postFolderAnimatingClose) return;
-  postCatchingFolderKey = null;
-  const sc = document.getElementById('screenContent');
-  postSavedFolderScrollTop = sc ? sc.scrollTop : 0;
+function parsePostFolderKey(keyStr) {
+  if (!keyStr) return null;
+  const isPrivate = String(keyStr).startsWith('priv:');
+  const id = String(keyStr).slice(String(keyStr).indexOf(':') + 1);
+  return { id, isPrivate, key: String(keyStr) };
+}
+
+function getPostsForFolderKey(keyStr) {
+  const info = parsePostFolderKey(keyStr);
+  if (!info) return [];
+  const pool = info.isPrivate ? (privatePosts || []) : (sharedPosts || []);
+  return pool
+    .filter(p => String(p.folderId) === String(info.id))
+    .map(p => ({ ...p, _isPrivate: info.isPrivate }))
+    .sort((a, b) => String(b.savedAt || b.id || '').localeCompare(String(a.savedAt || a.id || '')));
+}
+
+function getAllPostFolderEntries() {
+  const out = [];
+  (sharedPostFolders || []).forEach(f => out.push({ ...f, _isPrivate: false }));
+  (privatePostFolders || []).forEach(f => out.push({ ...f, _isPrivate: true }));
+  return out;
+}
+
+// ===== 3 款自動套用北歐雜誌版型 =====
+function buildPostMagazinePageHtml(p, idx, totalCount) {
+  const isPriv = !!p._isPrivate;
+  const thumb = getPostThumbSrc(p, isPriv);
+  const fMeta = getPostFolderMeta(p.folderId, isPriv);
+  const toneObj = POST_FOLDER_TONE_STYLES[fMeta.tone] || (isPriv ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand);
+  const pageNo = `${String(idx + 1).padStart(2, '0')} / ${String(Math.max(1, totalCount)).padStart(2, '0')}`;
+  const plat = p.platform || '其他';
+  const title = p.title || p.note || p.url || '未命名貼文';
+  const summary = p.summary || '';
+  const shortDate = String(p.savedAt || '').slice(5, 10) || '';
+  const authorLine = `${formatAuthorDisplay(p.author)}${shortDate ? ' · ' + shortDate : ''}`;
+  const openDetailJs = `openPostDetailModal('${escJsAttr(p.id)}', ${isPriv ? 'true' : 'false'})`;
+  const openAppBtn = (cls) => p.url
+    ? `<button type="button" class="${cls}" onclick="event.stopPropagation();nativeOpenExternalUrl('${escJsAttr(p.url)}')">前往原 App ↗</button>`
+    : `<button type="button" class="${cls}" onclick="event.stopPropagation();${openDetailJs}">檢視詳情</button>`;
+
+  const layoutIdx = idx % 3;
+  if (layoutIdx === 0) {
+    return `
+      <div class="ps-mag-a" style="${thumb ? '' : `background:${toneObj.back};`}" onclick="${openDetailJs}">
+        ${thumb
+          ? `<img src="${escHtml(thumb)}" alt="">`
+          : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:66px;opacity:0.22;padding-bottom:76px;">${escHtml(fMeta.icon || '🔖')}</div>`}
+        <div class="ps-mag-a-scrim"></div>
+        <div class="ps-mag-a-top">
+          <span class="ps-mag-chip glass">${escHtml(plat)}</span>
+          <span class="ps-mag-chip glass tab-num">${pageNo}</span>
+        </div>
+        <div class="ps-mag-a-bottom">
+          ${p.note ? `<span class="ps-mag-chip glass" style="margin-bottom:7px;"># ${escHtml(p.note)}</span>` : ''}
+          <div class="ps-mag-clamp-2" style="font-size:18px;font-weight:900;line-height:1.28;letter-spacing:-0.3px;">${escHtml(title)}</div>
+          ${summary ? `<div class="ps-mag-clamp-2" style="font-size:11.5px;opacity:0.84;line-height:1.5;margin-top:5px;">${escHtml(summary)}</div>` : ''}
+          <div class="ps-mag-foot">
+            <span style="font-size:10.5px;opacity:0.82;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(authorLine)}</span>
+            ${openAppBtn('ps-mag-cta-light')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  if (layoutIdx === 1) {
+    return `
+      <div class="ps-mag-b" onclick="${openDetailJs}">
+        <div class="ps-mag-b-photo" style="${thumb ? '' : `background:${toneObj.back};`}">
+          ${thumb
+            ? `<img src="${escHtml(thumb)}" alt="">`
+            : `<span style="font-size:48px;opacity:0.75;">${escHtml(fMeta.icon || '🔖')}</span>`}
+          <span class="ps-mag-chip glass" style="position:absolute;top:10px;left:10px;">${escHtml(plat)}</span>
+          <span class="ps-mag-chip glass tab-num" style="position:absolute;top:10px;right:10px;">${pageNo}</span>
+        </div>
+        <div class="ps-mag-b-content">
+          <div style="min-height:0;overflow:hidden;">
+            ${p.note ? `<span class="ps-mag-chip jade" style="margin-bottom:5px;"># ${escHtml(p.note)}</span>` : ''}
+            <div class="ps-mag-clamp-2" style="font-size:15.5px;font-weight:900;line-height:1.3;">${escHtml(title)}</div>
+            ${summary ? `<div class="ps-mag-clamp-2" style="font-size:11.5px;color:var(--brushed-pewter);line-height:1.5;margin-top:5px;border-left:2.5px solid var(--frosted-blue);padding-left:8px;">${escHtml(summary)}</div>` : ''}
+          </div>
+          <div class="ps-mag-foot" style="border-top:1px solid rgba(13,27,42,0.08);padding-top:8px;">
+            <span style="font-size:10.5px;color:var(--brushed-pewter);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(authorLine)}</span>
+            ${openAppBtn('ps-mag-cta-dark')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  return `
+    <div class="ps-mag-c" onclick="${openDetailJs}">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="ps-mag-chip terra">${escHtml(plat)}</span>
+        <span class="tab-num" style="font-size:11px;font-weight:900;color:var(--brushed-pewter);">${pageNo}</span>
+      </div>
+      <div class="ps-mag-c-polaroid">
+        ${thumb
+          ? `<img src="${escHtml(thumb)}" alt="">`
+          : `<div style="width:100%;height:146px;border-radius:10px;background:${toneObj.back};display:flex;align-items:center;justify-content:center;font-size:42px;">${escHtml(fMeta.icon || '🔖')}</div>`}
+        <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);margin-top:5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.note ? '# ' + escHtml(p.note) : escHtml(fMeta.name || '')}</div>
+      </div>
+      <div>
+        <div class="ps-mag-clamp-2" style="font-size:15px;font-weight:900;line-height:1.28;">${escHtml(title)}</div>
+        ${summary ? `<div class="ps-mag-clamp-2" style="font-size:11px;color:var(--brushed-pewter);line-height:1.46;margin-top:4px;">${escHtml(summary)}</div>` : ''}
+        <div class="ps-mag-foot">
+          <span style="font-size:10.5px;color:var(--brushed-pewter);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(authorLine)}</span>
+          ${openAppBtn('ps-mag-cta-dark')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== 連續無停頓 rAF 3D 抽殼動畫引擎 =====
+function psClamp01(v) { return Math.max(0, Math.min(1, v)); }
+function psEaseOutCubic(x) { return 1 - Math.pow(1 - psClamp01(x), 3); }
+function psEaseInOutCubic(x) { const c = psClamp01(x); return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2; }
+function psSmoothstep(e0, e1, x) { const t = psClamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); }
+
+function buildPostPeelOverlayDom(overlay, folder, isPrivate, geom, postsToShow, pageIdxs, totalCount) {
+  const toneObj = POST_FOLDER_TONE_STYLES[folder.tone] || (isPrivate ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand);
+  overlay.innerHTML = `
+    <div class="ps-peel-assembly" id="psPeelAssembly" style="left:${geom.finalLeft}px;top:${geom.finalTop}px;width:${geom.finalWidth}px;height:${geom.finalHeight}px;">
+      <div class="ps-peel-shell-back" id="psPeelShellBack">
+        <div class="ps-peel-tab" style="background:${toneObj.tab};"></div>
+        <div class="ps-peel-back-panel" style="background:${toneObj.back};"></div>
+      </div>
+      <div class="ps-peel-pages-wrap" id="psPeelPagesWrap">
+        ${postsToShow.map((p, i) => `
+          <div class="ps-peel-sheet-item" data-idx="${i}" style="z-index:${3 - i};">
+            ${buildPostMagazinePageHtml(p, pageIdxs[i], totalCount)}
+          </div>
+        `).join('')}
+      </div>
+      <div class="ps-peel-shell-front ${isPrivate ? 'is-private' : ''}" id="psPeelShellFront">
+        <div class="ps-peel-front-badge">${escHtml(folder.icon || '📁')}</div>
+        <div class="ps-peel-front-title">${escHtml(folder.name || '')}</div>
+      </div>
+    </div>
+  `;
+}
+
+function applyPostPeelFrame(t, refs, geom) {
+  const pMove = psEaseOutCubic(t);
+  const tx = geom.startDx * (1 - pMove);
+  const ty = geom.startDy * (1 - pMove);
+  const sc = geom.startScale + (1 - geom.startScale) * pMove;
+  refs.assembly.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+
+  const shellFlip = psSmoothstep(0.16, 0.50, t);
+  const shellOp = 1 - psSmoothstep(0.24, 0.48, t);
+  const frontRotX = -92 * shellFlip;
+  const frontDropY = 175 * Math.pow(shellFlip, 1.35);
+  refs.shellFront.style.transform = `perspective(950px) translate3d(0, ${frontDropY.toFixed(2)}px, 0) rotateX(${frontRotX.toFixed(2)}deg)`;
+  refs.shellFront.style.opacity = shellOp.toFixed(3);
+
+  const backOp = 1 - psSmoothstep(0.18, 0.44, t);
+  const backDropY = 135 * Math.pow(shellFlip, 1.2);
+  const backScale = 1 - 0.14 * shellFlip;
+  refs.shellBack.style.transform = `translate3d(0, ${backDropY.toFixed(2)}px, 0) scale(${backScale.toFixed(4)})`;
+  refs.shellBack.style.opacity = backOp.toFixed(3);
+
+  const innerBloom = psSmoothstep(0.42, 0.94, t);
+  const pageInnerScale = 0.84 + 0.16 * innerBloom;
+  const pageInnerY = -10 * (1 - innerBloom);
+  refs.pagesWrap.style.transform = `translate3d(0, ${pageInnerY.toFixed(2)}px, 0) scale(${pageInnerScale.toFixed(4)})`;
+
+  const fanP = psSmoothstep(0.32, 0.92, t);
+  refs.sheets.forEach((sh, i) => {
+    if (i === 0) {
+      sh.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      sh.style.opacity = '1';
+    } else if (i === 1) {
+      const sy = -13 * fanP;
+      const ssc = 0.985 - 0.04 * fanP;
+      sh.style.transform = `translate3d(0, ${sy.toFixed(2)}px, 0) scale(${ssc.toFixed(4)})`;
+      sh.style.opacity = (0.35 + 0.53 * fanP).toFixed(3);
+    } else if (i === 2) {
+      const sy = -24 * fanP;
+      const ssc = 0.97 - 0.08 * fanP;
+      sh.style.transform = `translate3d(0, ${sy.toFixed(2)}px, 0) scale(${ssc.toFixed(4)})`;
+      sh.style.opacity = (0.14 + 0.42 * fanP).toFixed(3);
+    }
+  });
+}
+
+function runPostPeelOpenAnimation(folderId, isPrivate, originRect, isFromShelf) {
   const key = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
-  if (el && typeof el.getBoundingClientRect === 'function') {
-    const r = el.getBoundingClientRect();
-    postFolderFlyOrigin = { cx: r.left + r.width / 2, cy: r.top + r.height * 0.42 };
-    el.classList.add('opening');
-    nativeHaptic('light');
-    setTimeout(() => {
-      postOpenFolderId = key;
-      pushBackHistory('postFolder');
-      renderScreen();
-      const scAfter = document.getElementById('screenContent');
-      if (scAfter) scAfter.scrollTop = 0;
-      applyPostFolderFlyOutPhysics();
-    }, 105);
-  } else {
-    postFolderFlyOrigin = null;
-    postOpenFolderId = key;
-    nativeHaptic('light');
+  const fMeta = getPostFolderMeta(folderId, isPrivate);
+  const folderPosts = getPostsForFolderKey(key);
+  const overlay = document.getElementById('postPeelOverlay');
+
+  if (!isFromShelf) {
+    postLastTappedFolderRect = originRect;
     pushBackHistory('postFolder');
+  }
+
+  // 空資料夾直接開啟，不跑抽殼空畫面
+  if (!overlay || !originRect || folderPosts.length === 0) {
+    postOpenFolderId = key;
+    postFolderDisplayMode = 'stack';
+    postMagDeckIdx = 0;
     renderScreen();
     const scAfter = document.getElementById('screenContent');
     if (scAfter) scAfter.scrollTop = 0;
+    return;
+  }
+
+  postPeelAnimating = true;
+  postOpenFolderId = key;
+  postFolderDisplayMode = 'stack';
+  postMagDeckIdx = 0;
+  renderScreen();
+  const scAfter = document.getElementById('screenContent');
+  if (scAfter) scAfter.scrollTop = 0;
+
+  const realDeck = document.getElementById('psMagDeckWrap');
+  const ovRect = overlay.getBoundingClientRect();
+  const deckRect = realDeck ? realDeck.getBoundingClientRect() : null;
+  if (!deckRect || deckRect.width < 100) {
+    postPeelAnimating = false;
+    return;
+  }
+
+  realDeck.style.visibility = 'hidden';
+  const finalWidth = deckRect.width;
+  const finalHeight = 404;
+  const finalLeft = deckRect.left - ovRect.left;
+  const finalTop = deckRect.top - ovRect.top + 20;
+  const startScale = Math.max(0.22, Math.min(0.85, originRect.width / finalWidth));
+  const geom = {
+    finalLeft, finalTop, finalWidth, finalHeight,
+    startDx: (originRect.left + originRect.width / 2) - (finalLeft + finalWidth / 2),
+    startDy: (originRect.top + originRect.height / 2) - (finalTop + finalHeight / 2),
+    startScale
+  };
+
+  const showSlice = folderPosts.slice(0, 3);
+  buildPostPeelOverlayDom(overlay, fMeta, isPrivate, geom, showSlice, showSlice.map((_, i) => i), folderPosts.length);
+  const refs = {
+    assembly: document.getElementById('psPeelAssembly'),
+    shellBack: document.getElementById('psPeelShellBack'),
+    shellFront: document.getElementById('psPeelShellFront'),
+    pagesWrap: document.getElementById('psPeelPagesWrap'),
+    sheets: Array.from(overlay.querySelectorAll('.ps-peel-sheet-item'))
+  };
+
+  const chromeEls = isFromShelf
+    ? [document.querySelector('.ps-open-head'), document.getElementById('psMagPageBar')]
+    : [document.querySelector('.ps-open-head'), document.getElementById('psFolderShelfSec')];
+  const validChrome = chromeEls.filter(Boolean);
+  validChrome.forEach(el => {
+    el.style.opacity = isFromShelf ? '0.6' : '0';
+    el.style.transform = 'translateY(8px)';
+  });
+
+  applyPostPeelFrame(0, refs, geom);
+  const totalMs = isFromShelf ? 510 : 580;
+  const t0 = performance.now();
+
+  function tick(now) {
+    const t = psClamp01((now - t0) / totalMs);
+    applyPostPeelFrame(t, refs, geom);
+    const chromeFade = psSmoothstep(0.42, 0.90, t);
+    const chromeY = (1 - chromeFade) * 8;
+    validChrome.forEach(el => {
+      el.style.opacity = (isFromShelf ? (0.6 + 0.4 * chromeFade) : chromeFade).toFixed(3);
+      el.style.transform = `translate3d(0, ${chromeY.toFixed(2)}px, 0)`;
+    });
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      const dk = document.getElementById('psMagDeckWrap');
+      if (dk) dk.style.visibility = 'visible';
+      validChrome.forEach(el => { el.style.opacity = ''; el.style.transform = ''; });
+      overlay.innerHTML = '';
+      postPeelAnimating = false;
+      const activeSf = document.querySelector('.ps-shelf-folder.active');
+      if (activeSf) activeSf.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+function openPostFolder(folderId, isPrivate, el) {
+  if (postSortMode || postPeelAnimating || postFolderAnimatingClose) return;
+  postCatchingFolderKey = null;
+  const sc = document.getElementById('screenContent');
+  postSavedFolderScrollTop = sc ? sc.scrollTop : 0;
+  nativeHaptic('light');
+
+  const overlay = document.getElementById('postPeelOverlay');
+  if (el && overlay && typeof el.getBoundingClientRect === 'function') {
+    const ovRect = overlay.getBoundingClientRect();
+    const stageEl = el.querySelector('.ps-pocket-stage') || el;
+    const pRect = stageEl.getBoundingClientRect();
+    const origin = {
+      left: pRect.left - ovRect.left,
+      top: pRect.top - ovRect.top,
+      width: pRect.width,
+      height: pRect.height
+    };
+    postFolderFlyOrigin = { cx: pRect.left + pRect.width / 2, cy: pRect.top + pRect.height * 0.45 };
+    runPostPeelOpenAnimation(folderId, isPrivate, origin, false);
+  } else {
+    postFolderFlyOrigin = null;
+    runPostPeelOpenAnimation(folderId, isPrivate, null, false);
   }
 }
 
-function applyPostFolderFlyOutPhysics() {
-  const grid = document.getElementById('psPostsGrid');
-  if (!grid) return;
-  const vh = window.innerHeight || 900;
-  const allCards = Array.from(grid.querySelectorAll('.ps-post-card'));
-  const visibleCards = allCards.filter(card => {
-    const cr = card.getBoundingClientRect();
-    return cr.bottom > -20 && cr.top < vh + 40;
-  }).slice(0, 10);
-  const origin = postFolderFlyOrigin;
-  const rots = [-13, 11, -8, 9, -6, 7, -5, 5, -4, 4];
-  visibleCards.forEach((card, i) => {
-    let dx = 0;
-    let dy = 38;
-    if (origin) {
-      const cr = card.getBoundingClientRect();
-      dx = Math.round(origin.cx - (cr.left + cr.width / 2));
-      dy = Math.round(origin.cy - (cr.top + cr.height / 2));
-    }
-    card.style.setProperty('--fly-x', dx + 'px');
-    card.style.setProperty('--fly-y', dy + 'px');
-    card.style.setProperty('--fly-rot', rots[i % rots.length] + 'deg');
-    card.style.setProperty('--stagger', (i * 42) + 'ms');
-    card.classList.add('fly-in');
-  });
+function switchPostFolderFromShelf(folderId, isPrivate, el) {
+  if (postPeelAnimating) return;
+  const nextKey = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
+  if (nextKey === postOpenFolderId) return;
+  nativeHaptic('light');
+  const overlay = document.getElementById('postPeelOverlay');
+  if (el && overlay) {
+    const ovRect = overlay.getBoundingClientRect();
+    const bRect = el.getBoundingClientRect();
+    const origin = {
+      left: bRect.left - ovRect.left,
+      top: bRect.top - ovRect.top,
+      width: bRect.width,
+      height: bRect.height
+    };
+    runPostPeelOpenAnimation(folderId, isPrivate, origin, true);
+  } else {
+    postOpenFolderId = nextKey;
+    postMagDeckIdx = 0;
+    renderScreen();
+  }
 }
 
 function exitPostFolder() {
-  if (postFolderAnimatingClose || !postOpenFolderId) return;
+  if (postPeelAnimating || postFolderAnimatingClose || !postOpenFolderId) return;
   nativeHaptic('tick');
   const returningKey = postOpenFolderId;
-  const grid = document.getElementById('psPostsGrid');
-  const allCards = grid ? Array.from(grid.querySelectorAll('.ps-post-card')) : [];
-  const vh = window.innerHeight || 900;
-  const visibleCards = [];
-  const offscreenCards = [];
-  allCards.forEach(card => {
-    const cr = card.getBoundingClientRect();
-    if (cr.bottom > 0 && cr.top < vh) visibleCards.push(card);
-    else offscreenCards.push(card);
-  });
+  const info = parsePostFolderKey(returningKey);
+  const fMeta = info ? getPostFolderMeta(info.id, info.isPrivate) : null;
+  const overlay = document.getElementById('postPeelOverlay');
 
-  if (visibleCards.length === 0) {
+  // 網格攤開模式：卡片快速飛回資料夾
+  if (postFolderDisplayMode === 'grid') {
+    const grid = document.getElementById('psPostsGrid');
+    const allCards = grid ? Array.from(grid.querySelectorAll('.ps-post-card')) : [];
+    const vh = window.innerHeight || 900;
+    const visibleCards = [];
+    const offscreenCards = [];
+    allCards.forEach(card => {
+      const cr = card.getBoundingClientRect();
+      if (cr.bottom > 0 && cr.top < vh) visibleCards.push(card);
+      else offscreenCards.push(card);
+    });
+    if (visibleCards.length === 0) {
+      postOpenFolderId = null;
+      postCatchingFolderKey = returningKey;
+      renderScreen();
+      const scBack = document.getElementById('screenContent');
+      if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
+      setTimeout(() => { postCatchingFolderKey = null; }, 420);
+      return;
+    }
+    postFolderAnimatingClose = true;
+    offscreenCards.forEach(card => { card.style.visibility = 'hidden'; });
+    const origin = postFolderFlyOrigin;
+    const rots = [-13, 11, -8, 9, -6, 7, -5, 5];
+    visibleCards.forEach((card, i) => {
+      let dx = 0, dy = 38;
+      if (origin) {
+        const cr = card.getBoundingClientRect();
+        dx = Math.round(origin.cx - (cr.left + cr.width / 2));
+        dy = Math.round(origin.cy - (cr.top + cr.height / 2));
+      }
+      card.classList.remove('fly-in');
+      void card.offsetWidth;
+      card.style.setProperty('--fly-x', dx + 'px');
+      card.style.setProperty('--fly-y', dy + 'px');
+      card.style.setProperty('--fly-rot', rots[i % rots.length] + 'deg');
+      card.style.setProperty('--stagger-back', ((visibleCards.length - 1 - i) * 20) + 'ms');
+      card.classList.add('fly-out');
+    });
+    setTimeout(() => {
+      postOpenFolderId = null;
+      postCatchingFolderKey = returningKey;
+      postFolderAnimatingClose = false;
+      renderScreen();
+      const scBack = document.getElementById('screenContent');
+      if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
+      setTimeout(() => { postCatchingFolderKey = null; }, 420);
+    }, 200 + Math.min(visibleCards.length, 6) * 20);
+    return;
+  }
+
+  // 層疊雜誌模式：對稱反向 3D 抽殼收合（t: 1 → 0）
+  const curPosts = getPostsForFolderKey(returningKey);
+  const realDeck = document.getElementById('psMagDeckWrap');
+  if (!overlay || !fMeta || curPosts.length === 0 || !realDeck) {
     postOpenFolderId = null;
     postCatchingFolderKey = returningKey;
     renderScreen();
@@ -10645,38 +11634,309 @@ function exitPostFolder() {
     return;
   }
 
-  postFolderAnimatingClose = true;
-  // 先立刻隱藏螢幕外的卡片，徹底消除捲動後出現「兩層飛回」的重疊感
-  offscreenCards.forEach(card => { card.style.visibility = 'hidden'; });
+  postPeelAnimating = true;
+  const ovRect = overlay.getBoundingClientRect();
+  const deckRect = realDeck.getBoundingClientRect();
+  const finalWidth = deckRect.width;
+  const finalHeight = 404;
+  const finalLeft = deckRect.left - ovRect.left;
+  const finalTop = deckRect.top - ovRect.top + 20;
 
-  const origin = postFolderFlyOrigin;
-  const rots = [-13, 11, -8, 9, -6, 7, -5, 5, -4, 4];
-  visibleCards.forEach((card, i) => {
-    let dx = 0;
-    let dy = 38;
-    if (origin) {
-      const cr = card.getBoundingClientRect();
-      dx = Math.round(origin.cx - (cr.left + cr.width / 2));
-      dy = Math.round(origin.cy - (cr.top + cr.height / 2));
+  const count = Math.min(3, curPosts.length);
+  const idxs = [];
+  for (let off = 0; off < count; off++) idxs.push((postMagDeckIdx + off) % curPosts.length);
+  const ordered = idxs.map(i => curPosts[i]);
+
+  // 先切回資料夾清單並還原捲動位置，以精準量測目標資料夾位置
+  postOpenFolderId = null;
+  renderScreen();
+  const scBack = document.getElementById('screenContent');
+  if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
+
+  const gridEl = document.querySelector('.ps-folders-grid');
+  const targetTile = Array.from(document.querySelectorAll('.ps-folder-item')).find(el => el.getAttribute('data-fkey') === returningKey);
+  let origin = postLastTappedFolderRect || { left: 18, top: 180, width: 165, height: 145 };
+  if (targetTile) {
+    const stEl = targetTile.querySelector('.ps-pocket-stage') || targetTile;
+    const tRect = stEl.getBoundingClientRect();
+    if (tRect.width > 40) {
+      origin = {
+        left: tRect.left - ovRect.left,
+        top: tRect.top - ovRect.top,
+        width: tRect.width,
+        height: tRect.height
+      };
     }
-    card.classList.remove('fly-in');
-    void card.offsetWidth;
-    card.style.setProperty('--fly-x', dx + 'px');
-    card.style.setProperty('--fly-y', dy + 'px');
-    card.style.setProperty('--fly-rot', rots[i % rots.length] + 'deg');
-    card.style.setProperty('--stagger-back', ((visibleCards.length - 1 - i) * 22) + 'ms');
-    card.classList.add('fly-out');
-  });
-  const waitMs = 205 + Math.min(visibleCards.length, 6) * 22;
-  setTimeout(() => {
-    postOpenFolderId = null;
-    postCatchingFolderKey = returningKey;
-    postFolderAnimatingClose = false;
+    targetTile.style.opacity = '0';
+  }
+  if (gridEl) gridEl.classList.add('receding');
+
+  const startScale = Math.max(0.22, Math.min(0.85, origin.width / finalWidth));
+  const geom = {
+    finalLeft, finalTop, finalWidth, finalHeight,
+    startDx: (origin.left + origin.width / 2) - (finalLeft + finalWidth / 2),
+    startDy: (origin.top + origin.height / 2) - (finalTop + finalHeight / 2),
+    startScale
+  };
+
+  buildPostPeelOverlayDom(overlay, fMeta, info.isPrivate, geom, ordered, idxs, curPosts.length);
+  const refs = {
+    assembly: document.getElementById('psPeelAssembly'),
+    shellBack: document.getElementById('psPeelShellBack'),
+    shellFront: document.getElementById('psPeelShellFront'),
+    pagesWrap: document.getElementById('psPeelPagesWrap'),
+    sheets: Array.from(overlay.querySelectorAll('.ps-peel-sheet-item'))
+  };
+  applyPostPeelFrame(1, refs, geom);
+
+  let restoredGrid = false;
+  const totalMs = 500;
+  const t0 = performance.now();
+  function tickRev(now) {
+    const progress = psClamp01((now - t0) / totalMs);
+    const t = 1 - psEaseInOutCubic(progress);
+    applyPostPeelFrame(t, refs, geom);
+    if (!restoredGrid && progress >= 0.44) {
+      restoredGrid = true;
+      if (gridEl) gridEl.classList.remove('receding');
+    }
+    if (progress < 1) {
+      requestAnimationFrame(tickRev);
+    } else {
+      if (targetTile) targetTile.style.opacity = '1';
+      overlay.innerHTML = '';
+      postPeelAnimating = false;
+    }
+  }
+  requestAnimationFrame(tickRev);
+}
+
+// ===== 層疊雜誌 ↔ 全部攤開（底部資料夾列滑移退場／進場 ＋ 全尺寸連貫收攏無縮小跳變） =====
+function switchPostFolderDisplay(targetMode, focusIndex) {
+  if (postPeelAnimating || postFolderDisplayMode === targetMode) return;
+  nativeHaptic('tick');
+  const overlay = document.getElementById('postPeelOverlay');
+  const sc = document.getElementById('screenContent');
+  if (!overlay || !sc) {
+    postFolderDisplayMode = targetMode;
+    if (typeof focusIndex === 'number') postMagDeckIdx = focusIndex;
     renderScreen();
-    const scBack = document.getElementById('screenContent');
-    if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
-    setTimeout(() => { postCatchingFolderKey = null; }, 420);
-  }, waitMs);
+    return;
+  }
+  const ovRect = overlay.getBoundingClientRect();
+
+  if (targetMode === 'grid') {
+    postPeelAnimating = true;
+    const shelfEl = document.getElementById('psFolderShelfSec');
+    const deckEl = document.getElementById('psMagDeckWrap');
+    const deckRect = deckEl ? deckEl.getBoundingClientRect() : null;
+    const deckCenter = deckRect
+      ? { cx: deckRect.left + deckRect.width / 2, cy: deckRect.top + deckRect.height / 2 }
+      : { cx: ovRect.left + ovRect.width / 2, cy: ovRect.top + 260 };
+
+    if (shelfEl) {
+      const shRect = shelfEl.getBoundingClientRect();
+      const shelfClone = shelfEl.cloneNode(true);
+      shelfClone.id = 'psShelfSlideOutClone';
+      shelfClone.style.position = 'absolute';
+      shelfClone.style.left = (shRect.left - ovRect.left) + 'px';
+      shelfClone.style.top = (shRect.top - ovRect.top) + 'px';
+      shelfClone.style.width = shRect.width + 'px';
+      shelfClone.style.margin = '0';
+      shelfClone.style.transition = 'transform 330ms cubic-bezier(0.32, 0, 0.67, 0), opacity 270ms ease';
+      overlay.innerHTML = '';
+      overlay.appendChild(shelfClone);
+      void shelfClone.offsetWidth;
+      shelfClone.style.transform = 'translate3d(0, 175px, 0)';
+      shelfClone.style.opacity = '0';
+    }
+
+    postFolderDisplayMode = 'grid';
+    renderScreen();
+    const cards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card'));
+    cards.slice(0, 12).forEach((card, i) => {
+      const r = card.getBoundingClientRect();
+      const dx = deckCenter.cx - (r.left + r.width / 2);
+      const dy = deckCenter.cy - (r.top + r.height / 2);
+      const rot = (i % 2 === 0 ? -3.5 : 3.5);
+      card.style.transition = 'none';
+      card.style.opacity = '0.25';
+      card.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.84) rotate(${rot}deg)`;
+      void card.offsetWidth;
+      card.style.transition = `transform 400ms cubic-bezier(0.22, 1, 0.36, 1) ${i * 26}ms, opacity 280ms ease ${i * 26}ms`;
+      card.style.opacity = '1';
+      card.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
+    });
+    setTimeout(() => {
+      cards.forEach(c => { c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; });
+      overlay.innerHTML = '';
+      postPeelAnimating = false;
+    }, 430 + Math.min(cards.length, 6) * 26);
+    return;
+  }
+
+  // Grid → Stack：直接從 2 欄卡片長大成 100% 雜誌尺寸，底部 10° 資料夾列從下方平順滑入
+  postPeelAnimating = true;
+  const gridCards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card'));
+  const cardRects = gridCards.map(c => c.getBoundingClientRect());
+  if (typeof focusIndex === 'number') postMagDeckIdx = focusIndex;
+  const curPosts = getPostsForFolderKey(postOpenFolderId);
+
+  postFolderDisplayMode = 'stack';
+  renderScreen();
+  sc.scrollTop = 0;
+
+  const deckEl = document.getElementById('psMagDeckWrap');
+  const shelfEl = document.getElementById('psFolderShelfSec');
+  if (!deckEl || curPosts.length === 0) {
+    postPeelAnimating = false;
+    return;
+  }
+
+  const deckRect = deckEl.getBoundingClientRect();
+  const sheets = Array.from(deckEl.querySelectorAll('.ps-mag-sheet'));
+  const targetOffsets = [
+    { y: 0, sc: 1, op: 1 },
+    { y: -13, sc: 0.945, op: 0.88 },
+    { y: -24, sc: 0.89, op: 0.56 }
+  ];
+
+  sheets.forEach((sh, i) => {
+    const rel = (i - postMagDeckIdx + curPosts.length) % curPosts.length;
+    if (rel > 2) return;
+    const srcRect = cardRects[i] || cardRects[0];
+    if (!srcRect || srcRect.width < 20) return;
+    const targetCx = deckRect.left + deckRect.width / 2;
+    const targetCy = deckRect.top + 20 + 202 + targetOffsets[rel].y;
+    const dx = (srcRect.left + srcRect.width / 2) - targetCx;
+    const dy = (srcRect.top + srcRect.height / 2) - targetCy;
+    const initScale = Math.max(0.46, Math.min(0.62, srcRect.width / deckRect.width));
+    const initRot = (i % 2 === 0 ? -2.8 : 2.8);
+
+    sh.style.transition = 'none';
+    sh.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${initScale.toFixed(3)}) rotate(${initRot}deg)`;
+    sh.style.opacity = rel === 0 ? '0.96' : '0.68';
+    void sh.offsetWidth;
+
+    const dly = rel * 24;
+    sh.style.transition = `transform 430ms cubic-bezier(0.22, 1, 0.36, 1) ${dly}ms, opacity 320ms ease ${dly}ms`;
+    sh.style.transform = `translate3d(0, ${targetOffsets[rel].y}px, 0) scale(${targetOffsets[rel].sc})`;
+    sh.style.opacity = String(targetOffsets[rel].op);
+  });
+
+  if (shelfEl) {
+    shelfEl.style.transition = 'none';
+    shelfEl.style.transform = 'translate3d(0, 155px, 0)';
+    shelfEl.style.opacity = '0';
+    void shelfEl.offsetWidth;
+    shelfEl.style.transition = 'transform 430ms cubic-bezier(0.22, 1, 0.36, 1) 45ms, opacity 320ms ease 45ms';
+    shelfEl.style.transform = 'translate3d(0, 0, 0)';
+    shelfEl.style.opacity = '1';
+  }
+
+  setTimeout(() => {
+    sheets.forEach(sh => { sh.style.transition = ''; sh.style.transform = ''; sh.style.opacity = ''; });
+    if (shelfEl) { shelfEl.style.transition = ''; shelfEl.style.transform = ''; shelfEl.style.opacity = ''; }
+    postPeelAnimating = false;
+  }, 500);
+}
+
+// ===== 層疊雜誌純手勢跟手滑動翻頁 =====
+function flipPostMagDeck(delta) {
+  const curPosts = getPostsForFolderKey(postOpenFolderId);
+  if (curPosts.length <= 1) return;
+  nativeHaptic('tick');
+  const wrap = document.getElementById('psMagDeckWrap');
+  const sheets = wrap ? Array.from(wrap.querySelectorAll('.ps-mag-sheet')) : [];
+  if (sheets.length <= 1) return;
+  const oldTop = sheets[postMagDeckIdx];
+
+  if (delta > 0) {
+    postMagDeckIdx = (postMagDeckIdx + 1) % curPosts.length;
+    if (oldTop) {
+      oldTop.style.transition = 'transform 0.32s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.26s ease';
+      oldTop.style.transform = 'translate3d(-115%, -14px, 0) rotate(-8deg)';
+      oldTop.style.opacity = '0';
+    }
+    setTimeout(() => {
+      if (oldTop) { oldTop.style.transition = ''; oldTop.style.transform = ''; oldTop.style.opacity = ''; }
+      applyPostMagDeckClasses(sheets, curPosts.length, 'next');
+    }, 150);
+  } else {
+    postMagDeckIdx = (postMagDeckIdx - 1 + curPosts.length) % curPosts.length;
+    if (oldTop) { oldTop.style.transition = ''; oldTop.style.transform = ''; oldTop.style.opacity = ''; }
+    applyPostMagDeckClasses(sheets, curPosts.length, 'prev');
+  }
+}
+
+function applyPostMagDeckClasses(sheets, total, dir) {
+  sheets.forEach((el, i) => {
+    const rel = (i - postMagDeckIdx + total) % total;
+    el.className = 'ps-mag-sheet';
+    if (rel === 0) {
+      el.classList.add('pos-0');
+      if (dir === 'next') el.classList.add('anim-rise');
+      if (dir === 'prev') el.classList.add('anim-prev-in');
+    } else if (rel === 1 && total >= 2) {
+      el.classList.add('pos-1');
+    } else if (rel === 2 && total >= 3) {
+      el.classList.add('pos-2');
+    } else {
+      el.classList.add('pos-hide');
+    }
+  });
+  const dots = document.querySelectorAll('#psMagPageBar .ps-mag-page-dot');
+  if (dots.length > 0) {
+    const activeDotIdx = postMagDeckIdx % dots.length;
+    dots.forEach((d, i) => d.classList.toggle('on', i === activeDotIdx));
+  }
+}
+
+function bindPostMagDeckSwipe() {
+  const wrap = document.getElementById('psMagDeckWrap');
+  if (!wrap || wrap.dataset.swipeBound === '1') return;
+  wrap.dataset.swipeBound = '1';
+  let sx = 0, sy = 0, dx = 0, down = false, lockedX = false, moved = false;
+
+  wrap.addEventListener('pointerdown', e => {
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    down = true; lockedX = false; moved = false; sx = e.clientX; sy = e.clientY; dx = 0;
+  });
+  wrap.addEventListener('pointermove', e => {
+    if (!down) return;
+    dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    if (!lockedX && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      lockedX = true;
+      moved = true;
+      try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    if (!lockedX) return;
+    const top = wrap.querySelector('.ps-mag-sheet.pos-0');
+    if (top) {
+      top.style.transition = 'none';
+      top.style.transform = `translate3d(${(dx * 0.65).toFixed(1)}px, ${(-Math.abs(dx) * 0.05).toFixed(1)}px, 0) rotate(${(dx * 0.024).toFixed(2)}deg)`;
+    }
+  });
+  function endSwipe(e) {
+    if (!down) return;
+    down = false;
+    try { wrap.releasePointerCapture(e.pointerId); } catch (_) {}
+    const top = wrap.querySelector('.ps-mag-sheet.pos-0');
+    if (lockedX && Math.abs(dx) > 42) {
+      flipPostMagDeck(dx < 0 ? 1 : -1);
+    } else if (top && moved) {
+      top.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+      top.style.transform = '';
+    }
+    if (moved) {
+      const suppressClick = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+      wrap.addEventListener('click', suppressClick, { capture: true, once: true });
+      setTimeout(() => wrap.removeEventListener('click', suppressClick, true), 120);
+    }
+  }
+  wrap.addEventListener('pointerup', endSwipe);
+  wrap.addEventListener('pointercancel', endSwipe);
 }
 
 // 三星注音 IME 安全：僅局部重繪 #psDynamicBody，絕不重建搜尋框
@@ -10695,19 +11955,22 @@ function clearPostSearch() {
   handlePostSearch('');
 }
 
-function renderSinglePostCardHtml(p) {
+function renderSinglePostCardHtml(p, idxInFolder) {
   const isPriv = !!p._isPrivate;
   const thumb = getPostThumbSrc(p, isPriv);
   const fMeta = getPostFolderMeta(p.folderId, isPriv);
   const pCls = getPostPlatformBadgeClass(p.platform);
   const shortDate = String(p.savedAt || '').slice(5, 10) || '';
+  const clickAction = (postOpenFolderId && !postSearchKeyword.trim() && typeof idxInFolder === 'number')
+    ? `switchPostFolderDisplay('stack', ${idxInFolder})`
+    : `openPostDetailModal('${escJsAttr(p.id)}', ${isPriv ? 'true' : 'false'})`;
   return `
-    <div class="ps-post-card" onclick="openPostDetailModal('${escJsAttr(p.id)}', ${isPriv ? 'true' : 'false'})">
+    <div class="ps-post-card" onclick="${clickAction}">
       <div class="ps-post-thumb">
         ${thumb ? `<img src="${escHtml(thumb)}" loading="lazy" decoding="async" alt="">` : `<span style="opacity:0.45;">${escHtml(fMeta.icon || '🔖')}</span>`}
         <div class="ps-post-thumb-badges">
           <span class="post-plat-badge ${pCls}">${escHtml(p.platform || '其他')}</span>
-          ${isPriv ? `<span class="post-plat-badge" style="background:rgba(13,27,42,0.82);color:#F4F1DE;">🔒 私藏</span>` : ''}
+          ${isPriv ? `<span class="post-plat-badge" style="background:rgba(13,27,42,0.82);color:#F4F1DE;">私藏</span>` : ''}
         </div>
       </div>
       <div class="ps-post-body">
@@ -10722,39 +11985,130 @@ function renderSinglePostCardHtml(p) {
   `;
 }
 
+function renderPostShelfFoldersHtml(curKey, curPostsLen) {
+  const allFolders = getAllPostFolderEntries();
+  return `
+    <div class="ps-shelf-section" id="psFolderShelfSec">
+      ${curPostsLen > 1 ? `
+        <div class="ps-mag-page-bar" id="psMagPageBar">
+          ${Array.from({ length: Math.min(curPostsLen, 12) }).map((_, i) => `<span class="ps-mag-page-dot ${i === (postMagDeckIdx % Math.min(curPostsLen, 12)) ? 'on' : ''}"></span>`).join('')}
+        </div>
+      ` : `<div style="height:10px;"></div>`}
+      <div class="ps-shelf-track">
+        ${allFolders.map((f, fIdx) => {
+          const isPriv = !!f._isPrivate;
+          const fKey = (isPriv ? 'priv:' : 'pub:') + String(f.id);
+          const pool = isPriv ? (privatePosts || []) : (sharedPosts || []);
+          const matched = pool.filter(p => String(p.folderId) === String(f.id));
+          let peekSrc = '';
+          for (let i = 0; i < matched.length; i++) {
+            const s = getPostThumbSrc(matched[i], isPriv);
+            if (s) { peekSrc = s; break; }
+          }
+          const toneObj = POST_FOLDER_TONE_STYLES[f.tone] || (isPriv ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand);
+          return `
+            <div class="ps-shelf-folder ${fKey === curKey ? 'active' : ''}" style="z-index:${fIdx + 1};" onclick="switchPostFolderFromShelf('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, this)">
+              <div class="ps-sf-tab" style="background:${toneObj.tab};"></div>
+              <div class="ps-sf-back" style="background:${toneObj.back};"></div>
+              <div class="ps-sf-peek">${peekSrc ? `<img src="${escHtml(peekSrc)}" loading="lazy" decoding="async" alt="">` : `<span style="opacity:0.45;">${escHtml(f.icon || '📁')}</span>`}</div>
+              <div class="ps-sf-glass ${isPriv ? 'is-private' : ''}">
+                <div class="ps-sf-top-row">
+                  <span class="ps-sf-ico">${escHtml(f.icon || '📁')}</span>
+                  <span class="ps-sf-cnt">${matched.length}</span>
+                </div>
+                <div class="ps-sf-name">${escHtml(f.name)}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
 function renderPostsBodyHtml() {
   const kw = postSearchKeyword.trim().toLowerCase();
   const isPlatformFilter = !['ALL', 'shared', 'private'].includes(postFilterScope);
-  const showFlatList = Boolean(kw) || postViewMode === 'all' || isPlatformFilter || Boolean(postOpenFolderId);
 
-  if (showFlatList) {
-    let list = getAllPostsCombined();
-    let folderHeaderHtml = '';
+  // ===== 資料夾內頁（預設層疊雜誌 ＋ 10° 底部資料夾列，可切換至 2 欄全部攤開） =====
+  if (postOpenFolderId && !kw) {
+    const info = parsePostFolderKey(postOpenFolderId);
+    const isPrivFolder = info ? info.isPrivate : false;
+    const rawFid = info ? info.id : '';
+    const fMeta = getPostFolderMeta(rawFid, isPrivFolder);
+    const list = getPostsForFolderKey(postOpenFolderId);
+    const folderArr = isPrivFolder ? privatePostFolders : sharedPostFolders;
+    const canDeleteFolder = folderArr.length > 1;
+    if (postMagDeckIdx >= list.length || postMagDeckIdx < 0) postMagDeckIdx = 0;
 
-    if (postOpenFolderId && !kw) {
-      const isPrivFolder = postOpenFolderId.startsWith('priv:');
-      const rawFid = postOpenFolderId.slice(postOpenFolderId.indexOf(':') + 1);
-      const fMeta = getPostFolderMeta(rawFid, isPrivFolder);
-      list = list.filter(p => (!!p._isPrivate === isPrivFolder) && String(p.folderId) === String(rawFid));
-      const folderArr = isPrivFolder ? privatePostFolders : sharedPostFolders;
-      const canDeleteFolder = folderArr.length > 1;
-      folderHeaderHtml = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:20px;background:rgba(255,255,255,0.68);border:1px solid rgba(255,255,255,0.88);box-shadow:0 6px 16px rgba(13,27,42,0.06);margin-bottom:12px;">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-            <button type="button" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(13,27,42,0.09);color:var(--plum-noir-dark);font-size:16px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="exitPostFolder()">‹</button>
-            <div style="min-width:0;">
-              <div style="font-size:14px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(fMeta.icon || '📁')} ${escHtml(fMeta.name)}</div>
-              <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);">${isPrivFolder ? '🔒 本機私藏' : '💞 雙人共享'} · ${list.length} 篇</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;flex-shrink:0;">
-            ${canDeleteFolder ? `<button type="button" style="border:none;background:rgba(168,82,72,0.14);color:#843830;border-radius:12px;padding:6px 9px;font-size:11px;font-weight:900;cursor:pointer;" onclick="askDeletePostFolder('${escJsAttr(rawFid)}', ${isPrivFolder ? 'true' : 'false'})">🗑️</button>` : ''}
-            <button type="button" style="border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);border-radius:12px;padding:6px 11px;font-size:11px;font-weight:900;cursor:pointer;" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">＋ 收藏</button>
+    const headHtml = `
+      <div class="ps-open-head">
+        <button type="button" class="ps-open-back-pill" onclick="exitPostFolder()">
+          <span style="font-size:15px;line-height:1;">‹</span>
+          <span>${escHtml(fMeta.icon || '📁')}</span>
+          <span class="name-txt">${escHtml(fMeta.name)}</span>
+        </button>
+        <div class="ps-open-right">
+          ${canDeleteFolder ? `<button type="button" class="ps-open-icon-btn danger" aria-label="刪除資料夾" onclick="askDeletePostFolder('${escJsAttr(rawFid)}', ${isPrivFolder ? 'true' : 'false'})">${UI_SVG.trash}</button>` : ''}
+          <button type="button" class="ps-open-icon-btn dark" aria-label="新增貼文" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">${UI_SVG.plus}</button>
+          <div class="ps-mag-mode-switch">
+            <button type="button" class="${postFolderDisplayMode === 'stack' ? 'active' : ''}" aria-label="層疊雜誌" onclick="switchPostFolderDisplay('stack')">${UI_SVG.stack}</button>
+            <button type="button" class="${postFolderDisplayMode === 'grid' ? 'active' : ''}" aria-label="展開網格" onclick="switchPostFolderDisplay('grid')">${UI_SVG.grid}</button>
           </div>
         </div>
+      </div>
+    `;
+
+    if (postFolderDisplayMode === 'stack') {
+      const deckBody = list.length === 0
+        ? `
+          <div style="flex-shrink:0;margin:24px 0 18px;text-align:center;padding:42px 20px;border-radius:26px;background:var(--cloud-cream-pure);border:1px solid rgba(13,27,42,0.08);box-shadow:0 10px 26px rgba(13,27,42,0.06);">
+            <div style="font-size:34px;margin-bottom:8px;">${escHtml(fMeta.icon || '📁')}</div>
+            <div style="font-size:14px;font-weight:900;color:var(--plum-noir-dark);margin-bottom:12px;">尚無收藏貼文</div>
+            <button type="button" class="ps-mag-cta-dark" style="padding:9px 18px;font-size:12px;" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">＋ 新增貼文</button>
+          </div>
+        `
+        : `
+          <div class="ps-mag-deck-wrap" id="psMagDeckWrap">
+            ${list.map((p, i) => {
+              const rel = (i - postMagDeckIdx + list.length) % list.length;
+              let cls = 'pos-hide';
+              if (rel === 0) cls = 'pos-0';
+              else if (rel === 1 && list.length >= 2) cls = 'pos-1';
+              else if (rel === 2 && list.length >= 3) cls = 'pos-2';
+              return `<div class="ps-mag-sheet ${cls}">${buildPostMagazinePageHtml(p, i, list.length)}</div>`;
+            }).join('')}
+          </div>
+        `;
+      return `
+        ${headHtml}
+        ${deckBody}
+        ${renderPostShelfFoldersHtml(postOpenFolderId, list.length)}
       `;
     }
 
+    // 展開 2 欄網格模式
+    if (list.length === 0) {
+      return `
+        ${headHtml}
+        <div style="text-align:center;padding:40px 18px;border-radius:24px;background:var(--cloud-cream-pure);border:1px solid rgba(13,27,42,0.08);">
+          <div style="font-size:30px;margin-bottom:6px;">${escHtml(fMeta.icon || '📁')}</div>
+          <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">尚無收藏貼文</div>
+        </div>
+      `;
+    }
+    return `
+      ${headHtml}
+      <div class="ps-posts-grid" id="psPostsGrid">
+        ${list.map((p, i) => renderSinglePostCardHtml(p, i)).join('')}
+      </div>
+    `;
+  }
+
+  // ===== 搜尋 / 全部清單 / 平台篩選 =====
+  const showFlatList = Boolean(kw) || postViewMode === 'all' || isPlatformFilter;
+  if (showFlatList) {
+    let list = getAllPostsCombined();
     if (postFilterScope === 'shared') list = list.filter(p => !p._isPrivate);
     else if (postFilterScope === 'private') list = list.filter(p => p._isPrivate);
     else if (isPlatformFilter) list = list.filter(p => String(p.platform || '其他') === postFilterScope);
@@ -10769,38 +12123,35 @@ function renderPostsBodyHtml() {
 
     if (list.length === 0) {
       return `
-        ${folderHeaderHtml}
-        <div style="text-align:center;padding:38px 18px;border-radius:24px;background:rgba(255,255,255,0.52);border:1.2px dashed rgba(65,90,119,0.28);color:var(--brushed-pewter);">
-          <div style="font-size:32px;margin-bottom:6px;">🔖</div>
-          <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">${kw ? '找不到符合關鍵字的貼文' : '這裡還沒有收藏任何貼文'}</div>
-          <div style="font-size:11px;font-weight:700;margin-top:4px;line-height:1.45;">在 IG / Threads / YouTube 按「分享」選本 App，<br>或點右上角「＋」手動貼上連結即可秒存！</div>
+        <div style="text-align:center;padding:38px 18px;border-radius:24px;background:rgba(255,255,255,0.52);border:1px dashed rgba(65,90,119,0.28);color:var(--brushed-pewter);">
+          <div style="margin-bottom:8px;opacity:0.55;">${UI_SVG.bookmark}</div>
+          <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">${kw ? '找不到符合的貼文' : '尚無收藏貼文'}</div>
         </div>
       `;
     }
 
     return `
-      ${folderHeaderHtml}
-      ${kw ? `<div style="font-size:11px;font-weight:800;color:var(--brushed-pewter);margin-bottom:9px;padding-left:4px;">🔍 找到 ${list.length} 篇符合「${escHtml(postSearchKeyword.trim())}」的貼文</div>` : ''}
+      ${kw ? `<div class="tab-num" style="font-size:11px;font-weight:800;color:var(--brushed-pewter);margin-bottom:9px;padding-left:4px;">找到 ${list.length} 篇「${escHtml(postSearchKeyword.trim())}」</div>` : ''}
       <div class="ps-posts-grid" id="psPostsGrid">
-        ${list.map(renderSinglePostCardHtml).join('')}
+        ${list.map(p => renderSinglePostCardHtml(p)).join('')}
       </div>
     `;
   }
 
-  // 資料夾 2-Column 液態毛玻璃口袋網格
+  // ===== 資料夾 2-Column 液態毛玻璃口袋網格（支援手動自訂排序） =====
   const folderEntries = [];
   if (postFilterScope === 'ALL' || postFilterScope === 'shared') {
-    (sharedPostFolders || []).forEach(f => folderEntries.push({ ...f, _isPrivate: false }));
+    (sharedPostFolders || []).forEach((f, idx, arr) => folderEntries.push({ ...f, _isPrivate: false, _scopeIdx: idx, _scopeLen: arr.length }));
   }
   if (postFilterScope === 'ALL' || postFilterScope === 'private') {
-    (privatePostFolders || []).forEach(f => folderEntries.push({ ...f, _isPrivate: true }));
+    (privatePostFolders || []).forEach((f, idx, arr) => folderEntries.push({ ...f, _isPrivate: true, _scopeIdx: idx, _scopeLen: arr.length }));
   }
 
   const folderCardsHtml = folderEntries.map((f, fIdx) => {
     const isPriv = !!f._isPrivate;
     const fKey = (isPriv ? 'priv:' : 'pub:') + String(f.id);
     const isCatching = (postCatchingFolderKey === fKey);
-    const folderAnimCls = isCatching ? 'catching' : (postCatchingFolderKey ? '' : 'anim-in');
+    const folderAnimCls = postSortMode ? 'sorting' : (isCatching ? 'catching' : (postCatchingFolderKey ? '' : 'anim-in'));
     const pool = isPriv ? privatePosts : sharedPosts;
     const matched = (pool || []).filter(p => String(p.folderId) === String(f.id));
     const peekThumbs = [];
@@ -10825,25 +12176,32 @@ function renderPostsBodyHtml() {
     }
 
     return `
-      <div class="ps-folder-item ${folderAnimCls}" style="--dly:${Math.min(fIdx, 6) * 50}ms;" onclick="openPostFolder('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, this)">
+      <div class="ps-folder-item ${folderAnimCls}" data-fkey="${escHtml(fKey)}" style="position:relative;--dly:${Math.min(fIdx, 6) * 50}ms;" onclick="openPostFolder('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, this)">
+        ${postSortMode ? `
+          <div class="ps-sort-order-pill">${f._scopeIdx + 1}</div>
+          <div class="ps-sort-bar">
+            <button type="button" class="ps-sort-arrow-btn" ${f._scopeIdx === 0 ? 'disabled' : ''} onclick="movePostFolder('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, -1, event)">◀</button>
+            <button type="button" class="ps-sort-arrow-btn" ${f._scopeIdx === f._scopeLen - 1 ? 'disabled' : ''} onclick="movePostFolder('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, 1, event)">▶</button>
+          </div>
+        ` : ''}
         <div class="ps-pocket-stage">
           <div class="ps-folder-tab" style="background:${toneObj.tab};"></div>
           <div class="ps-folder-back" style="background:${toneObj.back};"></div>
           ${peekHtml}
           <div class="ps-pocket-front ${isPriv ? 'is-private' : ''}">
             <div class="ps-pocket-top">
-              <span class="ps-pocket-scope">${isPriv ? '🔒 私藏' : '💞 共享'}</span>
-              <button type="button" style="width:24px;height:24px;border-radius:50%;border:none;background:${isPriv ? 'rgba(255,255,255,0.18)' : 'rgba(13,27,42,0.10)'};color:${isPriv ? '#FAF9F0' : 'var(--plum-noir-dark)'};font-size:14px;font-weight:900;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" onclick="event.stopPropagation();openPostSaveModal({ folderId:'${escJsAttr(f.id)}', isPrivate:${isPriv ? 'true' : 'false'} })" title="快速存入此資料夾">＋</button>
+              <span class="ps-pocket-scope">${isPriv ? '私藏' : '共享'}</span>
+              ${!postSortMode ? `<button type="button" style="width:24px;height:24px;border-radius:50%;border:none;background:${isPriv ? 'rgba(255,255,255,0.18)' : 'rgba(13,27,42,0.10)'};color:${isPriv ? '#FAF9F0' : 'var(--plum-noir-dark)'};font-size:14px;font-weight:900;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" onclick="event.stopPropagation();openPostSaveModal({ folderId:'${escJsAttr(f.id)}', isPrivate:${isPriv ? 'true' : 'false'} })">＋</button>` : '<span></span>'}
             </div>
             <div style="display:flex;align-items:flex-end;justify-content:space-between;">
               <span style="font-size:22px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.16));">${escHtml(f.icon || '📁')}</span>
-              <span style="font-size:10px;font-weight:900;opacity:0.78;">${matched.length} 篇 ›</span>
+              <span class="tab-num" style="font-size:10px;font-weight:900;opacity:0.78;">${matched.length} 篇 ›</span>
             </div>
           </div>
         </div>
         <div class="ps-folder-meta">
           <div class="ps-folder-name">${escHtml(f.name)}</div>
-          <span class="ps-folder-cnt">${matched.length} 篇貼文</span>
+          <span class="ps-folder-cnt">${matched.length} 篇</span>
         </div>
       </div>
     `;
@@ -10852,28 +12210,35 @@ function renderPostsBodyHtml() {
   return `
     <div class="ps-folders-grid">
       ${folderCardsHtml}
-      <div class="ps-folder-item" onclick="openPostFolderModal()">
-        <div class="ps-folder-add-card">
-          <span style="font-size:24px;">＋</span>
-          <span>新增資料夾</span>
+      ${!postSortMode ? `
+        <div class="ps-folder-item" onclick="openPostFolderModal()">
+          <div class="ps-folder-add-card">
+            ${UI_SVG.plus}
+            <span>新增資料夾</span>
+          </div>
+          <div class="ps-folder-meta">
+            <div class="ps-folder-name" style="color:var(--brushed-pewter);">共享 / 私藏</div>
+          </div>
         </div>
-        <div class="ps-folder-meta">
-          <div class="ps-folder-name" style="color:var(--brushed-pewter);">共享 / 私藏</div>
-          <span class="ps-folder-cnt">自訂色票</span>
-        </div>
-      </div>
+      ` : ''}
     </div>
   `;
 }
 
 function renderPostsTab() {
+  const kw = postSearchKeyword.trim();
+  // 在資料夾內頁且無搜尋字時，進入沉浸式雜誌／攤開內頁（零多餘頂部雜訊）
+  if (postOpenFolderId && !kw) {
+    return renderPostsBodyHtml();
+  }
+
   const totalShared = (sharedPosts || []).length;
   const totalPrivate = (privatePosts || []).length;
   const totalAll = totalShared + totalPrivate;
   const filterChips = [
     { key: 'ALL', label: '全部' },
-    { key: 'shared', label: '💞 共享' },
-    { key: 'private', label: '🔒 私藏' },
+    { key: 'shared', label: '共享' },
+    { key: 'private', label: '私藏' },
     { key: 'IG', label: 'IG' },
     { key: 'Threads', label: 'Threads' },
     { key: 'YouTube', label: 'YouTube' },
@@ -10881,25 +12246,32 @@ function renderPostsTab() {
     { key: 'Maps', label: 'Maps' },
     { key: '其他', label: '其他' }
   ];
+  const showSortBtn = postViewMode === 'folders' && ['ALL', 'shared', 'private'].includes(postFilterScope);
 
   return `
     <div class="ps-top-row">
       <div style="min-width:0;">
-        <div style="font-size:19px;font-weight:900;color:var(--plum-noir-dark);letter-spacing:-0.3px;">🔖 貼文收藏夾</div>
-        <div style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">共 ${totalAll} 篇 · 💞 共享 ${totalShared} · 🔒 私藏 ${totalPrivate}</div>
+        <div style="font-size:20px;font-weight:900;color:var(--plum-noir-dark);letter-spacing:-0.3px;">貼文收藏夾</div>
+        <div class="tab-num" style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">共 ${totalAll} 篇 · 共享 ${totalShared} · 私藏 ${totalPrivate}</div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        ${showSortBtn ? `
+          <button type="button" class="ps-sort-pill-btn ${postSortMode ? 'active' : ''}" onclick="togglePostSortMode()">
+            ${postSortMode ? UI_SVG.check : UI_SVG.sort}
+            <span>${postSortMode ? '完成' : '排序'}</span>
+          </button>
+        ` : ''}
         <div class="ps-mode-seg">
-          <button type="button" class="ps-mode-btn ${postViewMode === 'folders' ? 'active' : ''}" onclick="setPostViewMode('folders')">📂 資料夾</button>
-          <button type="button" class="ps-mode-btn ${postViewMode === 'all' ? 'active' : ''}" onclick="setPostViewMode('all')">📋 全部</button>
+          <button type="button" class="ps-mode-btn ${postViewMode === 'folders' ? 'active' : ''}" onclick="setPostViewMode('folders')">資料夾</button>
+          <button type="button" class="ps-mode-btn ${postViewMode === 'all' ? 'active' : ''}" onclick="setPostViewMode('all')">全部</button>
         </div>
-        <button type="button" style="width:34px;height:34px;border-radius:50%;border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(13,27,42,0.22);display:inline-flex;align-items:center;justify-content:center;" onclick="openPostSaveModal()" title="新增貼文收藏">＋</button>
+        <button type="button" style="width:34px;height:34px;border-radius:50%;border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);cursor:pointer;box-shadow:0 5px 14px rgba(13,27,42,0.22);display:inline-flex;align-items:center;justify-content:center;" onclick="openPostSaveModal()" aria-label="新增貼文">${UI_SVG.plus}</button>
       </div>
     </div>
 
     <div class="ps-search-box">
-      <span style="font-size:14px;opacity:0.65;">🔍</span>
-      <input type="text" id="psGlobalSearchInput" value="${escHtml(postSearchKeyword)}" placeholder="跨資料夾搜尋標題、備註關鍵字、平台..." oninput="handlePostSearch(this.value)">
+      <span style="color:var(--brushed-pewter);display:inline-flex;">${UI_SVG.search}</span>
+      <input type="text" id="psGlobalSearchInput" value="${escHtml(postSearchKeyword)}" placeholder="搜尋標題、關鍵字、平台..." oninput="handlePostSearch(this.value)">
       <button type="button" id="psSearchClearBtn" style="display:${postSearchKeyword ? 'inline-flex' : 'none'};width:20px;height:20px;border-radius:50%;border:none;background:rgba(13,27,42,0.12);color:var(--plum-noir-dark);font-size:11px;font-weight:900;align-items:center;justify-content:center;cursor:pointer;" onclick="clearPostSearch()">✕</button>
     </div>
 
@@ -11904,9 +13276,14 @@ function mountHomeHeroFlutedEngine() {
 function renderScreen() {
   const container = document.getElementById('screenContent');
   if (activeTab !== 'home') stopHomeHeroFlutedEngine();
+  const isPostsMagStack = (activeTab === 'posts' && Boolean(postOpenFolderId) && postFolderDisplayMode === 'stack' && !postSearchKeyword.trim());
+  container.classList.toggle('posts-mag-mode', isPostsMagStack);
+
   if (activeTab === 'home') {
     container.innerHTML = renderHomeTab();
     mountHomeHeroFlutedEngine();
+    bindHomeMemoryStackSwipe();
+    bindHomeChalkboardSwipe();
   }
   else if (activeTab === 'detail') container.innerHTML = renderDetailTab();
   else if (activeTab === 'add') container.innerHTML = renderAddTab();
@@ -11931,7 +13308,10 @@ function renderScreen() {
     const initialTime = document.getElementById('d_time') ? document.getElementById('d_time').value : '19:00';
     initDiaryTimeWheelsFromValue(initialTime);
   }
-  else if (activeTab === 'posts') container.innerHTML = renderPostsTab();
+  else if (activeTab === 'posts') {
+    container.innerHTML = renderPostsTab();
+    if (isPostsMagStack) bindPostMagDeckSwipe();
+  }
   else container.innerHTML = renderAllTab();
   updateDockUnreadBadge();
 }
