@@ -2064,14 +2064,15 @@
   .ps-style-opt-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--muted-jade); opacity: 0; }
   .ps-style-opt.selected .ps-style-opt-dot { opacity: 1; background: var(--cloud-cream); }
 
-  /* Grid ↔ Stack 同步變大閉合覆蓋層（純實心不穿透、嚴格 2D 層級零穿幫） */
+  /* Grid ↔ Stack 同步變大閉合覆蓋層（純 GPU transform/opacity 零重排、嚴格 2D 層級零穿幫） */
   .ps-converge-card {
     position: absolute; left: 0; top: 0; overflow: hidden;
     background: var(--cloud-cream-pure);
+    border-radius: 26px;
     box-shadow: 0 18px 36px rgba(13, 27, 42, 0.20);
     border: 1.5px solid rgba(255, 255, 255, 0.90);
     transform-origin: center center;
-    will-change: transform, width, height, border-radius, opacity;
+    will-change: transform, opacity;
     contain: layout style;
   }
   .ps-conv-layer-mag {
@@ -2083,7 +2084,7 @@
     position: absolute; left: 0; top: 0; z-index: 2;
     background: var(--cloud-cream-pure);
     transform-origin: top left; pointer-events: none;
-    will-change: transform, opacity;
+    will-change: opacity;
   }
 
   /* 貼文資料夾排序模式 */
@@ -2213,7 +2214,7 @@
     transform-origin: center top; will-change: transform, opacity;
   }
   .ps-mag-sheet.pos-prev-ready { z-index: 6; transform: translate3d(0, -108%, 0) scale(0.96); opacity: 0; pointer-events: none; }
-  .ps-mag-sheet.pos-0 { z-index: 4; transform: translate3d(0, 0, 0) scale(1); opacity: 1; filter: blur(0px); }
+  .ps-mag-sheet.pos-0 { z-index: 4; transform: translate3d(0, 0, 0) scale(1); opacity: 1; filter: none; }
   .ps-mag-sheet.pos-1 { z-index: 3; transform: translate3d(0, -13px, 0) scale(0.945); opacity: 0.88; filter: blur(0.4px); pointer-events: none; }
   .ps-mag-sheet.pos-2 { z-index: 2; transform: translate3d(0, -24px, 0) scale(0.89); opacity: 0.56; filter: blur(1px); pointer-events: none; }
   .ps-mag-sheet.pos-hide { z-index: 1; transform: translate3d(0, -30px, 0) scale(0.84); opacity: 0; pointer-events: none; }
@@ -11958,7 +11959,7 @@ function buildPostMagazinePageHtml(p, idx, totalCount) {
         </div>
         <div class="mag-v1-frame" style="${thumb ? '' : `background:${toneObj.back};`}">
           ${thumb
-            ? `<img src="${escHtml(thumb)}" alt="">`
+            ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">`
             : `<div class="mag-v3-noimg"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:54px;line-height:0.75;opacity:0.45;">“</div><div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;line-height:1.55;">${escHtml(title)}</div><div style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;opacity:0.72;">NOTE ARCHIVE</div></div>`}
           ${p.note ? `<span class="mag-v1-tag-float"># ${escHtml(p.note)}</span>` : ''}
         </div>
@@ -11978,7 +11979,7 @@ function buildPostMagazinePageHtml(p, idx, totalCount) {
     return `
       <div class="mag-v2" style="${thumb ? '' : `background:${toneObj.back};`}" onclick="${openDetailJs}">
         ${thumb
-          ? `<img src="${escHtml(thumb)}" alt="">`
+          ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">`
           : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:74px;opacity:0.22;padding-bottom:110px;">${escHtml(fMeta.icon || '🔖')}</div>`}
         <div class="mag-v2-scrim"></div>
         <div class="mag-v2-masthead">
@@ -12004,7 +12005,7 @@ function buildPostMagazinePageHtml(p, idx, totalCount) {
       <div class="mag-v3-split">
         <div class="mag-v3-photo" style="${thumb ? '' : `background:${toneObj.back};`}">
           ${thumb
-            ? `<img src="${escHtml(thumb)}" alt="">`
+            ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">`
             : `<div class="mag-v3-noimg"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:52px;line-height:0.75;opacity:0.45;">“</div><div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;line-height:1.55;">${escHtml(title)}</div><div style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;opacity:0.72;">NOTE ARCHIVE</div></div>`}
         </div>
         <div class="mag-v3-rail">
@@ -12148,7 +12149,9 @@ function runPostPeelOpenAnimation(folderId, isPrivate, originRect, isFromShelf) 
     return;
   }
 
-  realDeck.style.visibility = 'hidden';
+  // 保持 opacity:0.001（而非 visibility:hidden），讓瀏覽器在抽殼動畫期間先完成光柵化與 GPU 紋理上傳，結束同幀無縫交接不閃爍
+  realDeck.style.opacity = '0.001';
+  realDeck.style.pointerEvents = 'none';
   const finalWidth = shRect.width;
   const finalHeight = realSheet0 ? shRect.height : Math.max(340, shRect.height - 26);
   const finalLeft = shRect.left - ovRect.left;
@@ -12207,15 +12210,15 @@ function runPostPeelOpenAnimation(folderId, isPrivate, originRect, isFromShelf) 
       requestAnimationFrame(tick);
     } else {
       const dk = document.getElementById('psMagDeckWrap');
-      if (dk) dk.style.visibility = 'visible';
+      if (dk) { dk.style.opacity = ''; dk.style.pointerEvents = ''; }
       validChrome.forEach(el => {
         el.style.opacity = '';
         el.style.transform = '';
       });
+      overlay.innerHTML = '';
       requestAnimationFrame(() => {
         validChrome.forEach(el => { el.style.transition = ''; });
       });
-      overlay.innerHTML = '';
       postPeelAnimating = false;
     }
   }
@@ -12357,6 +12360,11 @@ function exitPostFolder() {
   const idxs = [];
   for (let off = 0; off < count; off++) idxs.push((postMagDeckIdx + off) % curPosts.length);
   const ordered = idxs.map(i => curPosts[i]);
+  const exitDecodedImgs = {};
+  realDeck.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => {
+    const im = sh.querySelector('img');
+    if (im && im.complete && im.naturalWidth > 0) exitDecodedImgs[Number(sh.getAttribute('data-post-idx'))] = im;
+  });
 
   // 先切回資料夾清單並還原捲動位置，以精準量測目標資料夾位置
   postOpenFolderId = null;
@@ -12391,6 +12399,9 @@ function exitPostFolder() {
   };
 
   buildPostPeelOverlayDom(overlay, fMeta, info.isPrivate, geom, ordered, idxs, curPosts.length);
+  overlay.querySelectorAll('.ps-peel-sheet-item').forEach((shEl, si) => {
+    psReuseDecodedImg(shEl, exitDecodedImgs[idxs[si]]);
+  });
   const refs = {
     assembly: document.getElementById('psPeelAssembly'),
     shellBack: document.getElementById('psPeelShellBack'),
@@ -12423,7 +12434,17 @@ function exitPostFolder() {
   requestAnimationFrame(tickRev);
 }
 
-// ===== 層疊雜誌 ↔ 2 欄全部攤開（對稱 rAF 同步變大閉合收回，零閃跳） =====
+// ===== 層疊雜誌 ↔ 2 欄全部攤開（純 GPU transform/opacity 對稱無閃切換 ＋ 已解碼圖片直用） =====
+function psReuseDecodedImg(containerEl, decodedImg) {
+  if (!containerEl || !decodedImg) return;
+  const targetImg = containerEl.querySelector('img');
+  if (!targetImg) return;
+  const cloneImg = decodedImg.cloneNode(false);
+  cloneImg.removeAttribute('loading');
+  cloneImg.setAttribute('decoding', 'sync');
+  targetImg.replaceWith(cloneImg);
+}
+
 function switchPostFolderDisplay(targetMode, focusIndex) {
   if (postPeelAnimating || postFolderDisplayMode === targetMode) return;
   nativeHaptic('tick');
@@ -12447,52 +12468,107 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
     const deckCx = deckRect ? (deckRect.left + deckRect.width / 2) : (ovRect.left + ovRect.width / 2);
     const deckCy = deckRect ? (deckRect.top + deckRect.height / 2) : (ovRect.top + 300);
 
+    // 擷取層疊頁已解碼的圖片快取，切到 2 欄網格時直接重用，消除白閃
+    const decodedFromDeck = {};
+    if (deckEl) {
+      deckEl.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => {
+        const im = sh.querySelector('img');
+        if (im && im.complete && im.naturalWidth > 0) decodedFromDeck[Number(sh.getAttribute('data-post-idx'))] = im;
+      });
+    }
+
+    overlay.innerHTML = '';
+    let sheet0Clone = null;
+    if (sheet0 && deckRect && deckRect.width > 40) {
+      sheet0Clone = sheet0.cloneNode(true);
+      sheet0Clone.style.transition = 'none';
+      sheet0Clone.style.filter = 'none';
+      sheet0Clone.style.position = 'absolute';
+      sheet0Clone.style.left = (deckRect.left - ovRect.left) + 'px';
+      sheet0Clone.style.top = (deckRect.top - ovRect.top) + 'px';
+      sheet0Clone.style.right = 'auto';
+      sheet0Clone.style.bottom = 'auto';
+      sheet0Clone.style.width = deckRect.width + 'px';
+      sheet0Clone.style.height = deckRect.height + 'px';
+      sheet0Clone.style.margin = '0';
+      sheet0Clone.style.zIndex = '5';
+      sheet0Clone.style.pointerEvents = 'none';
+      sheet0Clone.style.transformOrigin = 'center center';
+      sheet0Clone.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      sheet0Clone.style.opacity = '1';
+      overlay.appendChild(sheet0Clone);
+    }
+
     let shelfClone = null;
     if (shelfEl) {
       const shRect = shelfEl.getBoundingClientRect();
       shelfClone = shelfEl.cloneNode(true);
       shelfClone.id = 'psShelfSlideOutClone';
+      shelfClone.style.transition = 'none';
       shelfClone.style.position = 'absolute';
       shelfClone.style.left = (shRect.left - ovRect.left) + 'px';
       shelfClone.style.top = (shRect.top - ovRect.top) + 'px';
       shelfClone.style.width = shRect.width + 'px';
       shelfClone.style.margin = '0';
-      overlay.innerHTML = '';
+      shelfClone.style.zIndex = '6';
       overlay.appendChild(shelfClone);
     }
 
+    const fromDeckIdx = postMagDeckIdx;
     postFolderDisplayMode = 'grid';
     renderScreen();
     sc.scrollTop = 0;
 
-    const cards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card')).slice(0, 12);
-    const items = cards.map((card, i) => {
+    const allGridCards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card'));
+    const visibleCards = [];
+    allGridCards.forEach((card, idx) => {
+      if (decodedFromDeck[idx]) psReuseDecodedImg(card.querySelector('.ps-post-thumb'), decodedFromDeck[idx]);
       const r = card.getBoundingClientRect();
+      if (visibleCards.length < 8 && r.top < ovRect.bottom + 36) {
+        visibleCards.push({ card, idx, r });
+      }
+    });
+
+    const items = visibleCards.map((entry, i) => {
+      const card = entry.card;
+      // 關閉 .ps-post-card 原本 0.14s CSS transition，徹底避免每幀與 rAF 打架卡頓
+      card.style.transition = 'none';
+      card.style.position = 'relative';
+      card.style.zIndex = (entry.idx === fromDeckIdx) ? '30' : String(20 - i);
       return {
         el: card,
-        dx: deckCx - (r.left + r.width / 2),
-        dy: deckCy - (r.top + r.height / 2),
-        rot: (i % 2 === 0 ? -4.0 : 4.0),
-        delay: i * 24
+        dx: deckCx - (entry.r.left + entry.r.width / 2),
+        dy: deckCy - (entry.r.top + entry.r.height / 2),
+        rot: (i % 2 === 0 ? -3.4 : 3.4),
+        delay: i * 16
       };
     });
 
-    const dur = 460;
-    const shelfDur = 320;
-    const totalMs = dur + Math.max(0, items.length - 1) * 22;
+    const dur = 420;
+    const sheetFadeDur = 210;
+    const shelfDur = 300;
+    const totalMs = Math.max(dur + Math.max(0, items.length - 1) * 16, shelfDur);
+
     function applyExpand(elapsed) {
+      if (sheet0Clone) {
+        const cp = psEaseOutCubic(elapsed / sheetFadeDur);
+        const sVal = 1 - 0.14 * cp;
+        const opVal = 1 - psSmoothstep(0.06, 0.94, cp);
+        sheet0Clone.style.transform = `translate3d(0, 0, 0) scale(${sVal.toFixed(4)})`;
+        sheet0Clone.style.opacity = opVal.toFixed(3);
+      }
       items.forEach(it => {
         const p = psEaseOutCubic((elapsed - it.delay) / dur);
         const x = it.dx * (1 - p);
         const y = it.dy * (1 - p);
-        const scVal = 0.86 + 0.14 * p;
+        const scVal = 0.84 + 0.16 * p;
         const rot = it.rot * (1 - p);
         it.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scVal.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-        it.el.style.opacity = (0.88 + 0.12 * psSmoothstep(0, 0.40, p)).toFixed(3);
+        it.el.style.opacity = (0.18 + 0.82 * psSmoothstep(0, 0.34, p)).toFixed(3);
       });
       if (shelfClone) {
         const sp = psEaseOutCubic(elapsed / shelfDur);
-        shelfClone.style.transform = `translate3d(0, ${(165 * sp).toFixed(2)}px, 0)`;
+        shelfClone.style.transform = `translate3d(0, ${(150 * sp).toFixed(2)}px, 0)`;
         shelfClone.style.opacity = (1 - sp).toFixed(3);
       }
     }
@@ -12505,8 +12581,16 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
       if (elapsed < totalMs) {
         requestAnimationFrame(tickExpand);
       } else {
-        items.forEach(it => { it.el.style.transform = ''; it.el.style.opacity = ''; });
+        items.forEach(it => {
+          it.el.style.transform = '';
+          it.el.style.opacity = '';
+          it.el.style.zIndex = '';
+          it.el.style.position = '';
+        });
         overlay.innerHTML = '';
+        requestAnimationFrame(() => {
+          items.forEach(it => { it.el.style.transition = ''; });
+        });
         postPeelAnimating = false;
       }
     }
@@ -12514,17 +12598,25 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
     return;
   }
 
-  // Grid → Stack：直接 clone 已解碼的 2 欄卡片（零白閃、零鬼影穿透、純 2D 嚴格層級），同步變大＋閉合
+  // Grid → Stack：100% 純 GPU transform/opacity 合成（零 width/height 重排、直用已解碼圖片、精準對齊 pos-0/1/2）
   postPeelAnimating = true;
   const gridCards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card'));
   const visibleEntries = [];
+  const decodedImgByIdx = {};
   gridCards.forEach((card, idx) => {
     const r = card.getBoundingClientRect();
     const isFocused = (typeof focusIndex === 'number' && idx === focusIndex);
     if (isFocused || (r.bottom > ovRect.top + 30 && r.top < ovRect.bottom - 10)) {
-      // 直接 cloneNode 保留已解碼的圖片快取，並移除 loading="lazy" 避免 Android WebView 重新載圖白閃
+      const origImg = card.querySelector('.ps-post-thumb img');
+      if (origImg && origImg.complete && origImg.naturalWidth > 0) {
+        decodedImgByIdx[idx] = origImg;
+      }
       const clonedNode = card.cloneNode(true);
+      clonedNode.classList.remove('fly-in', 'fly-out');
       clonedNode.removeAttribute('onclick');
+      clonedNode.style.animation = 'none';
+      clonedNode.style.transition = 'none';
+      clonedNode.style.transform = 'none';
       clonedNode.querySelectorAll('img').forEach(im => {
         im.removeAttribute('loading');
         im.setAttribute('decoding', 'sync');
@@ -12542,16 +12634,18 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
     return;
   }
 
+  const N = curPosts.length;
   const topVisibleIdx = (typeof focusIndex === 'number') ? focusIndex : visibleEntries[0].idx;
   postMagDeckIdx = topVisibleIdx;
+  const nextIdx1 = N >= 2 ? ((topVisibleIdx + 1) % N) : -1;
+  const nextIdx2 = N >= 3 ? ((topVisibleIdx + 2) % N) : -1;
 
-  // 若點擊的卡片剛好被捲出部分範圍，保證它排在第 0 順位；最多取 6 張最靠近焦點的卡參與收攏，保持畫面俐落不雜亂
+  // 嚴格對齊真實堆疊順序：焦點卡必為 role 0；僅真正的 pos-1 / pos-2 落位在 slot1 / slot2，其餘卡片柔和收進後方淡出，徹底消滅落位瞬間跳卡閃爍
   const orderedVisible = visibleEntries.slice().sort((a, b) => {
-    if (a.idx === topVisibleIdx) return -1;
-    if (b.idx === topVisibleIdx) return 1;
-    const ra = (a.idx - topVisibleIdx + curPosts.length) % curPosts.length;
-    const rb = (b.idx - topVisibleIdx + curPosts.length) % curPosts.length;
-    return ra - rb;
+    const prio = (x) => (x.idx === topVisibleIdx ? 0 : (x.idx === nextIdx1 ? 1 : (x.idx === nextIdx2 ? 2 : 3)));
+    const pa = prio(a), pb = prio(b);
+    if (pa !== pb) return pa - pb;
+    return Math.abs(a.idx - topVisibleIdx) - Math.abs(b.idx - topVisibleIdx);
   }).slice(0, 6);
 
   postFolderDisplayMode = 'stack';
@@ -12569,18 +12663,26 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
     return;
   }
 
+  // 直接將網格已解碼的圖片節點複用到真實層疊卡，避免重複解碼閃屏
+  realDeck.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => {
+    const pidx = Number(sh.getAttribute('data-post-idx'));
+    if (decodedImgByIdx[pidx]) psReuseDecodedImg(sh, decodedImgByIdx[pidx]);
+  });
+
   const toRelRect = (el) => {
     const rr = el.getBoundingClientRect();
     return { left: rr.left - ovRect.left, top: rr.top - ovRect.top, width: rr.width, height: rr.height };
   };
   const slot0 = toRelRect(realSheet0);
-  const slot1 = realSheet1 ? toRelRect(realSheet1) : { left: slot0.left + slot0.width * 0.0275, top: slot0.top - 13, width: slot0.width * 0.945, height: slot0.height * 0.945 };
-  const slot2 = realSheet2 ? toRelRect(realSheet2) : { left: slot0.left + slot0.width * 0.055,  top: slot0.top - 24, width: slot0.width * 0.89,  height: slot0.height * 0.89 };
-  const slotBack = { left: slot0.left + slot0.width * 0.08, top: slot0.top - 30, width: slot0.width * 0.84, height: slot0.height * 0.84 };
-  const slotList = [slot0, slot1, slot2];
-  const slotOps = [1.0, 0.88, 0.56];
+  const baseW = Math.max(120, slot0.width);
+  const baseH = Math.max(160, slot0.height);
+  const slot1 = realSheet1 ? toRelRect(realSheet1) : { left: slot0.left + baseW * 0.0275, top: slot0.top - 13, width: baseW * 0.945, height: baseH * 0.945 };
+  const slot2 = realSheet2 ? toRelRect(realSheet2) : { left: slot0.left + baseW * 0.055,  top: slot0.top - 24, width: baseW * 0.89,  height: baseH * 0.89 };
+  const slotBack = { left: slot0.left + baseW * 0.08, top: slot0.top - 28, width: baseW * 0.84, height: baseH * 0.84 };
 
-  realDeck.style.visibility = 'hidden';
+  // 使用 opacity:0.001（而非 visibility:hidden）讓 Chromium 在飛行動畫期間預先光柵化並上傳 GPU 紋理，結束同幀無縫切換
+  realDeck.style.opacity = '0.001';
+  realDeck.style.pointerEvents = 'none';
   if (railDots) { railDots.style.transition = 'none'; railDots.style.opacity = '0'; railDots.style.transform = 'translateX(8px)'; }
   if (shelfEl) {
     shelfEl.style.transition = 'none';
@@ -12589,42 +12691,53 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
   }
 
   overlay.innerHTML = '';
-  const finalCx = slot0.left + slot0.width / 2;
+  const finalCx = slot0.left + baseW / 2;
+  let hasSlot1 = false;
+  let hasSlot2 = false;
 
-  const flyItems = orderedVisible.map((entry, rank) => {
+  const flyItems = orderedVisible.map((entry, idxInOrd) => {
     const p = curPosts[entry.idx];
     const r = entry.rect;
     const startLeft = r.left - ovRect.left;
     const startTop = r.top - ovRect.top;
     const startW = Math.max(40, r.width);
     const startH = Math.max(40, r.height);
-    const endRect = slotList[rank] || slotBack;
-    const endOp = (rank <= 2) ? slotOps[rank] : 0;
+
+    let role = 3;
+    let endRect = slotBack;
+    let endOp = 0;
+    let zIdx = 34 - idxInOrd;
+    if (entry.idx === topVisibleIdx) {
+      role = 0; endRect = slot0; endOp = 1.0; zIdx = 40;
+    } else if (entry.idx === nextIdx1) {
+      role = 1; endRect = slot1; endOp = 0.88; zIdx = 39; hasSlot1 = true;
+    } else if (entry.idx === nextIdx2) {
+      role = 2; endRect = slot2; endOp = 0.56; zIdx = 38; hasSlot2 = true;
+    }
 
     const fromLeft = (startLeft + startW / 2) < finalCx;
-    const peakRotZ = (fromLeft ? -2.4 : 2.4) * (rank === 0 ? 0.5 : 0.9);
+    const peakRotZ = (fromLeft ? -2.2 : 2.2) * (role === 0 ? 0.45 : 0.85);
 
     const cardEl = document.createElement('div');
     cardEl.className = 'ps-converge-card';
-    // 嚴格 2D z-index（無 3D rotateY/translateZ 穿幫）：rank 0 永遠在最前！
-    cardEl.style.zIndex = String(40 - rank);
+    // 固定容器尺寸為 baseW×baseH，動畫全程僅改 transform + opacity，零重排零陰影重算！
+    cardEl.style.width = baseW + 'px';
+    cardEl.style.height = baseH + 'px';
+    cardEl.style.zIndex = String(zIdx);
 
-    // 底層：實心不透明的完整雜誌頁（永遠 opacity: 1，只做等比寬度縮放不壓扁文字！）
     const magLayer = document.createElement('div');
     magLayer.className = 'ps-conv-layer-mag';
-    magLayer.style.width = slot0.width + 'px';
-    magLayer.style.height = slot0.height + 'px';
-    magLayer.innerHTML = buildPostMagazinePageHtml(p, entry.idx, curPosts.length);
-    magLayer.querySelectorAll('img').forEach(im => {
-      im.removeAttribute('loading');
-      im.setAttribute('decoding', 'sync');
-    });
+    magLayer.style.width = baseW + 'px';
+    magLayer.style.height = baseH + 'px';
+    magLayer.innerHTML = buildPostMagazinePageHtml(p, entry.idx, N);
+    if (decodedImgByIdx[entry.idx]) psReuseDecodedImg(magLayer, decodedImgByIdx[entry.idx]);
 
-    // 上層：原本 2 欄已解碼卡片快照（第 0 幀 100% 蓋住零閃跳，飛行前段柔和淡出露出下方實心雜誌頁，全程 100% 不透明不變鬼影！）
     const gridLayer = document.createElement('div');
     gridLayer.className = 'ps-conv-layer-grid';
     gridLayer.style.width = startW + 'px';
     gridLayer.style.height = startH + 'px';
+    // 一次性靜態反縮放：在 p=0 時剛好抵銷 cardEl 縮放，呈現 1:1 銳利原卡，每幀完全無需重設 transform
+    gridLayer.style.transform = `scale(${(baseW / startW).toFixed(4)}, ${(baseH / startH).toFixed(4)})`;
     const innerCard = entry.clonedNode;
     innerCard.style.width = '100%';
     innerCard.style.height = '100%';
@@ -12638,50 +12751,87 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
     cardEl.appendChild(gridLayer);
 
     return {
-      el: cardEl, gridLayer, magLayer, rank,
-      startLeft, startTop, startW, startH,
-      endLeft: endRect.left, endTop: endRect.top, endW: endRect.width, endH: endRect.height,
+      el: cardEl, gridLayer, magLayer, role, magOnly: false,
+      startCx: startLeft + startW / 2, startCy: startTop + startH / 2,
+      endCx: endRect.left + endRect.width / 2, endCy: endRect.top + endRect.height / 2,
+      startSx: startW / baseW, startSy: startH / baseH,
+      endSx: endRect.width / baseW, endSy: endRect.height / baseH,
       endOp, peakRotZ,
-      delay: Math.min(rank, 5) * 14
+      delay: role === 0 ? 0 : Math.min(idxInOrd, 5) * 14
     };
   });
 
-  const moveDur = 540;
+  // 若點擊下方卡片時真正的 pos-1 或 pos-2 不在原本可見畫面上，從主卡後方柔和浮出對齊，確保落位與真實層疊 100% 一致
+  const addSyntheticPeek = (targetIdx, roleNum, slotObj, endOpVal, zIdxVal) => {
+    const p = curPosts[targetIdx];
+    if (!p) return;
+    const cardEl = document.createElement('div');
+    cardEl.className = 'ps-converge-card';
+    cardEl.style.width = baseW + 'px';
+    cardEl.style.height = baseH + 'px';
+    cardEl.style.zIndex = String(zIdxVal);
+    const magLayer = document.createElement('div');
+    magLayer.className = 'ps-conv-layer-mag';
+    magLayer.style.width = baseW + 'px';
+    magLayer.style.height = baseH + 'px';
+    magLayer.innerHTML = buildPostMagazinePageHtml(p, targetIdx, N);
+    cardEl.appendChild(magLayer);
+    flyItems.push({
+      el: cardEl, gridLayer: null, magLayer, role: roleNum, magOnly: true,
+      endCx: slotObj.left + slotObj.width / 2, endCy: slotObj.top + slotObj.height / 2,
+      endSx: slotObj.width / baseW, endSy: slotObj.height / baseH,
+      endOp: endOpVal, delay: 0
+    });
+  };
+  if (!hasSlot1 && nextIdx1 >= 0) addSyntheticPeek(nextIdx1, 1, slot1, 0.88, 39);
+  if (!hasSlot2 && nextIdx2 >= 0) addSyntheticPeek(nextIdx2, 2, slot2, 0.56, 38);
+
+  const moveDur = 480;
   const maxDelay = flyItems.reduce((m, it) => Math.max(m, it.delay), 0);
-  const totalMs = moveDur + maxDelay + 20;
+  const totalMs = moveDur + maxDelay + 16;
 
   function applyGather(elapsed) {
     flyItems.forEach(it => {
+      if (it.magOnly) {
+        const rawM = psClamp01(elapsed / totalMs);
+        const sp = psEaseOutCubic((rawM - 0.46) / 0.54);
+        const tx = it.endCx - baseW / 2;
+        const ty = (it.endCy + 14 * (1 - sp)) - baseH / 2;
+        it.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${it.endSx.toFixed(4)}, ${it.endSy.toFixed(4)})`;
+        it.el.style.opacity = (it.endOp * sp).toFixed(3);
+        return;
+      }
+
       const raw = psClamp01((elapsed - it.delay) / moveDur);
       const p = psEaseInOutCubic(raw);
 
-      const curL = it.startLeft + (it.endLeft - it.startLeft) * p;
-      const curT = it.startTop + (it.endTop - it.startTop) * p;
-      const curW = it.startW + (it.endW - it.startW) * p;
-      const curH = it.startH + (it.endH - it.startH) * p;
-      const curR = 20 + (26 - 20) * p;
+      const curCx = it.startCx + (it.endCx - it.startCx) * p;
+      const curCy = it.startCy + (it.endCy - it.startCy) * p;
+      const curSx = it.startSx + (it.endSx - it.startSx) * p;
+      const curSy = it.startSy + (it.endSy - it.startSy) * p;
+      const tx = curCx - baseW / 2;
+      const ty = curCy - baseH / 2;
       const rz = it.peakRotZ * Math.sin(Math.PI * p);
 
-      it.el.style.width = curW.toFixed(2) + 'px';
-      it.el.style.height = curH.toFixed(2) + 'px';
-      it.el.style.borderRadius = curR.toFixed(2) + 'px';
-      it.el.style.transform = `translate3d(${curL.toFixed(2)}px, ${curT.toFixed(2)}px, 0) rotate(${rz.toFixed(2)}deg)`;
+      it.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rz.toFixed(2)}deg) scale(${curSx.toFixed(4)}, ${curSy.toFixed(4)})`;
 
-      // 等比寬度縮放雜誌頁，避免長寬比例變形壓扁文字
-      const mScale = curW / slot0.width;
-      it.magLayer.style.transform = `scale(${mScale.toFixed(4)})`;
+      // 純 GPU 等比補償，保證雜誌頁內文與相片全程不壓扁、不露邊
+      if (curSx >= curSy) {
+        it.magLayer.style.transform = `scale(1, ${(curSx / Math.max(0.001, curSy)).toFixed(4)})`;
+      } else {
+        it.magLayer.style.transform = `scale(${(curSy / Math.max(0.001, curSx)).toFixed(4)}, 1)`;
+      }
 
-      // 上層原小卡隨外框撐大並在前半段柔和淡出（因底層 magLayer 永遠實心 opacity:1，整張卡絕不變半透明鬼影！）
-      it.gridLayer.style.transform = `scale(${(curW / it.startW).toFixed(4)}, ${(curH / it.startH).toFixed(4)})`;
-      it.gridLayer.style.opacity = (1 - psSmoothstep(0.06, 0.42, p)).toFixed(3);
+      // 上層原小卡在前半段柔和淡出，露出下方已解碼實心雜誌頁（全程 100% 不透明無鬼影）
+      it.gridLayer.style.opacity = (1 - psSmoothstep(0.14, 0.50, p)).toFixed(3);
 
-      if (it.rank === 0) it.el.style.opacity = '1';
-      else if (it.rank <= 2) it.el.style.opacity = (1 - (1 - it.endOp) * psSmoothstep(0.50, 1.0, p)).toFixed(3);
-      else it.el.style.opacity = (1 - psSmoothstep(0.45, 0.88, p)).toFixed(3);
+      if (it.role === 0) it.el.style.opacity = '1';
+      else if (it.role <= 2) it.el.style.opacity = (1 - (1 - it.endOp) * psSmoothstep(0.50, 1.0, p)).toFixed(3);
+      else it.el.style.opacity = (1 - psSmoothstep(0.42, 0.86, p)).toFixed(3);
     });
 
     if (shelfEl) {
-      const sp = psEaseOutCubic((elapsed - 100) / 420);
+      const sp = psEaseOutCubic((elapsed - 80) / 380);
       shelfEl.style.transform = `translate3d(0, ${(120 * (1 - sp)).toFixed(2)}px, 0)`;
       shelfEl.style.opacity = psSmoothstep(0, 0.72, sp).toFixed(3);
     }
@@ -12703,14 +12853,15 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
     if (elapsed < totalMs) {
       requestAnimationFrame(tickGather);
     } else {
-      realDeck.style.visibility = 'visible';
+      realDeck.style.opacity = '';
+      realDeck.style.pointerEvents = '';
       if (shelfEl) { shelfEl.style.transform = ''; shelfEl.style.opacity = ''; }
       if (railDots) { railDots.style.transform = ''; railDots.style.opacity = ''; }
+      overlay.innerHTML = '';
       requestAnimationFrame(() => {
         if (shelfEl) shelfEl.style.transition = '';
         if (railDots) railDots.style.transition = '';
       });
-      overlay.innerHTML = '';
       postPeelAnimating = false;
     }
   }
@@ -12884,10 +13035,11 @@ function renderSinglePostCardHtml(p, idxInFolder) {
   const clickAction = (postOpenFolderId && !postSearchKeyword.trim() && typeof idxInFolder === 'number')
     ? `switchPostFolderDisplay('stack', ${idxInFolder})`
     : `openPostDetailModal('${escJsAttr(p.id)}', ${isPriv ? 'true' : 'false'})`;
+  const eagerThumb = (typeof idxInFolder === 'number' && idxInFolder < 8);
   return `
     <div class="ps-post-card" onclick="${clickAction}">
       <div class="ps-post-thumb">
-        ${thumb ? `<img src="${escHtml(thumb)}" loading="lazy" decoding="async" alt="">` : `<span style="opacity:0.45;">${escHtml(fMeta.icon || '🔖')}</span>`}
+        ${thumb ? `<img src="${escHtml(thumb)}"${eagerThumb ? ' decoding="sync"' : ' loading="lazy" decoding="async"'} alt="">` : `<span style="opacity:0.45;">${escHtml(fMeta.icon || '🔖')}</span>`}
         <div class="ps-post-thumb-badges">
           <span class="post-plat-badge ${pCls}">${escHtml(p.platform || '其他')}</span>
           ${isPriv ? `<span class="post-plat-badge" style="background:rgba(13,27,42,0.82);color:#F4F1DE;">私藏</span>` : ''}
@@ -12989,16 +13141,12 @@ function renderPostsBodyHtml() {
         : `
           <div class="ps-mag-stage-row">
             <div class="ps-mag-deck-wrap" id="psMagDeckWrap">
-              ${list.map((p, i) => {
-                const rel = (i - postMagDeckIdx + list.length) % list.length;
-                let cls = 'pos-hide';
-                if (rel === 0) cls = 'pos-0';
-                else if (rel === 1 && list.length >= 2) cls = 'pos-1';
-                else if (rel === 2 && list.length >= 3) cls = 'pos-2';
-                return `<div class="ps-mag-sheet ${cls}">${buildPostMagazinePageHtml(p, i, list.length)}</div>`;
+              ${[0, 1, 2].filter(rel => rel < list.length).map(rel => {
+                const idx = (postMagDeckIdx + rel) % list.length;
+                return `<div class="ps-mag-sheet pos-${rel}" data-post-idx="${idx}">${buildPostMagazinePageHtml(list[idx], idx, list.length)}</div>`;
               }).join('')}
               ${list.length > 1 ? `
-                <div class="ps-mag-sheet pos-prev-ready" id="psPrevGhostCard">
+                <div class="ps-mag-sheet pos-prev-ready" id="psPrevGhostCard" data-post-idx="${prevIdx}">
                   ${buildPostMagazinePageHtml(list[prevIdx], prevIdx, list.length)}
                 </div>
               ` : ''}
