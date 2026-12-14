@@ -1886,6 +1886,91 @@
     font-size: 13px; font-weight: 800; color: #18242E; font-family: inherit; min-width: 0;
   }
   .st-spin { display: inline-block; animation: spinSync 0.8s linear infinite; }
+
+  /* ===== v4.3.0 桌面小工具設定與備忘錄彈窗 ===== */
+  .ws-tab-bar {
+    display: flex; gap: 6px; padding: 4px; border-radius: 16px;
+    background: rgba(13,27,42,0.07); margin-bottom: 12px;
+  }
+  .ws-tab-btn {
+    flex: 1; border: none; border-radius: 12px; padding: 8px 6px;
+    font-size: 12px; font-weight: 900; font-family: inherit; cursor: pointer;
+    background: transparent; color: var(--brushed-pewter); transition: all 0.2s ease;
+  }
+  .ws-tab-btn.active {
+    background: var(--plum-noir-dark); color: #FAF9F0;
+    box-shadow: 0 4px 10px rgba(13,27,42,0.18);
+  }
+  .ws-preview-stage {
+    border-radius: 20px; padding: 12px; margin-bottom: 12px;
+    background: linear-gradient(155deg, #52646D 0%, #6E7F7C 46%, #8C7A56 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+  }
+  .ws-memo-prev {
+    border-radius: 18px; padding: 11px 12px; transition: all 0.2s ease;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.20);
+  }
+  .ws-memo-prev.theme-cream { background: rgba(244,241,222,0.95); color: #0D1B2A; border: 1.5px solid rgba(255,255,255,0.88); }
+  .ws-memo-prev.theme-dark { background: rgba(13,27,42,0.84); color: #F4F1DE; border: 1px solid rgba(255,255,255,0.20); }
+  .ws-memo-prev.theme-transparent { background: rgba(20,26,34,0.36); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.38); }
+  .ws-diary-prev {
+    width: 100%; height: 158px; border-radius: 19px; position: relative; overflow: hidden;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.26); border: 1px solid rgba(255,255,255,0.3);
+    background: #1B2838;
+  }
+  .ws-diary-prev.frame-polaroid {
+    padding: 7px 7px 34px; background: #FAF8EE; border: 1.5px solid rgba(255,255,255,0.92);
+  }
+  .ws-diary-prev-img-wrap {
+    width: 100%; height: 100%; position: relative; overflow: hidden; border-radius: inherit;
+  }
+  .ws-diary-prev.frame-polaroid .ws-diary-prev-img-wrap { border-radius: 13px; }
+  .ws-diary-prev-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ws-diary-prev-scrim {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(13,27,42,0.28) 0%, rgba(13,27,42,0.03) 40%, rgba(13,27,42,0.78) 100%);
+  }
+  .ws-diary-prev.frame-polaroid .ws-diary-prev-scrim {
+    background: linear-gradient(180deg, rgba(13,27,42,0.20) 0%, rgba(13,27,42,0) 50%, rgba(13,27,42,0.28) 100%);
+  }
+  .ws-card-sec {
+    background: rgba(255,255,255,0.56); border-radius: 17px; padding: 10px 11px;
+    border: 1px solid rgba(13,27,42,0.08); margin-bottom: 10px;
+  }
+  .ws-seg-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ws-seg-row .ev-leave-pill { flex: 1; padding: 7px 5px; font-size: 11px; min-width: 72px; text-align: center; }
+  .ws-todo-row {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+  }
+  .ws-todo-row input[type="checkbox"] {
+    width: 17px; height: 17px; accent-color: var(--muted-jade); flex-shrink: 0;
+  }
+  .ws-todo-del {
+    border: none; width: 26px; height: 26px; border-radius: 8px;
+    background: rgba(168,82,72,0.14); color: #843830; font-weight: 900; cursor: pointer; flex-shrink: 0;
+  }
+  .ws-diary-pick-strip {
+    display: flex; gap: 7px; overflow-x: auto; padding: 6px 0 2px; scrollbar-width: none;
+  }
+  .ws-diary-pick-strip::-webkit-scrollbar { display: none; }
+  .ws-diary-pick-item {
+    width: 56px; height: 56px; border-radius: 12px; overflow: hidden; flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 10px rgba(13,27,42,0.12); cursor: pointer;
+  }
+  .ws-diary-pick-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ws-toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ws-toggle-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    background: rgba(255,255,255,0.78); border: 1px solid rgba(13,27,42,0.09);
+    border-radius: 11px; padding: 7px 9px; font-size: 11px; font-weight: 800; color: var(--plum-noir-dark);
+  }
+  .ws-toggle-item input { accent-color: var(--muted-jade); width: 15px; height: 15px; }
+  .ws-pin-row { display: flex; gap: 6px; margin-top: 8px; }
+  .ws-pin-btn {
+    flex: 1; border: 1px dashed rgba(13,27,42,0.26); border-radius: 12px; padding: 8px 6px;
+    background: rgba(255,255,255,0.62); color: var(--plum-noir-dark);
+    font-size: 11px; font-weight: 900; font-family: inherit; cursor: pointer;
+  }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -2656,11 +2741,148 @@
       <button type="button" id="pfXmasToggleBtn" class="ev-leave-pill active" style="padding:5px 12px;" onclick="toggleXmasDecor()">已開啟</button>
     </div>
 
+    <div style="margin-bottom:12px;">
+      <button type="button" class="ev-leave-pill" style="width:100%;padding:10px 12px;background:linear-gradient(135deg, rgba(94,116,97,0.18), rgba(212,196,168,0.28));color:#18242E;border-color:rgba(94,116,97,0.34);display:flex;align-items:center;justify-content:space-between;font-weight:900;" onclick="closeProfileModal();openWidgetStudioModal('memo');">
+        <span>🧩 桌面小工具設定與備忘錄</span>
+        <span style="font-size:11px;opacity:0.78;">設定 / 釘選 ›</span>
+      </button>
+    </div>
+
     <div id="pfNativeNotifRow" style="display:none;margin-bottom:12px;">
       <button type="button" class="ev-leave-pill" style="width:100%;padding:8px 10px;background:rgba(42,93,87,0.12);color:#2A5D57;border-color:rgba(42,93,87,0.28);" onclick="openNativeSyncNotifSettings()">🔔 系統頂部同步膠囊通知設定</button>
     </div>
 
     <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveCoupleProfiles()">💾 儲存名稱與 ICON 並同步雲端</button>
+  </div>
+</div>
+
+<!-- 🧩 v4.4 桌面小工具設定與備忘錄編輯中心 -->
+<div class="modal-overlay" id="widgetStudioModal" style="z-index:2410;" onclick="if(event.target===this)closeWidgetStudioModal()">
+  <div class="modal-panel" style="max-width:372px;max-height:89vh;overflow-y:auto;">
+    <div class="event-modal-head" style="margin-bottom:10px;">
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">🧩 桌面小工具設定</h3>
+      <button type="button" class="event-modal-close" onclick="closeWidgetStudioModal()">✕</button>
+    </div>
+
+    <div class="ws-tab-bar">
+      <button type="button" id="wsTabBtnMemo" class="ws-tab-btn active" onclick="switchWidgetStudioTab('memo')">📝 備忘錄小工具</button>
+      <button type="button" id="wsTabBtnDiary" class="ws-tab-btn" onclick="switchWidgetStudioTab('diary')">📸 照片日記快捷</button>
+    </div>
+
+    <!-- TAB 1: MEMO WIDGET -->
+    <div id="wsPanelMemo">
+      <div class="ws-preview-stage">
+        <div id="wsMemoPreviewCard" class="ws-memo-prev theme-cream"></div>
+      </div>
+
+      <div class="ws-card-sec">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label class="f-label" style="margin-bottom:0;">資料同步模式</label>
+          <button type="button" id="wsPullSharedBtn" class="mini-chip" style="border:none;cursor:pointer;font-family:inherit;" onclick="pullSharedMemoFromCloudManual()">🔄 拉取最新共享</button>
+        </div>
+        <div class="ws-seg-row">
+          <button type="button" id="wsMemoScopeShared" class="ev-leave-pill" onclick="setWidgetMemoScope('shared')">💞 雙人共享便利貼</button>
+          <button type="button" id="wsMemoScopeLocal" class="ev-leave-pill" onclick="setWidgetMemoScope('local')">🔒 個人本機備忘</button>
+        </div>
+      </div>
+
+      <div class="ws-card-sec">
+        <label class="f-label" style="margin-bottom:6px;">內容形式</label>
+        <div class="ws-seg-row" style="margin-bottom:8px;">
+          <button type="button" id="wsMemoModeMixed" class="ev-leave-pill" onclick="setWidgetMemoField('mode','mixed')">🧩 混合</button>
+          <button type="button" id="wsMemoModeNote" class="ev-leave-pill" onclick="setWidgetMemoField('mode','note')">📄 純文字</button>
+          <button type="button" id="wsMemoModeTodo" class="ev-leave-pill" onclick="setWidgetMemoField('mode','todo')">☑️ 待辦清單</button>
+        </div>
+        <label class="f-label" style="margin-bottom:6px;">外觀主題</label>
+        <div class="ws-seg-row">
+          <button type="button" id="wsMemoThemeCream" class="ev-leave-pill" onclick="setWidgetMemoField('theme','cream')">奶油北歐紙</button>
+          <button type="button" id="wsMemoThemeDark" class="ev-leave-pill" onclick="setWidgetMemoField('theme','dark')">霧感深色</button>
+          <button type="button" id="wsMemoThemeTrans" class="ev-leave-pill" onclick="setWidgetMemoField('theme','transparent')">全透明玻璃</button>
+        </div>
+      </div>
+
+      <div class="ws-card-sec">
+        <label class="f-label" style="margin-bottom:5px;">標題與便條內容</label>
+        <input type="text" class="f-input" id="ws_memo_title" maxlength="40" placeholder="例如：聖誕週末小約會" style="padding:8px 10px;font-size:12.5px;margin-bottom:6px;" oninput="onWidgetMemoTextInput()">
+        <textarea class="f-input" id="ws_memo_text" rows="2" maxlength="500" placeholder="寫下想貼在手機桌面的便利貼文字..." style="padding:8px 10px;font-size:12.5px;min-height:58px;" oninput="onWidgetMemoTextInput()"></textarea>
+      </div>
+
+      <div class="ws-card-sec">
+        <label class="f-label" style="margin-bottom:6px;">待辦勾選項目（可在手機桌面直接打勾）</label>
+        <div id="wsTodoEditorList"></div>
+        <div style="display:flex;gap:6px;margin-top:4px;">
+          <input type="text" class="f-input" id="ws_new_todo_input" maxlength="80" placeholder="新增一項待辦..." style="flex:1;padding:7px 10px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addWidgetMemoTodo();}">
+          <button type="button" class="ev-custom-cat-btn" style="background:var(--muted-jade);padding:0 12px;" onclick="addWidgetMemoTodo()">＋ 新增</button>
+        </div>
+      </div>
+
+      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveWidgetMemoAndPush()">💾 儲存並立即刷新桌面</button>
+      <div id="wsMemoPinRow" class="ws-pin-row" style="display:none;">
+        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('memo_4x2')">➕ 釘選 4×2 橫幅到桌面</button>
+        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('memo_2x2')">➕ 釘選 2×2 方塊到桌面</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: PHOTO DIARY WIDGET -->
+    <div id="wsPanelDiary" style="display:none;">
+      <div class="ws-preview-stage">
+        <div id="wsDiaryPreviewCard" class="ws-diary-prev"></div>
+      </div>
+
+      <div class="ws-card-sec">
+        <label class="f-label" style="margin-bottom:6px;">照片來源模式</label>
+        <div class="ws-seg-row">
+          <button type="button" id="wsDiarySrcCustom" class="ev-leave-pill" onclick="setWidgetDiaryField('source','custom')">🖼️ 固定自選照片</button>
+          <button type="button" id="wsDiarySrcAuto" class="ev-leave-pill" onclick="setWidgetDiaryField('source','auto')">🔄 自動最新日記照</button>
+        </div>
+      </div>
+
+      <div class="ws-card-sec" id="wsDiaryPhotoPickerBox">
+        <label class="f-label" style="margin-bottom:6px;">自訂封面照片</label>
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <label class="ev-leave-pill active" style="flex:1.4;text-align:center;padding:8px 6px;cursor:pointer;">
+            📸 從相簿選照片
+            <input type="file" accept="image/*" style="display:none;" onchange="handleWidgetDiaryPhotoPick(event)">
+          </label>
+          <button type="button" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="toggleWidgetDiaryRecentPicker()">🎞️ 挑日記照片</button>
+        </div>
+        <div id="wsDiaryRecentStripWrap" style="display:none;">
+          <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">點一下直接設成桌面小工具封面：</div>
+          <div id="wsDiaryRecentStrip" class="ws-diary-pick-strip"></div>
+        </div>
+      </div>
+
+      <div class="ws-card-sec">
+        <label class="f-label" style="margin-bottom:6px;">相框風格</label>
+        <div class="ws-seg-row" style="margin-bottom:8px;">
+          <button type="button" id="wsDiaryFrameFull" class="ev-leave-pill" onclick="setWidgetDiaryField('frame','full')">滿版相框</button>
+          <button type="button" id="wsDiaryFramePolaroid" class="ev-leave-pill" onclick="setWidgetDiaryField('frame','polaroid')">拍立得白邊</button>
+        </div>
+        <label class="f-label" style="margin-bottom:6px;">構圖對齊（避免切到人像）</label>
+        <div class="ws-seg-row">
+          <button type="button" id="wsDiaryPosTop" class="ev-leave-pill" onclick="setWidgetDiaryField('pos','top')">偏上（防切頭）</button>
+          <button type="button" id="wsDiaryPosCenter" class="ev-leave-pill" onclick="setWidgetDiaryField('pos','center')">置中</button>
+          <button type="button" id="wsDiaryPosBottom" class="ev-leave-pill" onclick="setWidgetDiaryField('pos','bottom')">偏下</button>
+        </div>
+      </div>
+
+      <div class="ws-card-sec">
+        <label class="f-label" style="margin-bottom:6px;">顯示元素與小標語</label>
+        <div class="ws-toggle-grid" style="margin-bottom:8px;">
+          <label class="ws-toggle-item"><span>💞 DAYS 天數</span><input type="checkbox" id="ws_d_days" onchange="onWidgetDiaryToggleChange()"></label>
+          <label class="ws-toggle-item"><span>🖍️ 畫黑板鈕</span><input type="checkbox" id="ws_d_chalk" onchange="onWidgetDiaryToggleChange()"></label>
+          <label class="ws-toggle-item"><span>🔴 未讀提醒</span><input type="checkbox" id="ws_d_unread" onchange="onWidgetDiaryToggleChange()"></label>
+          <label class="ws-toggle-item"><span>📝 標題文字</span><input type="checkbox" id="ws_d_caption" onchange="onWidgetDiaryToggleChange()"></label>
+        </div>
+        <input type="text" class="f-input" id="ws_diary_caption" maxlength="32" placeholder="自訂封面小標語（例：實實 & 寶寶的今日日記）" style="padding:8px 10px;font-size:12.5px;" oninput="onWidgetDiaryCaptionInput()">
+      </div>
+
+      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveWidgetDiaryAndPush()">✨ 套用並立即刷新桌面</button>
+      <div id="wsDiaryPinRow" class="ws-pin-row" style="display:none;">
+        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('diary_2x2')">➕ 釘選 2×2 方塊到桌面</button>
+        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('diary_4x2')">➕ 釘選 4×2 橫幅到桌面</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2676,11 +2898,19 @@
         <div style="font-size:10px;opacity:0.74;font-weight:700;">目前版本</div>
         <div id="clCurrentVerText" style="font-size:15px;font-weight:900;margin-top:1px;"></div>
       </div>
-      <span style="font-size:10px;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(212,196,168,0.22);color:#FAF9F0;border:1px solid rgba(212,196,168,0.4);">🎄 冬日動態版</span>
+      <span style="font-size:10px;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(212,196,168,0.22);color:#FAF9F0;border:1px solid rgba(212,196,168,0.4);">🧩 桌面小工具版</span>
     </div>
     <div class="cl-scroll">
       <div class="cl-block latest">
-        <div class="cl-head"><span class="cl-tag">Web 4.2.8 · 最新</span><span class="cl-date">2026/12/13</span></div>
+        <div class="cl-head"><span class="cl-tag">v4.4 · Web 4.3.0 · 最新</span><span class="cl-date">2026/12/14</span></div>
+        <ul class="cl-list">
+          <li>📝 全新「備忘錄小工具」（4×2 橫幅／2×2 方塊）：支援雙人共享便利貼＋個人本機切換、奶油／深色／透明三風格，且可直接在手機桌面打勾待辦！</li>
+          <li>📸 全新「照片日記快捷小工具」（2×2／4×2）：支援自選最愛照片或自動同步最新日記照、滿版／拍立得白邊、DAYS 天數與一鍵寫日記／畫黑板</li>
+          <li>⚙️ App 內建「🧩 桌面小工具設定」即時預覽與一鍵釘選至桌面</li>
+        </ul>
+      </div>
+      <div class="cl-block">
+        <div class="cl-head"><span class="cl-tag">Web 4.2.8</span><span class="cl-date">2026/12/13</span></div>
         <ul class="cl-list">
           <li>💧 底部導覽列升級液態滑動膠囊，支援指尖左右拖曳速切分頁＋微震回饋</li>
           <li>🗂️ 貼文資料夾「一頁頁飛出／倒轉飛回接住」空間動畫（修正長清單捲動後返回重疊並記憶捲動位置）</li>
@@ -2924,8 +3154,8 @@ let postOpenFolderId = null;
 let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' | 'YouTube' | '蝦皮' | 'Maps' | '其他'
 let postSearchKeyword = '';
 
-// ====== v4.0 / v4.1 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.2.8';
+// ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
+const APP_WEB_VERSION = '4.3.0';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -3325,6 +3555,10 @@ window.addEventListener('popstate', function() {
   }
   if (document.getElementById('changelogModal') && document.getElementById('changelogModal').classList.contains('open')) {
     closeChangelogModal();
+    return;
+  }
+  if (document.getElementById('widgetStudioModal') && document.getElementById('widgetStudioModal').classList.contains('open')) {
+    closeWidgetStudioModal();
     return;
   }
   if (document.getElementById('profileModal').classList.contains('open')) {
@@ -3727,6 +3961,7 @@ function isDiaryRead(d) {
 function saveReadDiaryMap() {
   try { localStorage.setItem('my_read_diary_map_v1', JSON.stringify(readDiaryMap)); } catch (e) {}
   updateDockUnreadBadge();
+  if (typeof syncDiaryWidgetToNative === 'function') syncDiaryWidgetToNative();
 }
 
 function saveDiaryDraftsLocal() {
@@ -4253,7 +4488,10 @@ function drainNativeBgUploadResults() {
 }
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) drainNativeBgUploadResults();
+  if (!document.hidden) {
+    drainNativeBgUploadResults();
+    if (typeof pullNativeWidgetMemoChanges === 'function') pullNativeWidgetMemoChanges();
+  }
 });
 
 function enqueueBgCloudJob(job) {
@@ -4369,6 +4607,7 @@ function saveLocal() {
     localStorage.setItem('my_doll_brands', JSON.stringify(dollBrands));
   } catch (e) {}
   updateDockUnreadBadge();
+  if (typeof syncDiaryWidgetToNative === 'function') syncDiaryWidgetToNative();
 }
 
 function positionDockLiquidSlider(instant = false) {
@@ -11312,6 +11551,12 @@ function handleIncomingNativeShortcut(action) {
     switchTab('posts', true);
   } else if (act === 'diary') {
     openNewDiaryForDate(getLocalTodayStr());
+  } else if (act === 'calendar') {
+    selectedCalDate = getLocalTodayStr();
+    calDaySubTab = 'diary';
+    switchTab('calendar', true);
+  } else if (act === 'widget_memo') {
+    openWidgetStudioModal('memo');
   }
 }
 
@@ -11336,6 +11581,7 @@ window.__onNativeShortcut = function(argAction) {
 function initNativeV4Hooks() {
   syncNativeStatusBar(activeTab !== 'home' && activeTab !== 'detail');
   drainNativeBgUploadResults();
+  if (typeof initWidgetStudioSync === 'function') initWidgetStudioSync();
   try {
     if (hasVaultNative() && window.VaultNative.consumePendingShare) {
       const pendingShare = window.VaultNative.consumePendingShare();
@@ -11844,6 +12090,7 @@ async function triggerDirectSync() {
       if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
       if (Array.isArray(data.posts)) sharedPosts = data.posts;
       if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+      if (data.sharedMemo && typeof applyCloudSharedMemo === 'function') applyCloudSharedMemo(data.sharedMemo);
       saveLocal(); renderScreen();
       nativeHaptic('confirm');
       const unreadCnt = getUnreadDiaries().length;
@@ -11871,6 +12118,7 @@ async function silentStartupSync() {
       if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
       if (Array.isArray(data.posts)) sharedPosts = data.posts;
       if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+      if (data.sharedMemo && typeof applyCloudSharedMemo === 'function') applyCloudSharedMemo(data.sharedMemo);
       items = nextItems;
       diaries = nextDiaries;
       events = nextEvents;
@@ -11888,6 +12136,684 @@ async function saveAndPullCloud() {
   localStorage.setItem('my_gas_url', gasUrl);
   closeCloudModal();
   await triggerDirectSync();
+}
+
+// =========================================================
+// 🧩 v4.4 / Web 4.3.0 桌面小工具設定與雙人便利貼同步引擎
+// =========================================================
+const WIDGET_CUSTOM_PHOTO_IDB_KEY = '__WIDGET_DIARY_CUSTOM_PHOTO__';
+let widgetStudioActiveTab = 'memo';
+let widgetCustomPhotoDataUrl = '';
+
+function loadWidgetMemoPrefs() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('my_widget_memo_prefs_v1') || 'null');
+    if (raw && typeof raw === 'object') {
+      return {
+        scope: raw.scope === 'local' ? 'local' : 'shared',
+        theme: ['cream', 'dark', 'transparent'].includes(raw.theme) ? raw.theme : 'cream'
+      };
+    }
+  } catch (e) {}
+  return { scope: 'shared', theme: 'cream' };
+}
+
+function normalizeMemoObj(raw, defaultTitle) {
+  const src = (raw && typeof raw === 'object') ? raw : {};
+  const mode = ['mixed', 'note', 'todo'].includes(src.mode) ? src.mode : 'mixed';
+  const todos = Array.isArray(src.todos) ? src.todos.filter(t => t && String(t.text || '').trim()).slice(0, 20).map((t, i) => ({
+    id: String(t.id || ('t_' + Date.now() + '_' + i)),
+    text: String(t.text || '').trim().slice(0, 120),
+    done: !!t.done
+  })) : [];
+  return {
+    title: String(src.title || defaultTitle || '備忘錄').trim().slice(0, 40) || (defaultTitle || '備忘錄'),
+    text: String(src.text || '').slice(0, 600),
+    mode,
+    todos,
+    updatedBy: String(src.updatedBy || '').trim(),
+    updatedAt: String(src.updatedAt || '').trim()
+  };
+}
+
+let widgetMemoPrefs = loadWidgetMemoPrefs();
+let sharedWidgetMemo = normalizeMemoObj(
+  JSON.parse(localStorage.getItem('my_widget_shared_memo_v1') || 'null'),
+  '雙人共享便利貼'
+);
+let localWidgetMemo = normalizeMemoObj(
+  JSON.parse(localStorage.getItem('my_widget_local_memo_v1') || 'null'),
+  '我的個人備忘'
+);
+let widgetDiaryCfg = (function loadWidgetDiaryCfg() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('my_widget_diary_cfg_v1') || 'null');
+    if (raw && typeof raw === 'object') {
+      return {
+        source: raw.source === 'auto' ? 'auto' : 'custom',
+        frame: raw.frame === 'polaroid' ? 'polaroid' : 'full',
+        pos: ['top', 'center', 'bottom'].includes(raw.pos) ? raw.pos : 'center',
+        showDays: raw.showDays !== false,
+        showChalk: raw.showChalk !== false,
+        showUnread: raw.showUnread !== false,
+        showCaption: raw.showCaption !== false,
+        caption: String(raw.caption || '實實 & 寶寶的今日日記').slice(0, 32)
+      };
+    }
+  } catch (e) {}
+  return {
+    source: 'custom',
+    frame: 'full',
+    pos: 'center',
+    showDays: true,
+    showChalk: true,
+    showUnread: true,
+    showCaption: true,
+    caption: '實實 & 寶寶的今日日記'
+  };
+})();
+
+function getActiveWidgetMemoModel() {
+  return widgetMemoPrefs.scope === 'local' ? localWidgetMemo : sharedWidgetMemo;
+}
+
+function saveWidgetConfigsLocal() {
+  try {
+    localStorage.setItem('my_widget_memo_prefs_v1', JSON.stringify(widgetMemoPrefs));
+    localStorage.setItem('my_widget_shared_memo_v1', JSON.stringify(sharedWidgetMemo));
+    localStorage.setItem('my_widget_local_memo_v1', JSON.stringify(localWidgetMemo));
+    localStorage.setItem('my_widget_diary_cfg_v1', JSON.stringify(widgetDiaryCfg));
+  } catch (e) {}
+}
+
+function getLatestDiaryAutoSnapshot() {
+  if (!Array.isArray(diaries) || diaries.length === 0) {
+    return { photoUrl: '', title: '', date: '' };
+  }
+  const sorted = diaries.slice().sort((a, b) => {
+    const da = String(a.date || '') + ' ' + String(a.timePoint || '');
+    const db = String(b.date || '') + ' ' + String(b.timePoint || '');
+    return db.localeCompare(da);
+  });
+  for (let i = 0; i < sorted.length; i++) {
+    const d = sorted[i];
+    const photos = getDiaryPhotos(d);
+    const firstHttp = photos.find(u => String(u || '').startsWith('http'));
+    const firstAny = firstHttp || photos[0] || '';
+    if (firstAny) {
+      const loc = String(d.location || '').trim();
+      const snippet = String(d.content || '').trim().split('\n')[0].slice(0, 18);
+      const shortDate = String(d.date || '').length >= 10 ? String(d.date).slice(5) : String(d.date || '');
+      return {
+        photoUrl: firstHttp || '',
+        previewUrl: firstAny,
+        title: loc || snippet || '最新雙人日記',
+        date: shortDate
+      };
+    }
+  }
+  return { photoUrl: '', previewUrl: '', title: '', date: '' };
+}
+
+function calcDaysTogetherNum() {
+  const startStr = milestones && milestones.startDate ? normEvDate(milestones.startDate) : '';
+  if (!startStr) return 0;
+  return Math.max(1, evDiffDays(startStr, getLocalTodayStr()) + 1);
+}
+
+function syncWidgetMetaToNative() {
+  try {
+    if (hasVaultNative() && typeof window.VaultNative.syncSharedWidgetMeta === 'function') {
+      window.VaultNative.syncSharedWidgetMeta(gasUrl || '', getProfileFull(myUserIdentity));
+    }
+  } catch (e) {}
+}
+
+function syncMemoWidgetToNative() {
+  try {
+    syncWidgetMetaToNative();
+    if (!hasVaultNative() || typeof window.VaultNative.updateMemoWidget !== 'function') return;
+    const m = getActiveWidgetMemoModel();
+    const payload = {
+      scope: widgetMemoPrefs.scope,
+      theme: widgetMemoPrefs.theme,
+      mode: m.mode,
+      title: m.title,
+      text: m.text,
+      todos: m.todos || [],
+      updatedBy: m.updatedBy || '',
+      updatedAt: m.updatedAt || ''
+    };
+    window.VaultNative.updateMemoWidget(JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function syncDiaryWidgetToNative() {
+  try {
+    syncWidgetMetaToNative();
+    if (!hasVaultNative() || typeof window.VaultNative.updateDiaryWidget !== 'function') return;
+    const autoSnap = getLatestDiaryAutoSnapshot();
+    const payload = {
+      source: widgetDiaryCfg.source,
+      frame: widgetDiaryCfg.frame,
+      pos: widgetDiaryCfg.pos,
+      showDays: !!widgetDiaryCfg.showDays,
+      showChalk: !!widgetDiaryCfg.showChalk,
+      showUnread: !!widgetDiaryCfg.showUnread,
+      showCaption: !!widgetDiaryCfg.showCaption,
+      caption: widgetDiaryCfg.caption || `${coupleProfiles.a.name} & ${coupleProfiles.b.name}的日記`,
+      autoTitle: autoSnap.title || '',
+      autoDate: autoSnap.date || '',
+      autoPhotoUrl: autoSnap.photoUrl || '',
+      daysCount: calcDaysTogetherNum(),
+      unreadCount: getUnreadDiaries().length
+    };
+    window.VaultNative.updateDiaryWidget(JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function applyCloudSharedMemo(remote) {
+  if (!remote || typeof remote !== 'object') return;
+  sharedWidgetMemo = normalizeMemoObj(remote, '雙人共享便利貼');
+  saveWidgetConfigsLocal();
+  if (widgetMemoPrefs.scope === 'shared') syncMemoWidgetToNative();
+  const modal = document.getElementById('widgetStudioModal');
+  if (modal && modal.classList.contains('open') && widgetStudioActiveTab === 'memo' && widgetMemoPrefs.scope === 'shared') {
+    hydrateWidgetMemoForm();
+  }
+}
+
+function mergeNativeWidgetMemoPayload(rawJson) {
+  if (!rawJson) return;
+  try {
+    const parsed = (typeof rawJson === 'string') ? JSON.parse(rawJson) : rawJson;
+    if (!parsed || typeof parsed !== 'object') return;
+    const sc = parsed.scope === 'local' ? 'local' : 'shared';
+    const normalized = normalizeMemoObj(parsed, sc === 'local' ? '我的個人備忘' : '雙人共享便利貼');
+    if (sc === 'local') localWidgetMemo = normalized;
+    else sharedWidgetMemo = normalized;
+    saveWidgetConfigsLocal();
+    const modal = document.getElementById('widgetStudioModal');
+    if (modal && modal.classList.contains('open') && widgetStudioActiveTab === 'memo' && widgetMemoPrefs.scope === sc) {
+      hydrateWidgetMemoForm();
+    }
+  } catch (e) {}
+}
+
+function pullNativeWidgetMemoChanges() {
+  try {
+    if (!hasVaultNative() || typeof window.VaultNative.getWidgetMemoState !== 'function') return;
+    const raw = window.VaultNative.getWidgetMemoState();
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    if (obj && obj.dirtyFromWidget) {
+      mergeNativeWidgetMemoPayload(obj);
+    }
+  } catch (e) {}
+}
+
+window.__onNativeWidgetMemoChanged = function(rawJson) {
+  mergeNativeWidgetMemoPayload(rawJson);
+};
+
+async function initWidgetStudioSync() {
+  syncWidgetMetaToNative();
+  pullNativeWidgetMemoChanges();
+  syncMemoWidgetToNative();
+  syncDiaryWidgetToNative();
+  try {
+    const db = await openPrivateThumbsDb();
+    if (db) {
+      const tx = db.transaction('thumbs', 'readonly');
+      const req = tx.objectStore('thumbs').get(WIDGET_CUSTOM_PHOTO_IDB_KEY);
+      req.onsuccess = function() {
+        if (req.result && String(req.result).startsWith('data:image')) {
+          widgetCustomPhotoDataUrl = req.result;
+          const modal = document.getElementById('widgetStudioModal');
+          if (modal && modal.classList.contains('open') && widgetStudioActiveTab === 'diary') {
+            renderWidgetDiaryPreview();
+          }
+        }
+      };
+    }
+  } catch (e) {}
+}
+
+function openWidgetStudioModal(tabName = 'memo') {
+  nativeHaptic('light');
+  pullNativeWidgetMemoChanges();
+  widgetStudioActiveTab = (tabName === 'diary') ? 'diary' : 'memo';
+  const canPin = hasVaultNative() && typeof window.VaultNative.requestPinWidget === 'function';
+  const mPin = document.getElementById('wsMemoPinRow');
+  const dPin = document.getElementById('wsDiaryPinRow');
+  if (mPin) mPin.style.display = canPin ? 'flex' : 'none';
+  if (dPin) dPin.style.display = canPin ? 'flex' : 'none';
+
+  switchWidgetStudioTab(widgetStudioActiveTab, true);
+  document.getElementById('widgetStudioModal').classList.add('open');
+  pushBackHistory('widgetStudioModal');
+}
+
+function closeWidgetStudioModal() {
+  const m = document.getElementById('widgetStudioModal');
+  if (m) m.classList.remove('open');
+}
+
+function switchWidgetStudioTab(tab, silent = false) {
+  widgetStudioActiveTab = (tab === 'diary') ? 'diary' : 'memo';
+  if (!silent) nativeHaptic('tick');
+  document.getElementById('wsTabBtnMemo').classList.toggle('active', widgetStudioActiveTab === 'memo');
+  document.getElementById('wsTabBtnDiary').classList.toggle('active', widgetStudioActiveTab === 'diary');
+  document.getElementById('wsPanelMemo').style.display = widgetStudioActiveTab === 'memo' ? 'block' : 'none';
+  document.getElementById('wsPanelDiary').style.display = widgetStudioActiveTab === 'diary' ? 'block' : 'none';
+  if (widgetStudioActiveTab === 'memo') hydrateWidgetMemoForm();
+  else hydrateWidgetDiaryForm();
+}
+
+function hydrateWidgetMemoForm() {
+  const m = getActiveWidgetMemoModel();
+  const isShared = widgetMemoPrefs.scope === 'shared';
+  document.getElementById('wsMemoScopeShared').classList.toggle('active', isShared);
+  document.getElementById('wsMemoScopeLocal').classList.toggle('active', !isShared);
+  const pullBtn = document.getElementById('wsPullSharedBtn');
+  if (pullBtn) pullBtn.style.display = isShared ? 'inline-flex' : 'none';
+
+  document.getElementById('wsMemoModeMixed').classList.toggle('active', m.mode === 'mixed');
+  document.getElementById('wsMemoModeNote').classList.toggle('active', m.mode === 'note');
+  document.getElementById('wsMemoModeTodo').classList.toggle('active', m.mode === 'todo');
+
+  document.getElementById('wsMemoThemeCream').classList.toggle('active', widgetMemoPrefs.theme === 'cream');
+  document.getElementById('wsMemoThemeDark').classList.toggle('active', widgetMemoPrefs.theme === 'dark');
+  document.getElementById('wsMemoThemeTrans').classList.toggle('active', widgetMemoPrefs.theme === 'transparent');
+
+  document.getElementById('ws_memo_title').value = m.title || '';
+  document.getElementById('ws_memo_text').value = m.text || '';
+  renderWidgetTodoEditor();
+  renderWidgetMemoPreview();
+}
+
+function setWidgetMemoScope(sc) {
+  widgetMemoPrefs.scope = (sc === 'local') ? 'local' : 'shared';
+  nativeHaptic('tick');
+  hydrateWidgetMemoForm();
+}
+
+function setWidgetMemoField(field, val) {
+  nativeHaptic('tick');
+  if (field === 'theme') {
+    widgetMemoPrefs.theme = val;
+  } else if (field === 'mode') {
+    getActiveWidgetMemoModel().mode = val;
+  }
+  hydrateWidgetMemoForm();
+}
+
+function onWidgetMemoTextInput() {
+  const m = getActiveWidgetMemoModel();
+  m.title = document.getElementById('ws_memo_title').value;
+  m.text = document.getElementById('ws_memo_text').value;
+  renderWidgetMemoPreview();
+}
+
+function renderWidgetTodoEditor() {
+  const box = document.getElementById('wsTodoEditorList');
+  if (!box) return;
+  const m = getActiveWidgetMemoModel();
+  const list = Array.isArray(m.todos) ? m.todos : [];
+  if (list.length === 0) {
+    box.innerHTML = `<div style="font-size:11px;color:var(--brushed-pewter);padding:4px 2px;">尚無待辦項目，可在下方新增（桌面可直接打勾！）</div>`;
+    return;
+  }
+  box.innerHTML = list.map((t, idx) => `
+    <div class="ws-todo-row">
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleWidgetMemoTodoInModal(${idx})">
+      <input type="text" class="f-input" value="${escHtml(t.text)}" style="flex:1;padding:6px 9px;font-size:12px;" oninput="editWidgetMemoTodoText(${idx}, this.value)">
+      <button type="button" class="ws-todo-del" onclick="removeWidgetMemoTodo(${idx})">×</button>
+    </div>
+  `).join('');
+}
+
+function toggleWidgetMemoTodoInModal(idx) {
+  const m = getActiveWidgetMemoModel();
+  if (!m.todos || !m.todos[idx]) return;
+  m.todos[idx].done = !m.todos[idx].done;
+  nativeHaptic('tick');
+  renderWidgetMemoPreview();
+}
+
+function editWidgetMemoTodoText(idx, val) {
+  const m = getActiveWidgetMemoModel();
+  if (!m.todos || !m.todos[idx]) return;
+  m.todos[idx].text = val;
+  renderWidgetMemoPreview();
+}
+
+function removeWidgetMemoTodo(idx) {
+  const m = getActiveWidgetMemoModel();
+  if (!Array.isArray(m.todos)) return;
+  m.todos.splice(idx, 1);
+  nativeHaptic('light');
+  renderWidgetTodoEditor();
+  renderWidgetMemoPreview();
+}
+
+function addWidgetMemoTodo() {
+  const inp = document.getElementById('ws_new_todo_input');
+  const txt = (inp ? inp.value : '').trim();
+  if (!txt) return;
+  const m = getActiveWidgetMemoModel();
+  if (!Array.isArray(m.todos)) m.todos = [];
+  if (m.todos.length >= 20) {
+    showAutoPopup('⚠️', '已達上限', '最多支援 20 項待辦', 1200);
+    return;
+  }
+  m.todos.push({ id: 't_' + Date.now() + '_' + m.todos.length, text: txt, done: false });
+  inp.value = '';
+  nativeHaptic('tick');
+  renderWidgetTodoEditor();
+  renderWidgetMemoPreview();
+}
+
+function renderWidgetMemoPreview() {
+  const card = document.getElementById('wsMemoPreviewCard');
+  if (!card) return;
+  const m = getActiveWidgetMemoModel();
+  const isShared = widgetMemoPrefs.scope === 'shared';
+  const isCream = widgetMemoPrefs.theme === 'cream';
+  card.className = `ws-memo-prev theme-${widgetMemoPrefs.theme}`;
+
+  const chipStyle = isCream
+    ? (isShared ? 'background:rgba(200,90,50,0.14);color:#B44922;' : 'background:rgba(94,116,97,0.16);color:#435746;')
+    : (isShared ? 'background:rgba(200,90,50,0.36);color:#FFD9C9;' : 'background:rgba(255,255,255,0.20);color:#F4F1DE;');
+  const noteBg = isCream ? 'background:rgba(212,163,89,0.14);' : 'background:rgba(255,255,255,0.12);';
+  const todos = Array.isArray(m.todos) ? m.todos : [];
+  const showNote = (m.mode === 'note' || (m.mode === 'mixed' && String(m.text || '').trim()));
+  const showTodos = (m.mode === 'todo' || m.mode === 'mixed');
+  const maxShow = (m.mode === 'mixed' && showNote) ? 3 : 4;
+  const doneCnt = todos.filter(t => t.done).length;
+
+  card.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+      <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+        <span style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;white-space:nowrap;${chipStyle}">${isShared ? '💞 共享' : '🔒 個人'}</span>
+        <span style="font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(m.title || '備忘錄')}</span>
+      </div>
+      <span style="font-size:10.5px;opacity:0.7;">${isShared ? '🔄 ' : ''}✎</span>
+    </div>
+    ${showNote ? `<div style="font-size:11.5px;line-height:1.45;white-space:pre-wrap;margin-bottom:5px;${m.mode === 'mixed' ? noteBg + 'padding:5px 7px;border-radius:9px;' : ''}">${escHtml(m.text || '點擊輸入便利貼文字...')}</div>` : ''}
+    ${showTodos && todos.length > 0 ? `<div style="display:flex;flex-direction:column;gap:3px;">${todos.slice(0, maxShow).map(t => `
+      <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;${t.done ? 'opacity:0.5;text-decoration:line-through;' : ''}">
+        <span style="width:14px;height:14px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:900;flex-shrink:0;${t.done ? 'background:#5E7461;color:#fff;' : 'border:1.5px solid currentColor;opacity:0.65;'}">${t.done ? '✓' : ''}</span>
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(t.text)}</span>
+      </div>
+    `).join('')}</div>` : ''}
+    <div style="display:flex;justify-content:space-between;font-size:9.5px;opacity:0.62;margin-top:6px;">
+      <span>${isShared ? (m.updatedBy ? `${escHtml(m.updatedBy)}${m.updatedAt ? ' · ' + escHtml(m.updatedAt) : ''}` : '雙人雲端同步') : '本機即時保存'}</span>
+      <span>${showTodos && todos.length > 0 ? `已完成 ${doneCnt}/${todos.length}` : '點 ✎ 編輯'}</span>
+    </div>
+  `;
+}
+
+async function pullSharedMemoFromCloudManual() {
+  if (!gasUrl) { showAutoPopup('⚠️', '尚未設定雲端網址', '', 1300); return; }
+  nativeHaptic('light');
+  showAutoPopup('🔄', '正在同步共享便利貼...', '', 0);
+  try {
+    const sep = gasUrl.includes('?') ? '&' : '?';
+    const data = await fetchCloudJsonWithRetry(gasUrl + sep + 'action=getSharedMemo&t=' + Date.now(), {}, 15000, 1);
+    if (data && data.status === 'success' && data.sharedMemo) {
+      applyCloudSharedMemo(data.sharedMemo);
+      hydrateWidgetMemoForm();
+      nativeHaptic('confirm');
+      showAutoPopup('✅', '已拉取最新共享便利貼', '', 1300);
+    } else {
+      showAutoPopup('⚠️', '同步失敗', (data && data.message) || '請稍後再試', 0);
+    }
+  } catch (e) {
+    showAutoPopup('⚠️', '同步失敗', e.message || '連線逾時', 0);
+  }
+}
+
+function saveWidgetMemoAndPush() {
+  const m = getActiveWidgetMemoModel();
+  m.title = (document.getElementById('ws_memo_title').value || '').trim() || (widgetMemoPrefs.scope === 'local' ? '我的個人備忘' : '雙人共享便利貼');
+  m.text = document.getElementById('ws_memo_text').value || '';
+  m.todos = (Array.isArray(m.todos) ? m.todos : []).filter(t => t && String(t.text || '').trim());
+  const nowStr = new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+  m.updatedBy = getProfileFull(myUserIdentity);
+  m.updatedAt = nowStr;
+
+  saveWidgetConfigsLocal();
+  syncMemoWidgetToNative();
+  nativeHaptic('confirm');
+
+  if (widgetMemoPrefs.scope === 'shared' && gasUrl) {
+    enqueueBgCloudJob({
+      kind: 'sharedMemo',
+      entityId: 'shared_memo_v1',
+      label: '共享便利貼',
+      doneText: '共享便利貼已同步',
+      timeoutMs: 20000,
+      payload: { action: 'saveSharedMemo', memo: sharedWidgetMemo },
+      onSuccess: (data) => {
+        if (data && data.sharedMemo) applyCloudSharedMemo(data.sharedMemo);
+      }
+    });
+    closeWidgetStudioModal();
+    showAutoPopup('📝', '已刷新桌面並同步雲端', '對方手機也能看到最新便利貼', 1500);
+  } else {
+    closeWidgetStudioModal();
+    showAutoPopup('📝', '已立即刷新桌面備忘錄', '', 1400);
+  }
+}
+
+// ===== TAB 2: PHOTO DIARY SHORTCUT WIDGET =====
+function hydrateWidgetDiaryForm() {
+  const d = widgetDiaryCfg;
+  document.getElementById('wsDiarySrcCustom').classList.toggle('active', d.source === 'custom');
+  document.getElementById('wsDiarySrcAuto').classList.toggle('active', d.source === 'auto');
+  document.getElementById('wsDiaryPhotoPickerBox').style.opacity = d.source === 'auto' ? '0.58' : '1';
+
+  document.getElementById('wsDiaryFrameFull').classList.toggle('active', d.frame === 'full');
+  document.getElementById('wsDiaryFramePolaroid').classList.toggle('active', d.frame === 'polaroid');
+
+  document.getElementById('wsDiaryPosTop').classList.toggle('active', d.pos === 'top');
+  document.getElementById('wsDiaryPosCenter').classList.toggle('active', d.pos === 'center');
+  document.getElementById('wsDiaryPosBottom').classList.toggle('active', d.pos === 'bottom');
+
+  document.getElementById('ws_d_days').checked = !!d.showDays;
+  document.getElementById('ws_d_chalk').checked = !!d.showChalk;
+  document.getElementById('ws_d_unread').checked = !!d.showUnread;
+  document.getElementById('ws_d_caption').checked = !!d.showCaption;
+  document.getElementById('ws_diary_caption').value = d.caption || '';
+
+  renderWidgetDiaryPreview();
+}
+
+function setWidgetDiaryField(field, val) {
+  widgetDiaryCfg[field] = val;
+  nativeHaptic('tick');
+  hydrateWidgetDiaryForm();
+}
+
+function onWidgetDiaryToggleChange() {
+  widgetDiaryCfg.showDays = !!document.getElementById('ws_d_days').checked;
+  widgetDiaryCfg.showChalk = !!document.getElementById('ws_d_chalk').checked;
+  widgetDiaryCfg.showUnread = !!document.getElementById('ws_d_unread').checked;
+  widgetDiaryCfg.showCaption = !!document.getElementById('ws_d_caption').checked;
+  nativeHaptic('tick');
+  renderWidgetDiaryPreview();
+}
+
+function onWidgetDiaryCaptionInput() {
+  widgetDiaryCfg.caption = document.getElementById('ws_diary_caption').value;
+  renderWidgetDiaryPreview();
+}
+
+function getWidgetDiaryPreviewImgSrc() {
+  if (widgetDiaryCfg.source === 'auto') {
+    const snap = getLatestDiaryAutoSnapshot();
+    if (snap.previewUrl) return snap.previewUrl;
+  }
+  if (widgetCustomPhotoDataUrl) return widgetCustomPhotoDataUrl;
+  try {
+    const cachedHero = localStorage.getItem('hero_banner_cache_v1');
+    if (cachedHero && cachedHero.startsWith('data:image')) return cachedHero;
+  } catch (e) {}
+  return 'DSC00224.jpg';
+}
+
+function renderWidgetDiaryPreview() {
+  const el = document.getElementById('wsDiaryPreviewCard');
+  if (!el) return;
+  const d = widgetDiaryCfg;
+  const isPol = d.frame === 'polaroid';
+  const isAuto = d.source === 'auto';
+  const daysNum = calcDaysTogetherNum();
+  const unreadCnt = getUnreadDiaries().length;
+  const autoSnap = getLatestDiaryAutoSnapshot();
+  const imgSrc = getWidgetDiaryPreviewImgSrc();
+  const objPos = d.pos === 'top' ? 'center top' : (d.pos === 'bottom' ? 'center bottom' : 'center center');
+  const mainText = (isAuto && autoSnap.title) ? autoSnap.title : (d.caption || '今日日記');
+  const subText = (isAuto && autoSnap.date) ? ('最新日記 · ' + autoSnap.date) : getLocalTodayStr().slice(5);
+
+  el.className = `ws-diary-prev ${isPol ? 'frame-polaroid' : ''}`;
+  el.innerHTML = `
+    <div class="ws-diary-prev-img-wrap">
+      <img class="ws-diary-prev-img" src="${escHtml(imgSrc)}" style="object-position:${objPos};" alt="widget preview">
+      <div class="ws-diary-prev-scrim"></div>
+    </div>
+    <div style="position:absolute;top:${isPol ? 12 : 9}px;left:${isPol ? 12 : 9}px;right:${isPol ? 12 : 9}px;display:flex;justify-content:space-between;align-items:center;gap:5px;">
+      <div style="display:flex;gap:4px;align-items:center;">
+        ${d.showDays ? `<span style="background:rgba(13,27,42,0.58);border:1px solid rgba(255,255,255,0.28);color:#F4F1DE;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:99px;">💞 ${daysNum > 0 ? daysNum + ' DAYS' : 'DAYS'}</span>` : ''}
+        ${isAuto ? `<span style="background:rgba(94,116,97,0.86);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;">🔄 最新照</span>` : ''}
+      </div>
+      ${d.showUnread && unreadCnt > 0 ? `<span style="background:#C85A32;color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;">${unreadCnt} 篇未讀</span>` : ''}
+    </div>
+    <div style="position:absolute;left:11px;right:11px;bottom:${isPol ? 6 : 10}px;display:flex;align-items:flex-end;justify-content:space-between;gap:6px;">
+      ${d.showCaption ? `
+        <div style="min-width:0;color:${isPol ? '#0D1B2A' : '#fff'};${isPol ? '' : 'text-shadow:0 1px 4px rgba(0,0,0,0.5);'}">
+          ${!isPol ? `<div style="font-size:9.5px;opacity:0.86;font-weight:700;">${escHtml(subText)}</div>` : ''}
+          <div style="font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(mainText)}</div>
+        </div>
+      ` : '<div></div>'}
+      <div style="display:flex;gap:5px;flex-shrink:0;">
+        <span style="padding:${isPol ? '4px 8px' : '5px 10px'};border-radius:99px;font-size:10px;font-weight:900;background:${isPol ? '#0D1B2A' : 'rgba(244,241,222,0.94)'};color:${isPol ? '#F4F1DE' : '#0D1B2A'};">✍️ 寫日記</span>
+        ${d.showChalk ? `<span style="padding:${isPol ? '4px 7px' : '5px 8px'};border-radius:99px;font-size:10px;font-weight:900;background:${isPol ? 'rgba(94,116,97,0.18)' : 'rgba(13,27,42,0.68)'};color:${isPol ? '#354738' : '#F4F1DE'};">🖍️</span>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function handleWidgetDiaryPhotoPick(e) {
+  const file = e.target && e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const img = new Image();
+    img.onload = async function() {
+      const canvas = document.createElement('canvas');
+      const maxDim = 960;
+      const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+      widgetCustomPhotoDataUrl = dataUrl;
+      widgetDiaryCfg.source = 'custom';
+      await idbPutPrivateThumb(WIDGET_CUSTOM_PHOTO_IDB_KEY, dataUrl);
+      if (hasVaultNative() && typeof window.VaultNative.saveDiaryWidgetPhoto === 'function') {
+        window.VaultNative.saveDiaryWidgetPhoto(dataUrl);
+      }
+      nativeHaptic('confirm');
+      hydrateWidgetDiaryForm();
+      showAutoPopup('🖼️', '已更換小工具封面照', '點下方套用即可同步設定', 1300);
+    };
+    img.src = evt.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+function toggleWidgetDiaryRecentPicker() {
+  const wrap = document.getElementById('wsDiaryRecentStripWrap');
+  const strip = document.getElementById('wsDiaryRecentStrip');
+  if (!wrap || !strip) return;
+  const opening = wrap.style.display === 'none';
+  wrap.style.display = opening ? 'block' : 'none';
+  if (!opening) return;
+  const photoUrls = [];
+  const sorted = (diaries || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  sorted.forEach(d => {
+    getDiaryPhotos(d).forEach(u => {
+      if (u && photoUrls.length < 16 && !photoUrls.includes(u)) photoUrls.push(u);
+    });
+  });
+  if (photoUrls.length === 0) {
+    strip.innerHTML = `<div style="font-size:11px;color:var(--brushed-pewter);padding:6px 2px;">目前尚無日記照片，請先從相簿挑選～</div>`;
+    return;
+  }
+  strip.innerHTML = photoUrls.map(u => `
+    <div class="ws-diary-pick-item" onclick="pickExistingDiaryPhotoForWidget('${escJsAttr(u)}')">
+      <img src="${escHtml(u)}" loading="lazy">
+    </div>
+  `).join('');
+}
+
+function pickExistingDiaryPhotoForWidget(imgUrl) {
+  if (!imgUrl) return;
+  nativeHaptic('tick');
+  showAutoPopup('🖼️', '正在套用照片...', '', 0);
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = async function() {
+    try {
+      const canvas = document.createElement('canvas');
+      const maxDim = 960;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      canvas.width = Math.max(1, Math.round((img.naturalWidth || 640) * scale));
+      canvas.height = Math.max(1, Math.round((img.naturalHeight || 640) * scale));
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+      widgetCustomPhotoDataUrl = dataUrl;
+      widgetDiaryCfg.source = 'custom';
+      await idbPutPrivateThumb(WIDGET_CUSTOM_PHOTO_IDB_KEY, dataUrl);
+      if (hasVaultNative() && typeof window.VaultNative.saveDiaryWidgetPhoto === 'function') {
+        window.VaultNative.saveDiaryWidgetPhoto(dataUrl);
+      }
+      hydrateWidgetDiaryForm();
+      showAutoPopup('✅', '已設為小工具封面照', '', 1200);
+    } catch (err) {
+      showAutoPopup('⚠️', '無法讀取此雲端圖片', '請改用「📸 從相簿選照片」挑選', 0);
+    }
+  };
+  img.onerror = function() {
+    showAutoPopup('⚠️', '無法讀取此雲端圖片', '請改用「📸 從相簿選照片」挑選', 0);
+  };
+  img.src = imgUrl;
+}
+
+function saveWidgetDiaryAndPush() {
+  widgetDiaryCfg.caption = (document.getElementById('ws_diary_caption').value || '').trim().slice(0, 32) || '實實 & 寶寶的今日日記';
+  saveWidgetConfigsLocal();
+  syncDiaryWidgetToNative();
+  nativeHaptic('confirm');
+  closeWidgetStudioModal();
+  showAutoPopup('📸', '已立即刷新桌面日記小工具', '', 1400);
+}
+
+function pinNativeWidget(kind) {
+  nativeHaptic('confirm');
+  try {
+    if (hasVaultNative() && typeof window.VaultNative.requestPinWidget === 'function') {
+      const ok = window.VaultNative.requestPinWidget(kind);
+      if (ok) {
+        showAutoPopup('📌', '已呼叫系統釘選視窗', '請在彈出視窗點「新增」放到桌面', 2000);
+        return;
+      }
+    }
+  } catch (e) {}
+  showAutoPopup('ℹ️', '請從桌面長按新增', '長按三星桌面空白處 →「Widget」→ 搜尋「實實與寶寶收藏庫」', 2600);
 }
 
 syncEventLeaveLabels();
