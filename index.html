@@ -2064,18 +2064,24 @@
   .ps-style-opt-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--muted-jade); opacity: 0; }
   .ps-style-opt.selected .ps-style-opt-dot { opacity: 1; background: var(--cloud-cream); }
 
-  /* Grid ↔ Stack 同步變大閉合覆蓋層 */
+  /* Grid ↔ Stack 同步變大閉合覆蓋層（純實心不穿透、嚴格 2D 層級零穿幫） */
   .ps-converge-card {
     position: absolute; left: 0; top: 0; overflow: hidden;
+    background: var(--cloud-cream-pure);
     box-shadow: 0 18px 36px rgba(13, 27, 42, 0.20);
-    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(255, 255, 255, 0.90);
     transform-origin: center center;
     will-change: transform, width, height, border-radius, opacity;
     contain: layout style;
   }
-  .ps-conv-layer-grid,
   .ps-conv-layer-mag {
-    position: absolute; left: 0; top: 0;
+    position: absolute; left: 0; top: 0; z-index: 1;
+    transform-origin: top left; pointer-events: none;
+    will-change: transform;
+  }
+  .ps-conv-layer-grid {
+    position: absolute; left: 0; top: 0; z-index: 2;
+    background: var(--cloud-cream-pure);
     transform-origin: top left; pointer-events: none;
     will-change: transform, opacity;
   }
@@ -12471,18 +12477,18 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
       };
     });
 
-    const dur = 480;
-    const shelfDur = 360;
-    const totalMs = dur + Math.max(0, items.length - 1) * 24;
+    const dur = 460;
+    const shelfDur = 320;
+    const totalMs = dur + Math.max(0, items.length - 1) * 22;
     function applyExpand(elapsed) {
       items.forEach(it => {
         const p = psEaseOutCubic((elapsed - it.delay) / dur);
         const x = it.dx * (1 - p);
         const y = it.dy * (1 - p);
-        const scVal = 0.82 + 0.18 * p;
+        const scVal = 0.86 + 0.14 * p;
         const rot = it.rot * (1 - p);
         it.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scVal.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-        it.el.style.opacity = (0.18 + 0.82 * psSmoothstep(0, 0.55, p)).toFixed(3);
+        it.el.style.opacity = (0.88 + 0.12 * psSmoothstep(0, 0.40, p)).toFixed(3);
       });
       if (shelfClone) {
         const sp = psEaseOutCubic(elapsed / shelfDur);
@@ -12508,14 +12514,22 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
     return;
   }
 
-  // Grid → Stack：最上方圖片優先在前，所有可見卡片從 2 欄原尺寸「同步變大＋朝中央閉合」（0 閃跳）
+  // Grid → Stack：直接 clone 已解碼的 2 欄卡片（零白閃、零鬼影穿透、純 2D 嚴格層級），同步變大＋閉合
   postPeelAnimating = true;
   const gridCards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card'));
   const visibleEntries = [];
   gridCards.forEach((card, idx) => {
     const r = card.getBoundingClientRect();
-    if (r.bottom > ovRect.top + 30 && r.top < ovRect.bottom - 20) {
-      visibleEntries.push({ idx, rect: r, gridHtml: card.outerHTML });
+    const isFocused = (typeof focusIndex === 'number' && idx === focusIndex);
+    if (isFocused || (r.bottom > ovRect.top + 30 && r.top < ovRect.bottom - 10)) {
+      // 直接 cloneNode 保留已解碼的圖片快取，並移除 loading="lazy" 避免 Android WebView 重新載圖白閃
+      const clonedNode = card.cloneNode(true);
+      clonedNode.removeAttribute('onclick');
+      clonedNode.querySelectorAll('img').forEach(im => {
+        im.removeAttribute('loading');
+        im.setAttribute('decoding', 'sync');
+      });
+      visibleEntries.push({ idx, rect: r, clonedNode });
     }
   });
 
@@ -12531,11 +12545,14 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
   const topVisibleIdx = (typeof focusIndex === 'number') ? focusIndex : visibleEntries[0].idx;
   postMagDeckIdx = topVisibleIdx;
 
+  // 若點擊的卡片剛好被捲出部分範圍，保證它排在第 0 順位；最多取 6 張最靠近焦點的卡參與收攏，保持畫面俐落不雜亂
   const orderedVisible = visibleEntries.slice().sort((a, b) => {
+    if (a.idx === topVisibleIdx) return -1;
+    if (b.idx === topVisibleIdx) return 1;
     const ra = (a.idx - topVisibleIdx + curPosts.length) % curPosts.length;
     const rb = (b.idx - topVisibleIdx + curPosts.length) % curPosts.length;
     return ra - rb;
-  });
+  }).slice(0, 6);
 
   postFolderDisplayMode = 'stack';
   renderScreen();
@@ -12568,7 +12585,7 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
   if (shelfEl) {
     shelfEl.style.transition = 'none';
     shelfEl.style.opacity = '0';
-    shelfEl.style.transform = 'translate3d(0, 140px, 0)';
+    shelfEl.style.transform = 'translate3d(0, 120px, 0)';
   }
 
   overlay.innerHTML = '';
@@ -12585,50 +12602,53 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
     const endOp = (rank <= 2) ? slotOps[rank] : 0;
 
     const fromLeft = (startLeft + startW / 2) < finalCx;
-    const peakRotZ = (fromLeft ? -3.2 : 3.2) * (rank === 0 ? 0.55 : 0.95);
-    const peakRotY = (fromLeft ? 8.5 : -8.5) * (rank === 0 ? 0.50 : 0.85);
-    const peakLiftZ = rank === 0 ? 44 : (rank === 1 ? 22 : (rank === 2 ? 6 : -14));
+    const peakRotZ = (fromLeft ? -2.4 : 2.4) * (rank === 0 ? 0.5 : 0.9);
 
     const cardEl = document.createElement('div');
     cardEl.className = 'ps-converge-card';
+    // 嚴格 2D z-index（無 3D rotateY/translateZ 穿幫）：rank 0 永遠在最前！
     cardEl.style.zIndex = String(40 - rank);
 
-    const gridLayer = document.createElement('div');
-    gridLayer.className = 'ps-conv-layer-grid';
-    gridLayer.style.width = startW + 'px';
-    gridLayer.style.height = startH + 'px';
-    gridLayer.innerHTML = entry.gridHtml;
-    const innerCard = gridLayer.firstElementChild;
-    if (innerCard) {
-      innerCard.style.width = '100%';
-      innerCard.style.height = '100%';
-      innerCard.style.borderRadius = '0';
-      innerCard.style.border = 'none';
-      innerCard.style.boxShadow = 'none';
-      innerCard.style.margin = '0';
-    }
-
+    // 底層：實心不透明的完整雜誌頁（永遠 opacity: 1，只做等比寬度縮放不壓扁文字！）
     const magLayer = document.createElement('div');
     magLayer.className = 'ps-conv-layer-mag';
     magLayer.style.width = slot0.width + 'px';
     magLayer.style.height = slot0.height + 'px';
     magLayer.innerHTML = buildPostMagazinePageHtml(p, entry.idx, curPosts.length);
+    magLayer.querySelectorAll('img').forEach(im => {
+      im.removeAttribute('loading');
+      im.setAttribute('decoding', 'sync');
+    });
 
-    cardEl.appendChild(gridLayer);
+    // 上層：原本 2 欄已解碼卡片快照（第 0 幀 100% 蓋住零閃跳，飛行前段柔和淡出露出下方實心雜誌頁，全程 100% 不透明不變鬼影！）
+    const gridLayer = document.createElement('div');
+    gridLayer.className = 'ps-conv-layer-grid';
+    gridLayer.style.width = startW + 'px';
+    gridLayer.style.height = startH + 'px';
+    const innerCard = entry.clonedNode;
+    innerCard.style.width = '100%';
+    innerCard.style.height = '100%';
+    innerCard.style.borderRadius = '0';
+    innerCard.style.border = 'none';
+    innerCard.style.boxShadow = 'none';
+    innerCard.style.margin = '0';
+    gridLayer.appendChild(innerCard);
+
     cardEl.appendChild(magLayer);
+    cardEl.appendChild(gridLayer);
 
     return {
       el: cardEl, gridLayer, magLayer, rank,
       startLeft, startTop, startW, startH,
       endLeft: endRect.left, endTop: endRect.top, endW: endRect.width, endH: endRect.height,
-      endOp, peakRotZ, peakRotY, peakLiftZ,
-      delay: Math.min(rank, 6) * 16
+      endOp, peakRotZ,
+      delay: Math.min(rank, 5) * 14
     };
   });
 
-  const moveDur = 600;
+  const moveDur = 540;
   const maxDelay = flyItems.reduce((m, it) => Math.max(m, it.delay), 0);
-  const totalMs = moveDur + maxDelay + 24;
+  const totalMs = moveDur + maxDelay + 20;
 
   function applyGather(elapsed) {
     flyItems.forEach(it => {
@@ -12640,31 +12660,29 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
       const curW = it.startW + (it.endW - it.startW) * p;
       const curH = it.startH + (it.endH - it.startH) * p;
       const curR = 20 + (26 - 20) * p;
-
-      const arc = Math.sin(Math.PI * p);
-      const rz = it.peakRotZ * arc;
-      const ry = it.peakRotY * arc;
-      const z = it.peakLiftZ * arc;
+      const rz = it.peakRotZ * Math.sin(Math.PI * p);
 
       it.el.style.width = curW.toFixed(2) + 'px';
       it.el.style.height = curH.toFixed(2) + 'px';
       it.el.style.borderRadius = curR.toFixed(2) + 'px';
-      it.el.style.transform = `perspective(1100px) translate3d(${curL.toFixed(2)}px, ${curT.toFixed(2)}px, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+      it.el.style.transform = `translate3d(${curL.toFixed(2)}px, ${curT.toFixed(2)}px, 0) rotate(${rz.toFixed(2)}deg)`;
 
+      // 等比寬度縮放雜誌頁，避免長寬比例變形壓扁文字
+      const mScale = curW / slot0.width;
+      it.magLayer.style.transform = `scale(${mScale.toFixed(4)})`;
+
+      // 上層原小卡隨外框撐大並在前半段柔和淡出（因底層 magLayer 永遠實心 opacity:1，整張卡絕不變半透明鬼影！）
       it.gridLayer.style.transform = `scale(${(curW / it.startW).toFixed(4)}, ${(curH / it.startH).toFixed(4)})`;
-      it.gridLayer.style.opacity = (1 - psSmoothstep(0.08, 0.46, p)).toFixed(3);
-
-      it.magLayer.style.transform = `scale(${(curW / slot0.width).toFixed(4)}, ${(curH / slot0.height).toFixed(4)})`;
-      it.magLayer.style.opacity = psSmoothstep(0.05, 0.42, p).toFixed(3);
+      it.gridLayer.style.opacity = (1 - psSmoothstep(0.06, 0.42, p)).toFixed(3);
 
       if (it.rank === 0) it.el.style.opacity = '1';
-      else if (it.rank <= 2) it.el.style.opacity = (1 - (1 - it.endOp) * psSmoothstep(0.45, 1.0, p)).toFixed(3);
-      else it.el.style.opacity = (1 - psSmoothstep(0.60, 0.96, p)).toFixed(3);
+      else if (it.rank <= 2) it.el.style.opacity = (1 - (1 - it.endOp) * psSmoothstep(0.50, 1.0, p)).toFixed(3);
+      else it.el.style.opacity = (1 - psSmoothstep(0.45, 0.88, p)).toFixed(3);
     });
 
     if (shelfEl) {
-      const sp = psEaseOutCubic((elapsed - 120) / 460);
-      shelfEl.style.transform = `translate3d(0, ${(140 * (1 - sp)).toFixed(2)}px, 0)`;
+      const sp = psEaseOutCubic((elapsed - 100) / 420);
+      shelfEl.style.transform = `translate3d(0, ${(120 * (1 - sp)).toFixed(2)}px, 0)`;
       shelfEl.style.opacity = psSmoothstep(0, 0.72, sp).toFixed(3);
     }
     if (railDots) {
