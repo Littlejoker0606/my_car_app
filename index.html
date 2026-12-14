@@ -6,7 +6,7 @@
 <title>實實與寶寶收藏與日記庫</title>
 <link rel="preload" as="image" href="DSC00224.jpg">
 <link rel="preload" as="image" href="budget_bg.jpg?v=2">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root {
     --cloud-cream: #F4F1DE; --cloud-cream-pure: #FAF9F0;
@@ -28,11 +28,11 @@
   .phone-frame { width: 390px; height: 820px; background: var(--cloud-cream); border-radius: 50px; border: 11px solid var(--plum-noir-dark); box-shadow: 0 28px 60px rgba(13,27,42,0.3), inset 0 0 0 2px #fff; margin: 24px auto; position: relative; overflow: hidden; display: flex; flex-direction: column; }
   body.fullscreen-mode { background: var(--cloud-cream); }
   body.fullscreen-mode .top-preview-bar { display: none !important; }
-  body.fullscreen-mode .phone-frame { width: 100%; max-width: 480px; height: 100vh; margin: 0; border: none; border-radius: 0; box-shadow: none; }
+  body.fullscreen-mode .phone-frame { width: 100%; max-width: 480px; height: 100vh; height: 100dvh; margin: 0; border: none; border-radius: 0; box-shadow: none; }
   @media (max-width: 600px) {
     body { background: var(--cloud-cream); }
     .top-preview-bar { display: none !important; }
-    .phone-frame { width: 100%; max-width: 480px; height: 100vh; margin: 0; border: none; border-radius: 0; box-shadow: none; }
+    .phone-frame { width: 100%; max-width: 480px; height: 100vh; height: 100dvh; margin: 0; border: none; border-radius: 0; box-shadow: none; }
     .trantor-dock-container { position: fixed !important; max-width: 452px; margin: 0 auto; }
   }
 
@@ -1426,10 +1426,10 @@
   .cb-home-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
   .cb-board-frame {
     border-radius: 18px; overflow: hidden; position: relative;
-    border: 4px solid #8A7459; background: #4C6353; aspect-ratio: 1 / 1;
+    border: 4px solid #8A7459; background: #4C6353; height: var(--cb-h, 280px);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22), 0 8px 20px rgba(13,27,42,0.14);
   }
-  .cb-board-frame img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+  .cb-board-frame img { width: 100%; height: 100%; object-fit: contain; display: block; cursor: pointer; }
   .cb-nav-arrow {
     position: absolute; top: 50%; transform: translateY(-50%);
     width: 32px; height: 32px; border-radius: 50%;
@@ -1608,7 +1608,7 @@
   .home-post-tile {
     position: relative; border-radius: 18px; overflow: hidden; cursor: pointer;
     background: linear-gradient(145deg, rgba(212,196,168,0.34), rgba(65,90,119,0.14));
-    border: 1px solid rgba(255,255,255,0.85); aspect-ratio: 4 / 3;
+    border: 1px solid rgba(255,255,255,0.85); height: var(--home-post-h, 118px);
     box-shadow: 0 6px 16px rgba(13,27,42,0.09); transition: transform 0.14s;
   }
   .home-post-tile:active { transform: scale(0.96); }
@@ -1998,6 +1998,86 @@
   .screen-scroll.posts-mag-mode {
     display: flex; flex-direction: column;
     padding-bottom: 0 !important;
+    overflow-y: hidden;
+  }
+
+  /* 貼文資料夾：齒輪風格設定按鈕 ＋ 右下角風格膠囊與毛玻璃懸浮下拉 */
+  .ps-gear-btn {
+    width: 31px; height: 31px; border-radius: 50%;
+    border: 1px solid rgba(13, 27, 42, 0.12);
+    background: var(--cloud-cream-pure); color: var(--plum-noir-dark);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 3px 9px rgba(13, 27, 42, 0.06);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); flex-shrink: 0;
+  }
+  .ps-gear-btn svg { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+  .ps-gear-btn.active {
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    border-color: var(--plum-noir-dark); box-shadow: 0 4px 12px rgba(13, 27, 42, 0.24);
+  }
+  .ps-gear-btn.active svg { transform: rotate(60deg); }
+  .ps-folder-item.is-style-mode { cursor: default; }
+  .ps-folder-item.is-style-mode:active { transform: none; }
+  .ps-folder-item.menu-open { z-index: 85; }
+  .ps-style-pill-wrap { position: relative; z-index: 20; }
+  .ps-style-pill-btn {
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(13, 27, 42, 0.84); color: var(--cloud-cream-pure);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 99px; padding: 4px 8px 4px 9px;
+    font-family: inherit; font-size: 10px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+    box-shadow: 0 5px 14px rgba(13, 27, 42, 0.24);
+    animation: psStylePillPop 0.24s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+  }
+  @keyframes psStylePillPop {
+    0% { opacity: 0; transform: scale(0.84) translateY(4px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .ps-style-pill-btn svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
+  .ps-style-pill-btn.open svg { transform: rotate(180deg); }
+  .ps-pocket-front.is-private .ps-style-pill-btn { background: rgba(250, 249, 240, 0.92); color: var(--plum-noir-dark); }
+  .ps-style-dropdown {
+    position: absolute; right: 0; top: calc(100% + 6px); min-width: 152px; padding: 5px; border-radius: 16px;
+    background: linear-gradient(145deg, rgba(250, 249, 240, 0.96) 0%, rgba(244, 241, 222, 0.94) 100%);
+    backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1.2px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 14px 32px rgba(13, 27, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    z-index: 120; display: flex; flex-direction: column; gap: 3px;
+    animation: psStyleDropIn 0.18s cubic-bezier(0.22, 1.18, 0.36, 1) both;
+  }
+  .ps-style-dropdown.align-left { right: auto; left: -34px; }
+  .ps-style-dropdown.open-up { top: auto; bottom: calc(100% + 6px); }
+  @keyframes psStyleDropIn {
+    0% { opacity: 0; transform: scale(0.92) translateY(-4px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .ps-style-opt {
+    border: none; background: transparent; width: 100%; text-align: left; font-family: inherit;
+    padding: 7px 9px; border-radius: 11px; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; cursor: pointer; color: var(--plum-noir-dark);
+  }
+  .ps-style-opt.selected { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
+  .ps-style-opt-main { display: flex; flex-direction: column; gap: 1px; }
+  .ps-style-opt-name { font-size: 11.5px; font-weight: 900; line-height: 1.2; }
+  .ps-style-opt-sub { font-size: 9.5px; font-weight: 700; opacity: 0.72; }
+  .ps-style-opt-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--muted-jade); opacity: 0; }
+  .ps-style-opt.selected .ps-style-opt-dot { opacity: 1; background: var(--cloud-cream); }
+
+  /* Grid ↔ Stack 同步變大閉合覆蓋層 */
+  .ps-converge-card {
+    position: absolute; left: 0; top: 0; overflow: hidden;
+    box-shadow: 0 18px 36px rgba(13, 27, 42, 0.20);
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    transform-origin: center center;
+    will-change: transform, width, height, border-radius, opacity;
+    contain: layout style;
+  }
+  .ps-conv-layer-grid,
+  .ps-conv-layer-mag {
+    position: absolute; left: 0; top: 0;
+    transform-origin: top left; pointer-events: none;
+    will-change: transform, opacity;
   }
 
   /* 貼文資料夾排序模式 */
@@ -2110,88 +2190,111 @@
     color: var(--cloud-cream-pure); text-shadow: 0 1px 6px rgba(0,0,0,0.45);
   }
 
-  /* 層疊雜誌卡片堆（純手勢滑動翻頁） */
+  /* 方案 A 彈性層疊雜誌卡片堆（上下滑動翻頁 ＋ 右側直排圓點） */
+  .ps-mag-stage-row {
+    flex: 1 1 auto; min-height: 360px; margin-top: 6px;
+    display: flex; align-items: stretch; gap: 8px; position: relative;
+  }
   .ps-mag-deck-wrap {
-    position: relative; height: 432px; margin-top: 8px; flex-shrink: 0;
-    user-select: none; touch-action: pan-y;
+    position: relative; flex: 1 1 auto; min-width: 0;
+    user-select: none; touch-action: none;
   }
   .ps-mag-sheet {
-    position: absolute; left: 0; right: 0; top: 20px; height: 404px;
+    position: absolute; left: 0; right: 0; top: 22px; bottom: 4px;
     border-radius: 26px; overflow: hidden;
     box-shadow: 0 18px 36px rgba(13,27,42,0.17);
     border: 1.5px solid rgba(255,255,255,0.86);
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease, filter 0.36s ease;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, filter 0.32s ease;
     transform-origin: center top; will-change: transform, opacity;
   }
+  .ps-mag-sheet.pos-prev-ready { z-index: 6; transform: translate3d(0, -108%, 0) scale(0.96); opacity: 0; pointer-events: none; }
   .ps-mag-sheet.pos-0 { z-index: 4; transform: translate3d(0, 0, 0) scale(1); opacity: 1; filter: blur(0px); }
   .ps-mag-sheet.pos-1 { z-index: 3; transform: translate3d(0, -13px, 0) scale(0.945); opacity: 0.88; filter: blur(0.4px); pointer-events: none; }
   .ps-mag-sheet.pos-2 { z-index: 2; transform: translate3d(0, -24px, 0) scale(0.89); opacity: 0.56; filter: blur(1px); pointer-events: none; }
   .ps-mag-sheet.pos-hide { z-index: 1; transform: translate3d(0, -30px, 0) scale(0.84); opacity: 0; pointer-events: none; }
-  .ps-mag-sheet.anim-rise { z-index: 6; animation: psMagRiseIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-  @keyframes psMagRiseIn {
-    0% { transform: translate3d(0, 60px, 0) scale(0.94); opacity: 0.3; }
-    100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  .ps-mag-rail-dots {
+    width: 10px; flex-shrink: 0; margin-right: -8px;
+    padding-top: 22px; padding-bottom: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
   }
-  .ps-mag-sheet.anim-prev-in { z-index: 6; animation: psMagPrevIn 0.40s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-  @keyframes psMagPrevIn {
-    0% { transform: translate3d(-44px, -10px, 0) rotate(-3deg) scale(0.95); opacity: 0.4; }
-    100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+  .ps-mag-rail-dot {
+    width: 5px; height: 5px; border-radius: 99px; background: rgba(13,27,42,0.20);
+    transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
   }
+  .ps-mag-rail-dot.on { width: 5px; height: 18px; background: var(--plum-noir-dark); }
 
-  /* 3 款自動套用北歐雜誌版型 */
-  .ps-mag-a { width: 100%; height: 100%; position: relative; background: var(--plum-noir-dark); color: #fff; cursor: pointer; }
-  .ps-mag-a img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ps-mag-a-scrim {
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(13,27,42,0.22) 0%, rgba(13,27,42,0.06) 36%, rgba(13,27,42,0.84) 76%, rgba(13,27,42,0.96) 100%);
+  /* 3 款北歐編輯感雜誌版型（Kinfolk / POPEYE / Casa BRUTUS） */
+  .mag-link-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    border-radius: 999px; padding: 7px 13px;
+    font-family: inherit; font-size: 11px; font-weight: 800;
+    cursor: pointer; border: none; flex-shrink: 0;
   }
-  .ps-mag-a-top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; }
-  .ps-mag-a-bottom { position: absolute; left: 16px; right: 16px; bottom: 16px; }
-
-  .ps-mag-b {
-    width: 100%; height: 100%; background: var(--cloud-cream-pure); color: var(--plum-noir-dark);
-    display: flex; flex-direction: column; padding: 13px; cursor: pointer;
-  }
-  .ps-mag-b-photo {
-    height: 196px; border-radius: 18px; overflow: hidden; position: relative; flex-shrink: 0;
-    background: linear-gradient(145deg, #21324A, #0D1B2A); display: flex; align-items: center; justify-content: center;
-  }
-  .ps-mag-b-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ps-mag-b-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding-top: 11px; min-height: 0; }
-
-  .ps-mag-c {
-    width: 100%; height: 100%;
-    background: linear-gradient(160deg, #EFE9D5 0%, #FAF9F0 65%, #E7E0CB 100%);
-    color: var(--plum-noir-dark); padding: 14px 15px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-  }
-  .ps-mag-c-polaroid {
-    background: #fff; padding: 7px 7px 20px; border-radius: 16px;
-    box-shadow: 0 10px 22px rgba(13,27,42,0.14);
-    transform: rotate(-1.4deg); width: 86%; margin: 2px auto 6px;
-  }
-  .ps-mag-c-polaroid img { width: 100%; height: 146px; object-fit: cover; border-radius: 10px; display: block; }
-  .ps-mag-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 10px; font-weight: 800; }
-  .ps-mag-chip.glass { background: rgba(13,27,42,0.52); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--cloud-cream-pure); border: 1px solid rgba(255,255,255,0.24); }
-  .ps-mag-chip.jade { background: var(--muted-jade-soft); color: #355244; }
-  .ps-mag-chip.terra { background: var(--unread-terra-soft); color: #843830; }
-  .ps-mag-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
-  .ps-mag-cta-dark { border: none; border-radius: 999px; padding: 7px 13px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; background: var(--plum-noir-dark); color: var(--cloud-cream-pure); flex-shrink: 0; }
-  .ps-mag-cta-light { border: none; border-radius: 999px; padding: 7px 13px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; background: rgba(250,249,240,0.92); color: var(--plum-noir-dark); flex-shrink: 0; }
+  .mag-link-pill svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .ps-mag-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ps-mag-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-  .ps-mag-page-bar { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 0 6px; }
-  .ps-mag-page-dot { width: 5px; height: 5px; border-radius: 99px; background: rgba(13,27,42,0.18); transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
-  .ps-mag-page-dot.on { width: 18px; background: var(--plum-noir-dark); }
+  /* 01 Kinfolk 極簡留白畫報 */
+  .mag-v1 { width: 100%; height: 100%; background: var(--cloud-cream-pure); color: var(--plum-noir-dark); padding: 16px 17px 15px; display: flex; flex-direction: column; cursor: pointer; }
+  .mag-v1-masthead { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 9px; border-bottom: 1px solid rgba(13,27,42,0.14); flex-shrink: 0; gap: 8px; }
+  .mag-v1-kicker { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--brushed-pewter); display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mag-v1-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted-jade); flex-shrink: 0; }
+  .mag-v1-issue { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 13px; font-weight: 700; letter-spacing: 0.7px; flex-shrink: 0; }
+  .mag-v1-frame { flex: 1 1 auto; min-height: 150px; margin: 13px 0 12px; border-radius: 10px; overflow: hidden; position: relative; background: #1B263B; box-shadow: 0 10px 26px rgba(13,27,42,0.10); }
+  .mag-v1-frame img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .mag-v1-tag-float { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 10px; border-radius: 99px; background: rgba(250,249,240,0.90); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--plum-noir-dark); font-size: 10px; font-weight: 800; }
+  .mag-v1-body { flex-shrink: 0; }
+  .mag-v1-title { font-family: 'Noto Serif TC', 'Noto Sans TC', serif; font-size: 18.5px; font-weight: 900; line-height: 1.30; color: var(--plum-noir-dark); }
+  .mag-v1-quote { margin-top: 8px; padding-left: 11px; border-left: 2px solid var(--muted-jade); font-size: 11.5px; font-weight: 500; line-height: 1.56; color: var(--brushed-pewter); }
+  .mag-v1-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(13,27,42,0.09); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mag-v1-author { font-size: 10.5px; font-weight: 700; color: var(--brushed-pewter); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mag-v1-cta { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
 
-  /* 底部無縫過渡 ＋ 10° 側置層疊液態毛玻璃資料夾快切列（一路延伸至螢幕最底緣） */
+  /* 02 POPEYE 全出血封面誌 */
+  .mag-v2 { width: 100%; height: 100%; position: relative; background: var(--plum-noir-dark); color: var(--cloud-cream-pure); overflow: hidden; cursor: pointer; }
+  .mag-v2 img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .mag-v2-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,27,42,0.42) 0%, rgba(13,27,42,0.04) 24%, rgba(13,27,42,0.06) 48%, rgba(13,27,42,0.78) 76%, rgba(13,27,42,0.96) 100%); }
+  .mag-v2-masthead { position: absolute; top: 15px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid rgba(250,249,240,0.28); }
+  .mag-v2-plat { font-size: 10.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 6px rgba(13,27,42,0.45); }
+  .mag-v2-page { padding: 3px 9px; border-radius: 99px; background: rgba(13,27,42,0.44); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(250,249,240,0.24); font-size: 10px; font-weight: 800; flex-shrink: 0; }
+  .mag-v2-bottom { position: absolute; left: 17px; right: 17px; bottom: 16px; }
+  .mag-v2-tag-outline { display: inline-flex; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(250,249,240,0.42); background: rgba(13,27,42,0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 10px; font-weight: 800; margin-bottom: 9px; }
+  .mag-v2-title { font-size: 20.5px; font-weight: 900; line-height: 1.24; letter-spacing: -0.4px; }
+  .mag-v2-summary { margin-top: 7px; font-size: 11.8px; font-weight: 500; line-height: 1.54; color: rgba(250,249,240,0.84); }
+  .mag-v2-foot { margin-top: 13px; padding-top: 10px; border-top: 1px solid rgba(250,249,240,0.20); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mag-v2-author { font-size: 10.5px; font-weight: 700; color: rgba(250,249,240,0.80); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mag-v2-cta { background: rgba(250,249,240,0.92); color: var(--plum-noir-dark); }
+
+  /* 03 Casa BRUTUS 非對稱編輯索引頁 */
+  .mag-v3 { width: 100%; height: 100%; background: linear-gradient(168deg, #F6F3E4 0%, #FAF9F0 58%, #EFEAD4 100%); color: var(--plum-noir-dark); padding: 15px 15px 14px; display: flex; flex-direction: column; cursor: pointer; }
+  .mag-v3-split { flex: 1 1 auto; min-height: 155px; display: grid; grid-template-columns: 1.85fr 1fr; gap: 12px; padding-bottom: 13px; border-bottom: 1.2px solid rgba(13,27,42,0.14); }
+  .mag-v3-photo { border-radius: 14px; overflow: hidden; position: relative; background: linear-gradient(150deg, #5F7763 0%, #273A4F 100%); box-shadow: 0 10px 22px rgba(13,27,42,0.12); }
+  .mag-v3-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .mag-v3-noimg { padding: 16px 14px; color: var(--cloud-cream-pure); display: flex; flex-direction: column; justify-content: space-between; width: 100%; height: 100%; }
+  .mag-v3-rail { display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0; min-width: 0; }
+  .mag-v3-bignum { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 700; line-height: 0.88; letter-spacing: -1.5px; }
+  .mag-v3-total { font-size: 10px; font-weight: 800; color: var(--brushed-pewter); margin-top: 4px; letter-spacing: 0.8px; }
+  .mag-v3-meta-stack { display: flex; flex-direction: column; gap: 8px; }
+  .mag-v3-meta-block { border-top: 1px solid rgba(13,27,42,0.11); padding-top: 6px; }
+  .mag-v3-meta-k { font-size: 9px; font-weight: 800; letter-spacing: 1px; color: var(--brushed-pewter); opacity: 0.75; }
+  .mag-v3-meta-v { font-size: 11px; font-weight: 800; color: var(--plum-noir-dark); margin-top: 2px; line-height: 1.3; word-break: break-word; }
+  .mag-v3-meta-v.terra { color: var(--unread-terra-deep); }
+  .mag-v3-lower { flex-shrink: 0; padding-top: 12px; }
+  .mag-v3-title { font-size: 17.5px; font-weight: 900; line-height: 1.30; }
+  .mag-v3-summary { margin-top: 6px; font-size: 11.8px; font-weight: 500; line-height: 1.58; color: var(--brushed-pewter); }
+  .mag-v3-foot { margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(13,27,42,0.09); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mag-v3-author { font-size: 10.5px; font-weight: 700; color: var(--brushed-pewter); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mag-v3-cta { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
+
+  /* 底部無縫過渡 ＋ 10° 側置層疊液態毛玻璃資料夾快切列（固定高度貼齊導覽列正上方） */
   .ps-shelf-section {
-    flex: 1; margin: 2px -18px 0; padding: 8px 0 92px; position: relative;
-    display: flex; flex-direction: column; justify-content: flex-start;
+    flex: 0 0 auto; margin: 6px -18px 0; padding: 4px 0 calc(env(safe-area-inset-bottom, 0px) + 84px); position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end;
     background: linear-gradient(
       180deg,
       rgba(244,241,222,0) 0%,
-      rgba(235,230,206,0.48) 16%,
-      rgba(223,216,186,0.80) 48%,
+      rgba(235,230,206,0.48) 18%,
+      rgba(223,216,186,0.80) 52%,
       rgba(211,202,169,0.96) 100%
     );
     transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
@@ -2264,30 +2367,41 @@
     text-shadow: 0 1px 4px rgba(13,27,42,0.45);
   }
 
-  /* ===== 首頁相紙層疊回憶卡 (ScrollStack) ===== */
+  /* ===== 首頁相紙層疊回憶卡 (上下滑動 ＋ 右側直排圓點) ===== */
   .home-mem-stack-card {
     background: var(--cloud-cream-pure); border-radius: 26px; padding: 13px 14px 14px;
     border: 1px solid rgba(13,27,42,0.08); box-shadow: 0 10px 26px rgba(13,27,42,0.07);
     margin-bottom: 14px;
   }
+  .mem-stage-row {
+    display: flex; align-items: stretch; gap: 7px; margin-top: 8px;
+    height: var(--mem-h, 226px);
+  }
   .mem-stack-deck {
-    position: relative; height: 226px; margin-top: 8px;
-    user-select: none; touch-action: pan-y;
+    position: relative; flex: 1; min-width: 0; height: 100%;
+    user-select: none; touch-action: none; overflow: hidden; border-radius: 22px;
   }
   .mem-stack-sheet {
-    position: absolute; left: 0; right: 0; top: 18px; height: 204px;
+    position: absolute; left: 0; right: 0; top: 18px; bottom: 0;
     border-radius: 22px; overflow: hidden; cursor: pointer;
     background: linear-gradient(145deg, #273A4F, #0D1B2A);
     border: 1.5px solid rgba(255,255,255,0.88);
     box-shadow: 0 14px 28px rgba(13,27,42,0.18);
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease, filter 0.34s ease;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, filter 0.32s ease;
     transform-origin: center top; will-change: transform, opacity;
   }
+  .mem-stack-sheet.pos-prev-ready { z-index: 6; transform: translate3d(0, -108%, 0) scale(0.96); opacity: 0; pointer-events: none; }
   .mem-stack-sheet.pos-0 { z-index: 4; transform: translate3d(0, 0, 0) scale(1); opacity: 1; filter: blur(0px); }
   .mem-stack-sheet.pos-1 { z-index: 3; transform: translate3d(0, -10px, 0) scale(0.95); opacity: 0.86; filter: blur(0.4px); pointer-events: none; }
   .mem-stack-sheet.pos-2 { z-index: 2; transform: translate3d(0, -19px, 0) scale(0.90); opacity: 0.54; filter: blur(1px); pointer-events: none; }
   .mem-stack-sheet.pos-hide { z-index: 1; transform: translate3d(0, -24px, 0) scale(0.86); opacity: 0; pointer-events: none; }
-  .mem-stack-sheet img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mem-stack-sheet img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .mem-rail-dots {
+    width: 8px; flex-shrink: 0; padding-top: 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .mem-rail-dot { width: 5px; height: 5px; border-radius: 99px; background: rgba(13,27,42,0.20); transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; }
+  .mem-rail-dot.on { width: 5px; height: 16px; background: var(--plum-noir-dark); }
   .mem-stack-scrim {
     position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(13,27,42,0.16) 0%, rgba(13,27,42,0.06) 36%, rgba(13,27,42,0.82) 82%, rgba(13,27,42,0.94) 100%);
@@ -2368,14 +2482,130 @@
   }
   .detail-extra-hairlines .detail-extra-row:last-child { border-bottom: none; padding-bottom: 0; }
 
-  /* 編輯感日記閱讀彈窗（漸層無縫銜接＋細線分區） */
+  /* 編輯感日記閱讀彈窗（質感 B：同源柔霧氛圍底圖 ＋ 藝廊浮影圓角框，完全消滅死黑邊） */
   .diary-modal-card {
     border: 1.5px solid rgba(255,255,255,0.86); border-radius: 26px;
   }
+  .diary-modal-gallery { overflow: hidden; }
   .diary-modal-gallery::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; pointer-events: none; z-index: 2;
-    background: linear-gradient(180deg, rgba(250,249,240,0) 0%, rgba(250,249,240,0.68) 72%, var(--cloud-cream-pure) 100%);
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48px; pointer-events: none; z-index: 3;
+    background: linear-gradient(180deg, rgba(250,249,240,0) 0%, rgba(250,249,240,0.68) 70%, var(--cloud-cream-pure) 100%);
   }
+  .diary-modal-gallery .banff-dots { z-index: 4; bottom: 12px; }
+  .diary-modal-gallery .diary-carousel-slide { overflow: hidden; }
+  .dm-ambient-bg {
+    position: absolute; inset: -24px; z-index: 1;
+    width: calc(100% + 48px) !important; height: calc(100% + 48px) !important;
+    object-fit: cover !important; pointer-events: none;
+    filter: blur(26px) saturate(1.22) brightness(0.84);
+    transform: scale(1.06);
+  }
+  .dm-ambient-tint {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(circle at center, rgba(250,249,240,0.04) 30%, rgba(13,27,42,0.22) 100%);
+  }
+  .dm-float-wrap {
+    position: relative; z-index: 2; width: 100%; height: 100%;
+    padding: 18px 18px 40px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .diary-modal-gallery .diary-carousel-slide .dm-float-img {
+    display: block; width: auto !important; height: auto !important;
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.54);
+    box-shadow: 0 16px 36px rgba(13, 27, 42, 0.34);
+    cursor: zoom-in;
+  }
+
+  /* 版本號整合設定中心 ＋ 首頁區塊自訂（排序・隱藏・1:1 透視即時高度） */
+  .vh-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    padding: 4px; border-radius: 99px; background: rgba(13,27,42,0.08);
+    margin-bottom: 12px; transition: opacity 0.2s ease;
+  }
+  .vh-tab-btn {
+    border: none; background: transparent; color: var(--brushed-pewter);
+    font-family: inherit; font-size: 11.5px; font-weight: 800;
+    padding: 7px 6px; border-radius: 99px; cursor: pointer; transition: all 0.2s ease;
+  }
+  .vh-tab-btn.active {
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    box-shadow: 0 4px 10px rgba(13,27,42,0.20);
+  }
+  .vh-pane-scroll { max-height: 54vh; overflow-y: auto; scrollbar-width: none; padding-right: 1px; }
+  .vh-pane-scroll::-webkit-scrollbar { display: none; }
+  .hl-item-row {
+    background: rgba(255,255,255,0.74); border: 1px solid rgba(13,27,42,0.09);
+    border-radius: 18px; padding: 10px 11px; margin-bottom: 8px;
+    transition: opacity 0.2s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .hl-item-row.is-hidden { opacity: 0.48; background: rgba(244,241,222,0.55); }
+  .hl-item-row.dragging {
+    box-shadow: 0 14px 30px rgba(13,27,42,0.22); transform: scale(1.02);
+    border-color: var(--plum-noir-dark); position: relative; z-index: 20;
+  }
+  .hl-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hl-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .hl-drag-handle {
+    width: 26px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+    color: var(--brushed-pewter); cursor: grab; touch-action: none; flex-shrink: 0;
+  }
+  .hl-drag-handle svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+  .hl-rank {
+    width: 20px; height: 20px; border-radius: 50%; background: rgba(13,27,42,0.08);
+    color: var(--plum-noir-dark); font-size: 10px; font-weight: 900;
+    display: grid; place-items: center; flex-shrink: 0; font-variant-numeric: tabular-nums;
+  }
+  .hl-name { font-size: 12.5px; font-weight: 900; color: var(--plum-noir-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hl-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .hl-mini-btn {
+    width: 27px; height: 27px; border-radius: 9px; border: 1px solid rgba(13,27,42,0.10);
+    background: var(--cloud-cream-pure); color: var(--plum-noir-dark);
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .hl-mini-btn:disabled { opacity: 0.28; cursor: default; }
+  .hl-mini-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .hl-eye-btn {
+    width: 30px; height: 27px; border-radius: 9px; border: none;
+    background: var(--muted-jade-soft); color: #355244; display: grid; place-items: center; cursor: pointer;
+  }
+  .hl-eye-btn.off { background: rgba(13,27,42,0.09); color: var(--brushed-pewter); }
+  .hl-eye-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hl-height-row {
+    margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(13,27,42,0.06);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hl-h-lbl { font-size: 10.5px; font-weight: 800; color: var(--brushed-pewter); width: 32px; flex-shrink: 0; }
+  .hl-h-slider { flex: 1; accent-color: var(--plum-noir-dark); height: 4px; cursor: pointer; }
+  .hl-h-val { font-size: 10.5px; font-weight: 900; color: var(--plum-noir-dark); width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* 1:1 透視調高度模式 */
+  #changelogModal.is-peeking {
+    background: rgba(13,27,42,0.08);
+    backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+  }
+  #changelogModal.is-peeking .modal-panel {
+    background: transparent; border-color: transparent; box-shadow: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  #changelogModal.is-peeking .vh-pane-scroll { overflow: visible; max-height: none; }
+  #changelogModal.is-peeking .event-modal-head,
+  #changelogModal.is-peeking .vh-tabs,
+  #changelogModal.is-peeking #vhModalFoot,
+  #changelogModal.is-peeking .hl-item-row:not(.is-resizing) {
+    opacity: 0; pointer-events: none;
+  }
+  .hl-item-row.is-resizing {
+    background: rgba(250,249,240,0.94); backdrop-filter: blur(18px) saturate(190%); -webkit-backdrop-filter: blur(18px) saturate(190%);
+    border: 1.4px solid var(--plum-noir-dark); box-shadow: 0 16px 36px rgba(13,27,42,0.28);
+    position: relative; z-index: 40;
+  }
+  .home-sec-wrap.is-live-target > * {
+    box-shadow: 0 0 0 2.5px var(--plum-noir-dark), 0 0 0 6px rgba(250,249,240,0.78), 0 16px 34px rgba(13,27,42,0.22) !important;
+  }
+  .home-recent-scroll { max-height: var(--recent-h, 280px); overflow-y: auto; scrollbar-width: none; }
+  .home-recent-scroll::-webkit-scrollbar { display: none; }
   .diary-modal-fulltext {
     background: transparent; padding: 14px 0; margin: 10px 0 14px; border-radius: 0;
     border-top: 1px solid rgba(13,27,42,0.08); border-bottom: 1px solid rgba(13,27,42,0.08);
@@ -3318,80 +3548,123 @@
   </div>
 </div>
 
-<!-- 📋 點擊版本號開啟：更新日誌彈窗 (What's New) -->
+<!-- 📋 點擊首頁版本號開啟：設定與版本中心（首頁排版 / 介面設定 / 更新日誌） -->
 <div class="modal-overlay" id="changelogModal" style="z-index:2420;" onclick="if(event.target===this)closeChangelogModal()">
-  <div class="modal-panel" style="max-width:358px;">
+  <div class="modal-panel" style="max-width:368px;">
     <div class="event-modal-head" style="margin-bottom:10px;">
-      <h3 style="margin:0;font-size:15.5px;font-weight:900;">✨ 更新日誌 (What's New)</h3>
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">設定與版本中心</h3>
       <button type="button" class="event-modal-close" onclick="closeChangelogModal()">✕</button>
     </div>
-    <div class="cl-ver-card">
-      <div>
-        <div style="font-size:10px;opacity:0.74;font-weight:700;">目前版本</div>
-        <div id="clCurrentVerText" style="font-size:15px;font-weight:900;margin-top:1px;"></div>
-      </div>
-      <span style="font-size:10px;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(212,196,168,0.22);color:#FAF9F0;border:1px solid rgba(212,196,168,0.4);">雜誌美學升級版</span>
+
+    <div class="vh-tabs">
+      <button type="button" class="vh-tab-btn active" id="vhTabLayout" onclick="switchVersionHubTab('layout')">首頁排版</button>
+      <button type="button" class="vh-tab-btn" id="vhTabUi" onclick="switchVersionHubTab('ui')">介面設定</button>
+      <button type="button" class="vh-tab-btn" id="vhTabLog" onclick="switchVersionHubTab('log')">更新日誌</button>
     </div>
-    <div class="cl-scroll">
-      <div class="cl-block latest">
-        <div class="cl-head"><span class="cl-tag">Web 4.3.1 · 最新</span><span class="cl-date">2026/12/14</span></div>
-        <ul class="cl-list">
-          <li>貼文資料夾全面升級「層疊雜誌模式」：自動套用 3 款北歐雜誌版型、純手勢滑動翻頁、連續 3D 抽殼進出動畫、純圖示模式切換與手動自訂資料夾排序</li>
-          <li>底部新增 10° 側置層疊毛玻璃資料夾快切列，柔和漸層延伸至螢幕底緣，一鍵抽換資料夾並支援與 2 欄全部攤開流暢銜接</li>
-          <li>首頁回憶膠卷升級「相紙層疊」互動翻頁卡，多黑板同步支援左右滑動切換</li>
-          <li>全 App 北歐質感 UI 體檢：單色線條圖示統一、收藏詳情 2×2 毛玻璃規格與編輯感漸層、日記閱讀細線排版、所有收藏雙列精簡篩選、輕盈奶油日曆與等寬數字對齊</li>
-        </ul>
+
+    <!-- 分頁 1：首頁區塊自訂（排序・隱藏・1:1 透視調高度） -->
+    <div id="vhPaneLayout" class="vh-pane-scroll"></div>
+
+    <!-- 分頁 2：介面與系統設定（整合外觀、聖誕裝飾、震動、桌面小工具） -->
+    <div id="vhPaneUi" class="vh-pane-scroll" style="display:none;">
+      <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
+        <label class="f-label" style="margin-bottom:7px;">首頁長虹玻璃動態背景</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button type="button" id="vhHeroFlutedPhoto" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_photo')">柔光長虹</button>
+          <button type="button" id="vhHeroFlutedFrame" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_frame')">兩側光幕</button>
+          <button type="button" id="vhHeroFlutedPure" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_pure')">純流體玻璃</button>
+          <button type="button" id="vhHeroOriginal" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('original')">原版照片</button>
+        </div>
       </div>
-      <div class="cl-block">
-        <div class="cl-head"><span class="cl-tag">v4.4 · Web 4.3.0</span><span class="cl-date">2026/12/14</span></div>
-        <ul class="cl-list">
-          <li>📝 全新「備忘錄小工具」（4×2 橫幅／2×2 方塊）：支援雙人共享便利貼＋個人本機切換、奶油／深色／透明三風格，且可直接在手機桌面打勾待辦！</li>
-          <li>📸 全新「照片日記快捷小工具」（2×2／4×2）：支援自選最愛照片或自動同步最新日記照、滿版／拍立得白邊、DAYS 天數與一鍵寫日記／畫黑板</li>
-          <li>⚙️ App 內建「🧩 桌面小工具設定」即時預覽與一鍵釘選至桌面</li>
-        </ul>
+
+      <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:10px 11px;border:1px solid rgba(13,27,42,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="font-size:12px;font-weight:800;color:var(--plum-noir-dark);">🎄 首頁北歐聖誕裝飾</span>
+        <button type="button" id="vhXmasToggleBtn" class="ev-leave-pill active" style="padding:5px 12px;" onclick="toggleXmasDecor()">已開啟</button>
       </div>
-      <div class="cl-block">
-        <div class="cl-head"><span class="cl-tag">Web 4.2.8</span><span class="cl-date">2026/12/13</span></div>
-        <ul class="cl-list">
-          <li>💧 底部導覽列升級液態滑動膠囊，支援指尖左右拖曳速切分頁＋微震回饋</li>
-          <li>🗂️ 貼文資料夾「一頁頁飛出／倒轉飛回接住」空間動畫（修正長清單捲動後返回重疊並記憶捲動位置）</li>
-          <li>🫧 全站彈窗果凍彈性浮出、首頁長虹玻璃視差、日曆切月滑動與愛心粒子</li>
-          <li>🎄 首頁北歐聖誕裝飾（細雪、聖誕樹、小聖誕帽、導覽列小雪人與點雪橇掉禮物彩蛋）與更新日誌</li>
-        </ul>
+
+      <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+          <label class="f-label" style="margin-bottom:0;">震動回饋強度</label>
+          <span id="vhNativeVerBadge" style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--muted-jade-soft);color:#355244;"></span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="vhHapOff" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setHapticLevel('off')">關閉</button>
+          <button type="button" id="vhHapSoft" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setHapticLevel('soft')">輕柔</button>
+          <button type="button" id="vhHapCrisp" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setHapticLevel('crisp')">扎實清脆</button>
+        </div>
       </div>
-      <div class="cl-block">
-        <div class="cl-head"><span class="cl-tag">v4.3 · Web 4.2.6</span><span class="cl-date">2026/12/13</span></div>
-        <ul class="cl-list">
-          <li>⚡ 全線 0 秒瞬存背景上傳佇列＋雲端後台單列極速寫入（提速 2~3 倍）</li>
-          <li>☁️ Android 原生系統背景上傳服務，按完儲存滑掉 App 照樣穩穩續傳</li>
-        </ul>
-      </div>
-      <div class="cl-block">
-        <div class="cl-head"><span class="cl-tag">v4.2</span><span class="cl-date">2026/12/09</span></div>
-        <ul class="cl-list">
-          <li>🪟 首頁 30fps 高精度 WebGL 長虹玻璃動態流體背景（4 模式可自由切換）</li>
-          <li>📈 個人記帳多帳本切換＋台股投資庫存、自選清單與自動抓最新股價</li>
-          <li>🎨 全新專屬北歐長虹玻璃手帳 App ICON</li>
-        </ul>
-      </div>
-      <div class="cl-block">
-        <div class="cl-head"><span class="cl-tag">v4.1</span><span class="cl-date">2026/12/08</span></div>
-        <ul class="cl-list">
-          <li>📳 三星線性馬達 3 段震動直驅回饋與固定簽章（往後免移除直接覆蓋更新）</li>
-          <li>🏷️ 首頁左上角版本標章與雙人名稱／ICON 自訂同步</li>
-        </ul>
-      </div>
-      <div class="cl-block">
-        <div class="cl-head"><span class="cl-tag">v4.0</span><span class="cl-date">2026/12/08</span></div>
-        <ul class="cl-list">
-          <li>🔖 全新跨平台貼文收藏夾（雙人雲端共享＋本機私藏雙軌與 5TB 縮圖防破圖）</li>
-          <li>☁️ 個人記帳與私藏分人獨立雲端硬碟一鍵備份還原</li>
-        </ul>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="ev-leave-pill" style="width:100%;padding:10px 12px;background:linear-gradient(135deg, rgba(94,116,97,0.18), rgba(212,196,168,0.28));color:#18242E;border-color:rgba(94,116,97,0.34);display:flex;align-items:center;justify-content:space-between;font-weight:900;" onclick="closeChangelogModal();openWidgetStudioModal('memo');">
+          <span>🧩 桌面小工具設定與備忘錄</span>
+          <span style="font-size:11px;opacity:0.78;">前往 ›</span>
+        </button>
+        <button type="button" class="ev-leave-pill" style="width:100%;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;font-weight:800;" onclick="closeChangelogModal();openProfileModal();">
+          <span>雙人暱稱與頭像設定</span>
+          <span style="font-size:11px;opacity:0.72;">前往 ›</span>
+        </button>
+        <div id="vhNativeNotifRow" style="display:none;">
+          <button type="button" class="ev-leave-pill" style="width:100%;padding:8px 10px;background:rgba(42,93,87,0.12);color:#2A5D57;border-color:rgba(42,93,87,0.28);" onclick="openNativeSyncNotifSettings()">系統頂部同步膠囊通知設定</button>
+        </div>
       </div>
     </div>
-    <div style="display:flex;gap:8px;margin-top:10px;">
-      <button type="button" class="ev-leave-pill" style="flex:1;padding:9px 8px;" onclick="closeChangelogModal();openProfileModal();">⚙️ 個人與介面設定</button>
-      <button type="button" class="submit-pill-btn" style="flex:1.15;height:40px;font-size:12.5px;margin-bottom:0;" onclick="closeChangelogModal()">太棒了，關閉</button>
+
+    <!-- 分頁 3：更新日誌 -->
+    <div id="vhPaneLog" style="display:none;">
+      <div class="cl-ver-card">
+        <div>
+          <div style="font-size:10px;opacity:0.74;font-weight:700;">目前版本</div>
+          <div id="clCurrentVerText" style="font-size:15px;font-weight:900;margin-top:1px;"></div>
+        </div>
+        <span style="font-size:10px;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(212,196,168,0.22);color:#FAF9F0;border:1px solid rgba(212,196,168,0.4);">雜誌美學升級版</span>
+      </div>
+      <div class="cl-scroll">
+        <div class="cl-block latest">
+          <div class="cl-head"><span class="cl-tag">Web 4.4.0 · 最新</span><span class="cl-date">2026/12/14</span></div>
+          <ul class="cl-list">
+            <li>貼文層疊雜誌全面適配長螢幕手機滿版比例，底部 10° 資料夾列自然貼齊導覽列上方、徹底消除底緣留白</li>
+            <li>新增 3 款北歐編輯雜誌版型（Kinfolk 留白 / POPEYE 滿版 / Casa BRUTUS 分欄），依資料夾統一套用並於「排序」左側新增齒輪按鈕自訂各資料夾風格</li>
+            <li>貼文與首頁回憶膠捲同步改為上下滑動切換＋右側直排圓點頁碼，並重製 Grid → Stack 同步變大閉合收回動畫</li>
+            <li>版本號中心整合「首頁排版・介面設定・更新日誌」，支援首頁 6 大區塊拖曳排序、顯示隱藏、1:1 透視即時調高度與黑板同色延伸零裁切</li>
+            <li>回憶照片閱讀彈窗升級同源柔霧背景＋藝廊浮影框，橫圖與直圖皆保留完整比例零死黑邊</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.3.1</span><span class="cl-date">2026/12/14</span></div>
+          <ul class="cl-list">
+            <li>貼文資料夾層疊雜誌模式、3D 抽殼進出動畫、10° 側置層疊資料夾快切列與全 App 北歐質感 UI 體檢</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">v4.4 · Web 4.3.0</span><span class="cl-date">2026/12/14</span></div>
+          <ul class="cl-list">
+            <li>備忘錄小工具（支援桌面直接打勾同步雙機）與照片日記快捷小工具、App 內小工具預覽與一鍵釘選</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.2.8</span><span class="cl-date">2026/12/13</span></div>
+          <ul class="cl-list">
+            <li>底部導覽列液態滑動膠囊、北歐聖誕裝飾、日曆切月滑動與愛心粒子</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">v4.3 · Web 4.2.6</span><span class="cl-date">2026/12/13</span></div>
+          <ul class="cl-list">
+            <li>0 秒瞬存背景上傳佇列與 Android 原生背景續傳服務</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">v4.2</span><span class="cl-date">2026/12/09</span></div>
+          <ul class="cl-list">
+            <li>首頁 30fps WebGL 長虹玻璃動態流體背景與個人多帳本記帳＋台股報價</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="vhModalFoot" style="display:flex;gap:8px;margin-top:12px;">
+      <button type="button" id="vhResetBtn" class="ev-leave-pill" style="flex:0.85;padding:9px 8px;" onclick="resetHomeLayoutConfig()">恢復預設</button>
+      <button type="button" class="submit-pill-btn" style="flex:1.25;height:40px;font-size:12.5px;margin-bottom:0;" onclick="closeChangelogModal()">完成</button>
     </div>
   </div>
 </div>
@@ -3601,7 +3874,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.3.1';
+const APP_WEB_VERSION = '4.4.0';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -3633,38 +3906,292 @@ function nativeHaptic(type = 'light') {
   } catch (e) {}
 }
 function syncHapticLevelButtons() {
-  const bOff = document.getElementById('pfHapOff');
-  const bSoft = document.getElementById('pfHapSoft');
-  const bCrisp = document.getElementById('pfHapCrisp');
-  if (bOff) bOff.classList.toggle('active', hapticLevel === 'off');
-  if (bSoft) bSoft.classList.toggle('active', hapticLevel === 'soft');
-  if (bCrisp) bCrisp.classList.toggle('active', hapticLevel === 'crisp');
-  const verEl = document.getElementById('pfNativeVerBadge');
-  if (verEl) {
-    let ver = '';
-    try { if (hasVaultNative() && window.VaultNative.getAppVersion) ver = String(window.VaultNative.getAppVersion()); } catch (e) {}
-    verEl.textContent = ver ? `原生 v${ver}` : '網頁模式';
-  }
-  const hMap = {
-    fluted_photo: 'pfHeroFlutedPhoto',
-    fluted_frame: 'pfHeroFlutedFrame',
-    fluted_pure: 'pfHeroFlutedPure',
-    original: 'pfHeroOriginal'
-  };
-  Object.entries(hMap).forEach(([k, id]) => {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('active', homeHeroStyle === k);
+  [['pfHapOff', 'vhHapOff', 'off'], ['pfHapSoft', 'vhHapSoft', 'soft'], ['pfHapCrisp', 'vhHapCrisp', 'crisp']].forEach(([id1, id2, val]) => {
+    const e1 = document.getElementById(id1); if (e1) e1.classList.toggle('active', hapticLevel === val);
+    const e2 = document.getElementById(id2); if (e2) e2.classList.toggle('active', hapticLevel === val);
   });
-  const notifRow = document.getElementById('pfNativeNotifRow');
-  if (notifRow) {
-    notifRow.style.display = (hasVaultNative() && typeof window.VaultNative.openNotificationSettings === 'function') ? 'block' : 'none';
-  }
-  const xmasBtn = document.getElementById('pfXmasToggleBtn');
-  if (xmasBtn) {
-    xmasBtn.textContent = xmasDecorEnabled ? '已開啟' : '已關閉';
-    xmasBtn.classList.toggle('active', xmasDecorEnabled);
+  let ver = '';
+  try { if (hasVaultNative() && window.VaultNative.getAppVersion) ver = String(window.VaultNative.getAppVersion()); } catch (e) {}
+  ['pfNativeVerBadge', 'vhNativeVerBadge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = ver ? `原生 v${ver}` : '網頁模式';
+  });
+  const hMap = {
+    fluted_photo: ['pfHeroFlutedPhoto', 'vhHeroFlutedPhoto'],
+    fluted_frame: ['pfHeroFlutedFrame', 'vhHeroFlutedFrame'],
+    fluted_pure:  ['pfHeroFlutedPure',  'vhHeroFlutedPure'],
+    original:     ['pfHeroOriginal',    'vhHeroOriginal']
+  };
+  Object.entries(hMap).forEach(([k, ids]) => {
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('active', homeHeroStyle === k);
+    });
+  });
+  const showNotif = (hasVaultNative() && typeof window.VaultNative.openNotificationSettings === 'function') ? 'block' : 'none';
+  ['pfNativeNotifRow', 'vhNativeNotifRow'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = showNotif;
+  });
+  ['pfXmasToggleBtn', 'vhXmasToggleBtn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = xmasDecorEnabled ? '已開啟' : '已關閉';
+      el.classList.toggle('active', xmasDecorEnabled);
+    }
+  });
+}
+
+// ====== 首頁區塊自訂排序・隱藏・自定義高度（各手機獨立本機記憶，支援 1:1 透視即時預覽） ======
+const HOME_LAYOUT_STORAGE_KEY = 'vault_home_layout_v1';
+const DEFAULT_HOME_LAYOUT = [
+  { id: 'milestones', name: '紀念日與倒數日', visible: true, height: 158, minH: 120, maxH: 240 },
+  { id: 'memory',     name: '回憶膠捲',       visible: true, height: 226, minH: 170, maxH: 370 },
+  { id: 'chalkboard', name: '今日留言黑板',   visible: true, height: 270, minH: 150, maxH: 360 },
+  { id: 'posts',      name: '最新共享貼文',   visible: true, height: 118, minH: 86,  maxH: 190 },
+  { id: 'chart',      name: '單日購買統計',   visible: true, height: 152, minH: 116, maxH: 236 },
+  { id: 'recent',     name: '最近動態追蹤',   visible: true, height: 280, minH: 150, maxH: 440 }
+];
+let versionHubTab = 'layout';
+let homeLayoutConfig = loadHomeLayoutConfig();
+
+function loadHomeLayoutConfig() {
+  try {
+    const raw = localStorage.getItem(HOME_LAYOUT_STORAGE_KEY);
+    if (!raw) return DEFAULT_HOME_LAYOUT.map(x => ({ ...x }));
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return DEFAULT_HOME_LAYOUT.map(x => ({ ...x }));
+    const out = [];
+    const seen = new Set();
+    parsed.forEach(item => {
+      if (!item || !item.id || seen.has(item.id)) return;
+      const def = DEFAULT_HOME_LAYOUT.find(d => d.id === item.id);
+      if (!def) return;
+      seen.add(item.id);
+      const h = Number(item.height);
+      out.push({
+        ...def,
+        visible: item.visible !== false,
+        height: Number.isFinite(h) ? Math.max(def.minH, Math.min(def.maxH, h)) : def.height
+      });
+    });
+    DEFAULT_HOME_LAYOUT.forEach(def => {
+      if (!seen.has(def.id)) out.push({ ...def });
+    });
+    return out;
+  } catch (e) {
+    return DEFAULT_HOME_LAYOUT.map(x => ({ ...x }));
   }
 }
+
+function saveHomeLayoutConfig() {
+  try {
+    localStorage.setItem(HOME_LAYOUT_STORAGE_KEY, JSON.stringify(homeLayoutConfig.map(x => ({
+      id: x.id, visible: x.visible, height: x.height
+    }))));
+  } catch (e) {}
+}
+
+function resetHomeLayoutConfig() {
+  homeLayoutConfig = DEFAULT_HOME_LAYOUT.map(x => ({ ...x }));
+  saveHomeLayoutConfig();
+  nativeHaptic('confirm');
+  renderVersionHubLayoutPane();
+  if (activeTab === 'home') renderScreen();
+}
+
+function switchVersionHubTab(tabName) {
+  versionHubTab = ['layout', 'ui', 'log'].includes(tabName) ? tabName : 'layout';
+  nativeHaptic('tick');
+  const tL = document.getElementById('vhTabLayout');
+  const tU = document.getElementById('vhTabUi');
+  const tG = document.getElementById('vhTabLog');
+  const pL = document.getElementById('vhPaneLayout');
+  const pU = document.getElementById('vhPaneUi');
+  const pG = document.getElementById('vhPaneLog');
+  const rBtn = document.getElementById('vhResetBtn');
+  if (tL) tL.classList.toggle('active', versionHubTab === 'layout');
+  if (tU) tU.classList.toggle('active', versionHubTab === 'ui');
+  if (tG) tG.classList.toggle('active', versionHubTab === 'log');
+  if (pL) pL.style.display = versionHubTab === 'layout' ? 'block' : 'none';
+  if (pU) pU.style.display = versionHubTab === 'ui' ? 'block' : 'none';
+  if (pG) pG.style.display = versionHubTab === 'log' ? 'block' : 'none';
+  if (rBtn) rBtn.style.display = versionHubTab === 'layout' ? 'inline-flex' : 'none';
+  if (versionHubTab === 'layout') renderVersionHubLayoutPane();
+  if (versionHubTab === 'ui') syncHapticLevelButtons();
+}
+
+function renderVersionHubLayoutPane() {
+  const box = document.getElementById('vhPaneLayout');
+  if (!box) return;
+  box.innerHTML = `<div id="vhLayoutList">${homeLayoutConfig.map((cfg, idx) => `
+    <div class="hl-item-row ${cfg.visible ? '' : 'is-hidden'}" data-idx="${idx}" id="hlRow_${cfg.id}">
+      <div class="hl-top">
+        <div class="hl-left">
+          <div class="hl-drag-handle" onpointerdown="startHomeLayoutDrag(${idx}, event)">${UI_SVG.grip}</div>
+          <span class="hl-rank">${idx + 1}</span>
+          <span class="hl-name">${escHtml(cfg.name)}</span>
+        </div>
+        <div class="hl-controls">
+          <button type="button" class="hl-mini-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveHomeLayoutSection(${idx}, -1)" aria-label="上移">${UI_SVG.up}</button>
+          <button type="button" class="hl-mini-btn" ${idx === homeLayoutConfig.length - 1 ? 'disabled' : ''} onclick="moveHomeLayoutSection(${idx}, 1)" aria-label="下移">${UI_SVG.down}</button>
+          <button type="button" class="hl-eye-btn ${cfg.visible ? '' : 'off'}" onclick="toggleHomeLayoutVisible(${idx})" aria-label="顯示或隱藏">${cfg.visible ? UI_SVG.eyeOn : UI_SVG.eyeOff}</button>
+        </div>
+      </div>
+      ${cfg.visible ? `
+        <div class="hl-height-row">
+          <span class="hl-h-lbl">高度</span>
+          <input type="range" class="hl-h-slider" min="${cfg.minH}" max="${cfg.maxH}" step="4" value="${cfg.height}"
+            onpointerdown="beginHomeHeightPeek('${cfg.id}')"
+            oninput="liveHomeHeightPeek(${idx}, '${cfg.id}', this.value)"
+            onpointerup="endHomeHeightPeek()"
+            onpointercancel="endHomeHeightPeek()"
+            onchange="endHomeHeightPeek()">
+          <span class="hl-h-val" id="hlVal_${cfg.id}">${cfg.height}px</span>
+        </div>
+      ` : ''}
+    </div>
+  `).join('')}</div>`;
+}
+
+function moveHomeLayoutSection(idx, delta) {
+  const next = idx + delta;
+  if (next < 0 || next >= homeLayoutConfig.length) return;
+  const tmp = homeLayoutConfig[idx];
+  homeLayoutConfig[idx] = homeLayoutConfig[next];
+  homeLayoutConfig[next] = tmp;
+  nativeHaptic('tick');
+  saveHomeLayoutConfig();
+  renderVersionHubLayoutPane();
+  if (activeTab === 'home') renderScreen();
+}
+
+function toggleHomeLayoutVisible(idx) {
+  if (!homeLayoutConfig[idx]) return;
+  homeLayoutConfig[idx].visible = !homeLayoutConfig[idx].visible;
+  nativeHaptic('tick');
+  saveHomeLayoutConfig();
+  renderVersionHubLayoutPane();
+  if (activeTab === 'home') renderScreen();
+}
+
+function applyHomeSectionHeightDom(secId, hVal) {
+  const wrap = document.querySelector(`.home-sec-wrap[data-home-sec="${secId}"]`);
+  if (!wrap) return;
+  const px = `${Number(hVal)}px`;
+  if (secId === 'milestones') {
+    wrap.style.setProperty('--ms-h', px);
+  } else if (secId === 'memory') {
+    wrap.style.setProperty('--mem-h', px);
+  } else if (secId === 'chalkboard') {
+    wrap.style.setProperty('--cb-h', px);
+  } else if (secId === 'posts') {
+    wrap.style.setProperty('--home-post-h', px);
+  } else if (secId === 'chart') {
+    const hw = wrap.querySelector('.histogram-wrapper');
+    if (hw) hw.style.height = px;
+  } else if (secId === 'recent') {
+    wrap.style.setProperty('--recent-h', px);
+  }
+}
+
+function beginHomeHeightPeek(secId) {
+  if (activeTab !== 'home') return;
+  const modal = document.getElementById('changelogModal');
+  const row = document.getElementById('hlRow_' + secId);
+  if (modal) modal.classList.add('is-peeking');
+  if (row) row.classList.add('is-resizing');
+  const target = document.querySelector(`.home-sec-wrap[data-home-sec="${secId}"]`);
+  if (target) {
+    target.classList.add('is-live-target');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  window.addEventListener('pointerup', endHomeHeightPeek, { once: true });
+  window.addEventListener('pointercancel', endHomeHeightPeek, { once: true });
+}
+
+function liveHomeHeightPeek(idx, secId, val) {
+  const num = Number(val);
+  if (!homeLayoutConfig[idx] || !Number.isFinite(num)) return;
+  homeLayoutConfig[idx].height = num;
+  const vEl = document.getElementById('hlVal_' + secId);
+  if (vEl) vEl.textContent = `${num}px`;
+  applyHomeSectionHeightDom(secId, num);
+}
+
+function endHomeHeightPeek() {
+  const modal = document.getElementById('changelogModal');
+  if (modal) modal.classList.remove('is-peeking');
+  document.querySelectorAll('.hl-item-row.is-resizing').forEach(el => el.classList.remove('is-resizing'));
+  document.querySelectorAll('.home-sec-wrap.is-live-target').forEach(el => el.classList.remove('is-live-target'));
+  saveHomeLayoutConfig();
+}
+
+function startHomeLayoutDrag(startIdx, e) {
+  if (e && e.preventDefault) e.preventDefault();
+  let curIdx = startIdx;
+  const container = document.getElementById('vhLayoutList');
+  if (!container) return;
+  let rowEl = container.children[curIdx];
+  if (!rowEl) return;
+  rowEl.classList.add('dragging');
+  let startY = e.clientY;
+  nativeHaptic('tick');
+
+  function onMove(ev) {
+    const dy = ev.clientY - startY;
+    if (rowEl) rowEl.style.transform = `translateY(${dy}px) scale(1.02)`;
+    const listBox = document.getElementById('vhLayoutList');
+    if (!listBox || !rowEl) return;
+    const rect = rowEl.getBoundingClientRect();
+    const midY = rect.top + rect.height / 2;
+
+    if (curIdx > 0 && listBox.children[curIdx - 1]) {
+      const prevRect = listBox.children[curIdx - 1].getBoundingClientRect();
+      if (midY < prevRect.top + prevRect.height * 0.55) {
+        const tmp = homeLayoutConfig[curIdx];
+        homeLayoutConfig[curIdx] = homeLayoutConfig[curIdx - 1];
+        homeLayoutConfig[curIdx - 1] = tmp;
+        curIdx -= 1;
+        startY = ev.clientY;
+        nativeHaptic('tick');
+        saveHomeLayoutConfig();
+        renderVersionHubLayoutPane();
+        if (activeTab === 'home') renderScreen();
+        const nb = document.getElementById('vhLayoutList');
+        rowEl = nb ? nb.children[curIdx] : null;
+        if (rowEl) rowEl.classList.add('dragging');
+      }
+    }
+    if (curIdx < homeLayoutConfig.length - 1 && listBox.children[curIdx + 1]) {
+      const nextRect = listBox.children[curIdx + 1].getBoundingClientRect();
+      if (midY > nextRect.top + nextRect.height * 0.45) {
+        const tmp = homeLayoutConfig[curIdx];
+        homeLayoutConfig[curIdx] = homeLayoutConfig[curIdx + 1];
+        homeLayoutConfig[curIdx + 1] = tmp;
+        curIdx += 1;
+        startY = ev.clientY;
+        nativeHaptic('tick');
+        saveHomeLayoutConfig();
+        renderVersionHubLayoutPane();
+        if (activeTab === 'home') renderScreen();
+        const nb = document.getElementById('vhLayoutList');
+        rowEl = nb ? nb.children[curIdx] : null;
+        if (rowEl) rowEl.classList.add('dragging');
+      }
+    }
+  }
+  function onUp() {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    renderVersionHubLayoutPane();
+  }
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+}
+
 function toggleXmasDecor() {
   xmasDecorEnabled = !xmasDecorEnabled;
   try { localStorage.setItem('my_xmas_decor_v1', xmasDecorEnabled ? '1' : '0'); } catch (e) {}
@@ -3673,17 +4200,21 @@ function toggleXmasDecor() {
   syncDockSnowman();
   if (activeTab === 'home') renderScreen();
 }
-function openChangelogModal() {
+function openChangelogModal(initialTab) {
   nativeHaptic('light');
   const el = document.getElementById('clCurrentVerText');
   if (el) el.textContent = getAppVersionBadgeText();
+  switchVersionHubTab(initialTab || 'layout');
+  syncHapticLevelButtons();
   const m = document.getElementById('changelogModal');
   if (m) {
+    m.classList.remove('is-peeking');
     m.classList.add('open');
     pushBackHistory('changelogModal');
   }
 }
 function closeChangelogModal() {
+  endHomeHeightPeek();
   const m = document.getElementById('changelogModal');
   if (m) m.classList.remove('open');
 }
@@ -3999,7 +4530,14 @@ const UI_SVG = {
   folder: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
   box: `<svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
   stack: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.2" y="3.2" width="12.6" height="10.2" rx="2.1" fill="currentColor"/><path d="M15.4 6.2H16.8C17.85 6.2 18.7 7.05 18.7 8.1V14.8C18.7 15.85 17.85 16.7 16.8 16.7H7.3C6.25 16.7 5.4 15.85 5.4 14.8V14.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.3 9.4H20.1C21.15 9.4 22.0 10.25 22.0 11.3V18.0C22.0 19.05 21.15 19.9 20.1 19.9H10.6C9.55 19.9 8.7 19.05 8.7 18.0V17.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  grid: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="1.8"/></svg>`
+  grid: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="1.8"/></svg>`,
+  chevDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
+  arrowUpRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`,
+  grip: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="8" x2="19" y2="8"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="16" x2="19" y2="16"/></svg>`,
+  up: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`,
+  down: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
+  eyeOn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  eyeOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.77 21.77 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
 };
 
 // ====== 三星手機「側滑返回手勢」原生級體驗連動（免重裝 APK！） ======
@@ -5587,7 +6125,7 @@ function renderHomeMilestoneCardHtml() {
   }).sort((a, b) => a._days - b._days);
 
   return `
-    <div class="home-milestone-card" style="overflow:visible;">
+    <div class="home-milestone-card" style="overflow:visible;min-height:var(--ms-h, 0px);">
       <div class="ms-top-row">
         <div class="ms-top-left" onclick="openMilestoneModal()">
           <div class="ms-days-badge" style="position:relative;overflow:visible;">
@@ -5669,95 +6207,108 @@ function shuffleHomeMemory() {
   flipHomeMemDeck(1);
 }
 
+function jumpHomeMemDeck(targetIdx) {
+  const deck = getHomeMemoryDeck();
+  if (deck.length <= 1) return;
+  homeMemDeckIdx = ((targetIdx % deck.length) + deck.length) % deck.length;
+  nativeHaptic('tick');
+  renderScreen();
+}
+
 function flipHomeMemDeck(delta) {
   const deck = getHomeMemoryDeck();
   if (deck.length <= 1) return;
   nativeHaptic('tick');
-  const wrap = document.getElementById('homeMemStackDeck');
-  const sheets = wrap ? Array.from(wrap.querySelectorAll('.mem-stack-sheet')) : [];
-  if (sheets.length <= 1) {
-    homeMemDeckIdx = (homeMemDeckIdx + delta + deck.length) % deck.length;
-    renderScreen();
-    return;
-  }
-  const oldTop = sheets[homeMemDeckIdx];
-  if (delta > 0) {
-    homeMemDeckIdx = (homeMemDeckIdx + 1) % deck.length;
-    if (oldTop) {
-      oldTop.style.transition = 'transform 0.30s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.24s ease';
-      oldTop.style.transform = 'translate3d(-108%, -12px, 0) rotate(-7deg)';
-      oldTop.style.opacity = '0';
-    }
-    setTimeout(() => {
-      if (oldTop) { oldTop.style.transition = ''; oldTop.style.transform = ''; oldTop.style.opacity = ''; }
-      applyHomeMemDeckClasses(sheets, deck);
-    }, 145);
-  } else {
-    homeMemDeckIdx = (homeMemDeckIdx - 1 + deck.length) % deck.length;
-    if (oldTop) { oldTop.style.transition = ''; oldTop.style.transform = ''; oldTop.style.opacity = ''; }
-    applyHomeMemDeckClasses(sheets, deck);
-  }
-}
-
-function applyHomeMemDeckClasses(sheets, deck) {
-  const total = deck.length;
-  sheets.forEach((el, i) => {
-    const rel = (i - homeMemDeckIdx + total) % total;
-    el.className = 'mem-stack-sheet';
-    if (rel === 0) el.classList.add('pos-0');
-    else if (rel === 1 && total >= 2) el.classList.add('pos-1');
-    else if (rel === 2 && total >= 3) el.classList.add('pos-2');
-    else el.classList.add('pos-hide');
-  });
-  const tagEl = document.getElementById('homeMemTagBadge');
-  const cur = deck[homeMemDeckIdx];
-  if (tagEl && cur) {
-    tagEl.className = `mem-tag ${cur.isOnThisDay ? 'anniv' : 'random'}`;
-    tagEl.textContent = cur.isOnThisDay ? '去年今日' : '回憶膠卷';
-  }
-  const dots = document.querySelectorAll('#homeMemStackDots .mem-stack-dot');
-  dots.forEach((dot, i) => dot.classList.toggle('on', i === homeMemDeckIdx));
+  homeMemDeckIdx = (homeMemDeckIdx + (delta > 0 ? 1 : -1) + deck.length) % deck.length;
+  renderScreen();
 }
 
 function bindHomeMemoryStackSwipe() {
   const wrap = document.getElementById('homeMemStackDeck');
   if (!wrap || wrap.dataset.swipeBound === '1') return;
+  const deck = getHomeMemoryDeck();
+  if (deck.length <= 1) return;
   wrap.dataset.swipeBound = '1';
-  let sx = 0, sy = 0, dx = 0, down = false, lockedX = false, moved = false;
+
+  let startY = 0, startX = 0, dy = 0, down = false, lockedY = false, moved = false, tStart = 0;
+  let el0 = null, el1 = null, el2 = null, elPrev = null;
+
+  function grabRefs() {
+    el0 = wrap.querySelector('.mem-stack-sheet.pos-0');
+    el1 = wrap.querySelector('.mem-stack-sheet.pos-1');
+    el2 = wrap.querySelector('.mem-stack-sheet.pos-2');
+    elPrev = document.getElementById('homeMemPrevGhost');
+  }
+  function clearInline() {
+    [el0, el1, el2, elPrev].forEach(el => {
+      if (!el) return;
+      el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; el.style.filter = '';
+    });
+  }
 
   wrap.addEventListener('pointerdown', e => {
-    down = true; lockedX = false; moved = false; sx = e.clientX; sy = e.clientY; dx = 0;
+    down = true; lockedY = false; moved = false;
+    startY = e.clientY; startX = e.clientX; dy = 0; tStart = performance.now();
+    grabRefs();
+    [el0, el1, el2, elPrev].forEach(el => { if (el) el.style.transition = 'none'; });
   });
   wrap.addEventListener('pointermove', e => {
-    if (!down) return;
-    dx = e.clientX - sx;
-    const dy = e.clientY - sy;
-    if (!lockedX && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
-      lockedX = true; moved = true;
+    if (!down || !el0) return;
+    const my = e.clientY - startY;
+    const mx = e.clientX - startX;
+    if (!lockedY) {
+      if (Math.abs(my) < 6 && Math.abs(mx) < 6) return;
+      if (Math.abs(mx) > Math.abs(my) * 1.25) { down = false; clearInline(); return; }
+      lockedY = true; moved = true;
       try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
     }
-    if (!lockedX) return;
-    const top = wrap.querySelector('.mem-stack-sheet.pos-0');
-    if (top) {
-      top.style.transition = 'none';
-      top.style.transform = `translate3d(${(dx * 0.65).toFixed(1)}px, ${(-Math.abs(dx) * 0.05).toFixed(1)}px, 0) rotate(${(dx * 0.025).toFixed(2)}deg)`;
+    dy = my;
+    const h = el0.offsetHeight || 210;
+    if (dy < 0) {
+      const p = Math.min(1, Math.abs(dy) / 150);
+      el0.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${(1 - 0.04 * p).toFixed(4)})`;
+      el0.style.opacity = (1 - 0.55 * p).toFixed(3);
+      if (el1) { el1.style.transform = `translate3d(0, ${(-10 * (1 - p)).toFixed(2)}px, 0) scale(${(0.95 + 0.05 * p).toFixed(4)})`; el1.style.opacity = (0.86 + 0.14 * p).toFixed(3); el1.style.filter = `blur(${(0.4 * (1 - p)).toFixed(2)}px)`; }
+      if (el2) { el2.style.transform = `translate3d(0, ${(-19 + 9 * p).toFixed(2)}px, 0) scale(${(0.90 + 0.05 * p).toFixed(4)})`; el2.style.opacity = (0.54 + 0.32 * p).toFixed(3); }
+      if (elPrev) { elPrev.style.opacity = '0'; elPrev.style.transform = 'translate3d(0, -108%, 0) scale(0.96)'; }
+    } else {
+      const p = Math.min(1, dy / 155);
+      if (elPrev) {
+        const py = Math.min(0, -h * 0.96 + dy * 1.15);
+        elPrev.style.transform = `translate3d(0, ${py.toFixed(1)}px, 0) scale(${(0.96 + 0.04 * p).toFixed(4)})`;
+        elPrev.style.opacity = Math.min(1, 0.25 + p * 0.85).toFixed(3);
+      }
+      el0.style.transform = `translate3d(0, ${(-10 * p).toFixed(2)}px, 0) scale(${(1 - 0.05 * p).toFixed(4)})`;
+      el0.style.opacity = (1 - 0.14 * p).toFixed(3);
+      if (el1) { el1.style.transform = `translate3d(0, ${(-10 - 9 * p).toFixed(2)}px, 0) scale(${(0.95 - 0.05 * p).toFixed(4)})`; el1.style.opacity = (0.86 - 0.32 * p).toFixed(3); }
     }
   });
   function endSwipe(e) {
     if (!down) return;
     down = false;
     try { wrap.releasePointerCapture(e.pointerId); } catch (_) {}
-    const top = wrap.querySelector('.mem-stack-sheet.pos-0');
-    if (lockedX && Math.abs(dx) > 38) {
-      flipHomeMemDeck(dx < 0 ? 1 : -1);
-    } else if (top && moved) {
-      top.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
-      top.style.transform = '';
-    }
     if (moved) {
       const suppressClick = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
       wrap.addEventListener('click', suppressClick, { capture: true, once: true });
-      setTimeout(() => wrap.removeEventListener('click', suppressClick, true), 120);
+      setTimeout(() => wrap.removeEventListener('click', suppressClick, true), 140);
+    }
+    if (!el0 || !lockedY) return;
+    const velocity = Math.abs(dy) / Math.max(1, performance.now() - tStart);
+    const triggered = Math.abs(dy) > 42 || (Math.abs(dy) > 16 && velocity > 0.42);
+    const h = el0.offsetHeight || 210;
+    if (triggered && dy < 0) {
+      nativeHaptic('tick');
+      el0.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.20s ease';
+      el0.style.transform = `translate3d(0, ${(-h * 1.05).toFixed(0)}px, 0) scale(0.95)`; el0.style.opacity = '0';
+      if (el1) { el1.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, filter 0.24s ease'; el1.style.transform = 'translate3d(0,0,0) scale(1)'; el1.style.opacity = '1'; el1.style.filter = 'blur(0px)'; }
+      setTimeout(() => { homeMemDeckIdx = (homeMemDeckIdx + 1) % deck.length; renderScreen(); }, 220);
+    } else if (triggered && dy > 0 && elPrev) {
+      nativeHaptic('tick');
+      elPrev.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease'; elPrev.style.transform = 'translate3d(0,0,0) scale(1)'; elPrev.style.opacity = '1';
+      el0.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease'; el0.style.transform = 'translate3d(0,-10px,0) scale(0.95)'; el0.style.opacity = '0.86';
+      setTimeout(() => { homeMemDeckIdx = (homeMemDeckIdx - 1 + deck.length) % deck.length; renderScreen(); }, 230);
+    } else {
+      [el0, el1, el2, elPrev].forEach(el => { if (!el) return; el.style.transition = 'transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, filter 0.24s ease'; el.style.transform = ''; el.style.opacity = ''; el.style.filter = ''; });
     }
   }
   wrap.addEventListener('pointerup', endSwipe);
@@ -5769,6 +6320,28 @@ function renderHomeMemoryCardHtml() {
   if (deck.length === 0) return '';
   if (homeMemDeckIdx >= deck.length || homeMemDeckIdx < 0) homeMemDeckIdx = 0;
   const topEntry = deck[homeMemDeckIdx];
+  const prevIdx = deck.length > 1 ? ((homeMemDeckIdx - 1 + deck.length) % deck.length) : 0;
+  const buildSheetInner = (entry) => {
+    const d = entry.diary;
+    const photos = getDiaryPhotos(d);
+    const likes = getDiaryLikes(d);
+    const notes = getDiaryNotes(d);
+    return `
+      ${photos.length > 0
+        ? `<img src="${escHtml(photos[0])}" loading="lazy" decoding="async" alt="">`
+        : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.22;color:#FAF9F0;padding-bottom:48px;">${UI_SVG.book}</div>`}
+      <div class="mem-stack-scrim"></div>
+      <div class="mem-stack-top">
+        <span class="mem-stack-pill">${escHtml(d.date || '')}</span>
+        <span class="mem-stack-pill">${escHtml(formatWithWhoDisplay(d.withWho))}${(likes.length || notes.length) ? ` · ♥${likes.length}` : ''}</span>
+      </div>
+      <div class="mem-stack-bottom">
+        <div class="mem-stack-loc">${escHtml(d.location || '美好回憶')}</div>
+        ${d.content ? `<div class="mem-stack-sub">${escHtml(d.content)}</div>` : ''}
+      </div>
+    `;
+  };
+
   return `
     <div class="home-mem-stack-card">
       <div class="mem-head-row" style="margin-bottom:4px;">
@@ -5780,40 +6353,25 @@ function renderHomeMemoryCardHtml() {
           ${deck.length > 1 ? `<button type="button" class="mem-shuffle-btn" style="display:inline-flex;align-items:center;gap:4px;" onclick="flipHomeMemDeck(1)">${UI_SVG.shuffle}<span>換一篇</span></button>` : ''}
         </div>
       </div>
-      <div class="mem-stack-deck" id="homeMemStackDeck">
-        ${deck.map((entry, idx) => {
-          const d = entry.diary;
-          const photos = getDiaryPhotos(d);
-          const likes = getDiaryLikes(d);
-          const notes = getDiaryNotes(d);
-          const rel = (idx - homeMemDeckIdx + deck.length) % deck.length;
-          let cls = 'pos-hide';
-          if (rel === 0) cls = 'pos-0';
-          else if (rel === 1 && deck.length >= 2) cls = 'pos-1';
-          else if (rel === 2 && deck.length >= 3) cls = 'pos-2';
-          return `
-            <div class="mem-stack-sheet ${cls}" onclick="openDiaryViewModal('${escJsAttr(d.id)}')">
-              ${photos.length > 0
-                ? `<img src="${escHtml(photos[0])}" loading="lazy" decoding="async" alt="">`
-                : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.22;color:#FAF9F0;padding-bottom:48px;">${UI_SVG.book}</div>`}
-              <div class="mem-stack-scrim"></div>
-              <div class="mem-stack-top">
-                <span class="mem-stack-pill">${escHtml(d.date || '')}</span>
-                <span class="mem-stack-pill">${escHtml(formatWithWhoDisplay(d.withWho))}${(likes.length || notes.length) ? ` · ♥${likes.length}` : ''}</span>
-              </div>
-              <div class="mem-stack-bottom">
-                <div class="mem-stack-loc">${escHtml(d.location || '美好回憶')}</div>
-                ${d.content ? `<div class="mem-stack-sub">${escHtml(d.content)}</div>` : ''}
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-      ${deck.length > 1 ? `
-        <div class="mem-stack-dots" id="homeMemStackDots">
-          ${deck.map((_, i) => `<span class="mem-stack-dot ${i === homeMemDeckIdx ? 'on' : ''}"></span>`).join('')}
+      <div class="mem-stage-row">
+        <div class="mem-stack-deck" id="homeMemStackDeck">
+          ${deck.map((entry, idx) => {
+            const d = entry.diary;
+            const rel = (idx - homeMemDeckIdx + deck.length) % deck.length;
+            let cls = 'pos-hide';
+            if (rel === 0) cls = 'pos-0';
+            else if (rel === 1 && deck.length >= 2) cls = 'pos-1';
+            else if (rel === 2 && deck.length >= 3) cls = 'pos-2';
+            return `<div class="mem-stack-sheet ${cls}" onclick="openDiaryViewModal('${escJsAttr(d.id)}')">${buildSheetInner(entry)}</div>`;
+          }).join('')}
+          ${deck.length > 1 ? `<div class="mem-stack-sheet pos-prev-ready" id="homeMemPrevGhost">${buildSheetInner(deck[prevIdx])}</div>` : ''}
         </div>
-      ` : ''}
+        ${deck.length > 1 ? `
+          <div class="mem-rail-dots" id="homeMemStackDots">
+            ${deck.map((_, i) => `<span class="mem-rail-dot ${i === homeMemDeckIdx ? 'on' : ''}" onclick="jumpHomeMemDeck(${i})"></span>`).join('')}
+          </div>
+        ` : ''}
+      </div>
     </div>
   `;
 }
@@ -5978,77 +6536,106 @@ function renderHomeTab() {
       <div class="dual-center-x" onclick="switchTab('add')">＋</div>
       <div class="dual-pill" onclick="jumpToAllWithStatus('拿到了')"><span>現有入庫 (${gotCnt})</span></div>
     </div>
-    ${renderHomeMilestoneCardHtml()}
-    ${renderHomeTodayChalkboardCardHtml()}
-    ${renderHomePostsPreviewCardHtml()}
-    ${renderHomeMemoryCardHtml()}
-    <div class="chart-card">
-      <div class="chart-top-bar">
-        <div class="chart-coin-badge"><span class="diamond">📊</span><span>單日購買統計</span></div>
-        <div class="chart-period-pills">
-          <span class="period-pill ${chartMode==='recent'?'active':''}" onclick="setChartMode('recent')">近期日期</span>
-          <span class="period-pill ${chartMode==='top'?'active':''}" onclick="setChartMode('top')">最多購買日</span>
-        </div>
-        <div class="more-pill" onclick="setChartMode(chartMode==='top'?'recent':'top')">切換 ⌄</div>
-      </div>
-      <div class="histogram-wrapper">
-        <div class="y-axis-fixed">
-          <span>${maxDayCount}件</span><span>${Math.ceil(maxDayCount*0.66)}件</span><span>${Math.ceil(maxDayCount*0.33)}件</span><span>0件</span>
-        </div>
-        <div class="hist-scroll-viewport">
-          <div class="hist-track">
-            <div class="y-grid-lines"><i></i><i></i><i></i><i></i></div>
-            ${chartDates.map(([dateStr, info]) => {
-              const fgHeight = Math.max(38, Math.round((info.count / maxDayCount) * 105));
-              const bgHeight = Math.min(110, fgHeight + 18);
-              const shortDate = dateStr.length >= 10 ? dateStr.slice(5) : dateStr;
-              const isPeak = info.count === maxDayCount;
-              return `
-                <div class="hist-col ${isPeak ? 'peak' : ''}" onclick="showBarDetail('${escHtml(dateStr)}', ${info.count}, ${info.sum})">
-                  <div class="hist-bg-bar" style="height:${bgHeight}px;">
-                    <div class="hist-fg-bar" style="height:${fgHeight}px;">
-                      <div class="hist-dot">${isPeak ? '👑' : '＋'}</div>
-                      <div class="hist-val">${info.count}件</div>
-                    </div>
-                  </div>
-                  <div class="hist-date">${escHtml(shortDate)}</div>
-                </div>`;
-            }).join('')}
-          </div>
-        </div>
-      </div>
-      <div class="chart-legend">
-        <div class="legend-dots"><span class="peak-dot tab-num">${chartDates.length} 天紀錄</span></div>
-        <span class="tab-num">${selectedBarInfo || (bestDay ? '最高 · ' + escHtml(bestDay[0].length>=10?bestDay[0].slice(5):bestDay[0]) + ' (' + bestDay[1].count + '件)' : '-')}</span>
-      </div>
-    </div>
-    <div class="dark-Showcase-box">
-      <div class="dark-box-header">
-        <span style="font-size:13px;font-weight:800;">✨ 最近動態追蹤</span>
-        <div class="dark-box-tabs">
-          <span class="dark-tab ${homeRecentMode==='preorder'?'active':''}" onclick="setHomeRecentMode('preorder')">最近預購</span>
-          <span class="dark-tab ${homeRecentMode==='got'?'active':''}" onclick="setHomeRecentMode('got')">最近購買/到貨</span>
-        </div>
-      </div>
-      ${recentList.length === 0 ? `<div style="text-align:center;padding:24px 10px;font-size:12px;color:var(--frosted-blue);">☁️ 尚無資料，請點選右上角「☁️」設定網址或「🔄」同步</div>` : ''}
-      ${recentList.map(it => {
-        const icon = it.category === '娃娃/公仔' ? '🧸' : (it.category === '周邊/其他' ? '🏞️' : '🏎️');
-        const stars = formatRatingStars(it.rating);
+    ${homeLayoutConfig.filter(sec => sec.visible).map(sec => {
+      if (sec.id === 'milestones') {
+        const inner = renderHomeMilestoneCardHtml();
+        return inner ? `<div class="home-sec-wrap" data-home-sec="milestones" style="--ms-h:${sec.height}px;">${inner}</div>` : '';
+      }
+      if (sec.id === 'memory') {
+        const inner = renderHomeMemoryCardHtml();
+        return inner ? `<div class="home-sec-wrap" data-home-sec="memory" style="--mem-h:${sec.height}px;">${inner}</div>` : '';
+      }
+      if (sec.id === 'chalkboard') {
+        const inner = renderHomeTodayChalkboardCardHtml();
+        return inner ? `<div class="home-sec-wrap" data-home-sec="chalkboard" style="--cb-h:${sec.height}px;">${inner}</div>` : '';
+      }
+      if (sec.id === 'posts') {
+        const inner = renderHomePostsPreviewCardHtml();
+        return inner ? `<div class="home-sec-wrap" data-home-sec="posts" style="--home-post-h:${sec.height}px;">${inner}</div>` : '';
+      }
+      if (sec.id === 'chart') {
         return `
-          <div class="dark-row-card" onclick="openDetailView('${escHtml(it.id)}')">
-            <div class="dark-row-icon">${it.photo ? `<img src="${escHtml(it.photo)}" loading="lazy" decoding="async">` : icon}</div>
-            <div class="dark-row-info">
-              <div class="dark-row-name">${escHtml(it.name)}</div>
-              <div class="dark-row-sub">${escHtml(it.brand)} · ${it.orderDate ? escHtml(it.orderDate) + ' ' : ''}(${escHtml(getProfileFull(it.buyer))})</div>
+          <div class="home-sec-wrap" data-home-sec="chart">
+            <div class="chart-card">
+              <div class="chart-top-bar">
+                <div class="chart-coin-badge"><span class="diamond">📊</span><span>單日購買統計</span></div>
+                <div class="chart-period-pills">
+                  <span class="period-pill ${chartMode==='recent'?'active':''}" onclick="setChartMode('recent')">近期日期</span>
+                  <span class="period-pill ${chartMode==='top'?'active':''}" onclick="setChartMode('top')">最多購買日</span>
+                </div>
+                <div class="more-pill" onclick="setChartMode(chartMode==='top'?'recent':'top')">切換 ⌄</div>
+              </div>
+              <div class="histogram-wrapper" style="height:${sec.height}px;">
+                <div class="y-axis-fixed">
+                  <span>${maxDayCount}件</span><span>${Math.ceil(maxDayCount*0.66)}件</span><span>${Math.ceil(maxDayCount*0.33)}件</span><span>0件</span>
+                </div>
+                <div class="hist-scroll-viewport">
+                  <div class="hist-track">
+                    <div class="y-grid-lines"><i></i><i></i><i></i><i></i></div>
+                    ${chartDates.map(([dateStr, info]) => {
+                      const fgHeight = Math.max(38, Math.round((info.count / maxDayCount) * Math.max(76, sec.height - 46)));
+                      const bgHeight = Math.min(Math.max(88, sec.height - 34), fgHeight + 18);
+                      const shortDate = dateStr.length >= 10 ? dateStr.slice(5) : dateStr;
+                      const isPeak = info.count === maxDayCount;
+                      return `
+                        <div class="hist-col ${isPeak ? 'peak' : ''}" onclick="showBarDetail('${escHtml(dateStr)}', ${info.count}, ${info.sum})">
+                          <div class="hist-bg-bar" style="height:${bgHeight}px;">
+                            <div class="hist-fg-bar" style="height:${fgHeight}px;">
+                              <div class="hist-dot">${isPeak ? '👑' : '＋'}</div>
+                              <div class="hist-val">${info.count}件</div>
+                            </div>
+                          </div>
+                          <div class="hist-date">${escHtml(shortDate)}</div>
+                        </div>`;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-dots"><span class="peak-dot tab-num">${chartDates.length} 天紀錄</span></div>
+                <span class="tab-num">${selectedBarInfo || (bestDay ? '最高 · ' + escHtml(bestDay[0].length>=10?bestDay[0].slice(5):bestDay[0]) + ' (' + bestDay[1].count + '件)' : '-')}</span>
+              </div>
             </div>
-            <div class="dark-row-right">
-              <div class="dark-row-price">$${Number(it.price).toLocaleString()}</div>
-              <div class="dark-row-tag">${it.status === '拿到了' ? '✓ 已拿到 ' + stars : '預計 ' + escHtml(it.estDate || '待定')}</div>
+          </div>
+        `;
+      }
+      if (sec.id === 'recent') {
+        return `
+          <div class="home-sec-wrap" data-home-sec="recent" style="--recent-h:${sec.height}px;">
+            <div class="dark-Showcase-box">
+              <div class="dark-box-header">
+                <span style="font-size:13px;font-weight:800;">✨ 最近動態追蹤</span>
+                <div class="dark-box-tabs">
+                  <span class="dark-tab ${homeRecentMode==='preorder'?'active':''}" onclick="setHomeRecentMode('preorder')">最近預購</span>
+                  <span class="dark-tab ${homeRecentMode==='got'?'active':''}" onclick="setHomeRecentMode('got')">最近購買/到貨</span>
+                </div>
+              </div>
+              <div class="home-recent-scroll">
+                ${recentList.length === 0 ? `<div style="text-align:center;padding:24px 10px;font-size:12px;color:var(--frosted-blue);">☁️ 尚無資料，請點選右上角「☁️」設定網址或「🔄」同步</div>` : ''}
+                ${recentList.map(it => {
+                  const icon = it.category === '娃娃/公仔' ? '🧸' : (it.category === '周邊/其他' ? '🏞️' : '🏎️');
+                  const stars = formatRatingStars(it.rating);
+                  return `
+                    <div class="dark-row-card" onclick="openDetailView('${escHtml(it.id)}')">
+                      <div class="dark-row-icon">${it.photo ? `<img src="${escHtml(it.photo)}" loading="lazy" decoding="async">` : icon}</div>
+                      <div class="dark-row-info">
+                        <div class="dark-row-name">${escHtml(it.name)}</div>
+                        <div class="dark-row-sub">${escHtml(it.brand)} · ${it.orderDate ? escHtml(it.orderDate) + ' ' : ''}(${escHtml(getProfileFull(it.buyer))})</div>
+                      </div>
+                      <div class="dark-row-right">
+                        <div class="dark-row-price">$${Number(it.price).toLocaleString()}</div>
+                        <div class="dark-row-tag">${it.status === '拿到了' ? '✓ 已拿到 ' + stars : '預計 ' + escHtml(it.estDate || '待定')}</div>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+              <div class="view-all-row" onclick="switchTab('all')">View All 全部收藏 (${items.length}) ⌄</div>
             </div>
-          </div>`;
-      }).join('')}
-      <div class="view-all-row" onclick="switchTab('all')">View All 全部收藏 (${items.length}) ⌄</div>
-    </div>
+          </div>
+        `;
+      }
+      return '';
+    }).join('')}
   `;
 }
 
@@ -7594,7 +8181,15 @@ function openDiaryViewModal(id, skipPushHistory = false) {
       <div class="diary-modal-close" onclick="closeDiaryViewModal()">✕</div>
       ${photos.length > 0 ? `
         <div class="diary-carousel-track" onscroll="updateCarouselDots(this, 'modalPhotoCounter')">
-          ${photos.map((url, idx) => `<div class="diary-carousel-slide" onclick="openFullLightbox(window._currentModalDiaryPhotos, ${idx})"><img src="${escHtml(url)}" alt="diary"></div>`).join('')}
+          ${photos.map((url, idx) => `
+            <div class="diary-carousel-slide" onclick="openFullLightbox(window._currentModalDiaryPhotos, ${idx})">
+              <img class="dm-ambient-bg" src="${escHtml(url)}" alt="" aria-hidden="true">
+              <div class="dm-ambient-tint"></div>
+              <div class="dm-float-wrap">
+                <img class="dm-float-img" src="${escHtml(url)}" alt="diary">
+              </div>
+            </div>
+          `).join('')}
         </div>
         <div class="banff-dots">
           ${photos.map((_, idx) => `<span class="${idx===0?'on':''}"></span>`).join('')}
@@ -11182,9 +11777,84 @@ function setPostFilterScope(sc) {
   renderScreen();
 }
 
+// ====== 資料夾雜誌內頁風格（獨立本機映射，雲端同步絕不覆蓋遺失；既有資料夾初次隨機分派） ======
+const POST_MAG_STYLE_OPTIONS = [
+  { id: 'kinfolk', short: 'Kinfolk', name: 'Kinfolk 留白', sub: '極簡奶油畫報' },
+  { id: 'popeye',  short: 'POPEYE',  name: 'POPEYE 滿版',  sub: '全出血封面誌' },
+  { id: 'brutus',  short: 'BRUTUS',  name: 'Casa BRUTUS',  sub: '非對稱編輯分欄' }
+];
+const POST_MAG_STYLE_STORAGE_KEY = 'vault_post_folder_styles_v1';
+let postStyleMode = false;
+let postStyleDropdownKey = null;
+let postFolderStylesMap = (() => {
+  try {
+    const raw = localStorage.getItem(POST_MAG_STYLE_STORAGE_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return (obj && typeof obj === 'object') ? obj : {};
+  } catch (e) { return {}; }
+})();
+
+function savePostFolderStylesMap() {
+  try { localStorage.setItem(POST_MAG_STYLE_STORAGE_KEY, JSON.stringify(postFolderStylesMap)); } catch (e) {}
+}
+
+function getPostFolderMagStyleMeta(styleId) {
+  return POST_MAG_STYLE_OPTIONS.find(s => s.id === styleId) || POST_MAG_STYLE_OPTIONS[0];
+}
+
+function getPostFolderMagStyle(folderId, isPrivate) {
+  const fKey = (isPrivate ? 'priv:' : 'pub:') + String(folderId || '');
+  const cur = postFolderStylesMap[fKey];
+  if (cur && POST_MAG_STYLE_OPTIONS.some(s => s.id === cur)) return cur;
+  const pick = POST_MAG_STYLE_OPTIONS[Math.floor(Math.random() * POST_MAG_STYLE_OPTIONS.length)].id;
+  postFolderStylesMap[fKey] = pick;
+  savePostFolderStylesMap();
+  return pick;
+}
+
+function togglePostStyleMode() {
+  if (postPeelAnimating) return;
+  postStyleMode = !postStyleMode;
+  if (postStyleMode) postSortMode = false;
+  postStyleDropdownKey = null;
+  nativeHaptic('tick');
+  renderScreen();
+}
+
+function togglePostStyleDropdown(fKey, ev) {
+  if (ev) ev.stopPropagation();
+  postStyleDropdownKey = (postStyleDropdownKey === fKey) ? null : fKey;
+  nativeHaptic('tick');
+  const dyn = document.getElementById('psDynamicBody');
+  if (dyn) dyn.innerHTML = renderPostsBodyHtml();
+  else renderScreen();
+}
+
+function pickPostFolderStyle(fKey, styleId, ev) {
+  if (ev) ev.stopPropagation();
+  postFolderStylesMap[fKey] = styleId;
+  savePostFolderStylesMap();
+  postStyleDropdownKey = null;
+  nativeHaptic('confirm');
+  const dyn = document.getElementById('psDynamicBody');
+  if (dyn) dyn.innerHTML = renderPostsBodyHtml();
+  else renderScreen();
+}
+
+document.addEventListener('click', () => {
+  if (postStyleDropdownKey) {
+    postStyleDropdownKey = null;
+    if (activeTab === 'posts' && !postOpenFolderId) {
+      const dyn = document.getElementById('psDynamicBody');
+      if (dyn) dyn.innerHTML = renderPostsBodyHtml();
+    }
+  }
+});
+
 function togglePostSortMode() {
   if (postPeelAnimating) return;
   postSortMode = !postSortMode;
+  if (postSortMode) { postStyleMode = false; postStyleDropdownKey = null; }
   nativeHaptic('tick');
   renderScreen();
 }
@@ -11252,89 +11922,107 @@ function getAllPostFolderEntries() {
   return out;
 }
 
-// ===== 3 款自動套用北歐雜誌版型 =====
+// ===== 3 款北歐雜誌版型（依資料夾統一套用：Kinfolk / POPEYE / Casa BRUTUS） =====
 function buildPostMagazinePageHtml(p, idx, totalCount) {
   const isPriv = !!p._isPrivate;
   const thumb = getPostThumbSrc(p, isPriv);
   const fMeta = getPostFolderMeta(p.folderId, isPriv);
   const toneObj = POST_FOLDER_TONE_STYLES[fMeta.tone] || (isPriv ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand);
-  const pageNo = `${String(idx + 1).padStart(2, '0')} / ${String(Math.max(1, totalCount)).padStart(2, '0')}`;
+  const num2 = String(idx + 1).padStart(2, '0');
+  const tot2 = String(Math.max(1, totalCount)).padStart(2, '0');
   const plat = p.platform || '其他';
+  const folderName = fMeta.name || '收藏夾';
   const title = p.title || p.note || p.url || '未命名貼文';
   const summary = p.summary || '';
   const shortDate = String(p.savedAt || '').slice(5, 10) || '';
-  const authorLine = `${formatAuthorDisplay(p.author)}${shortDate ? ' · ' + shortDate : ''}`;
+  const authorOnly = formatAuthorDisplay(p.author);
+  const authorLine = `${authorOnly}${shortDate ? ' · ' + shortDate : ''}`;
   const openDetailJs = `openPostDetailModal('${escJsAttr(p.id)}', ${isPriv ? 'true' : 'false'})`;
   const openAppBtn = (cls) => p.url
-    ? `<button type="button" class="${cls}" onclick="event.stopPropagation();nativeOpenExternalUrl('${escJsAttr(p.url)}')">前往原 App ↗</button>`
-    : `<button type="button" class="${cls}" onclick="event.stopPropagation();${openDetailJs}">檢視詳情</button>`;
+    ? `<button type="button" class="mag-link-pill ${cls}" onclick="event.stopPropagation();nativeOpenExternalUrl('${escJsAttr(p.url)}')">前往原 App ${UI_SVG.arrowUpRight}</button>`
+    : `<button type="button" class="mag-link-pill ${cls}" onclick="event.stopPropagation();${openDetailJs}">檢視詳情 ${UI_SVG.arrowUpRight}</button>`;
 
-  const layoutIdx = idx % 3;
-  if (layoutIdx === 0) {
+  const styleId = getPostFolderMagStyle(p.folderId, isPriv);
+
+  if (styleId === 'kinfolk') {
     return `
-      <div class="ps-mag-a" style="${thumb ? '' : `background:${toneObj.back};`}" onclick="${openDetailJs}">
-        ${thumb
-          ? `<img src="${escHtml(thumb)}" alt="">`
-          : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:66px;opacity:0.22;padding-bottom:76px;">${escHtml(fMeta.icon || '🔖')}</div>`}
-        <div class="ps-mag-a-scrim"></div>
-        <div class="ps-mag-a-top">
-          <span class="ps-mag-chip glass">${escHtml(plat)}</span>
-          <span class="ps-mag-chip glass tab-num">${pageNo}</span>
+      <div class="mag-v1" onclick="${openDetailJs}">
+        <div class="mag-v1-masthead">
+          <span class="mag-v1-kicker">${escHtml(plat)} · ${escHtml(folderName)}</span>
+          <span class="mag-v1-issue tab-num">NO. ${num2} / ${tot2}</span>
         </div>
-        <div class="ps-mag-a-bottom">
-          ${p.note ? `<span class="ps-mag-chip glass" style="margin-bottom:7px;"># ${escHtml(p.note)}</span>` : ''}
-          <div class="ps-mag-clamp-2" style="font-size:18px;font-weight:900;line-height:1.28;letter-spacing:-0.3px;">${escHtml(title)}</div>
-          ${summary ? `<div class="ps-mag-clamp-2" style="font-size:11.5px;opacity:0.84;line-height:1.5;margin-top:5px;">${escHtml(summary)}</div>` : ''}
-          <div class="ps-mag-foot">
-            <span style="font-size:10.5px;opacity:0.82;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(authorLine)}</span>
-            ${openAppBtn('ps-mag-cta-light')}
-          </div>
-        </div>
-      </div>
-    `;
-  }
-  if (layoutIdx === 1) {
-    return `
-      <div class="ps-mag-b" onclick="${openDetailJs}">
-        <div class="ps-mag-b-photo" style="${thumb ? '' : `background:${toneObj.back};`}">
+        <div class="mag-v1-frame" style="${thumb ? '' : `background:${toneObj.back};`}">
           ${thumb
             ? `<img src="${escHtml(thumb)}" alt="">`
-            : `<span style="font-size:48px;opacity:0.75;">${escHtml(fMeta.icon || '🔖')}</span>`}
-          <span class="ps-mag-chip glass" style="position:absolute;top:10px;left:10px;">${escHtml(plat)}</span>
-          <span class="ps-mag-chip glass tab-num" style="position:absolute;top:10px;right:10px;">${pageNo}</span>
+            : `<div class="mag-v3-noimg"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:54px;line-height:0.75;opacity:0.45;">“</div><div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;line-height:1.55;">${escHtml(title)}</div><div style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;opacity:0.72;">NOTE ARCHIVE</div></div>`}
+          ${p.note ? `<span class="mag-v1-tag-float"># ${escHtml(p.note)}</span>` : ''}
         </div>
-        <div class="ps-mag-b-content">
-          <div style="min-height:0;overflow:hidden;">
-            ${p.note ? `<span class="ps-mag-chip jade" style="margin-bottom:5px;"># ${escHtml(p.note)}</span>` : ''}
-            <div class="ps-mag-clamp-2" style="font-size:15.5px;font-weight:900;line-height:1.3;">${escHtml(title)}</div>
-            ${summary ? `<div class="ps-mag-clamp-2" style="font-size:11.5px;color:var(--brushed-pewter);line-height:1.5;margin-top:5px;border-left:2.5px solid var(--frosted-blue);padding-left:8px;">${escHtml(summary)}</div>` : ''}
-          </div>
-          <div class="ps-mag-foot" style="border-top:1px solid rgba(13,27,42,0.08);padding-top:8px;">
-            <span style="font-size:10.5px;color:var(--brushed-pewter);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(authorLine)}</span>
-            ${openAppBtn('ps-mag-cta-dark')}
+        <div class="mag-v1-body">
+          <div class="mag-v1-title ps-mag-clamp-2">${escHtml(title)}</div>
+          ${summary ? `<div class="mag-v1-quote ps-mag-clamp-3">${escHtml(summary)}</div>` : ''}
+          <div class="mag-v1-foot">
+            <span class="mag-v1-author tab-num">${escHtml(authorLine)}</span>
+            ${openAppBtn('mag-v1-cta')}
           </div>
         </div>
       </div>
     `;
   }
-  return `
-    <div class="ps-mag-c" onclick="${openDetailJs}">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="ps-mag-chip terra">${escHtml(plat)}</span>
-        <span class="tab-num" style="font-size:11px;font-weight:900;color:var(--brushed-pewter);">${pageNo}</span>
-      </div>
-      <div class="ps-mag-c-polaroid">
+
+  if (styleId === 'popeye') {
+    return `
+      <div class="mag-v2" style="${thumb ? '' : `background:${toneObj.back};`}" onclick="${openDetailJs}">
         ${thumb
           ? `<img src="${escHtml(thumb)}" alt="">`
-          : `<div style="width:100%;height:146px;border-radius:10px;background:${toneObj.back};display:flex;align-items:center;justify-content:center;font-size:42px;">${escHtml(fMeta.icon || '🔖')}</div>`}
-        <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);margin-top:5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.note ? '# ' + escHtml(p.note) : escHtml(fMeta.name || '')}</div>
+          : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:74px;opacity:0.22;padding-bottom:110px;">${escHtml(fMeta.icon || '🔖')}</div>`}
+        <div class="mag-v2-scrim"></div>
+        <div class="mag-v2-masthead">
+          <span class="mag-v2-plat">${escHtml(plat)} · ${escHtml(folderName)}</span>
+          <span class="mag-v2-page tab-num">${num2} / ${tot2}</span>
+        </div>
+        <div class="mag-v2-bottom">
+          ${p.note ? `<span class="mag-v2-tag-outline"># ${escHtml(p.note)}</span>` : ''}
+          <div class="mag-v2-title ps-mag-clamp-2">${escHtml(title)}</div>
+          ${summary ? `<div class="mag-v2-summary ps-mag-clamp-2">${escHtml(summary)}</div>` : ''}
+          <div class="mag-v2-foot">
+            <span class="mag-v2-author tab-num">${escHtml(authorLine)}</span>
+            ${openAppBtn('mag-v2-cta')}
+          </div>
+        </div>
       </div>
-      <div>
-        <div class="ps-mag-clamp-2" style="font-size:15px;font-weight:900;line-height:1.28;">${escHtml(title)}</div>
-        ${summary ? `<div class="ps-mag-clamp-2" style="font-size:11px;color:var(--brushed-pewter);line-height:1.46;margin-top:4px;">${escHtml(summary)}</div>` : ''}
-        <div class="ps-mag-foot">
-          <span style="font-size:10.5px;color:var(--brushed-pewter);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(authorLine)}</span>
-          ${openAppBtn('ps-mag-cta-dark')}
+    `;
+  }
+
+  // Casa BRUTUS 非對稱編輯索引頁
+  return `
+    <div class="mag-v3" onclick="${openDetailJs}">
+      <div class="mag-v3-split">
+        <div class="mag-v3-photo" style="${thumb ? '' : `background:${toneObj.back};`}">
+          ${thumb
+            ? `<img src="${escHtml(thumb)}" alt="">`
+            : `<div class="mag-v3-noimg"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:52px;line-height:0.75;opacity:0.45;">“</div><div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;line-height:1.55;">${escHtml(title)}</div><div style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;opacity:0.72;">NOTE ARCHIVE</div></div>`}
+        </div>
+        <div class="mag-v3-rail">
+          <div>
+            <div class="mag-v3-bignum tab-num">${num2}</div>
+            <div class="mag-v3-total tab-num">OF ${tot2}</div>
+          </div>
+          <div class="mag-v3-meta-stack">
+            <div class="mag-v3-meta-block">
+              <div class="mag-v3-meta-k">SOURCE</div>
+              <div class="mag-v3-meta-v">${escHtml(plat)}</div>
+            </div>
+            ${shortDate ? `<div class="mag-v3-meta-block"><div class="mag-v3-meta-k">DATE</div><div class="mag-v3-meta-v tab-num">${escHtml(shortDate)}</div></div>` : ''}
+            ${p.note ? `<div class="mag-v3-meta-block"><div class="mag-v3-meta-k">TAG</div><div class="mag-v3-meta-v terra"># ${escHtml(p.note)}</div></div>` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="mag-v3-lower">
+        <div class="mag-v3-title ps-mag-clamp-2">${escHtml(title)}</div>
+        ${summary ? `<div class="mag-v3-summary ps-mag-clamp-3">${escHtml(summary)}</div>` : ''}
+        <div class="mag-v3-foot">
+          <span class="mag-v3-author">${escHtml(authorOnly)} · ${escHtml(folderName)}</span>
+          ${openAppBtn('mag-v3-cta')}
         </div>
       </div>
     </div>
@@ -11445,18 +12133,19 @@ function runPostPeelOpenAnimation(folderId, isPrivate, originRect, isFromShelf) 
   if (scAfter) scAfter.scrollTop = 0;
 
   const realDeck = document.getElementById('psMagDeckWrap');
+  const realSheet0 = realDeck ? realDeck.querySelector('.ps-mag-sheet.pos-0') : null;
   const ovRect = overlay.getBoundingClientRect();
-  const deckRect = realDeck ? realDeck.getBoundingClientRect() : null;
-  if (!deckRect || deckRect.width < 100) {
+  const shRect = realSheet0 ? realSheet0.getBoundingClientRect() : (realDeck ? realDeck.getBoundingClientRect() : null);
+  if (!shRect || shRect.width < 100) {
     postPeelAnimating = false;
     return;
   }
 
   realDeck.style.visibility = 'hidden';
-  const finalWidth = deckRect.width;
-  const finalHeight = 404;
-  const finalLeft = deckRect.left - ovRect.left;
-  const finalTop = deckRect.top - ovRect.top + 20;
+  const finalWidth = shRect.width;
+  const finalHeight = realSheet0 ? shRect.height : Math.max(340, shRect.height - 26);
+  const finalLeft = shRect.left - ovRect.left;
+  const finalTop = realSheet0 ? (shRect.top - ovRect.top) : (shRect.top - ovRect.top + 22);
   const startScale = Math.max(0.22, Math.min(0.85, originRect.width / finalWidth));
   const geom = {
     finalLeft, finalTop, finalWidth, finalHeight,
@@ -11476,8 +12165,8 @@ function runPostPeelOpenAnimation(folderId, isPrivate, originRect, isFromShelf) 
   };
 
   const chromeEls = isFromShelf
-    ? [document.querySelector('.ps-open-head'), document.getElementById('psMagPageBar')]
-    : [document.querySelector('.ps-open-head'), document.getElementById('psFolderShelfSec')];
+    ? [document.querySelector('.ps-open-head'), document.getElementById('psMagRailDots')]
+    : [document.querySelector('.ps-open-head'), document.getElementById('psMagRailDots'), document.getElementById('psFolderShelfSec')];
   const validChrome = chromeEls.filter(Boolean);
   validChrome.forEach(el => {
     el.style.opacity = isFromShelf ? '0.6' : '0';
@@ -11513,7 +12202,7 @@ function runPostPeelOpenAnimation(folderId, isPrivate, originRect, isFromShelf) 
 }
 
 function openPostFolder(folderId, isPrivate, el) {
-  if (postSortMode || postPeelAnimating || postFolderAnimatingClose) return;
+  if (postSortMode || postStyleMode || postPeelAnimating || postFolderAnimatingClose) return;
   postCatchingFolderKey = null;
   const sc = document.getElementById('screenContent');
   postSavedFolderScrollTop = sc ? sc.scrollTop : 0;
@@ -11636,11 +12325,12 @@ function exitPostFolder() {
 
   postPeelAnimating = true;
   const ovRect = overlay.getBoundingClientRect();
-  const deckRect = realDeck.getBoundingClientRect();
-  const finalWidth = deckRect.width;
-  const finalHeight = 404;
-  const finalLeft = deckRect.left - ovRect.left;
-  const finalTop = deckRect.top - ovRect.top + 20;
+  const realSheet0 = realDeck.querySelector('.ps-mag-sheet.pos-0');
+  const shRect = realSheet0 ? realSheet0.getBoundingClientRect() : realDeck.getBoundingClientRect();
+  const finalWidth = shRect.width;
+  const finalHeight = realSheet0 ? shRect.height : Math.max(340, shRect.height - 26);
+  const finalLeft = shRect.left - ovRect.left;
+  const finalTop = realSheet0 ? (shRect.top - ovRect.top) : (shRect.top - ovRect.top + 22);
 
   const count = Math.min(3, curPosts.length);
   const idxs = [];
@@ -11711,7 +12401,7 @@ function exitPostFolder() {
   requestAnimationFrame(tickRev);
 }
 
-// ===== 層疊雜誌 ↔ 全部攤開（底部資料夾列滑移退場／進場 ＋ 全尺寸連貫收攏無縮小跳變） =====
+// ===== 層疊雜誌 ↔ 2 欄全部攤開（對稱 rAF 同步變大閉合收回，零閃跳） =====
 function switchPostFolderDisplay(targetMode, focusIndex) {
   if (postPeelAnimating || postFolderDisplayMode === targetMode) return;
   nativeHaptic('tick');
@@ -11724,215 +12414,401 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
     return;
   }
   const ovRect = overlay.getBoundingClientRect();
+  const curPosts = getPostsForFolderKey(postOpenFolderId);
 
   if (targetMode === 'grid') {
     postPeelAnimating = true;
     const shelfEl = document.getElementById('psFolderShelfSec');
     const deckEl = document.getElementById('psMagDeckWrap');
-    const deckRect = deckEl ? deckEl.getBoundingClientRect() : null;
-    const deckCenter = deckRect
-      ? { cx: deckRect.left + deckRect.width / 2, cy: deckRect.top + deckRect.height / 2 }
-      : { cx: ovRect.left + ovRect.width / 2, cy: ovRect.top + 260 };
+    const sheet0 = deckEl ? deckEl.querySelector('.ps-mag-sheet.pos-0') : null;
+    const deckRect = sheet0 ? sheet0.getBoundingClientRect() : (deckEl ? deckEl.getBoundingClientRect() : null);
+    const deckCx = deckRect ? (deckRect.left + deckRect.width / 2) : (ovRect.left + ovRect.width / 2);
+    const deckCy = deckRect ? (deckRect.top + deckRect.height / 2) : (ovRect.top + 300);
 
+    let shelfClone = null;
     if (shelfEl) {
       const shRect = shelfEl.getBoundingClientRect();
-      const shelfClone = shelfEl.cloneNode(true);
+      shelfClone = shelfEl.cloneNode(true);
       shelfClone.id = 'psShelfSlideOutClone';
       shelfClone.style.position = 'absolute';
       shelfClone.style.left = (shRect.left - ovRect.left) + 'px';
       shelfClone.style.top = (shRect.top - ovRect.top) + 'px';
       shelfClone.style.width = shRect.width + 'px';
       shelfClone.style.margin = '0';
-      shelfClone.style.transition = 'transform 330ms cubic-bezier(0.32, 0, 0.67, 0), opacity 270ms ease';
       overlay.innerHTML = '';
       overlay.appendChild(shelfClone);
-      void shelfClone.offsetWidth;
-      shelfClone.style.transform = 'translate3d(0, 175px, 0)';
-      shelfClone.style.opacity = '0';
     }
 
     postFolderDisplayMode = 'grid';
     renderScreen();
-    const cards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card'));
-    cards.slice(0, 12).forEach((card, i) => {
+    sc.scrollTop = 0;
+
+    const cards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card')).slice(0, 12);
+    const items = cards.map((card, i) => {
       const r = card.getBoundingClientRect();
-      const dx = deckCenter.cx - (r.left + r.width / 2);
-      const dy = deckCenter.cy - (r.top + r.height / 2);
-      const rot = (i % 2 === 0 ? -3.5 : 3.5);
-      card.style.transition = 'none';
-      card.style.opacity = '0.25';
-      card.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.84) rotate(${rot}deg)`;
-      void card.offsetWidth;
-      card.style.transition = `transform 400ms cubic-bezier(0.22, 1, 0.36, 1) ${i * 26}ms, opacity 280ms ease ${i * 26}ms`;
-      card.style.opacity = '1';
-      card.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
+      return {
+        el: card,
+        dx: deckCx - (r.left + r.width / 2),
+        dy: deckCy - (r.top + r.height / 2),
+        rot: (i % 2 === 0 ? -4.0 : 4.0),
+        delay: i * 24
+      };
     });
-    setTimeout(() => {
-      cards.forEach(c => { c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; });
-      overlay.innerHTML = '';
-      postPeelAnimating = false;
-    }, 430 + Math.min(cards.length, 6) * 26);
+
+    const dur = 480;
+    const shelfDur = 360;
+    const totalMs = dur + Math.max(0, items.length - 1) * 24;
+    function applyExpand(elapsed) {
+      items.forEach(it => {
+        const p = psEaseOutCubic((elapsed - it.delay) / dur);
+        const x = it.dx * (1 - p);
+        const y = it.dy * (1 - p);
+        const scVal = 0.82 + 0.18 * p;
+        const rot = it.rot * (1 - p);
+        it.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scVal.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+        it.el.style.opacity = (0.18 + 0.82 * psSmoothstep(0, 0.55, p)).toFixed(3);
+      });
+      if (shelfClone) {
+        const sp = psEaseOutCubic(elapsed / shelfDur);
+        shelfClone.style.transform = `translate3d(0, ${(165 * sp).toFixed(2)}px, 0)`;
+        shelfClone.style.opacity = (1 - sp).toFixed(3);
+      }
+    }
+    applyExpand(0);
+    const t0 = performance.now();
+    function tickExpand(now) {
+      const elapsed = now - t0;
+      applyExpand(elapsed);
+      if (elapsed < totalMs) {
+        requestAnimationFrame(tickExpand);
+      } else {
+        items.forEach(it => { it.el.style.transform = ''; it.el.style.opacity = ''; });
+        overlay.innerHTML = '';
+        postPeelAnimating = false;
+      }
+    }
+    requestAnimationFrame(tickExpand);
     return;
   }
 
-  // Grid → Stack：直接從 2 欄卡片長大成 100% 雜誌尺寸，底部 10° 資料夾列從下方平順滑入
+  // Grid → Stack：最上方圖片優先在前，所有可見卡片從 2 欄原尺寸「同步變大＋朝中央閉合」（0 閃跳）
   postPeelAnimating = true;
   const gridCards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card'));
-  const cardRects = gridCards.map(c => c.getBoundingClientRect());
-  if (typeof focusIndex === 'number') postMagDeckIdx = focusIndex;
-  const curPosts = getPostsForFolderKey(postOpenFolderId);
+  const visibleEntries = [];
+  gridCards.forEach((card, idx) => {
+    const r = card.getBoundingClientRect();
+    if (r.bottom > ovRect.top + 30 && r.top < ovRect.bottom - 20) {
+      visibleEntries.push({ idx, rect: r, gridHtml: card.outerHTML });
+    }
+  });
+
+  if (visibleEntries.length === 0 || curPosts.length === 0) {
+    if (typeof focusIndex === 'number') postMagDeckIdx = focusIndex;
+    postFolderDisplayMode = 'stack';
+    renderScreen();
+    sc.scrollTop = 0;
+    postPeelAnimating = false;
+    return;
+  }
+
+  const topVisibleIdx = (typeof focusIndex === 'number') ? focusIndex : visibleEntries[0].idx;
+  postMagDeckIdx = topVisibleIdx;
+
+  const orderedVisible = visibleEntries.slice().sort((a, b) => {
+    const ra = (a.idx - topVisibleIdx + curPosts.length) % curPosts.length;
+    const rb = (b.idx - topVisibleIdx + curPosts.length) % curPosts.length;
+    return ra - rb;
+  });
 
   postFolderDisplayMode = 'stack';
   renderScreen();
   sc.scrollTop = 0;
 
-  const deckEl = document.getElementById('psMagDeckWrap');
+  const realDeck = document.getElementById('psMagDeckWrap');
+  const realSheet0 = realDeck ? realDeck.querySelector('.ps-mag-sheet.pos-0') : null;
+  const realSheet1 = realDeck ? realDeck.querySelector('.ps-mag-sheet.pos-1') : null;
+  const realSheet2 = realDeck ? realDeck.querySelector('.ps-mag-sheet.pos-2') : null;
+  const railDots = document.getElementById('psMagRailDots');
   const shelfEl = document.getElementById('psFolderShelfSec');
-  if (!deckEl || curPosts.length === 0) {
+  if (!realDeck || !realSheet0) {
     postPeelAnimating = false;
     return;
   }
 
-  const deckRect = deckEl.getBoundingClientRect();
-  const sheets = Array.from(deckEl.querySelectorAll('.ps-mag-sheet'));
-  const targetOffsets = [
-    { y: 0, sc: 1, op: 1 },
-    { y: -13, sc: 0.945, op: 0.88 },
-    { y: -24, sc: 0.89, op: 0.56 }
-  ];
+  const toRelRect = (el) => {
+    const rr = el.getBoundingClientRect();
+    return { left: rr.left - ovRect.left, top: rr.top - ovRect.top, width: rr.width, height: rr.height };
+  };
+  const slot0 = toRelRect(realSheet0);
+  const slot1 = realSheet1 ? toRelRect(realSheet1) : { left: slot0.left + slot0.width * 0.0275, top: slot0.top - 13, width: slot0.width * 0.945, height: slot0.height * 0.945 };
+  const slot2 = realSheet2 ? toRelRect(realSheet2) : { left: slot0.left + slot0.width * 0.055,  top: slot0.top - 24, width: slot0.width * 0.89,  height: slot0.height * 0.89 };
+  const slotBack = { left: slot0.left + slot0.width * 0.08, top: slot0.top - 30, width: slot0.width * 0.84, height: slot0.height * 0.84 };
+  const slotList = [slot0, slot1, slot2];
+  const slotOps = [1.0, 0.88, 0.56];
 
-  sheets.forEach((sh, i) => {
-    const rel = (i - postMagDeckIdx + curPosts.length) % curPosts.length;
-    if (rel > 2) return;
-    const srcRect = cardRects[i] || cardRects[0];
-    if (!srcRect || srcRect.width < 20) return;
-    const targetCx = deckRect.left + deckRect.width / 2;
-    const targetCy = deckRect.top + 20 + 202 + targetOffsets[rel].y;
-    const dx = (srcRect.left + srcRect.width / 2) - targetCx;
-    const dy = (srcRect.top + srcRect.height / 2) - targetCy;
-    const initScale = Math.max(0.46, Math.min(0.62, srcRect.width / deckRect.width));
-    const initRot = (i % 2 === 0 ? -2.8 : 2.8);
+  realDeck.style.visibility = 'hidden';
+  if (railDots) { railDots.style.opacity = '0'; railDots.style.transform = 'translateX(8px)'; }
+  if (shelfEl) { shelfEl.style.opacity = '0'; shelfEl.style.transform = 'translate3d(0, 140px, 0)'; }
 
-    sh.style.transition = 'none';
-    sh.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${initScale.toFixed(3)}) rotate(${initRot}deg)`;
-    sh.style.opacity = rel === 0 ? '0.96' : '0.68';
-    void sh.offsetWidth;
+  overlay.innerHTML = '';
+  const finalCx = slot0.left + slot0.width / 2;
 
-    const dly = rel * 24;
-    sh.style.transition = `transform 430ms cubic-bezier(0.22, 1, 0.36, 1) ${dly}ms, opacity 320ms ease ${dly}ms`;
-    sh.style.transform = `translate3d(0, ${targetOffsets[rel].y}px, 0) scale(${targetOffsets[rel].sc})`;
-    sh.style.opacity = String(targetOffsets[rel].op);
+  const flyItems = orderedVisible.map((entry, rank) => {
+    const p = curPosts[entry.idx];
+    const r = entry.rect;
+    const startLeft = r.left - ovRect.left;
+    const startTop = r.top - ovRect.top;
+    const startW = Math.max(40, r.width);
+    const startH = Math.max(40, r.height);
+    const endRect = slotList[rank] || slotBack;
+    const endOp = (rank <= 2) ? slotOps[rank] : 0;
+
+    const fromLeft = (startLeft + startW / 2) < finalCx;
+    const peakRotZ = (fromLeft ? -3.2 : 3.2) * (rank === 0 ? 0.55 : 0.95);
+    const peakRotY = (fromLeft ? 8.5 : -8.5) * (rank === 0 ? 0.50 : 0.85);
+    const peakLiftZ = rank === 0 ? 44 : (rank === 1 ? 22 : (rank === 2 ? 6 : -14));
+
+    const cardEl = document.createElement('div');
+    cardEl.className = 'ps-converge-card';
+    cardEl.style.zIndex = String(40 - rank);
+
+    const gridLayer = document.createElement('div');
+    gridLayer.className = 'ps-conv-layer-grid';
+    gridLayer.style.width = startW + 'px';
+    gridLayer.style.height = startH + 'px';
+    gridLayer.innerHTML = entry.gridHtml;
+    const innerCard = gridLayer.firstElementChild;
+    if (innerCard) {
+      innerCard.style.width = '100%';
+      innerCard.style.height = '100%';
+      innerCard.style.borderRadius = '0';
+      innerCard.style.border = 'none';
+      innerCard.style.boxShadow = 'none';
+      innerCard.style.margin = '0';
+    }
+
+    const magLayer = document.createElement('div');
+    magLayer.className = 'ps-conv-layer-mag';
+    magLayer.style.width = slot0.width + 'px';
+    magLayer.style.height = slot0.height + 'px';
+    magLayer.innerHTML = buildPostMagazinePageHtml(p, entry.idx, curPosts.length);
+
+    cardEl.appendChild(gridLayer);
+    cardEl.appendChild(magLayer);
+
+    return {
+      el: cardEl, gridLayer, magLayer, rank,
+      startLeft, startTop, startW, startH,
+      endLeft: endRect.left, endTop: endRect.top, endW: endRect.width, endH: endRect.height,
+      endOp, peakRotZ, peakRotY, peakLiftZ,
+      delay: Math.min(rank, 6) * 16
+    };
   });
 
-  if (shelfEl) {
-    shelfEl.style.transition = 'none';
-    shelfEl.style.transform = 'translate3d(0, 155px, 0)';
-    shelfEl.style.opacity = '0';
-    void shelfEl.offsetWidth;
-    shelfEl.style.transition = 'transform 430ms cubic-bezier(0.22, 1, 0.36, 1) 45ms, opacity 320ms ease 45ms';
-    shelfEl.style.transform = 'translate3d(0, 0, 0)';
-    shelfEl.style.opacity = '1';
+  const moveDur = 600;
+  const maxDelay = flyItems.reduce((m, it) => Math.max(m, it.delay), 0);
+  const totalMs = moveDur + maxDelay + 24;
+
+  function applyGather(elapsed) {
+    flyItems.forEach(it => {
+      const raw = psClamp01((elapsed - it.delay) / moveDur);
+      const p = psEaseInOutCubic(raw);
+
+      const curL = it.startLeft + (it.endLeft - it.startLeft) * p;
+      const curT = it.startTop + (it.endTop - it.startTop) * p;
+      const curW = it.startW + (it.endW - it.startW) * p;
+      const curH = it.startH + (it.endH - it.startH) * p;
+      const curR = 20 + (26 - 20) * p;
+
+      const arc = Math.sin(Math.PI * p);
+      const rz = it.peakRotZ * arc;
+      const ry = it.peakRotY * arc;
+      const z = it.peakLiftZ * arc;
+
+      it.el.style.width = curW.toFixed(2) + 'px';
+      it.el.style.height = curH.toFixed(2) + 'px';
+      it.el.style.borderRadius = curR.toFixed(2) + 'px';
+      it.el.style.transform = `perspective(1100px) translate3d(${curL.toFixed(2)}px, ${curT.toFixed(2)}px, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+
+      it.gridLayer.style.transform = `scale(${(curW / it.startW).toFixed(4)}, ${(curH / it.startH).toFixed(4)})`;
+      it.gridLayer.style.opacity = (1 - psSmoothstep(0.08, 0.46, p)).toFixed(3);
+
+      it.magLayer.style.transform = `scale(${(curW / slot0.width).toFixed(4)}, ${(curH / slot0.height).toFixed(4)})`;
+      it.magLayer.style.opacity = psSmoothstep(0.05, 0.42, p).toFixed(3);
+
+      if (it.rank === 0) it.el.style.opacity = '1';
+      else if (it.rank <= 2) it.el.style.opacity = (1 - (1 - it.endOp) * psSmoothstep(0.45, 1.0, p)).toFixed(3);
+      else it.el.style.opacity = (1 - psSmoothstep(0.60, 0.96, p)).toFixed(3);
+    });
+
+    if (shelfEl) {
+      const sp = psEaseOutCubic((elapsed - 120) / 460);
+      shelfEl.style.transform = `translate3d(0, ${(140 * (1 - sp)).toFixed(2)}px, 0)`;
+      shelfEl.style.opacity = psSmoothstep(0, 0.72, sp).toFixed(3);
+    }
+    if (railDots) {
+      const rp = psSmoothstep(0.55, 0.96, elapsed / totalMs);
+      railDots.style.opacity = rp.toFixed(3);
+      railDots.style.transform = `translateX(${(8 * (1 - rp)).toFixed(2)}px)`;
+    }
   }
 
-  setTimeout(() => {
-    sheets.forEach(sh => { sh.style.transition = ''; sh.style.transform = ''; sh.style.opacity = ''; });
-    if (shelfEl) { shelfEl.style.transition = ''; shelfEl.style.transform = ''; shelfEl.style.opacity = ''; }
-    postPeelAnimating = false;
-  }, 500);
+  applyGather(0);
+  flyItems.forEach(it => overlay.appendChild(it.el));
+
+  const t0 = performance.now();
+  function tickGather(now) {
+    const elapsed = now - t0;
+    applyGather(elapsed);
+    if (elapsed < totalMs) {
+      requestAnimationFrame(tickGather);
+    } else {
+      realDeck.style.visibility = 'visible';
+      if (shelfEl) { shelfEl.style.transform = ''; shelfEl.style.opacity = ''; }
+      if (railDots) { railDots.style.transform = ''; railDots.style.opacity = ''; }
+      overlay.innerHTML = '';
+      postPeelAnimating = false;
+    }
+  }
+  requestAnimationFrame(tickGather);
 }
 
-// ===== 層疊雜誌純手勢跟手滑動翻頁 =====
+// ===== 層疊雜誌上下滑動翻頁（上推下一張 / 下拉上一張 ＋ 右側直排圓點） =====
+function jumpPostMagDeck(targetIdx) {
+  const curPosts = getPostsForFolderKey(postOpenFolderId);
+  if (curPosts.length <= 1) return;
+  postMagDeckIdx = ((targetIdx % curPosts.length) + curPosts.length) % curPosts.length;
+  nativeHaptic('tick');
+  renderScreen();
+}
+
 function flipPostMagDeck(delta) {
   const curPosts = getPostsForFolderKey(postOpenFolderId);
   if (curPosts.length <= 1) return;
   nativeHaptic('tick');
-  const wrap = document.getElementById('psMagDeckWrap');
-  const sheets = wrap ? Array.from(wrap.querySelectorAll('.ps-mag-sheet')) : [];
-  if (sheets.length <= 1) return;
-  const oldTop = sheets[postMagDeckIdx];
-
-  if (delta > 0) {
-    postMagDeckIdx = (postMagDeckIdx + 1) % curPosts.length;
-    if (oldTop) {
-      oldTop.style.transition = 'transform 0.32s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.26s ease';
-      oldTop.style.transform = 'translate3d(-115%, -14px, 0) rotate(-8deg)';
-      oldTop.style.opacity = '0';
-    }
-    setTimeout(() => {
-      if (oldTop) { oldTop.style.transition = ''; oldTop.style.transform = ''; oldTop.style.opacity = ''; }
-      applyPostMagDeckClasses(sheets, curPosts.length, 'next');
-    }, 150);
-  } else {
-    postMagDeckIdx = (postMagDeckIdx - 1 + curPosts.length) % curPosts.length;
-    if (oldTop) { oldTop.style.transition = ''; oldTop.style.transform = ''; oldTop.style.opacity = ''; }
-    applyPostMagDeckClasses(sheets, curPosts.length, 'prev');
-  }
-}
-
-function applyPostMagDeckClasses(sheets, total, dir) {
-  sheets.forEach((el, i) => {
-    const rel = (i - postMagDeckIdx + total) % total;
-    el.className = 'ps-mag-sheet';
-    if (rel === 0) {
-      el.classList.add('pos-0');
-      if (dir === 'next') el.classList.add('anim-rise');
-      if (dir === 'prev') el.classList.add('anim-prev-in');
-    } else if (rel === 1 && total >= 2) {
-      el.classList.add('pos-1');
-    } else if (rel === 2 && total >= 3) {
-      el.classList.add('pos-2');
-    } else {
-      el.classList.add('pos-hide');
-    }
-  });
-  const dots = document.querySelectorAll('#psMagPageBar .ps-mag-page-dot');
-  if (dots.length > 0) {
-    const activeDotIdx = postMagDeckIdx % dots.length;
-    dots.forEach((d, i) => d.classList.toggle('on', i === activeDotIdx));
-  }
+  postMagDeckIdx = (postMagDeckIdx + (delta > 0 ? 1 : -1) + curPosts.length) % curPosts.length;
+  renderScreen();
 }
 
 function bindPostMagDeckSwipe() {
   const wrap = document.getElementById('psMagDeckWrap');
   if (!wrap || wrap.dataset.swipeBound === '1') return;
+  const curPosts = getPostsForFolderKey(postOpenFolderId);
+  if (curPosts.length <= 1) return;
   wrap.dataset.swipeBound = '1';
-  let sx = 0, sy = 0, dx = 0, down = false, lockedX = false, moved = false;
+
+  let startY = 0, startX = 0, dy = 0, down = false, lockedY = false, moved = false, tStart = 0;
+  let el0 = null, el1 = null, el2 = null, elPrev = null;
+
+  function grabRefs() {
+    el0 = wrap.querySelector('.ps-mag-sheet.pos-0');
+    el1 = wrap.querySelector('.ps-mag-sheet.pos-1');
+    el2 = wrap.querySelector('.ps-mag-sheet.pos-2');
+    elPrev = document.getElementById('psPrevGhostCard');
+  }
+  function clearInline() {
+    [el0, el1, el2, elPrev].forEach(el => {
+      if (!el) return;
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.opacity = '';
+      el.style.filter = '';
+    });
+  }
 
   wrap.addEventListener('pointerdown', e => {
+    if (postPeelAnimating) return;
     if (e.target && e.target.closest && e.target.closest('button')) return;
-    down = true; lockedX = false; moved = false; sx = e.clientX; sy = e.clientY; dx = 0;
+    down = true; lockedY = false; moved = false;
+    startY = e.clientY; startX = e.clientX; dy = 0; tStart = performance.now();
+    grabRefs();
+    [el0, el1, el2, elPrev].forEach(el => { if (el) el.style.transition = 'none'; });
   });
+
   wrap.addEventListener('pointermove', e => {
-    if (!down) return;
-    dx = e.clientX - sx;
-    const dy = e.clientY - sy;
-    if (!lockedX && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
-      lockedX = true;
-      moved = true;
+    if (!down || !el0) return;
+    const my = e.clientY - startY;
+    const mx = e.clientX - startX;
+    if (!lockedY) {
+      if (Math.abs(my) < 6 && Math.abs(mx) < 6) return;
+      if (Math.abs(mx) > Math.abs(my) * 1.25) { down = false; clearInline(); return; }
+      lockedY = true; moved = true;
       try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
     }
-    if (!lockedX) return;
-    const top = wrap.querySelector('.ps-mag-sheet.pos-0');
-    if (top) {
-      top.style.transition = 'none';
-      top.style.transform = `translate3d(${(dx * 0.65).toFixed(1)}px, ${(-Math.abs(dx) * 0.05).toFixed(1)}px, 0) rotate(${(dx * 0.024).toFixed(2)}deg)`;
+    dy = my;
+    const h = el0.offsetHeight || 500;
+    if (dy < 0) {
+      const p = Math.min(1, Math.abs(dy) / 220);
+      el0.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${(1 - 0.04 * p).toFixed(4)})`;
+      el0.style.opacity = (1 - 0.55 * p).toFixed(3);
+      if (el1) {
+        el1.style.transform = `translate3d(0, ${(-13 * (1 - p)).toFixed(2)}px, 0) scale(${(0.945 + 0.055 * p).toFixed(4)})`;
+        el1.style.opacity = (0.88 + 0.12 * p).toFixed(3);
+        el1.style.filter = `blur(${(0.4 * (1 - p)).toFixed(2)}px)`;
+      }
+      if (el2) {
+        el2.style.transform = `translate3d(0, ${(-24 + 11 * p).toFixed(2)}px, 0) scale(${(0.89 + 0.055 * p).toFixed(4)})`;
+        el2.style.opacity = (0.56 + 0.32 * p).toFixed(3);
+      }
+      if (elPrev) { elPrev.style.opacity = '0'; elPrev.style.transform = 'translate3d(0, -108%, 0) scale(0.96)'; }
+    } else {
+      const p = Math.min(1, dy / 230);
+      if (elPrev) {
+        const py = Math.min(0, -h * 0.96 + dy * 1.15);
+        elPrev.style.transform = `translate3d(0, ${py.toFixed(1)}px, 0) scale(${(0.96 + 0.04 * p).toFixed(4)})`;
+        elPrev.style.opacity = Math.min(1, 0.25 + p * 0.85).toFixed(3);
+      }
+      el0.style.transform = `translate3d(0, ${(-13 * p).toFixed(2)}px, 0) scale(${(1 - 0.055 * p).toFixed(4)})`;
+      el0.style.opacity = (1 - 0.12 * p).toFixed(3);
+      if (el1) {
+        el1.style.transform = `translate3d(0, ${(-13 - 11 * p).toFixed(2)}px, 0) scale(${(0.945 - 0.055 * p).toFixed(4)})`;
+        el1.style.opacity = (0.88 - 0.32 * p).toFixed(3);
+      }
     }
   });
+
   function endSwipe(e) {
     if (!down) return;
     down = false;
     try { wrap.releasePointerCapture(e.pointerId); } catch (_) {}
-    const top = wrap.querySelector('.ps-mag-sheet.pos-0');
-    if (lockedX && Math.abs(dx) > 42) {
-      flipPostMagDeck(dx < 0 ? 1 : -1);
-    } else if (top && moved) {
-      top.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
-      top.style.transform = '';
-    }
     if (moved) {
       const suppressClick = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
       wrap.addEventListener('click', suppressClick, { capture: true, once: true });
-      setTimeout(() => wrap.removeEventListener('click', suppressClick, true), 120);
+      setTimeout(() => wrap.removeEventListener('click', suppressClick, true), 140);
+    }
+    if (!el0 || !lockedY) return;
+    const velocity = Math.abs(dy) / Math.max(1, performance.now() - tStart);
+    const triggered = Math.abs(dy) > 54 || (Math.abs(dy) > 20 && velocity > 0.42);
+    const h = el0.offsetHeight || 500;
+
+    if (triggered && dy < 0) {
+      nativeHaptic('tick');
+      el0.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.21s ease';
+      el0.style.transform = `translate3d(0, ${(-h * 1.05).toFixed(0)}px, 0) scale(0.95)`;
+      el0.style.opacity = '0';
+      if (el1) { el1.style.transition = 'transform 0.27s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease'; el1.style.transform = 'translate3d(0,0,0) scale(1)'; el1.style.opacity = '1'; el1.style.filter = 'blur(0px)'; }
+      if (el2) { el2.style.transition = 'transform 0.27s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease'; el2.style.transform = 'translate3d(0,-13px,0) scale(0.945)'; el2.style.opacity = '0.88'; }
+      setTimeout(() => {
+        postMagDeckIdx = (postMagDeckIdx + 1) % curPosts.length;
+        renderScreen();
+      }, 235);
+    } else if (triggered && dy > 0 && elPrev) {
+      nativeHaptic('tick');
+      elPrev.style.transition = 'transform 0.27s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
+      elPrev.style.transform = 'translate3d(0,0,0) scale(1)'; elPrev.style.opacity = '1';
+      el0.style.transition = 'transform 0.27s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease';
+      el0.style.transform = 'translate3d(0,-13px,0) scale(0.945)'; el0.style.opacity = '0.88';
+      if (el1) { el1.style.transition = 'transform 0.27s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease'; el1.style.transform = 'translate3d(0,-24px,0) scale(0.89)'; el1.style.opacity = '0.56'; }
+      setTimeout(() => {
+        postMagDeckIdx = (postMagDeckIdx - 1 + curPosts.length) % curPosts.length;
+        renderScreen();
+      }, 245);
+    } else {
+      [el0, el1, el2, elPrev].forEach(el => {
+        if (!el) return;
+        el.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, filter 0.26s ease';
+        el.style.transform = ''; el.style.opacity = ''; el.style.filter = '';
+      });
     }
   }
   wrap.addEventListener('pointerup', endSwipe);
@@ -11985,15 +12861,10 @@ function renderSinglePostCardHtml(p, idxInFolder) {
   `;
 }
 
-function renderPostShelfFoldersHtml(curKey, curPostsLen) {
+function renderPostShelfFoldersHtml(curKey) {
   const allFolders = getAllPostFolderEntries();
   return `
     <div class="ps-shelf-section" id="psFolderShelfSec">
-      ${curPostsLen > 1 ? `
-        <div class="ps-mag-page-bar" id="psMagPageBar">
-          ${Array.from({ length: Math.min(curPostsLen, 12) }).map((_, i) => `<span class="ps-mag-page-dot ${i === (postMagDeckIdx % Math.min(curPostsLen, 12)) ? 'on' : ''}"></span>`).join('')}
-        </div>
-      ` : `<div style="height:10px;"></div>`}
       <div class="ps-shelf-track">
         ${allFolders.map((f, fIdx) => {
           const isPriv = !!f._isPrivate;
@@ -12060,30 +12931,45 @@ function renderPostsBodyHtml() {
     `;
 
     if (postFolderDisplayMode === 'stack') {
+      const prevIdx = list.length > 1 ? ((postMagDeckIdx - 1 + list.length) % list.length) : 0;
+      const dotCount = Math.min(list.length, 12);
+      const activeDotIdx = dotCount > 0 ? (postMagDeckIdx % dotCount) : 0;
       const deckBody = list.length === 0
         ? `
-          <div style="flex-shrink:0;margin:24px 0 18px;text-align:center;padding:42px 20px;border-radius:26px;background:var(--cloud-cream-pure);border:1px solid rgba(13,27,42,0.08);box-shadow:0 10px 26px rgba(13,27,42,0.06);">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px 0;text-align:center;padding:42px 20px;border-radius:26px;background:var(--cloud-cream-pure);border:1px solid rgba(13,27,42,0.08);box-shadow:0 10px 26px rgba(13,27,42,0.06);">
             <div style="font-size:34px;margin-bottom:8px;">${escHtml(fMeta.icon || '📁')}</div>
             <div style="font-size:14px;font-weight:900;color:var(--plum-noir-dark);margin-bottom:12px;">尚無收藏貼文</div>
-            <button type="button" class="ps-mag-cta-dark" style="padding:9px 18px;font-size:12px;" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">＋ 新增貼文</button>
+            <button type="button" class="mag-link-pill mag-v1-cta" style="padding:9px 18px;font-size:12px;" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">＋ 新增貼文</button>
           </div>
         `
         : `
-          <div class="ps-mag-deck-wrap" id="psMagDeckWrap">
-            ${list.map((p, i) => {
-              const rel = (i - postMagDeckIdx + list.length) % list.length;
-              let cls = 'pos-hide';
-              if (rel === 0) cls = 'pos-0';
-              else if (rel === 1 && list.length >= 2) cls = 'pos-1';
-              else if (rel === 2 && list.length >= 3) cls = 'pos-2';
-              return `<div class="ps-mag-sheet ${cls}">${buildPostMagazinePageHtml(p, i, list.length)}</div>`;
-            }).join('')}
+          <div class="ps-mag-stage-row">
+            <div class="ps-mag-deck-wrap" id="psMagDeckWrap">
+              ${list.map((p, i) => {
+                const rel = (i - postMagDeckIdx + list.length) % list.length;
+                let cls = 'pos-hide';
+                if (rel === 0) cls = 'pos-0';
+                else if (rel === 1 && list.length >= 2) cls = 'pos-1';
+                else if (rel === 2 && list.length >= 3) cls = 'pos-2';
+                return `<div class="ps-mag-sheet ${cls}">${buildPostMagazinePageHtml(p, i, list.length)}</div>`;
+              }).join('')}
+              ${list.length > 1 ? `
+                <div class="ps-mag-sheet pos-prev-ready" id="psPrevGhostCard">
+                  ${buildPostMagazinePageHtml(list[prevIdx], prevIdx, list.length)}
+                </div>
+              ` : ''}
+            </div>
+            ${list.length > 1 ? `
+              <div class="ps-mag-rail-dots" id="psMagRailDots">
+                ${Array.from({ length: dotCount }).map((_, i) => `<span class="ps-mag-rail-dot ${i === activeDotIdx ? 'on' : ''}" onclick="jumpPostMagDeck(${i})"></span>`).join('')}
+              </div>
+            ` : ''}
           </div>
         `;
       return `
         ${headHtml}
         ${deckBody}
-        ${renderPostShelfFoldersHtml(postOpenFolderId, list.length)}
+        ${renderPostShelfFoldersHtml(postOpenFolderId)}
       `;
     }
 
@@ -12175,8 +13061,14 @@ function renderPostsBodyHtml() {
       peekHtml = `<div class="ps-peek-empty">${escHtml(f.icon || '📁')}</div>`;
     }
 
+    const curStyleId = getPostFolderMagStyle(f.id, isPriv);
+    const curStyleMeta = getPostFolderMagStyleMeta(curStyleId);
+    const isDropOpen = (postStyleMode && postStyleDropdownKey === fKey);
+    const isLeftCol = (fIdx % 2 === 0);
+    const openUp = (fIdx >= Math.max(2, folderEntries.length - 2));
+
     return `
-      <div class="ps-folder-item ${folderAnimCls}" data-fkey="${escHtml(fKey)}" style="position:relative;--dly:${Math.min(fIdx, 6) * 50}ms;" onclick="openPostFolder('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, this)">
+      <div class="ps-folder-item ${folderAnimCls} ${postStyleMode ? 'is-style-mode' : ''} ${isDropOpen ? 'menu-open' : ''}" data-fkey="${escHtml(fKey)}" style="position:relative;--dly:${Math.min(fIdx, 6) * 50}ms;" onclick="openPostFolder('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, this)">
         ${postSortMode ? `
           <div class="ps-sort-order-pill">${f._scopeIdx + 1}</div>
           <div class="ps-sort-bar">
@@ -12191,11 +13083,31 @@ function renderPostsBodyHtml() {
           <div class="ps-pocket-front ${isPriv ? 'is-private' : ''}">
             <div class="ps-pocket-top">
               <span class="ps-pocket-scope">${isPriv ? '私藏' : '共享'}</span>
-              ${!postSortMode ? `<button type="button" style="width:24px;height:24px;border-radius:50%;border:none;background:${isPriv ? 'rgba(255,255,255,0.18)' : 'rgba(13,27,42,0.10)'};color:${isPriv ? '#FAF9F0' : 'var(--plum-noir-dark)'};font-size:14px;font-weight:900;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" onclick="event.stopPropagation();openPostSaveModal({ folderId:'${escJsAttr(f.id)}', isPrivate:${isPriv ? 'true' : 'false'} })">＋</button>` : '<span></span>'}
+              ${(!postSortMode && !postStyleMode) ? `<button type="button" style="width:24px;height:24px;border-radius:50%;border:none;background:${isPriv ? 'rgba(255,255,255,0.18)' : 'rgba(13,27,42,0.10)'};color:${isPriv ? '#FAF9F0' : 'var(--plum-noir-dark)'};font-size:14px;font-weight:900;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" onclick="event.stopPropagation();openPostSaveModal({ folderId:'${escJsAttr(f.id)}', isPrivate:${isPriv ? 'true' : 'false'} })">＋</button>` : '<span></span>'}
             </div>
-            <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:4px;">
               <span style="font-size:22px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.16));">${escHtml(f.icon || '📁')}</span>
-              <span class="tab-num" style="font-size:10px;font-weight:900;opacity:0.78;">${matched.length} 篇 ›</span>
+              ${postStyleMode ? `
+                <div class="ps-style-pill-wrap">
+                  <button type="button" class="ps-style-pill-btn ${isDropOpen ? 'open' : ''}" onclick="togglePostStyleDropdown('${escJsAttr(fKey)}', event)">
+                    <span>${escHtml(curStyleMeta.short)}</span>
+                    ${UI_SVG.chevDown}
+                  </button>
+                  ${isDropOpen ? `
+                    <div class="ps-style-dropdown ${isLeftCol ? 'align-left' : ''} ${openUp ? 'open-up' : ''}" onclick="event.stopPropagation()">
+                      ${POST_MAG_STYLE_OPTIONS.map(opt => `
+                        <button type="button" class="ps-style-opt ${opt.id === curStyleId ? 'selected' : ''}" onclick="pickPostFolderStyle('${escJsAttr(fKey)}', '${opt.id}', event)">
+                          <span class="ps-style-opt-main">
+                            <span class="ps-style-opt-name">${escHtml(opt.name)}</span>
+                            <span class="ps-style-opt-sub">${escHtml(opt.sub)}</span>
+                          </span>
+                          <span class="ps-style-opt-dot"></span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              ` : `<span class="tab-num" style="font-size:10px;font-weight:900;opacity:0.78;">${matched.length} 篇 ›</span>`}
             </div>
           </div>
         </div>
@@ -12254,8 +13166,9 @@ function renderPostsTab() {
         <div style="font-size:20px;font-weight:900;color:var(--plum-noir-dark);letter-spacing:-0.3px;">貼文收藏夾</div>
         <div class="tab-num" style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">共 ${totalAll} 篇 · 共享 ${totalShared} · 私藏 ${totalPrivate}</div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
         ${showSortBtn ? `
+          <button type="button" class="ps-gear-btn ${postStyleMode ? 'active' : ''}" onclick="togglePostStyleMode()" aria-label="資料夾內頁風格設定">${UI_SVG.settings}</button>
           <button type="button" class="ps-sort-pill-btn ${postSortMode ? 'active' : ''}" onclick="togglePostSortMode()">
             ${postSortMode ? UI_SVG.check : UI_SVG.sort}
             <span>${postSortMode ? '完成' : '排序'}</span>
@@ -12265,7 +13178,7 @@ function renderPostsTab() {
           <button type="button" class="ps-mode-btn ${postViewMode === 'folders' ? 'active' : ''}" onclick="setPostViewMode('folders')">資料夾</button>
           <button type="button" class="ps-mode-btn ${postViewMode === 'all' ? 'active' : ''}" onclick="setPostViewMode('all')">全部</button>
         </div>
-        <button type="button" style="width:34px;height:34px;border-radius:50%;border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);cursor:pointer;box-shadow:0 5px 14px rgba(13,27,42,0.22);display:inline-flex;align-items:center;justify-content:center;" onclick="openPostSaveModal()" aria-label="新增貼文">${UI_SVG.plus}</button>
+        <button type="button" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);cursor:pointer;box-shadow:0 5px 14px rgba(13,27,42,0.22);display:inline-flex;align-items:center;justify-content:center;" onclick="openPostSaveModal()" aria-label="新增貼文">${UI_SVG.plus}</button>
       </div>
     </div>
 
