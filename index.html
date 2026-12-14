@@ -2153,11 +2153,11 @@
   /* 3D 抽殼動畫組件 */
   .ps-peel-assembly { position: absolute; left: 0; top: 0; transform-origin: center center; will-change: transform; }
   .ps-peel-shell-back {
-    position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 1;
+    position: absolute; left: 0; right: 0; top: 10%; bottom: 0; z-index: 1;
     transform-origin: center bottom; will-change: transform, opacity;
   }
-  .ps-peel-tab { position: absolute; top: -18px; left: 0; width: 38%; height: 24px; border-radius: 12px 12px 0 0; }
-  .ps-peel-back-panel { position: absolute; inset: 0; border-radius: 26px; box-shadow: 0 20px 44px rgba(13,27,42,0.22); }
+  .ps-peel-tab { position: absolute; top: -15px; left: 0; width: 38%; height: 20px; border-radius: 10px 10px 0 0; }
+  .ps-peel-back-panel { position: absolute; inset: 0; border-radius: 24px; box-shadow: 0 14px 30px rgba(13,27,42,0.16); }
   .ps-peel-pages-wrap { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 2; transform-origin: center center; will-change: transform; }
   .ps-peel-sheet-item {
     position: absolute; left: 0; right: 0; top: 0; height: 100%; border-radius: 26px; overflow: hidden;
@@ -2165,17 +2165,16 @@
     transform-origin: center top; will-change: transform, opacity;
   }
   .ps-peel-shell-front {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 70%; z-index: 3;
+    position: absolute; left: 0; right: 0; bottom: 0; height: 64%; z-index: 3;
     border-radius: 22px 22px 26px 26px;
-    background: linear-gradient(155deg, rgba(255,255,255,0.58), rgba(255,255,255,0.28));
-    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1.5px solid rgba(255,255,255,0.68); border-top: 2px solid rgba(255,255,255,0.88);
-    box-shadow: 0 18px 36px rgba(13,27,42,0.18);
+    background: linear-gradient(155deg, rgba(250,249,240,0.90), rgba(244,241,222,0.74));
+    border: 1.5px solid rgba(255,255,255,0.80); border-top: 2px solid rgba(255,255,255,0.94);
+    box-shadow: 0 16px 32px rgba(13,27,42,0.16);
     padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;
     transform-origin: center bottom; will-change: transform, opacity;
   }
   .ps-peel-shell-front.is-private {
-    background: linear-gradient(155deg, rgba(27,38,59,0.72), rgba(13,27,42,0.54));
+    background: linear-gradient(155deg, rgba(27,38,59,0.90), rgba(13,27,42,0.78));
     border-color: rgba(255,255,255,0.34); color: var(--cloud-cream-pure);
   }
   .ps-peel-front-badge {
@@ -12065,25 +12064,27 @@ function applyPostPeelFrame(t, refs, geom) {
   const sc = geom.startScale + (1 - geom.startScale) * pMove;
   refs.assembly.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
 
-  const shellFlip = psSmoothstep(0.16, 0.50, t);
-  const shellOp = 1 - psSmoothstep(0.24, 0.48, t);
-  const frontRotX = -92 * shellFlip;
-  const frontDropY = 175 * Math.pow(shellFlip, 1.35);
+  const shellFlip = psSmoothstep(0.10, 0.42, t);
+  const shellOp = 1 - psSmoothstep(0.16, 0.38, t);
+  const frontRotX = -86 * shellFlip;
+  const frontDropY = 145 * Math.pow(shellFlip, 1.3);
   refs.shellFront.style.transform = `perspective(950px) translate3d(0, ${frontDropY.toFixed(2)}px, 0) rotateX(${frontRotX.toFixed(2)}deg)`;
   refs.shellFront.style.opacity = shellOp.toFixed(3);
 
-  const backOp = 1 - psSmoothstep(0.18, 0.44, t);
-  const backDropY = 135 * Math.pow(shellFlip, 1.2);
-  const backScale = 1 - 0.14 * shellFlip;
+  // 後頁提早溫柔淡出並內縮，避免拉高版面後露出一整塊深色大背板
+  const backFade = psSmoothstep(0.04, 0.26, t);
+  const backOp = 1 - backFade;
+  const backDropY = 48 * backFade;
+  const backScale = 0.96 - 0.14 * backFade;
   refs.shellBack.style.transform = `translate3d(0, ${backDropY.toFixed(2)}px, 0) scale(${backScale.toFixed(4)})`;
   refs.shellBack.style.opacity = backOp.toFixed(3);
 
-  const innerBloom = psSmoothstep(0.42, 0.94, t);
-  const pageInnerScale = 0.84 + 0.16 * innerBloom;
-  const pageInnerY = -10 * (1 - innerBloom);
+  const innerBloom = psSmoothstep(0.24, 0.90, t);
+  const pageInnerScale = 0.88 + 0.12 * innerBloom;
+  const pageInnerY = -6 * (1 - innerBloom);
   refs.pagesWrap.style.transform = `translate3d(0, ${pageInnerY.toFixed(2)}px, 0) scale(${pageInnerScale.toFixed(4)})`;
 
-  const fanP = psSmoothstep(0.32, 0.92, t);
+  const fanP = psSmoothstep(0.28, 0.92, t);
   refs.sheets.forEach((sh, i) => {
     if (i === 0) {
       sh.style.transform = 'translate3d(0, 0, 0) scale(1)';
@@ -12164,38 +12165,52 @@ function runPostPeelOpenAnimation(folderId, isPrivate, originRect, isFromShelf) 
     sheets: Array.from(overlay.querySelectorAll('.ps-peel-sheet-item'))
   };
 
+  const shelfSecEl = document.getElementById('psFolderShelfSec');
+  const activeSfPre = shelfSecEl ? shelfSecEl.querySelector('.ps-shelf-folder.active') : null;
+  if (activeSfPre && typeof activeSfPre.scrollIntoView === 'function') {
+    activeSfPre.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
+  }
+
   const chromeEls = isFromShelf
     ? [document.querySelector('.ps-open-head'), document.getElementById('psMagRailDots')]
-    : [document.querySelector('.ps-open-head'), document.getElementById('psMagRailDots'), document.getElementById('psFolderShelfSec')];
+    : [document.querySelector('.ps-open-head'), document.getElementById('psMagRailDots'), shelfSecEl];
   const validChrome = chromeEls.filter(Boolean);
+  // 關鍵：先關閉 CSS transition 再設 opacity:0，徹底消滅下方資料夾列「顯示→消失→又顯示」的閃爍！
   validChrome.forEach(el => {
-    el.style.opacity = isFromShelf ? '0.6' : '0';
-    el.style.transform = 'translateY(8px)';
+    el.style.transition = 'none';
+    el.style.opacity = isFromShelf ? '0.7' : '0';
+    el.style.transform = el === shelfSecEl ? 'translate3d(0, 26px, 0)' : 'translate3d(0, 8px, 0)';
   });
 
   applyPostPeelFrame(0, refs, geom);
-  const totalMs = isFromShelf ? 510 : 580;
-  const t0 = performance.now();
+  const totalMs = isFromShelf ? 460 : 520;
+  let t0 = null;
 
   function tick(now) {
+    if (t0 === null) t0 = now;
     const t = psClamp01((now - t0) / totalMs);
     applyPostPeelFrame(t, refs, geom);
-    const chromeFade = psSmoothstep(0.42, 0.90, t);
-    const chromeY = (1 - chromeFade) * 8;
+    const chromeFade = psSmoothstep(0.32, 0.88, t);
     validChrome.forEach(el => {
-      el.style.opacity = (isFromShelf ? (0.6 + 0.4 * chromeFade) : chromeFade).toFixed(3);
-      el.style.transform = `translate3d(0, ${chromeY.toFixed(2)}px, 0)`;
+      const maxY = (el === shelfSecEl) ? 26 : 8;
+      const cy = (1 - chromeFade) * maxY;
+      el.style.opacity = (isFromShelf ? (0.7 + 0.3 * chromeFade) : chromeFade).toFixed(3);
+      el.style.transform = `translate3d(0, ${cy.toFixed(2)}px, 0)`;
     });
     if (t < 1) {
       requestAnimationFrame(tick);
     } else {
       const dk = document.getElementById('psMagDeckWrap');
       if (dk) dk.style.visibility = 'visible';
-      validChrome.forEach(el => { el.style.opacity = ''; el.style.transform = ''; });
+      validChrome.forEach(el => {
+        el.style.opacity = '';
+        el.style.transform = '';
+      });
+      requestAnimationFrame(() => {
+        validChrome.forEach(el => { el.style.transition = ''; });
+      });
       overlay.innerHTML = '';
       postPeelAnimating = false;
-      const activeSf = document.querySelector('.ps-shelf-folder.active');
-      if (activeSf) activeSf.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
   }
   requestAnimationFrame(tick);
@@ -12380,9 +12395,10 @@ function exitPostFolder() {
   applyPostPeelFrame(1, refs, geom);
 
   let restoredGrid = false;
-  const totalMs = 500;
-  const t0 = performance.now();
+  const totalMs = 490;
+  let t0 = null;
   function tickRev(now) {
+    if (t0 === null) t0 = now;
     const progress = psClamp01((now - t0) / totalMs);
     const t = 1 - psEaseInOutCubic(progress);
     applyPostPeelFrame(t, refs, geom);
@@ -12475,8 +12491,9 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
       }
     }
     applyExpand(0);
-    const t0 = performance.now();
+    let t0 = null;
     function tickExpand(now) {
+      if (t0 === null) t0 = now;
       const elapsed = now - t0;
       applyExpand(elapsed);
       if (elapsed < totalMs) {
@@ -12547,8 +12564,12 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
   const slotOps = [1.0, 0.88, 0.56];
 
   realDeck.style.visibility = 'hidden';
-  if (railDots) { railDots.style.opacity = '0'; railDots.style.transform = 'translateX(8px)'; }
-  if (shelfEl) { shelfEl.style.opacity = '0'; shelfEl.style.transform = 'translate3d(0, 140px, 0)'; }
+  if (railDots) { railDots.style.transition = 'none'; railDots.style.opacity = '0'; railDots.style.transform = 'translateX(8px)'; }
+  if (shelfEl) {
+    shelfEl.style.transition = 'none';
+    shelfEl.style.opacity = '0';
+    shelfEl.style.transform = 'translate3d(0, 140px, 0)';
+  }
 
   overlay.innerHTML = '';
   const finalCx = slot0.left + slot0.width / 2;
@@ -12656,8 +12677,9 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
   applyGather(0);
   flyItems.forEach(it => overlay.appendChild(it.el));
 
-  const t0 = performance.now();
+  let t0 = null;
   function tickGather(now) {
+    if (t0 === null) t0 = now;
     const elapsed = now - t0;
     applyGather(elapsed);
     if (elapsed < totalMs) {
@@ -12666,6 +12688,10 @@ function switchPostFolderDisplay(targetMode, focusIndex) {
       realDeck.style.visibility = 'visible';
       if (shelfEl) { shelfEl.style.transform = ''; shelfEl.style.opacity = ''; }
       if (railDots) { railDots.style.transform = ''; railDots.style.opacity = ''; }
+      requestAnimationFrame(() => {
+        if (shelfEl) shelfEl.style.transition = '';
+        if (railDots) railDots.style.transition = '';
+      });
       overlay.innerHTML = '';
       postPeelAnimating = false;
     }
