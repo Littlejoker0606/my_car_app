@@ -20,9 +20,11 @@
     --unread-terra-soft: #EAD9D2;
     --hero-bg-img: url('DSC00224.jpg');
     --budget-bg-img: url('budget_bg.jpg?v=2');
+    --sat: max(44px, env(safe-area-inset-top, 0px));
+    --sab: env(safe-area-inset-bottom, 0px);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; background: #D4C4A8; color: var(--plum-noir-dark); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+  body { margin: 0; font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; background: #D4C4A8; color: var(--plum-noir-dark); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; }
   .top-preview-bar { width: 100%; background: var(--plum-noir-dark); color: var(--cloud-cream); padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; position: sticky; top: 0; z-index: 999; }
   .top-preview-bar button { background: var(--frosted-blue); color: var(--plum-noir-dark); border: none; padding: 5px 12px; border-radius: 20px; font-weight: 800; font-size: 12px; cursor: pointer; }
   .phone-frame { width: 390px; height: 820px; background: var(--cloud-cream); border-radius: 50px; border: 11px solid var(--plum-noir-dark); box-shadow: 0 28px 60px rgba(13,27,42,0.3), inset 0 0 0 2px #fff; margin: 24px auto; position: relative; overflow: hidden; display: flex; flex-direction: column; }
@@ -38,13 +40,13 @@
 
   /* 淺色頁面頂部狀態列柔霧微漸層（讓白色系統時間與電量清晰可見，完全不擋觸控） */
   .status-bar-scrim {
-    position: fixed; top: 0; left: 0; right: 0; height: 38px;
+    position: fixed; top: 0; left: 0; right: 0; height: calc(var(--sat) - 4px);
     background: linear-gradient(180deg, rgba(13, 27, 42, 0.25) 0%, rgba(13, 27, 42, 0.08) 58%, rgba(13, 27, 42, 0) 100%);
     pointer-events: none; z-index: 800; display: none;
   }
   .status-bar-scrim.show { display: block; }
 
-  .screen-scroll { flex: 1; overflow-y: auto; padding: 46px 18px 140px; scrollbar-width: none; background: var(--cloud-cream); }
+  .screen-scroll { flex: 1; overflow-y: auto; padding: calc(var(--sat) + 2px) 18px calc(140px + var(--sab)); scrollbar-width: none; background: var(--cloud-cream); }
   .screen-scroll.home-mode { padding-top: 0; background: var(--cloud-cream); }
   .screen-scroll.detail-mode { padding-top: 0; padding-bottom: 0; background: var(--plum-noir-dark); }
   .screen-scroll::-webkit-scrollbar { display: none; }
@@ -70,7 +72,7 @@
 
   /* ====== v4.2.5 頂部不擋操作：背景雲端同步迷你毛玻璃膠囊 ====== */
   .bg-sync-pill {
-    position: fixed; top: calc(env(safe-area-inset-top, 0px) + 46px); left: 50%;
+    position: fixed; top: calc(var(--sat) + 2px); left: 50%;
     transform: translateX(-50%) translateY(-18px) scale(0.94);
     z-index: 3200;
     display: inline-flex; align-items: center; gap: 7px;
@@ -195,24 +197,8 @@
   .tp-quick-link { color: rgba(250, 249, 240, 0.78); cursor: pointer; padding: 2px 6px; border-radius: 8px; white-space: nowrap; transition: all 0.15s; font-weight: 700; }
   .tp-quick-link.active { color: var(--frosted-blue); background: rgba(13, 27, 42, 0.28); font-weight: 900; }
 
-  .home-hero-banner { margin: 0 -18px 8px; min-height: 335px; background-color: #0D1B2A; background-image: var(--hero-bg-img); background-size: cover; background-position: center 22%; padding: 46px 18px 6px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; isolation: isolate; }
+  .home-hero-banner { margin: 0 -18px 8px; min-height: clamp(300px, 37dvh, 360px); background-color: #0D1B2A; background-image: var(--hero-bg-img); background-size: cover; background-position: center 22%; padding: calc(var(--sat) + 2px) 18px 6px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; isolation: isolate; }
   .home-hero-banner.mode-pure { background-image: none; background-color: #0D1B2A; }
-  .home-fluted-ribs-layer { position: absolute; inset: 0; display: flex; pointer-events: none; z-index: 1; }
-  .home-fluted-ribs-layer.center-clear {
-    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.84) 19%, rgba(0,0,0,0.05) 39%, rgba(0,0,0,0.04) 61%, rgba(0,0,0,0.84) 81%, rgba(0,0,0,0.98) 100%);
-    mask-image: linear-gradient(90deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.84) 19%, rgba(0,0,0,0.05) 39%, rgba(0,0,0,0.04) 61%, rgba(0,0,0,0.84) 81%, rgba(0,0,0,0.98) 100%);
-  }
-  .home-fluted-rib { flex: 1; height: 100%; position: relative; overflow: hidden; }
-  .home-fluted-rib-img {
-    position: absolute; top: 0; bottom: 0;
-    background-image: var(--hero-bg-img); background-size: cover; background-position: center 22%;
-    filter: blur(0.45px) saturate(1.06);
-  }
-  .home-fluted-rib::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 15%, rgba(13,27,42,0.04) 55%, rgba(13,27,42,0.16) 92%, rgba(255,255,255,0.12) 100%);
-    border-right: 0.6px solid rgba(255,255,255,0.22);
-  }
   .home-hero-webgl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
   .home-hero-fade {
     position: absolute; inset: 0; pointer-events: none; z-index: 3;
@@ -221,7 +207,6 @@
       linear-gradient(180deg, rgba(244,241,222,0.02) 0%, rgba(244,241,222,0.16) 46%, rgba(244,241,222,0.86) 79%, #F4F1DE 100%);
   }
   .home-hero-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 5; }
-  .hero-quote-mark { font-size: 34px; font-weight: 900; color: rgba(255,255,255,0.9); line-height: 1; text-shadow: 0 2px 10px rgba(13,27,42,0.4); user-select: none; }
   .hero-ver-pill {
     display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 99px;
     background: linear-gradient(135deg, rgba(13, 27, 42, 0.38), rgba(27, 38, 59, 0.24));
@@ -230,7 +215,7 @@
     font-size: 10px; font-weight: 800; letter-spacing: 0.3px; cursor: pointer;
     box-shadow: 0 4px 12px rgba(13, 27, 42, 0.14);
   }
-  .home-hero-bottom { margin-top: 118px; position: relative; z-index: 5; }
+  .home-hero-bottom { margin-top: clamp(88px, 13dvh, 126px); position: relative; z-index: 5; }
   .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .greet-title { font-size: 22px; font-weight: 900; color: var(--plum-noir-dark); margin: 0; letter-spacing: -0.3px; text-shadow: 0 2px 12px rgba(244,241,222,0.9); }
   .greet-sub { font-size: 12px; color: var(--brushed-pewter); font-weight: 700; margin: 2px 0 6px; }
@@ -310,11 +295,11 @@
   .dark-row-tag { font-size: 10px; font-weight: 700; color: var(--muted-jade); margin-top: 2px; }
   .view-all-row { text-align: right; padding: 2px 8px 0; font-size: 11px; font-weight: 700; color: var(--frosted-blue); cursor: pointer; }
 
-  .detail-page-wrap { margin: 0 -18px; display: flex; flex-direction: column; min-height: 100vh; background: var(--plum-noir-dark); }
-  .detail-top-photo { width: 100%; height: 350px; background: #E5DEC9; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; cursor: zoom-in; }
+  .detail-page-wrap { margin: 0 -18px; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--plum-noir-dark); }
+  .detail-top-photo { width: 100%; height: clamp(260px, 39dvh, 360px); background: #E5DEC9; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; cursor: zoom-in; }
   .detail-top-photo img { width: 100%; height: 100%; object-fit: cover; }
   .detail-top-photo .fallback-emoji { font-size: 84px; }
-  .detail-floating-nav { position: absolute; top: 44px; left: 18px; right: 18px; display: flex; justify-content: space-between; z-index: 10; }
+  .detail-floating-nav { position: absolute; top: var(--sat); left: 18px; right: 18px; display: flex; justify-content: space-between; z-index: 10; }
   .detail-glass-btn {
     width: 40px; height: 40px; border-radius: 14px;
     background: linear-gradient(135deg, rgba(27, 38, 59, 0.32) 0%, rgba(13, 27, 42, 0.22) 100%);
@@ -336,14 +321,8 @@
   .detail-hero-metric { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid rgba(244,241,222,0.14); margin-bottom: 18px; }
   .detail-big-price { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
   .detail-big-price small { font-size: 14px; font-weight: 600; color: var(--frosted-blue); margin-left: 4px; }
-  .detail-stars { font-size: 16px; color: #FBBF24; letter-spacing: 2px; }
+  .detail-stars { font-size: 16px; color: #D4A359; letter-spacing: 2px; }
   .detail-sec-head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 14px; }
-  .detail-capsules-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
-  .spec-capsule { background: rgba(244,241,222,0.12); border: 1px solid rgba(244,241,222,0.16); border-radius: 42px; padding: 10px 6px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .spec-cap-circle { width: 46px; height: 46px; border-radius: 50%; background: var(--cloud-cream); color: var(--plum-noir-dark); display: flex; align-items: center; justify-content: center; font-size: 19px; margin-bottom: 10px; }
-  .spec-cap-label { font-size: 11px; font-weight: 800; color: #fff; margin-bottom: 3px; }
-  .spec-cap-val { font-size: 10px; font-weight: 600; color: rgba(244,241,222,0.75); word-break: break-word; padding: 0 4px; }
-  .detail-extra-box { background: rgba(13,27,42,0.45); border: 1px solid rgba(244,241,222,0.1); border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
   .detail-extra-row { display: flex; justify-content: space-between; color: rgba(244,241,222,0.75); }
   .detail-extra-row strong { color: #fff; }
 
@@ -362,7 +341,7 @@
   .cal-board-card { background: var(--cloud-cream-pure); border-radius: 30px; padding: 18px 14px 14px; box-shadow: 0 10px 26px rgba(13,27,42,0.07); border: 1px solid rgba(13,27,42,0.06); margin-bottom: 14px; }
   .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 800; color: var(--brushed-pewter); margin-bottom: 12px; }
   .cal-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 9px; column-gap: 4px; justify-items: center; }
-  .cal-day-cell { width: 42px; height: 45px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding-bottom: 5px; font-size: 12px; font-weight: 800; color: var(--plum-noir-dark); background: rgba(65,90,119,0.09); cursor: pointer; position: relative; transition: all 0.18s; }
+  .cal-day-cell { width: 100%; max-width: 44px; aspect-ratio: 42 / 45; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding-bottom: 5px; font-size: 12px; font-weight: 800; color: var(--plum-noir-dark); background: rgba(65,90,119,0.09); cursor: pointer; position: relative; transition: all 0.18s; }
   .cal-day-cell.muted { background: transparent; color: rgba(65,90,119,0.32); pointer-events: none; }
   .cal-day-cell.today-ring { background: var(--cloud-cream-pure); border: 1.8px solid var(--plum-noir-dark); }
   .cal-day-cell.has-diary { background: var(--muted-jade); color: var(--cloud-cream); font-weight: 800; }
@@ -383,7 +362,7 @@
   .cal-ev-ribbon-wrap { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; pointer-events: none; }
   .cal-ev-ribbon { height: 3.5px; border-radius: 99px; }
 
-  .cal-legend-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(13,27,42,0.1); font-size: 10px; font-weight: 800; color: var(--brushed-pewter); }
+  .cal-legend-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(13,27,42,0.07); font-size: 10px; font-weight: 800; color: var(--brushed-pewter); }
   .cal-legend-item { display: flex; align-items: center; gap: 4px; }
   .cal-legend-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 900; }
 
@@ -407,12 +386,6 @@
 
   .draft-save-pill-btn { width: 100%; height: 46px; border-radius: 24px; background: var(--frosted-blue); color: var(--plum-noir-dark); border: 1.8px solid var(--plum-noir-dark); font-size: 13.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(13,27,42,0.1); }
 
-  .cal-today-summary { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 12px; border-left: 3px solid rgba(65,90,119,0.25); margin-left: 4px; padding-left: 12px; margin-bottom: 14px; }
-  .cal-big-day { font-size: 28px; font-weight: 900; color: var(--plum-noir-dark); line-height: 1; }
-  .cal-day-sub { font-size: 11px; font-weight: 700; color: var(--brushed-pewter); margin-top: 3px; }
-  .cal-count-text { font-size: 13px; font-weight: 700; color: var(--brushed-pewter); text-align: center; }
-  .cal-viewall-pill { background: var(--plum-noir); color: var(--cloud-cream); padding: 6px 13px; border-radius: 16px; font-size: 11px; font-weight: 800; cursor: pointer; }
-
   /* ====== 加大日期卡片 ＋ 毛玻璃 24H 時間段行事曆系統 ====== */
   .cal-day-hero-card {
     background: linear-gradient(180deg, #FAF9F0 0%, #F4F1DE 100%);
@@ -423,7 +396,7 @@
     margin-bottom: 16px;
   }
   .cal-day-hero-header {
-    background: linear-gradient(135deg, #D4C4A8 0%, #E7DCC8 100%);
+    background: linear-gradient(180deg, #FAF9F0 0%, #F4F1DE 100%);
     padding: 15px 15px 13px;
     border-bottom: 1px solid rgba(13, 27, 42, 0.08);
   }
@@ -499,13 +472,8 @@
     background: rgba(255, 255, 255, 0.65);
   }
 
-  .cal-timeline-hint {
-    padding: 7px 14px; display: flex; justify-content: space-between; align-items: center;
-    font-size: 10.5px; font-weight: 800; color: var(--brushed-pewter);
-    background: rgba(65, 90, 119, 0.05); border-bottom: 1px solid rgba(13, 27, 42, 0.06);
-  }
   .cal-timeline-scroll {
-    max-height: 440px; overflow-y: auto; position: relative;
+    max-height: clamp(320px, 48dvh, 450px); overflow-y: auto; position: relative;
     overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     background:
       radial-gradient(circle at 82% 16%, rgba(212, 196, 168, 0.30) 0%, transparent 46%),
@@ -591,11 +559,11 @@
 
   /* 毛玻璃新增／編輯行事曆彈窗 */
   .event-modal-panel {
-    width: 100%; max-width: 390px; max-height: 88vh; overflow-y: auto;
+    width: 100%; max-width: min(92vw, 388px); max-height: 88vh; max-height: 88dvh; overflow-y: auto;
     background: linear-gradient(155deg, rgba(250, 249, 240, 0.70) 0%, rgba(244, 241, 222, 0.58) 100%);
     backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
     border: 1.4px solid rgba(255, 255, 255, 0.82);
-    border-radius: 28px; padding: 18px 16px 16px;
+    border-radius: 26px; padding: 18px 16px 16px;
     box-shadow: 0 24px 50px rgba(13, 27, 42, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.92);
     color: var(--plum-noir-dark);
   }
@@ -676,11 +644,6 @@
   .ms-cd-unit { font-size: 10px; font-weight: 800; color: var(--brushed-pewter); }
   .ms-cd-date { font-size: 9.5px; font-weight: 700; color: var(--brushed-pewter); opacity: 0.8; margin-top: 2px; }
 
-  .home-memory-card {
-    background: var(--cloud-cream-pure); border-radius: 26px; padding: 13px 14px;
-    border: 1.5px solid rgba(13, 27, 42, 0.08); box-shadow: 0 10px 24px rgba(13, 27, 42, 0.07);
-    margin-bottom: 14px;
-  }
   .mem-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
   .mem-tag { font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
   .mem-tag.anniv { background: var(--unread-terra-soft); color: var(--unread-terra-deep); }
@@ -690,17 +653,6 @@
     background: rgba(65, 90, 119, 0.12); color: var(--plum-noir-dark);
     font-size: 10.5px; font-weight: 800; cursor: pointer;
   }
-  .mem-body { display: flex; gap: 11px; align-items: center; cursor: pointer; }
-  .mem-thumb {
-    width: 72px; height: 72px; border-radius: 18px; flex-shrink: 0; overflow: hidden;
-    background: linear-gradient(135deg, var(--brushed-pewter), var(--plum-noir-dark));
-    display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--cloud-cream);
-  }
-  .mem-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .mem-info { flex: 1; min-width: 0; }
-  .mem-loc { font-size: 13.5px; font-weight: 900; color: var(--plum-noir-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mem-meta { font-size: 10.5px; font-weight: 700; color: var(--brushed-pewter); margin-top: 2px; }
-  .mem-excerpt { font-size: 11.5px; color: rgba(13,27,42,0.78); line-height: 1.45; margin: 4px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
   /* ====== #6 共同休假日自動偵測 ====== */
   .shared-off-banner {
@@ -753,8 +705,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: right; cursor: pointer;
   }
   .diary-notes-box {
-    background: rgba(212, 196, 168, 0.22); border-radius: 18px; padding: 12px;
-    margin-bottom: 14px; border: 1px solid rgba(13, 27, 42, 0.08);
+    background: transparent; border: none; border-radius: 0; padding: 4px 0 0; margin-bottom: 14px;
   }
   .diary-notes-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 9px; }
   .diary-id-pill {
@@ -763,8 +714,8 @@
     font-size: 10.5px; font-weight: 800; cursor: pointer;
   }
   .diary-note-item {
-    background: var(--cloud-cream-pure); border-radius: 14px; padding: 8px 10px;
-    margin-bottom: 6px; border: 1px solid rgba(13, 27, 42, 0.07);
+    background: rgba(244, 241, 222, 0.55); border-radius: 14px; padding: 8px 10px;
+    margin-bottom: 6px; border: 1px solid rgba(13, 27, 42, 0.06);
   }
   .diary-note-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10.5px; margin-bottom: 2px; }
   .diary-note-del { background: transparent; border: none; color: var(--unread-terra); font-size: 11px; font-weight: 900; cursor: pointer; padding: 0 3px; }
@@ -778,11 +729,11 @@
 
   /* ====== #7 回憶檢索 ＆ 雙人照片牆彈窗 ====== */
   .vault-modal-card {
-    width: 100%; max-width: 400px; height: 84vh;
+    width: 100%; max-width: min(92vw, 396px); height: 84vh; height: 84dvh;
     background: linear-gradient(155deg, rgba(250, 249, 240, 0.72) 0%, rgba(244, 241, 222, 0.62) 100%);
     backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
     border: 1.4px solid rgba(255, 255, 255, 0.84);
-    border-radius: 30px; padding: 16px 15px 14px;
+    border-radius: 26px; padding: 16px 15px 14px;
     box-shadow: 0 24px 50px rgba(13, 27, 42, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.92);
     display: flex; flex-direction: column; overflow: hidden; color: var(--plum-noir-dark);
   }
@@ -830,7 +781,7 @@
   .banff-diary-card { background: var(--cloud-cream-pure); border-radius: 26px; padding: 11px; margin-bottom: 16px; box-shadow: 0 10px 28px rgba(13,27,42,0.1); border: 1.5px solid rgba(13,27,42,0.07); transition: border-color 0.2s, box-shadow 0.2s; }
   .banff-diary-card.is-unread { border: 1.8px solid rgba(184, 82, 72, 0.55); box-shadow: 0 10px 26px rgba(132, 56, 48, 0.12); }
   .banff-diary-card.is-draft { border: 2px dashed var(--brushed-pewter); background: #FAF7EC; }
-  .banff-photo-box { width: 100%; height: 215px; border-radius: 20px; background: linear-gradient(135deg, var(--brushed-pewter), var(--plum-noir-dark)); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .banff-photo-box { width: 100%; height: clamp(185px, 24dvh, 225px); border-radius: 20px; background: linear-gradient(135deg, var(--brushed-pewter), var(--plum-noir-dark)); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .diary-carousel-track { width: 100%; height: 100%; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .diary-carousel-track::-webkit-scrollbar { display: none; }
   .diary-carousel-slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; position: relative; }
@@ -866,35 +817,35 @@
   .banff-action-btn { background: var(--plum-noir-dark); color: var(--cloud-cream); border: none; border-radius: 22px; padding: 6px 6px 6px 14px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .banff-action-btn .arr-cir { width: 24px; height: 24px; border-radius: 50%; background: var(--cloud-cream); color: var(--plum-noir-dark); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; }
 
-  .diary-modal-card { background: var(--cloud-cream-pure); border: 2px solid var(--plum-noir-dark); border-radius: 30px; width: 100%; max-width: 390px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,0.45); }
-  .diary-modal-gallery { width: 100%; height: 320px; background: #09131E; position: relative; flex-shrink: 0; }
+  .diary-modal-card { background: var(--cloud-cream-pure); border: 1.5px solid rgba(255,255,255,0.86); border-radius: 26px; width: 100%; max-width: min(92vw, 388px); max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,0.45); }
+  .diary-modal-gallery { width: 100%; height: clamp(210px, 34dvh, 320px); background: #09131E; position: relative; flex-shrink: 0; overflow: hidden; }
   .diary-modal-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: rgba(13,27,42,0.58); backdrop-filter: blur(14px) saturate(180%); -webkit-backdrop-filter: blur(14px) saturate(180%); color: #fff; border: 1px solid rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; z-index: 5; }
   .diary-modal-counter { position: absolute; top: 14px; left: 14px; background: rgba(13,27,42,0.58); backdrop-filter: blur(14px) saturate(180%); -webkit-backdrop-filter: blur(14px) saturate(180%); color: #F4F1DE; padding: 5px 12px; border-radius: 16px; font-size: 11px; font-weight: 800; border: 1px solid rgba(255,255,255,0.3); z-index: 5; pointer-events: none; }
   .diary-modal-body { padding: 18px 20px 20px; overflow-y: auto; flex: 1; }
-  .diary-modal-fulltext { font-size: 14px; color: var(--plum-noir-dark); line-height: 1.7; white-space: pre-wrap; margin: 12px 0 18px; background: rgba(212,196,168,0.25); padding: 14px; border-radius: 18px; }
+  .diary-modal-fulltext { font-size: 13.5px; color: var(--plum-noir-dark); line-height: 1.72; white-space: pre-wrap; margin: 10px 0 14px; background: transparent; padding: 14px 0; border-radius: 0; border-top: 1px solid rgba(13,27,42,0.08); border-bottom: 1px solid rgba(13,27,42,0.08); }
 
   .lightbox-overlay { position: fixed; inset: 0; background: rgba(5, 10, 16, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 4500; display: none; flex-direction: column; justify-content: center; align-items: center; }
   .lightbox-overlay.open { display: flex; }
-  .lightbox-top-bar { position: absolute; top: 44px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
-  .lightbox-track { width: 100vw; height: 82vh; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; align-items: center; }
+  .lightbox-top-bar { position: absolute; top: var(--sat); left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+  .lightbox-track { width: 100vw; height: 82vh; height: 82dvh; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; align-items: center; }
   .lightbox-track::-webkit-scrollbar { display: none; }
-  .lightbox-slide { flex: 0 0 100vw; width: 100vw; height: 82vh; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .lightbox-slide { flex: 0 0 100vw; width: 100vw; height: 82vh; height: 82dvh; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 12px; }
   .lightbox-slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
 
   .multi-thumb-strip { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; scrollbar-width: none; }
   .multi-thumb-strip::-webkit-scrollbar { display: none; }
   .thumb-item { position: relative; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; flex-shrink: 0; border: 1.5px solid var(--frosted-blue); }
   .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
-  .thumb-del { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%; background: rgba(185,28,28,0.9); color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 900; }
+  .thumb-del { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%; background: rgba(184,82,72,0.92); color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 900; }
 
   .form-card { background: var(--frosted-blue); border-radius: 28px; padding: 16px; margin-bottom: 14px; }
   .form-card.dark-part { background: var(--plum-noir); color: var(--cloud-cream); }
   .f-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .f-group { margin-bottom: 10px; }
   .f-label { display: block; font-size: 11px; font-weight: 800; margin-bottom: 4px; opacity: 0.88; }
-  .f-input, .f-select, .f-textarea { width: 100%; background: var(--cloud-cream-pure); border: 1.5px solid rgba(13,27,42,0.12); color: var(--plum-noir-dark); padding: 10px 12px; border-radius: 14px; font-size: 13px; font-weight: 700; outline: none; font-family: inherit; }
+  .f-input, .f-textarea { width: 100%; background: var(--cloud-cream-pure); border: 1.5px solid rgba(13,27,42,0.12); color: var(--plum-noir-dark); padding: 10px 12px; border-radius: 14px; font-size: 13px; font-weight: 700; outline: none; font-family: inherit; }
   .f-textarea { min-height: 82px; resize: vertical; }
-  .form-card.dark-part .f-input, .form-card.dark-part .f-select, .form-card.dark-part .f-textarea { background: var(--plum-noir-dark); border-color: rgba(244,241,222,0.15); color: var(--cloud-cream); }
+  .form-card.dark-part .f-input, .form-card.dark-part .f-textarea { background: var(--plum-noir-dark); border-color: rgba(244,241,222,0.15); color: var(--cloud-cream); }
   .chip-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
   .mini-chip { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px; background: rgba(244,241,222,0.8); color: var(--plum-noir-dark); cursor: pointer; }
   .form-card.dark-part .mini-chip { background: var(--plum-noir-soft); color: var(--cloud-cream); }
@@ -906,14 +857,12 @@
   .owner-tab { padding: 9px 6px; border-radius: 17px; text-align: center; font-size: 11px; font-weight: 800; color: var(--plum-noir-dark); cursor: pointer; transition: all 0.2s; }
   .owner-tab.active { background: var(--plum-noir-dark); color: var(--cloud-cream); box-shadow: 0 4px 10px rgba(13,27,42,0.2); }
 
-  .filter-status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 7px; }
-  .filter-cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
   .f-pill { white-space: nowrap; padding: 7px 6px; border-radius: 15px; font-size: 11px; font-weight: 800; background: var(--cloud-cream-pure); color: var(--plum-noir-dark); border: 1.2px solid rgba(13,27,42,0.12); cursor: pointer; text-align: center; transition: all 0.18s; }
   .f-pill.active { background: var(--muted-jade); color: var(--cloud-cream); border-color: var(--muted-jade); box-shadow: 0 3px 8px rgba(119,141,122,0.3); }
   .f-pill.status-pill.active { background: var(--plum-noir-dark); color: var(--cloud-cream); border-color: var(--plum-noir-dark); box-shadow: 0 3px 8px rgba(13,27,42,0.22); }
 
   /* ====== 局部 iOS 晶透毛玻璃：底部 5 鍵導覽列（v4.2.7 液態滑動膠囊＋指尖拖曳速切） ====== */
-  .trantor-dock-container { position: absolute; bottom: 14px; left: 14px; right: 14px; z-index: 100; display: flex; justify-content: center; pointer-events: none; }
+  .trantor-dock-container { position: absolute; bottom: calc(14px + var(--sab)); left: 14px; right: 14px; z-index: 100; display: flex; justify-content: center; pointer-events: none; }
   body.fullscreen-mode .trantor-dock-container { position: fixed; max-width: 452px; margin: 0 auto; }
   .pill-expand-dock {
     position: relative;
@@ -989,9 +938,11 @@
     backdrop-filter: blur(28px) saturate(210%);
     -webkit-backdrop-filter: blur(28px) saturate(210%);
     border: 1.4px solid rgba(255, 255, 255, 0.82);
-    border-radius: 28px; padding: 20px; width: 100%; max-width: 360px;
+    border-radius: 26px; padding: 20px; width: 100%; max-width: min(92vw, 380px);
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.92);
   }
+  .modal-panel.compact { max-width: min(92vw, 340px); }
+  .modal-panel.scrollable { max-height: 88vh; max-height: 88dvh; overflow-y: auto; }
   .modal-overlay > .modal-panel,
   .modal-overlay > .event-modal-panel,
   .modal-overlay > .diary-modal-card,
@@ -1059,7 +1010,7 @@
     0% { transform: translate3d(0, 0, 0); opacity: 0; }
     12% { opacity: var(--op, 0.72); }
     85% { opacity: var(--op, 0.64); }
-    100% { transform: translate3d(var(--drift, 18px), 350px, 0); opacity: 0; }
+    100% { transform: translate3d(var(--drift, 18px), 42dvh, 0); opacity: 0; }
   }
   .xmas-tree-inline {
     display: inline-flex; align-items: center; vertical-align: -3px; margin-left: 5px;
@@ -1109,11 +1060,11 @@
   @keyframes sleighFlyAcross {
     0%   { transform: translate3d(0, 10px, 0) rotate(-3deg); opacity: 0; }
     6%   { opacity: 0.97; }
-    25%  { transform: translate3d(175px, -9px, 0) rotate(2deg); }
-    50%  { transform: translate3d(355px, 7px, 0) rotate(-2deg); }
-    75%  { transform: translate3d(535px, -11px, 0) rotate(2deg); opacity: 0.97; }
-    88%  { transform: translate3d(640px, -4px, 0) rotate(0deg); opacity: 0; }
-    100% { transform: translate3d(640px, -4px, 0) rotate(0deg); opacity: 0; }
+    25%  { transform: translate3d(calc(28vw + 45px), -9px, 0) rotate(2deg); }
+    50%  { transform: translate3d(calc(56vw + 95px), 7px, 0) rotate(-2deg); }
+    75%  { transform: translate3d(calc(84vw + 145px), -11px, 0) rotate(2deg); opacity: 0.97; }
+    88%  { transform: translate3d(calc(100vw + 220px), -4px, 0) rotate(0deg); opacity: 0; }
+    100% { transform: translate3d(calc(100vw + 220px), -4px, 0) rotate(0deg); opacity: 0; }
   }
   .xmas-gift-drop {
     position: absolute; z-index: 7; pointer-events: none; width: 34px; height: 34px;
@@ -1124,10 +1075,10 @@
     0%   { transform: translate3d(0, 0, 0) scale(0.55) rotate(0deg); opacity: 0; }
     14%  { transform: translate3d(var(--gx1, -8px), -14px, 0) scale(1.1) rotate(var(--gr1, -18deg)); opacity: 1; }
     78%  { opacity: 1; }
-    100% { transform: translate3d(var(--gx2, 16px), 205px, 0) scale(0.88) rotate(var(--gr2, 145deg)); opacity: 0; }
+    100% { transform: translate3d(var(--gx2, 16px), 24dvh, 0) scale(0.88) rotate(var(--gr2, 145deg)); opacity: 0; }
   }
   .xmas-wish-toast {
-    position: fixed; top: calc(env(safe-area-inset-top, 0px) + 86px); left: 50%;
+    position: fixed; top: calc(var(--sat) + 42px); left: 50%;
     transform: translateX(-50%) translateY(-12px) scale(0.92);
     z-index: 3300; pointer-events: none; opacity: 0;
     padding: 8px 15px; border-radius: 99px; max-width: 90vw;
@@ -1146,7 +1097,7 @@
     color: var(--cloud-cream-pure); border-radius: 18px; padding: 11px 13px;
     margin-bottom: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .cl-scroll { max-height: 52vh; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; }
+  .cl-scroll { max-height: 52vh; max-height: 52dvh; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; }
   .cl-block {
     background: rgba(255,255,255,0.68); border: 1px solid rgba(13,27,42,0.08);
     border-radius: 17px; padding: 10px 12px; margin-bottom: 8px;
@@ -1179,7 +1130,7 @@
     position: relative; z-index: 1;
     background: transparent;
     color: #18242E;
-    padding: 46px 15px 145px;
+    padding: calc(var(--sat) + 2px) 15px calc(145px + var(--sab));
   }
   .bd-glass-card {
     background: linear-gradient(145deg, rgba(250, 249, 240, 0.64) 0%, rgba(244, 241, 222, 0.44) 100%);
@@ -1241,7 +1192,6 @@
     background: #4E6B5C; color: #FAF9F0; border-color: rgba(255, 255, 255, 0.5);
     box-shadow: 0 5px 12px rgba(48, 70, 62, 0.28);
   }
-  .bd-sub-text { color: #435966; }
   .bd-svg-ico {
     width: 20px; height: 20px; stroke: currentColor; fill: none;
     stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
@@ -1276,7 +1226,7 @@
   }
   .bd-tx-ico-box.is-inc { background: rgba(78, 107, 92, 0.18); border-color: rgba(78, 107, 92, 0.36); color: #355244; }
   .bd-fab-add {
-    position: fixed; bottom: 92px; right: 20px; width: 54px; height: 54px; border-radius: 50%;
+    position: fixed; bottom: calc(92px + var(--sab)); right: max(20px, calc(50% - 220px)); width: 54px; height: 54px; border-radius: 50%;
     background: linear-gradient(145deg, rgba(78, 107, 92, 0.92) 0%, rgba(48, 70, 62, 0.95) 100%);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     color: #FAF9F0; border: 1.5px solid rgba(255, 255, 255, 0.72);
@@ -1298,7 +1248,7 @@
     background-position: center 45%;
     background-repeat: no-repeat;
     color: #18242E; max-width: 480px; margin: 0 auto;
-    padding-top: env(safe-area-inset-top, 36px);
+    padding-top: max(36px, env(safe-area-inset-top, 0px));
   }
   .bd-entry-overlay.open { display: flex; }
   .bd-entry-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 8px; flex-shrink: 0; }
@@ -1402,7 +1352,7 @@
   }
   .bd-sheet-overlay.open { display: flex; }
   .bd-more-sheet {
-    width: 100%; max-width: 480px; max-height: 62vh; overflow-y: auto;
+    width: 100%; max-width: 480px; max-height: 62vh; max-height: 62dvh; overflow-y: auto;
     background: linear-gradient(160deg, rgba(250, 249, 240, 0.86) 0%, rgba(244, 241, 222, 0.78) 100%);
     backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
     border-top: 1.5px solid rgba(255, 255, 255, 0.90); border-radius: 28px 28px 0 0;
@@ -1482,7 +1432,7 @@
   .cb-studio-overlay {
     position: fixed; inset: 0; z-index: 2300; display: none; flex-direction: column;
     background: #14171A; color: #F4F1DE; max-width: 480px; margin: 0 auto;
-    padding-top: env(safe-area-inset-top, 36px);
+    padding-top: max(36px, env(safe-area-inset-top, 0px));
     user-select: none; -webkit-user-select: none;
   }
   .cb-studio-overlay.open { display: flex; }
@@ -1976,7 +1926,10 @@
      ✨ Web 4.3.1 Holst Nordic UI Audit + ScrollStack + 貼文層疊雜誌
      ========================================================= */
   .tab-num, .val-main, .dark-row-price, .detail-big-price, .cal-day-cell, .cal-day-badge-num,
-  .ms-days-num, .ms-cd-num, .cal-hero-date-title, .ps-folder-cnt {
+  .ms-days-num, .ms-cd-num, .ms-cd-date, .cal-hero-date-title, .cal-hero-stats, .cal-agenda-time,
+  .cal-sub-count, .unread-date-chip, .ps-folder-cnt, .hist-val, .hist-date, .tp-live-time-text,
+  .diary-modal-counter, .cl-date, .bd-date-bar, .mag-v1-issue, .mag-v2-page, .mag-v3-bignum,
+  .mag-v3-total, .detail-spec-val {
     font-variant-numeric: tabular-nums;
   }
   .ui-svg {
@@ -2198,7 +2151,7 @@
 
   /* 方案 A 彈性層疊雜誌卡片堆（上下滑動翻頁 ＋ 右側直排圓點） */
   .ps-mag-stage-row {
-    flex: 1 1 auto; min-height: 360px; margin-top: 6px;
+    flex: 1 1 auto; min-height: clamp(250px, 42dvh, 360px); margin-top: 6px;
     display: flex; align-items: stretch; gap: 8px; position: relative;
   }
   .ps-mag-deck-wrap {
@@ -2430,9 +2383,6 @@
     font-size: 11px; opacity: 0.86; margin-top: 3px; line-height: 1.4;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .mem-stack-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
-  .mem-stack-dot { width: 5px; height: 5px; border-radius: 99px; background: rgba(13,27,42,0.18); transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
-  .mem-stack-dot.on { width: 16px; background: var(--plum-noir-dark); }
 
   /* 首頁多黑板微層疊背板 */
   .cb-board-stack-wrap { position: relative; }
@@ -2489,10 +2439,6 @@
   .detail-extra-hairlines .detail-extra-row:last-child { border-bottom: none; padding-bottom: 0; }
 
   /* 編輯感日記閱讀彈窗（質感 B：同源柔霧氛圍底圖 ＋ 藝廊浮影圓角框，完全消滅死黑邊） */
-  .diary-modal-card {
-    border: 1.5px solid rgba(255,255,255,0.86); border-radius: 26px;
-  }
-  .diary-modal-gallery { overflow: hidden; }
   .diary-modal-gallery::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48px; pointer-events: none; z-index: 3;
     background: linear-gradient(180deg, rgba(250,249,240,0) 0%, rgba(250,249,240,0.68) 70%, var(--cloud-cream-pure) 100%);
@@ -2539,7 +2485,7 @@
     background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
     box-shadow: 0 4px 10px rgba(13,27,42,0.20);
   }
-  .vh-pane-scroll { max-height: 54vh; overflow-y: auto; scrollbar-width: none; padding-right: 1px; }
+  .vh-pane-scroll { max-height: 54vh; max-height: 54dvh; overflow-y: auto; scrollbar-width: none; padding-right: 1px; }
   .vh-pane-scroll::-webkit-scrollbar { display: none; }
   .hl-item-row {
     background: rgba(255,255,255,0.74); border: 1px solid rgba(13,27,42,0.09);
@@ -2612,32 +2558,9 @@
   }
   .home-recent-scroll { max-height: var(--recent-h, 280px); overflow-y: auto; scrollbar-width: none; }
   .home-recent-scroll::-webkit-scrollbar { display: none; }
-  .diary-modal-fulltext {
-    background: transparent; padding: 14px 0; margin: 10px 0 14px; border-radius: 0;
-    border-top: 1px solid rgba(13,27,42,0.08); border-bottom: 1px solid rgba(13,27,42,0.08);
-    font-size: 13.5px; line-height: 1.72;
-  }
-  .diary-notes-box {
-    background: transparent; border: none; border-radius: 0; padding: 4px 0 0; margin-bottom: 14px;
-  }
-  .diary-note-item {
-    background: rgba(244,241,222,0.55); border: 1px solid rgba(13,27,42,0.06); border-radius: 14px;
-  }
-
-  /* 輕盈北歐奶油日曆總覽卡與極簡圖例 */
-  .cal-day-hero-header {
-    background: linear-gradient(180deg, #FAF9F0 0%, #F4F1DE 100%);
-    border-bottom: 1px solid rgba(13,27,42,0.08);
-  }
-  .cal-legend-row {
-    gap: 10px; border-top: 1px solid rgba(13,27,42,0.07);
-  }
   .cal-legend-dot-min {
     width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0;
   }
-
-  /* 統一彈窗圓角與視覺語彙 */
-  .modal-panel, .event-modal-panel, .vault-modal-card { border-radius: 26px; }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -2648,7 +2571,7 @@
   <div class="hud-icon" id="hudIcon">✅</div>
   <div class="hud-title" id="hudTitle">資料更新完成</div>
   <div class="hud-sub" id="hudSub">已與雲端試算表同步</div>
-  <div class="hud-close-pill" id="hudClosePill">✕ 截圖完成後，點此關閉視窗</div>
+  <div class="hud-close-pill" id="hudClosePill">關閉</div>
 </div>
 
 <div class="bg-sync-pill" id="bgSyncPill" onclick="retryFailedBgCloudJobs()">
@@ -2661,9 +2584,9 @@
 
 <div class="lightbox-overlay" id="fullPhotoLightbox" onclick="if(event.target===this)closeFullLightbox()">
   <div class="lightbox-top-bar">
-    <div class="diary-modal-counter" id="lightboxCounter" style="position:static;">📷 1 / 1</div>
+    <div class="diary-modal-counter" id="lightboxCounter" style="position:static;">1 / 1</div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <button type="button" class="diary-modal-counter" style="position:static;border:none;cursor:pointer;font-family:inherit;" onclick="saveCurrentLightboxPhoto()">📥 存相簿</button>
+      <button type="button" class="diary-modal-counter" style="position:static;border:none;cursor:pointer;font-family:inherit;" onclick="saveCurrentLightboxPhoto()">存相簿</button>
       <div class="diary-modal-close" onclick="closeFullLightbox()" style="position:static;">✕</div>
     </div>
   </div>
@@ -2683,7 +2606,7 @@
 
   <div class="trantor-dock-container">
     <div class="pill-expand-dock" id="pillExpandDock">
-      <div class="xmas-dock-snowman" id="dockSnowman" onclick="tapDockSnowman(event)" title="點一下小雪人 ⛄"></div>
+      <div class="xmas-dock-snowman" id="dockSnowman" onclick="tapDockSnowman(event)" title="小雪人"></div>
       <div class="dock-liquid-slider" id="dockLiquidSlider"></div>
       <button class="pill-tab-btn active" id="dockHome" data-tab="home" onclick="switchTab('home')">
         <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><line x1="12" y1="16" x2="12" y2="21"/></svg>
@@ -2718,13 +2641,13 @@
 <div class="modal-overlay" id="eventModal" style="z-index: 2100;" onclick="if(event.target===this)closeEventModal()">
   <div class="event-modal-panel">
     <div class="event-modal-head">
-      <h3 id="eventModalTitle" style="margin:0;font-size:16px;font-weight:900;">🗓️ 新增行事曆事件</h3>
+      <h3 id="eventModalTitle" style="margin:0;font-size:16px;font-weight:900;">新增行事曆事件</h3>
       <button type="button" class="event-modal-close" onclick="closeEventModal()">✕</button>
     </div>
 
     <div class="f-group">
       <label class="f-label">行程標題</label>
-      <input type="text" class="f-input" id="ev_title" placeholder="例：🏖️ 工作特休 / 🚗 模型店取車 / ☕ 約會">
+      <input type="text" class="f-input" id="ev_title" placeholder="例：工作特休 / 模型店取車 / 約會">
     </div>
 
     <div class="f-grid-2 f-group">
@@ -2733,13 +2656,13 @@
         <input type="date" class="f-input" id="ev_startDate" style="padding:8px 10px;font-size:12px;" onchange="onEvStartDateChange()">
       </div>
       <div>
-        <label class="f-label">結束日期（可跨日）</label>
+        <label class="f-label">結束日期</label>
         <input type="date" class="f-input" id="ev_endDate" style="padding:8px 10px;font-size:12px;">
       </div>
     </div>
 
     <label class="ev-allday-row">
-      <span>☀️ 全天事件（工作休假／多日旅遊適用）</span>
+      <span>全天事件</span>
       <input type="checkbox" id="ev_allDay" onchange="toggleEvAllDayFields()">
     </label>
 
@@ -2776,7 +2699,7 @@
     </div>
 
     <div class="f-group">
-      <label class="f-label">分類色標（支援自訂新增）</label>
+      <label class="f-label">分類色標</label>
       <div class="holst-select-wrap ev-glass-select holst-menu-up" id="evCatSelectWrap">
         <div class="holst-select-trigger" onclick="toggleHolstSelect('evCatSelectWrap')">
           <span id="evCatSelectText" style="display:inline-flex;align-items:center;gap:6px;"></span>
@@ -2785,13 +2708,13 @@
         <div class="holst-select-menu" id="evCatSelectMenu"></div>
       </div>
       <div class="ev-custom-cat-row" id="evCustomCatRow">
-        <input type="text" class="f-input" id="evCustomCatInput" placeholder="輸入新分類，例：🏖️ 工作／休假" style="padding:8px 10px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddCustomEventCategory();}">
+        <input type="text" class="f-input" id="evCustomCatInput" placeholder="輸入新分類，例：工作／休假" style="padding:8px 10px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddCustomEventCategory();}">
         <button type="button" class="ev-custom-cat-btn" onclick="confirmAddCustomEventCategory()">新增</button>
       </div>
     </div>
 
     <div class="f-group">
-      <label class="f-label">🏖️ 休假標記（自動偵測共同休假日）</label>
+      <label class="f-label">休假標記</label>
       <div class="ev-leave-pills" id="evLeavePills">
         <button type="button" class="ev-leave-pill active" data-val="" onclick="selectEvLeaveOwner('')">一般行程</button>
         <button type="button" class="ev-leave-pill" data-val="實實" onclick="selectEvLeaveOwner('實實')">👦 實實休假</button>
@@ -2801,13 +2724,13 @@
     </div>
 
     <div class="f-group">
-      <label class="f-label">地點 / 備註（選填）</label>
+      <label class="f-label">地點 / 備註</label>
       <input type="text" class="f-input" id="ev_location" placeholder="例：已排特休 / 三創 6F / 記得帶訂金單">
     </div>
 
     <div style="display:flex;gap:8px;margin-top:12px;">
-      <button type="button" id="evDeleteBtn" class="submit-pill-btn" style="display:none;width:auto;padding:0 16px;height:44px;font-size:13px;margin-bottom:0;background:var(--unread-terra);" onclick="askDeleteCalendarEvent()">刪除</button>
-      <button type="button" class="submit-pill-btn" style="flex:1;height:44px;font-size:13.5px;margin-bottom:0;" onclick="saveCalendarEvent()">✓ 儲存行程並同步雲端</button>
+      <button type="button" id="evDeleteBtn" class="submit-pill-btn" style="display:none;width:auto;padding:0 16px;height:42px;font-size:13px;margin-bottom:0;background:var(--unread-terra);" onclick="askDeleteCalendarEvent()">刪除</button>
+      <button type="button" class="submit-pill-btn" style="flex:1;height:42px;font-size:13px;margin-bottom:0;" onclick="saveCalendarEvent()">儲存行程並同步雲端</button>
     </div>
   </div>
 </div>
@@ -2816,12 +2739,12 @@
 <div class="modal-overlay" id="milestoneModal" style="z-index: 2150;" onclick="if(event.target===this)closeMilestoneModal()">
   <div class="event-modal-panel">
     <div class="event-modal-head">
-      <h3 style="margin:0;font-size:16px;font-weight:900;">💞 雙人紀念日與倒數日</h3>
+      <h3 style="margin:0;font-size:16px;font-weight:900;">雙人紀念日與倒數日</h3>
       <button type="button" class="event-modal-close" onclick="closeMilestoneModal()">✕</button>
     </div>
 
     <div class="f-group" style="background:rgba(212,196,168,0.28);padding:11px;border-radius:18px;">
-      <label class="f-label">❤️ 在一起紀念日（交往起始日）</label>
+      <label class="f-label">交往起始日</label>
       <div style="display:flex;gap:8px;">
         <input type="date" class="f-input" id="ms_startDate" style="padding:8px 10px;font-size:12px;flex:1;">
         <button type="button" class="ev-custom-cat-btn" style="background:var(--plum-noir-dark);color:var(--cloud-cream);" onclick="saveTogetherStartDate()">儲存日期</button>
@@ -2829,19 +2752,19 @@
     </div>
 
     <div class="f-group" style="background:rgba(250,249,240,0.75);padding:11px;border-radius:18px;border:1px solid rgba(13,27,42,0.08);">
-      <label class="f-label">⏳ 新增倒數日（生日／旅遊／紀念日）</label>
-      <input type="text" class="f-input" id="ms_cdTitle" placeholder="例：🎂 寶寶生日 / ✈️ 日本旅行" style="margin-bottom:8px;">
+      <label class="f-label">新增倒數日</label>
+      <input type="text" class="f-input" id="ms_cdTitle" placeholder="例：寶寶生日 / 日本旅行" style="margin-bottom:8px;">
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
         <input type="date" class="f-input" id="ms_cdDate" style="padding:8px 10px;font-size:12px;flex:1;">
         <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer;">
           <input type="checkbox" id="ms_cdRepeat" style="width:16px;height:16px;accent-color:var(--plum-noir-dark);"> 每年重複
         </label>
       </div>
-      <button type="button" class="submit-pill-btn" style="height:40px;font-size:12.5px;margin-bottom:0;" onclick="addMilestoneCountdown()">＋ 新增倒數並同步雲端</button>
+      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="addMilestoneCountdown()">新增倒數並同步雲端</button>
     </div>
 
     <div class="f-group" style="margin-bottom:0;">
-      <label class="f-label">📋 已建立的倒數日</label>
+      <label class="f-label">已建立的倒數日</label>
       <div id="msManageList"></div>
     </div>
   </div>
@@ -2851,12 +2774,12 @@
 <div class="modal-overlay" id="memoryVaultModal" style="z-index: 2050;" onclick="if(event.target===this)closeMemoryVault()">
   <div class="vault-modal-card">
     <div class="event-modal-head" style="flex-shrink:0;">
-      <h3 style="margin:0;font-size:16px;font-weight:900;">🔍 回憶檢索 ＆ 照片牆</h3>
+      <h3 style="margin:0;font-size:16px;font-weight:900;">回憶檢索 ＆ 照片牆</h3>
       <button type="button" class="event-modal-close" onclick="closeMemoryVault()">✕</button>
     </div>
     <div class="vault-seg-bar">
-      <button type="button" class="vault-seg-btn active" id="vaultBtnSearch" onclick="setVaultMode('search')">🔍 全文搜尋日記</button>
-      <button type="button" class="vault-seg-btn" id="vaultBtnGallery" onclick="setVaultMode('gallery')">🖼️ 雙人照片牆</button>
+      <button type="button" class="vault-seg-btn active" id="vaultBtnSearch" onclick="setVaultMode('search')">全文搜尋</button>
+      <button type="button" class="vault-seg-btn" id="vaultBtnGallery" onclick="setVaultMode('gallery')">雙人照片牆</button>
     </div>
     <div id="vaultSearchInputWrap" style="margin-bottom:10px;flex-shrink:0;">
       <input type="text" class="f-input" id="vaultSearchInput" placeholder="搜尋地點、日記內文、與誰、悄悄話..." oninput="onVaultSearchInput(this.value)">
@@ -2936,7 +2859,7 @@
     <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid rgba(24,36,46,0.12);">
       <span id="bdMoreCatLabel" style="font-size:11.5px;font-weight:800;color:#435966;">飲品 · 常用備註</span>
       <span style="font-size:14.5px;font-weight:900;color:#18242E;">更多備註</span>
-      <button type="button" id="bdToggleManageNotesBtn" class="bd-icon-pill" style="padding:5px 11px;" onclick="toggleBudgetManageNotes()">✏️ 管理</button>
+      <button type="button" id="bdToggleManageNotesBtn" class="bd-icon-pill" style="padding:5px 11px;" onclick="toggleBudgetManageNotes()">管理</button>
     </div>
     <div id="bdAddQuickNoteRow" style="display:none;gap:8px;margin-bottom:12px;">
       <input type="text" id="bdNewQuickNoteInput" class="f-input" placeholder="新增常用備註（例：清心 珍珠紅茶）" style="background:rgba(255,255,255,0.72);border-color:rgba(24,36,46,0.16);color:#18242E;padding:9px 12px;font-size:12.5px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addBudgetQuickNote();}">
@@ -2948,24 +2871,24 @@
 
 <!-- 新增自訂記帳分類彈窗 -->
 <div class="modal-overlay" id="budgetCatModal" style="z-index:2250;" onclick="if(event.target===this)closeBudgetCatModal()">
-  <div class="modal-panel" style="max-width:340px;">
+  <div class="modal-panel compact">
     <div class="event-modal-head">
-      <h3 style="margin:0;font-size:15.5px;font-weight:900;">＋ 新增記帳分類</h3>
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">新增記帳分類</h3>
       <button type="button" class="event-modal-close" onclick="closeBudgetCatModal()">✕</button>
     </div>
     <div class="f-group">
       <label class="f-label">分類名稱</label>
       <input type="text" class="f-input" id="bdNewCatInput" placeholder="例：美甲 / 寵物 / 模型 / 咖啡" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddBudgetCategory();}">
     </div>
-    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmAddBudgetCategory()">✓ 加入分類</button>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmAddBudgetCategory()">加入分類</button>
   </div>
 </div>
 
 <!-- 新增自訂一般帳本彈窗 -->
 <div class="modal-overlay" id="ledgerCreateModal" style="z-index:2260;" onclick="if(event.target===this)closeLedgerCreateModal()">
-  <div class="modal-panel" style="max-width:340px;">
+  <div class="modal-panel compact">
     <div class="event-modal-head">
-      <h3 style="margin:0;font-size:15.5px;font-weight:900;">📚 新增一般帳本</h3>
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">新增一般帳本</h3>
       <button type="button" class="event-modal-close" onclick="closeLedgerCreateModal()">✕</button>
     </div>
     <div class="f-group">
@@ -2985,32 +2908,32 @@
         <span class="mini-chip" onclick="document.getElementById('ldg_new_icon').value='💳'">💳</span>
       </div>
     </div>
-    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmCreateBudgetLedger()">✓ 建立帳本</button>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmCreateBudgetLedger()">建立帳本</button>
   </div>
 </div>
 
 <!-- 台股交易／領股息紀錄彈窗 -->
 <div class="modal-overlay" id="stockTxModal" style="z-index:2270;" onclick="if(event.target===this)closeStockTxModal()">
-  <div class="modal-panel" style="max-width:368px;max-height:88vh;overflow-y:auto;">
+  <div class="modal-panel scrollable">
     <div class="event-modal-head">
-      <h3 id="stockTxModalTitle" style="margin:0;font-size:15.5px;font-weight:900;">📈 記錄台股交易</h3>
+      <h3 id="stockTxModalTitle" style="margin:0;font-size:15.5px;font-weight:900;">記錄台股交易</h3>
       <button type="button" class="event-modal-close" onclick="closeStockTxModal()">✕</button>
     </div>
 
     <div class="f-group">
       <div style="display:flex;gap:6px;">
-        <button type="button" id="stxTypeBuy" class="ev-leave-pill active" style="flex:1;padding:8px 4px;" onclick="setStockTxType('buy')">🔴 買進</button>
-        <button type="button" id="stxTypeSell" class="ev-leave-pill" style="flex:1;padding:8px 4px;" onclick="setStockTxType('sell')">🟢 賣出</button>
-        <button type="button" id="stxTypeDiv" class="ev-leave-pill" style="flex:1;padding:8px 4px;" onclick="setStockTxType('dividend')">💰 領股息</button>
+        <button type="button" id="stxTypeBuy" class="ev-leave-pill active" style="flex:1;padding:8px 4px;" onclick="setStockTxType('buy')">買進</button>
+        <button type="button" id="stxTypeSell" class="ev-leave-pill" style="flex:1;padding:8px 4px;" onclick="setStockTxType('sell')">賣出</button>
+        <button type="button" id="stxTypeDiv" class="ev-leave-pill" style="flex:1;padding:8px 4px;" onclick="setStockTxType('dividend')">領股息</button>
       </div>
     </div>
 
     <div class="f-group">
       <label class="f-label">股票代號與名稱</label>
       <div style="display:flex;gap:6px;">
-        <input type="text" class="f-input" id="stx_code" placeholder="例：0050 / 2330" style="width:124px;padding:9px 10px;font-size:13px;text-transform:uppercase;" oninput="onStockTxCodeInput(this.value)">
-        <input type="text" class="f-input" id="stx_name" placeholder="股票名稱" style="flex:1;padding:9px 10px;font-size:13px;">
-        <button type="button" class="ev-custom-cat-btn" style="background:var(--plum-noir-dark);padding:0 10px;font-size:11px;" onclick="lookupSingleStockInModal()">🔍 查價</button>
+        <input type="text" class="f-input" id="stx_code" placeholder="例：0050 / 2330" style="flex:0 1 124px;min-width:96px;padding:9px 10px;font-size:13px;text-transform:uppercase;" oninput="onStockTxCodeInput(this.value)">
+        <input type="text" class="f-input" id="stx_name" placeholder="股票名稱" style="flex:1;min-width:0;padding:9px 10px;font-size:13px;">
+        <button type="button" class="ev-custom-cat-btn" style="background:var(--plum-noir-dark);padding:0 10px;font-size:11px;flex-shrink:0;" onclick="lookupSingleStockInModal()">查價</button>
       </div>
       <div id="stxQuickCodesRow" class="chip-row" style="margin-top:6px;"></div>
     </div>
@@ -3080,39 +3003,39 @@
 
     <div style="display:flex;gap:8px;">
       <button type="button" id="stxDeleteBtn" class="submit-pill-btn" style="display:none;width:auto;padding:0 16px;height:42px;font-size:13px;margin-bottom:0;background:var(--unread-terra);" onclick="askDeleteStockTx()">刪除</button>
-      <button type="button" class="submit-pill-btn" style="flex:1;height:42px;font-size:13px;margin-bottom:0;" onclick="confirmSaveStockTx()">✓ 儲存紀錄</button>
+      <button type="button" class="submit-pill-btn" style="flex:1;height:42px;font-size:13px;margin-bottom:0;" onclick="confirmSaveStockTx()">儲存紀錄</button>
     </div>
   </div>
 </div>
 
 <!-- 手動修改台股現價彈窗 -->
 <div class="modal-overlay" id="stockManualPriceModal" style="z-index:2280;" onclick="if(event.target===this)closeStockManualPriceModal()">
-  <div class="modal-panel" style="max-width:320px;">
+  <div class="modal-panel compact">
     <div class="event-modal-head">
-      <h3 id="stManPriceTitle" style="margin:0;font-size:15px;font-weight:900;">✏️ 更新股價</h3>
+      <h3 id="stManPriceTitle" style="margin:0;font-size:15px;font-weight:900;">更新股價</h3>
       <button type="button" class="event-modal-close" onclick="closeStockManualPriceModal()">✕</button>
     </div>
     <div class="f-group">
       <label class="f-label">目前股價 (NT$)</label>
       <input type="number" class="f-input" id="stManPriceInput" step="0.01" min="0" placeholder="輸入最新股價" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmStockManualPrice();}">
     </div>
-    <button type="button" class="submit-pill-btn" style="height:40px;font-size:13px;margin-bottom:0;" onclick="confirmStockManualPrice()">✓ 更新現價</button>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmStockManualPrice()">更新現價</button>
   </div>
 </div>
 
 <!-- 個人記帳與私藏貼文：雲端硬碟分人獨立備份 ＋ 本機 JSON 備份彈窗 -->
 <div class="modal-overlay" id="budgetBackupModal" style="z-index:2250;" onclick="if(event.target===this)closeBudgetBackupModal()">
-  <div class="modal-panel" style="max-width:355px;max-height:86vh;overflow-y:auto;">
+  <div class="modal-panel scrollable">
     <div class="event-modal-head">
-      <h3 style="margin:0;font-size:15.5px;font-weight:900;">💾 個人資料備份與還原</h3>
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">個人資料備份與還原</h3>
       <button type="button" class="event-modal-close" onclick="closeBudgetBackupModal()">✕</button>
     </div>
     <p style="font-size:11px;color:var(--brushed-pewter);margin:0 0 10px;line-height:1.45;">
-      包含本機「個人記帳本」與「🔒 私藏貼文」。兩人的備份檔會依下方選擇的身份，獨立存放在 Google 雲端硬碟專屬資料夾中，互不覆蓋！
+      涵蓋個人記帳本與私藏貼文，依身份獨立存放於雲端硬碟。
     </p>
 
     <div class="f-group" style="margin-bottom:10px;">
-      <label class="f-label">選擇備份身份</label>
+      <label class="f-label">備份身份</label>
       <div style="display:flex;gap:8px;">
         <button type="button" id="bkOwnerBtnA" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="selectBudgetBackupOwner('帥氣實實')"></button>
         <button type="button" id="bkOwnerBtnB" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="selectBudgetBackupOwner('可愛寶寶')"></button>
@@ -3121,12 +3044,12 @@
     </div>
 
     <div style="display:flex;flex-direction:column;gap:8px;">
-      <button type="button" class="submit-pill-btn" style="height:43px;font-size:13px;margin-bottom:0;background:var(--plum-noir-dark);" onclick="backupPersonalToDrive()">☁️ 一鍵備份到 Google 雲端硬碟</button>
-      <button type="button" class="submit-pill-btn" style="height:43px;font-size:13px;margin-bottom:0;background:var(--muted-jade);" onclick="restorePersonalFromDrive()">☁️ 從 Google 雲端硬碟一鍵還原</button>
+      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;background:var(--plum-noir-dark);" onclick="backupPersonalToDrive()">備份至 Google 雲端硬碟</button>
+      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;background:var(--muted-jade);" onclick="restorePersonalFromDrive()">從 Google 雲端硬碟還原</button>
       <div style="height:1px;background:rgba(13,27,42,0.10);margin:2px 0;"></div>
-      <button type="button" class="submit-pill-btn" style="height:38px;font-size:12px;margin-bottom:0;background:var(--brushed-pewter);" onclick="exportBudgetJsonBackup()">⬇️ 另存本機備份檔 (.json)</button>
-      <label class="submit-pill-btn" style="height:38px;font-size:12px;margin-bottom:0;background:rgba(65,90,119,0.72);cursor:pointer;">
-        ⬆️ 從本機檔案 (.json) 還原
+      <button type="button" class="submit-pill-btn" style="height:42px;font-size:12.5px;margin-bottom:0;background:var(--brushed-pewter);" onclick="exportBudgetJsonBackup()">匯出備份檔 (.json)</button>
+      <label class="submit-pill-btn" style="height:42px;font-size:12.5px;margin-bottom:0;background:rgba(65,90,119,0.72);cursor:pointer;">
+        匯入備份檔 (.json)
         <input type="file" accept=".json,application/json" style="display:none;" onchange="importBudgetJsonBackup(event)">
       </label>
     </div>
@@ -3135,9 +3058,9 @@
 
 <!-- v4.0 3秒快速收藏 / 編輯貼文彈窗（接收 IG / Threads / YT 分享或手動新增） -->
 <div class="modal-overlay" id="postSaveModal" style="z-index:2320;" onclick="if(event.target===this)closePostSaveModal()">
-  <div class="modal-panel" style="max-width:368px;max-height:88vh;overflow-y:auto;">
+  <div class="modal-panel scrollable">
     <div class="event-modal-head">
-      <h3 id="postSaveModalTitle" style="margin:0;font-size:15.5px;font-weight:900;">🔖 快速收藏貼文</h3>
+      <h3 id="postSaveModalTitle" style="margin:0;font-size:15.5px;font-weight:900;">快速收藏貼文</h3>
       <button type="button" class="event-modal-close" onclick="closePostSaveModal()">✕</button>
     </div>
 
@@ -3145,7 +3068,7 @@
       <label class="f-label">貼文連結</label>
       <div style="display:flex;gap:6px;">
         <input type="url" class="f-input" id="ps_url" placeholder="貼上分享連結..." style="flex:1;padding:9px 11px;font-size:12px;" oninput="onPostUrlManualInput(this.value)">
-        <button type="button" class="ev-custom-cat-btn" style="background:var(--plum-noir-dark);padding:0 12px;" onclick="triggerFetchPostPreview()">🔍 抓縮圖</button>
+        <button type="button" class="ev-custom-cat-btn" style="background:var(--plum-noir-dark);padding:0 12px;" onclick="triggerFetchPostPreview()">抓縮圖</button>
       </div>
       <div id="psFetchStatus" style="font-size:10.5px;font-weight:800;color:var(--muted-jade);margin-top:5px;display:none;"></div>
     </div>
@@ -3156,7 +3079,7 @@
         <div id="psThumbPreviewBox" style="width:86px;height:74px;border-radius:14px;overflow:hidden;background:rgba(212,196,168,0.35);border:1.2px solid rgba(13,27,42,0.12);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🔖</div>
         <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
           <label class="ev-leave-pill" style="text-align:center;cursor:pointer;padding:7px 8px;">
-            📸 從相簿補選截圖當封面
+            從相簿選擇封面
             <input type="file" accept="image/*" style="display:none;" onchange="handlePostCustomThumbPick(event)">
           </label>
           <div style="display:flex;gap:6px;align-items:center;">
@@ -3194,23 +3117,23 @@
       <div id="psFolderPickContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
-    <button type="button" class="submit-pill-btn" style="height:43px;font-size:13px;margin-bottom:0;" onclick="confirmSavePost()">✓ 儲存至貼文收藏夾</button>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmSavePost()">儲存貼文</button>
   </div>
 </div>
 
 <!-- 新增貼文資料夾彈窗（支援共享／私藏 ＋ Holst 液態毛玻璃底色） -->
 <div class="modal-overlay" id="postFolderModal" style="z-index:2330;" onclick="if(event.target===this)closePostFolderModal()">
-  <div class="modal-panel" style="max-width:345px;">
+  <div class="modal-panel compact">
     <div class="event-modal-head">
-      <h3 style="margin:0;font-size:15.5px;font-weight:900;">📂 新增貼文資料夾</h3>
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">新增貼文資料夾</h3>
       <button type="button" class="event-modal-close" onclick="closePostFolderModal()">✕</button>
     </div>
 
     <div class="f-group">
       <label class="f-label">資料夾隱私模式</label>
       <div style="display:flex;gap:8px;">
-        <button type="button" id="pfScopeSharedBtn" class="ev-leave-pill active" style="flex:1;padding:8px;" onclick="setNewFolderScope('shared')">💞 雙人共享</button>
-        <button type="button" id="pfScopePrivateBtn" class="ev-leave-pill" style="flex:1;padding:8px;" onclick="setNewFolderScope('private')">🔒 本機私藏</button>
+        <button type="button" id="pfScopeSharedBtn" class="ev-leave-pill active" style="flex:1;padding:8px;" onclick="setNewFolderScope('shared')">雙人共享</button>
+        <button type="button" id="pfScopePrivateBtn" class="ev-leave-pill" style="flex:1;padding:8px;" onclick="setNewFolderScope('private')">個人私藏</button>
       </div>
     </div>
 
@@ -3243,20 +3166,20 @@
       </div>
     </div>
 
-    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmCreatePostFolder()">✓ 建立資料夾</button>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmCreatePostFolder()">建立資料夾</button>
   </div>
 </div>
 
 <!-- 貼文詳情預覽視窗 -->
 <div class="modal-overlay" id="postDetailModal" style="z-index:2280;" onclick="if(event.target===this)closePostDetailModal()">
-  <div class="diary-modal-card" id="postDetailModalContent" style="max-width:380px;"></div>
+  <div class="diary-modal-card" id="postDetailModalContent"></div>
 </div>
 
-<!-- 全螢幕 S Pen 雙人留言黑板工作室（支援 100%~400% 雙指縮放平移＋接力回畫） -->
+<!-- 全螢幕 S Pen 雙人留言黑板工作室 -->
 <div class="cb-studio-overlay" id="chalkboardStudioModal">
   <div class="cb-studio-top">
-    <button type="button" class="cb-icon-btn" onclick="closeChalkboardStudio()" title="關閉返回">‹</button>
-    <div class="cb-to-pill" onclick="cbToggleIdentity()" title="點此切換繪製身份">
+    <button type="button" class="cb-icon-btn" onclick="closeChalkboardStudio()" title="返回">‹</button>
+    <div class="cb-to-pill" onclick="cbToggleIdentity()" title="切換身份">
       <span id="cbAvatarDot" style="width:21px;height:21px;border-radius:50%;background:#D4C4A8;color:#0D1B2A;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;">寶</span>
       <span id="cbTargetLabel">to 可愛寶寶 · 今日</span>
     </div>
@@ -3264,19 +3187,19 @@
   </div>
 
   <div class="cb-tools-row">
-    <button type="button" class="cb-icon-btn" onclick="cbClearBoard()" title="清空本次筆畫">🗑️</button>
+    <button type="button" class="cb-icon-btn" onclick="cbClearBoard()" title="清空"><svg class="ui-svg sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
     <button type="button" class="cb-icon-btn" onclick="cbUndo()" title="復原">↩</button>
     <button type="button" class="cb-icon-btn" onclick="cbRedo()" title="重做">↪</button>
-    <button type="button" class="cb-icon-btn" id="cbPanModeBtn" onclick="cbTogglePanMode()" title="切換拖曳移動畫布（手機也可直接雙指縮放平移）">✋</button>
-    <button type="button" class="cb-icon-btn" id="cbSpenOnlyBtn" onclick="cbToggleSpenOnly()" title="防手掌誤觸：開啟後僅 S Pen 出墨，手指負責滑動縮放">✒️</button>
+    <button type="button" class="cb-icon-btn" id="cbPanModeBtn" onclick="cbTogglePanMode()" title="移動畫布"><svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button>
+    <button type="button" class="cb-icon-btn" id="cbSpenOnlyBtn" onclick="cbToggleSpenOnly()" title="僅 S Pen"><svg class="ui-svg sm" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></button>
   </div>
 
   <div class="cb-stage" id="cbStage">
-    <div class="cb-mode-hud" id="cbModeHud">✨ 新增黑板</div>
+    <div class="cb-mode-hud" id="cbModeHud">新增黑板</div>
     <div class="cb-zoom-hud">
       <button type="button" onclick="cbStepZoom(-0.5)" title="縮小">−</button>
-      <button type="button" class="cb-zoom-pct" id="cbZoomPctBtn" onclick="cbResetZoom()" title="點此重置 100%">100%</button>
-      <button type="button" onclick="cbStepZoom(0.5)" title="放大細節">＋</button>
+      <button type="button" class="cb-zoom-pct" id="cbZoomPctBtn" onclick="cbResetZoom()" title="重置縮放">100%</button>
+      <button type="button" onclick="cbStepZoom(0.5)" title="放大">＋</button>
     </div>
     <div class="cb-transform-wrap" id="cbTransformWrap">
       <canvas id="cbCanvas" width="1080" height="1080"></canvas>
@@ -3288,7 +3211,7 @@
       <span style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.65);display:inline-block;"></span>
       <input type="range" id="cbSizeSlider" class="cb-size-slider" min="3" max="36" value="11" oninput="cbSetBrushSize(this.value)">
       <span style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.88);display:inline-block;"></span>
-      <button type="button" class="cb-brush-pill" id="cbBrushStyleBtn" onclick="cbToggleBrushStyle()">🖍️ 粉筆</button>
+      <button type="button" class="cb-brush-pill" id="cbBrushStyleBtn" onclick="cbToggleBrushStyle()">粉筆</button>
     </div>
 
     <div class="cb-colors-row">
@@ -3317,29 +3240,31 @@
 
 <div class="modal-overlay" id="cloudModal" onclick="if(event.target===this)closeCloudModal()">
   <div class="modal-panel">
-    <h3 style="margin:0 0 8px;font-size:16px;">☁️ 雲端伺服器網址設定</h3>
-    <p style="font-size:11px;color:var(--brushed-pewter);margin:0 0 10px;line-height:1.4;">請貼上一次您的 Google Apps Script 網址並儲存（同時支援收藏品與雙人日記多圖雲端同步）：</p>
-    <input type="text" class="f-input" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:12px;">
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <button class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveAndPullCloud()">💾 儲存網址並立即同步</button>
-      <button class="submit-pill-btn" style="height:38px;font-size:12px;background:var(--brushed-pewter);margin-bottom:0;" onclick="closeCloudModal()">關閉視窗</button>
+    <div class="event-modal-head">
+      <h3 style="margin:0;font-size:16px;font-weight:900;">雲端伺服器網址設定</h3>
+      <button type="button" class="event-modal-close" onclick="closeCloudModal()">✕</button>
+    </div>
+    <div class="f-group">
+      <label class="f-label">Google Apps Script 網址</label>
+      <input type="text" class="f-input" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+      <button class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveAndPullCloud()">儲存網址並立即同步</button>
+      <button class="submit-pill-btn" style="height:42px;font-size:12.5px;background:var(--brushed-pewter);margin-bottom:0;" onclick="closeCloudModal()">關閉</button>
     </div>
   </div>
 </div>
 
-<!-- 雙人名稱與 ICON 自訂設定彈窗（雙機雲端同步・免改後台） -->
+<!-- 雙人名稱與頭像設定彈窗（其餘系統與外觀設定收斂於設定與版本中心） -->
 <div class="modal-overlay" id="profileModal" style="z-index: 2350;" onclick="if(event.target===this)closeProfileModal()">
-  <div class="modal-panel" style="max-width: 360px; max-height: 86vh; overflow-y: auto;">
+  <div class="modal-panel scrollable">
     <div class="event-modal-head">
-      <h3 style="margin:0;font-size:15.5px;font-weight:900;">🧸 雙人名稱與 ICON 自訂</h3>
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">雙人暱稱與頭像</h3>
       <button type="button" class="event-modal-close" onclick="closeProfileModal()">✕</button>
     </div>
-    <p style="font-size:11px;color:var(--brushed-pewter);margin:0 0 12px;line-height:1.45;">
-      修改後將同步套用至兩支手機。
-    </p>
 
     <div class="f-group" style="background:rgba(255,255,255,0.55);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
-      <label class="f-label" style="margin-bottom:6px;">人物一（預設：帥氣實實）</label>
+      <label class="f-label" style="margin-bottom:6px;">人物一</label>
       <div style="display:flex;gap:8px;align-items:center;">
         <input type="text" class="f-input" id="pf_icon_a" maxlength="6" style="width:58px;text-align:center;font-size:20px;padding:6px;" placeholder="😎" oninput="syncProfileModalIdentityButtons()">
         <input type="text" class="f-input" id="pf_name_a" maxlength="16" style="flex:1;padding:9px 11px;font-size:13px;" placeholder="輸入暱稱" oninput="syncProfileModalIdentityButtons()">
@@ -3357,7 +3282,7 @@
     </div>
 
     <div class="f-group" style="background:rgba(255,255,255,0.55);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
-      <label class="f-label" style="margin-bottom:6px;">人物二（預設：可愛寶寶）</label>
+      <label class="f-label" style="margin-bottom:6px;">人物二</label>
       <div style="display:flex;gap:8px;align-items:center;">
         <input type="text" class="f-input" id="pf_icon_b" maxlength="6" style="width:58px;text-align:center;font-size:20px;padding:6px;" placeholder="🧸" oninput="syncProfileModalIdentityButtons()">
         <input type="text" class="f-input" id="pf_name_b" maxlength="16" style="flex:1;padding:9px 11px;font-size:13px;" placeholder="輸入暱稱" oninput="syncProfileModalIdentityButtons()">
@@ -3382,59 +3307,28 @@
       </div>
     </div>
 
-    <div class="f-group" style="margin-bottom:12px;background:rgba(255,255,255,0.55);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
-        <label class="f-label" style="margin-bottom:0;">📳 震動回饋強度</label>
-        <span id="pfNativeVerBadge" style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--muted-jade-soft);color:#355244;"></span>
-      </div>
-      <div style="display:flex;gap:6px;">
-        <button type="button" id="pfHapOff" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setHapticLevel('off')">🔇 關閉</button>
-        <button type="button" id="pfHapSoft" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setHapticLevel('soft')">🫧 輕柔</button>
-        <button type="button" id="pfHapCrisp" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setHapticLevel('crisp')">⚡ 扎實清脆</button>
-      </div>
-    </div>
-
-    <div class="f-group" style="margin-bottom:14px;background:rgba(255,255,255,0.55);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
-      <label class="f-label" style="margin-bottom:7px;">🪟 首頁長虹玻璃動態背景</label>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-        <button type="button" id="pfHeroFlutedPhoto" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_photo')">✨ 柔光長虹</button>
-        <button type="button" id="pfHeroFlutedFrame" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_frame')">💎 兩側光幕</button>
-        <button type="button" id="pfHeroFlutedPure" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_pure')">🌊 純流體玻璃</button>
-        <button type="button" id="pfHeroOriginal" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('original')">📷 原版照片</button>
-      </div>
-    </div>
-
-    <div class="f-group" style="margin-bottom:12px;background:rgba(255,255,255,0.55);border-radius:18px;padding:10px 11px;border:1px solid rgba(13,27,42,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <span style="font-size:12px;font-weight:800;color:var(--plum-noir-dark);">🎄 首頁北歐聖誕裝飾</span>
-      <button type="button" id="pfXmasToggleBtn" class="ev-leave-pill active" style="padding:5px 12px;" onclick="toggleXmasDecor()">已開啟</button>
-    </div>
-
     <div style="margin-bottom:12px;">
-      <button type="button" class="ev-leave-pill" style="width:100%;padding:10px 12px;background:linear-gradient(135deg, rgba(94,116,97,0.18), rgba(212,196,168,0.28));color:#18242E;border-color:rgba(94,116,97,0.34);display:flex;align-items:center;justify-content:space-between;font-weight:900;" onclick="closeProfileModal();openWidgetStudioModal('memo');">
-        <span>🧩 桌面小工具設定與備忘錄</span>
-        <span style="font-size:11px;opacity:0.78;">設定 / 釘選 ›</span>
+      <button type="button" class="ev-leave-pill" style="width:100%;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;font-weight:800;" onclick="closeProfileModal();openChangelogModal('ui');">
+        <span>介面、首頁排版與小工具設定</span>
+        <span style="font-size:11px;opacity:0.72;">前往 ›</span>
       </button>
     </div>
 
-    <div id="pfNativeNotifRow" style="display:none;margin-bottom:12px;">
-      <button type="button" class="ev-leave-pill" style="width:100%;padding:8px 10px;background:rgba(42,93,87,0.12);color:#2A5D57;border-color:rgba(42,93,87,0.28);" onclick="openNativeSyncNotifSettings()">🔔 系統頂部同步膠囊通知設定</button>
-    </div>
-
-    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveCoupleProfiles()">💾 儲存名稱與 ICON 並同步雲端</button>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveCoupleProfiles()">儲存並同步雲端</button>
   </div>
 </div>
 
-<!-- 🧩 v4.4 桌面小工具設定與備忘錄編輯中心 -->
+<!-- v4.4 桌面小工具設定與備忘錄編輯中心 -->
 <div class="modal-overlay" id="widgetStudioModal" style="z-index:2410;" onclick="if(event.target===this)closeWidgetStudioModal()">
-  <div class="modal-panel" style="max-width:372px;max-height:89vh;overflow-y:auto;">
+  <div class="modal-panel scrollable">
     <div class="event-modal-head" style="margin-bottom:10px;">
-      <h3 style="margin:0;font-size:15.5px;font-weight:900;">🧩 桌面小工具設定</h3>
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">桌面小工具設定</h3>
       <button type="button" class="event-modal-close" onclick="closeWidgetStudioModal()">✕</button>
     </div>
 
     <div class="ws-tab-bar">
-      <button type="button" id="wsTabBtnMemo" class="ws-tab-btn active" onclick="switchWidgetStudioTab('memo')">📝 備忘錄小工具</button>
-      <button type="button" id="wsTabBtnDiary" class="ws-tab-btn" onclick="switchWidgetStudioTab('diary')">📸 照片日記快捷</button>
+      <button type="button" id="wsTabBtnMemo" class="ws-tab-btn active" onclick="switchWidgetStudioTab('memo')">備忘錄小工具</button>
+      <button type="button" id="wsTabBtnDiary" class="ws-tab-btn" onclick="switchWidgetStudioTab('diary')">照片日記快捷</button>
     </div>
 
     <!-- TAB 1: MEMO WIDGET -->
@@ -3445,21 +3339,21 @@
 
       <div class="ws-card-sec">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <label class="f-label" style="margin-bottom:0;">資料同步模式</label>
-          <button type="button" id="wsPullSharedBtn" class="mini-chip" style="border:none;cursor:pointer;font-family:inherit;" onclick="pullSharedMemoFromCloudManual()">🔄 拉取最新共享</button>
+          <label class="f-label" style="margin-bottom:0;">同步模式</label>
+          <button type="button" id="wsPullSharedBtn" class="mini-chip" style="border:none;cursor:pointer;font-family:inherit;" onclick="pullSharedMemoFromCloudManual()">拉取最新共享</button>
         </div>
         <div class="ws-seg-row">
-          <button type="button" id="wsMemoScopeShared" class="ev-leave-pill" onclick="setWidgetMemoScope('shared')">💞 雙人共享便利貼</button>
-          <button type="button" id="wsMemoScopeLocal" class="ev-leave-pill" onclick="setWidgetMemoScope('local')">🔒 個人本機備忘</button>
+          <button type="button" id="wsMemoScopeShared" class="ev-leave-pill" onclick="setWidgetMemoScope('shared')">雙人共享</button>
+          <button type="button" id="wsMemoScopeLocal" class="ev-leave-pill" onclick="setWidgetMemoScope('local')">個人本機</button>
         </div>
       </div>
 
       <div class="ws-card-sec">
         <label class="f-label" style="margin-bottom:6px;">內容形式</label>
         <div class="ws-seg-row" style="margin-bottom:8px;">
-          <button type="button" id="wsMemoModeMixed" class="ev-leave-pill" onclick="setWidgetMemoField('mode','mixed')">🧩 混合</button>
-          <button type="button" id="wsMemoModeNote" class="ev-leave-pill" onclick="setWidgetMemoField('mode','note')">📄 純文字</button>
-          <button type="button" id="wsMemoModeTodo" class="ev-leave-pill" onclick="setWidgetMemoField('mode','todo')">☑️ 待辦清單</button>
+          <button type="button" id="wsMemoModeMixed" class="ev-leave-pill" onclick="setWidgetMemoField('mode','mixed')">混合</button>
+          <button type="button" id="wsMemoModeNote" class="ev-leave-pill" onclick="setWidgetMemoField('mode','note')">純文字</button>
+          <button type="button" id="wsMemoModeTodo" class="ev-leave-pill" onclick="setWidgetMemoField('mode','todo')">待辦清單</button>
         </div>
         <label class="f-label" style="margin-bottom:6px;">外觀主題</label>
         <div class="ws-seg-row">
@@ -3472,22 +3366,22 @@
       <div class="ws-card-sec">
         <label class="f-label" style="margin-bottom:5px;">標題與便條內容</label>
         <input type="text" class="f-input" id="ws_memo_title" maxlength="40" placeholder="例如：聖誕週末小約會" style="padding:8px 10px;font-size:12.5px;margin-bottom:6px;" oninput="onWidgetMemoTextInput()">
-        <textarea class="f-input" id="ws_memo_text" rows="2" maxlength="500" placeholder="寫下想貼在手機桌面的便利貼文字..." style="padding:8px 10px;font-size:12.5px;min-height:58px;" oninput="onWidgetMemoTextInput()"></textarea>
+        <textarea class="f-input" id="ws_memo_text" rows="2" maxlength="500" placeholder="便利貼內容..." style="padding:8px 10px;font-size:12.5px;min-height:58px;" oninput="onWidgetMemoTextInput()"></textarea>
       </div>
 
       <div class="ws-card-sec">
-        <label class="f-label" style="margin-bottom:6px;">待辦勾選項目（可在手機桌面直接打勾）</label>
+        <label class="f-label" style="margin-bottom:6px;">待辦清單</label>
         <div id="wsTodoEditorList"></div>
         <div style="display:flex;gap:6px;margin-top:4px;">
           <input type="text" class="f-input" id="ws_new_todo_input" maxlength="80" placeholder="新增一項待辦..." style="flex:1;padding:7px 10px;font-size:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addWidgetMemoTodo();}">
-          <button type="button" class="ev-custom-cat-btn" style="background:var(--muted-jade);padding:0 12px;" onclick="addWidgetMemoTodo()">＋ 新增</button>
+          <button type="button" class="ev-custom-cat-btn" style="background:var(--muted-jade);padding:0 12px;" onclick="addWidgetMemoTodo()">新增</button>
         </div>
       </div>
 
-      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveWidgetMemoAndPush()">💾 儲存並立即刷新桌面</button>
+      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveWidgetMemoAndPush()">儲存並刷新桌面</button>
       <div id="wsMemoPinRow" class="ws-pin-row" style="display:none;">
-        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('memo_4x2')">➕ 釘選 4×2 橫幅到桌面</button>
-        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('memo_2x2')">➕ 釘選 2×2 方塊到桌面</button>
+        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('memo_4x2')">釘選 4×2 橫幅</button>
+        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('memo_2x2')">釘選 2×2 方塊</button>
       </div>
     </div>
 
@@ -3498,24 +3392,23 @@
       </div>
 
       <div class="ws-card-sec">
-        <label class="f-label" style="margin-bottom:6px;">照片來源模式</label>
+        <label class="f-label" style="margin-bottom:6px;">照片來源</label>
         <div class="ws-seg-row">
-          <button type="button" id="wsDiarySrcCustom" class="ev-leave-pill" onclick="setWidgetDiaryField('source','custom')">🖼️ 固定自選照片</button>
-          <button type="button" id="wsDiarySrcAuto" class="ev-leave-pill" onclick="setWidgetDiaryField('source','auto')">🔄 自動最新日記照</button>
+          <button type="button" id="wsDiarySrcCustom" class="ev-leave-pill" onclick="setWidgetDiaryField('source','custom')">固定自選照片</button>
+          <button type="button" id="wsDiarySrcAuto" class="ev-leave-pill" onclick="setWidgetDiaryField('source','auto')">自動最新日記照</button>
         </div>
       </div>
 
       <div class="ws-card-sec" id="wsDiaryPhotoPickerBox">
-        <label class="f-label" style="margin-bottom:6px;">自訂封面照片</label>
+        <label class="f-label" style="margin-bottom:6px;">封面照片</label>
         <div style="display:flex;gap:6px;margin-bottom:6px;">
           <label class="ev-leave-pill active" style="flex:1.4;text-align:center;padding:8px 6px;cursor:pointer;">
-            📸 從相簿選照片
+            從相簿選照片
             <input type="file" accept="image/*" style="display:none;" onchange="handleWidgetDiaryPhotoPick(event)">
           </label>
-          <button type="button" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="toggleWidgetDiaryRecentPicker()">🎞️ 挑日記照片</button>
+          <button type="button" class="ev-leave-pill" style="flex:1;padding:8px 6px;" onclick="toggleWidgetDiaryRecentPicker()">挑日記照片</button>
         </div>
         <div id="wsDiaryRecentStripWrap" style="display:none;">
-          <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">點一下直接設成桌面小工具封面：</div>
           <div id="wsDiaryRecentStrip" class="ws-diary-pick-strip"></div>
         </div>
       </div>
@@ -3526,9 +3419,9 @@
           <button type="button" id="wsDiaryFrameFull" class="ev-leave-pill" onclick="setWidgetDiaryField('frame','full')">滿版相框</button>
           <button type="button" id="wsDiaryFramePolaroid" class="ev-leave-pill" onclick="setWidgetDiaryField('frame','polaroid')">拍立得白邊</button>
         </div>
-        <label class="f-label" style="margin-bottom:6px;">構圖對齊（避免切到人像）</label>
+        <label class="f-label" style="margin-bottom:6px;">構圖對齊</label>
         <div class="ws-seg-row">
-          <button type="button" id="wsDiaryPosTop" class="ev-leave-pill" onclick="setWidgetDiaryField('pos','top')">偏上（防切頭）</button>
+          <button type="button" id="wsDiaryPosTop" class="ev-leave-pill" onclick="setWidgetDiaryField('pos','top')">偏上</button>
           <button type="button" id="wsDiaryPosCenter" class="ev-leave-pill" onclick="setWidgetDiaryField('pos','center')">置中</button>
           <button type="button" id="wsDiaryPosBottom" class="ev-leave-pill" onclick="setWidgetDiaryField('pos','bottom')">偏下</button>
         </div>
@@ -3537,26 +3430,26 @@
       <div class="ws-card-sec">
         <label class="f-label" style="margin-bottom:6px;">顯示元素與小標語</label>
         <div class="ws-toggle-grid" style="margin-bottom:8px;">
-          <label class="ws-toggle-item"><span>💞 DAYS 天數</span><input type="checkbox" id="ws_d_days" onchange="onWidgetDiaryToggleChange()"></label>
-          <label class="ws-toggle-item"><span>🖍️ 畫黑板鈕</span><input type="checkbox" id="ws_d_chalk" onchange="onWidgetDiaryToggleChange()"></label>
-          <label class="ws-toggle-item"><span>🔴 未讀提醒</span><input type="checkbox" id="ws_d_unread" onchange="onWidgetDiaryToggleChange()"></label>
-          <label class="ws-toggle-item"><span>📝 標題文字</span><input type="checkbox" id="ws_d_caption" onchange="onWidgetDiaryToggleChange()"></label>
+          <label class="ws-toggle-item"><span>DAYS 天數</span><input type="checkbox" id="ws_d_days" onchange="onWidgetDiaryToggleChange()"></label>
+          <label class="ws-toggle-item"><span>畫黑板鈕</span><input type="checkbox" id="ws_d_chalk" onchange="onWidgetDiaryToggleChange()"></label>
+          <label class="ws-toggle-item"><span>未讀提醒</span><input type="checkbox" id="ws_d_unread" onchange="onWidgetDiaryToggleChange()"></label>
+          <label class="ws-toggle-item"><span>標題文字</span><input type="checkbox" id="ws_d_caption" onchange="onWidgetDiaryToggleChange()"></label>
         </div>
-        <input type="text" class="f-input" id="ws_diary_caption" maxlength="32" placeholder="自訂封面小標語（例：實實 & 寶寶的今日日記）" style="padding:8px 10px;font-size:12.5px;" oninput="onWidgetDiaryCaptionInput()">
+        <input type="text" class="f-input" id="ws_diary_caption" maxlength="32" placeholder="自訂封面小標語" style="padding:8px 10px;font-size:12.5px;" oninput="onWidgetDiaryCaptionInput()">
       </div>
 
-      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveWidgetDiaryAndPush()">✨ 套用並立即刷新桌面</button>
+      <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="saveWidgetDiaryAndPush()">套用並刷新桌面</button>
       <div id="wsDiaryPinRow" class="ws-pin-row" style="display:none;">
-        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('diary_2x2')">➕ 釘選 2×2 方塊到桌面</button>
-        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('diary_4x2')">➕ 釘選 4×2 橫幅到桌面</button>
+        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('diary_2x2')">釘選 2×2 方塊</button>
+        <button type="button" class="ws-pin-btn" onclick="pinNativeWidget('diary_4x2')">釘選 4×2 橫幅</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 📋 點擊首頁版本號開啟：設定與版本中心（首頁排版 / 介面設定 / 更新日誌） -->
+<!-- 設定與版本中心（首頁排版 / 介面設定 / 更新日誌） -->
 <div class="modal-overlay" id="changelogModal" style="z-index:2420;" onclick="if(event.target===this)closeChangelogModal()">
-  <div class="modal-panel" style="max-width:368px;">
+  <div class="modal-panel">
     <div class="event-modal-head" style="margin-bottom:10px;">
       <h3 style="margin:0;font-size:15.5px;font-weight:900;">設定與版本中心</h3>
       <button type="button" class="event-modal-close" onclick="closeChangelogModal()">✕</button>
@@ -3602,7 +3495,7 @@
 
       <div style="display:flex;flex-direction:column;gap:8px;">
         <button type="button" class="ev-leave-pill" style="width:100%;padding:10px 12px;background:linear-gradient(135deg, rgba(94,116,97,0.18), rgba(212,196,168,0.28));color:#18242E;border-color:rgba(94,116,97,0.34);display:flex;align-items:center;justify-content:space-between;font-weight:900;" onclick="closeChangelogModal();openWidgetStudioModal('memo');">
-          <span>🧩 桌面小工具設定與備忘錄</span>
+          <span>桌面小工具設定與備忘錄</span>
           <span style="font-size:11px;opacity:0.78;">前往 ›</span>
         </button>
         <button type="button" class="ev-leave-pill" style="width:100%;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;font-weight:800;" onclick="closeChangelogModal();openProfileModal();">
@@ -3626,7 +3519,15 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 4.4.0 · 最新</span><span class="cl-date">2026/12/14</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 4.4.1 · 最新</span><span class="cl-date">2026/12/15</span></div>
+          <ul class="cl-list">
+            <li>全 App 安全區統一、全面導入 dvh 動態視口與響應式日曆格／圖框／彈窗寬度，消除多機型寫死尺寸風險</li>
+            <li>依 Holst 北歐規範清理全站操作提示微文案、括號說明與結構 Emoji，並將重複系統設定收斂至設定與版本中心</li>
+            <li>補齊全站數字 tabular-nums 對齊、統一主按鈕高度為 42px，並移除 31 組廢棄 CSS 與重複覆寫規則</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.4.0</span><span class="cl-date">2026/12/14</span></div>
           <ul class="cl-list">
             <li>貼文層疊雜誌全面適配長螢幕手機滿版比例，底部 10° 資料夾列自然貼齊導覽列上方、徹底消除底緣留白</li>
             <li>新增 3 款北歐編輯雜誌版型（Kinfolk 留白 / POPEYE 滿版 / Casa BRUTUS 分欄），依資料夾統一套用並於「排序」左側新增齒輪按鈕自訂各資料夾風格</li>
@@ -3670,15 +3571,17 @@
 
     <div id="vhModalFoot" style="display:flex;gap:8px;margin-top:12px;">
       <button type="button" id="vhResetBtn" class="ev-leave-pill" style="flex:0.85;padding:9px 8px;" onclick="resetHomeLayoutConfig()">恢復預設</button>
-      <button type="button" class="submit-pill-btn" style="flex:1.25;height:40px;font-size:12.5px;margin-bottom:0;" onclick="closeChangelogModal()">完成</button>
+      <button type="button" class="submit-pill-btn" style="flex:1.25;height:42px;font-size:13px;margin-bottom:0;" onclick="closeChangelogModal()">完成</button>
     </div>
   </div>
 </div>
 
 <!-- 刪除二次確認防誤觸彈窗 -->
 <div class="modal-overlay" id="confirmModal" style="z-index: 2500;" onclick="if(event.target===this)closeConfirmModal()">
-  <div class="modal-panel" style="max-width: 320px; text-align: center;">
-    <div style="font-size: 30px; margin-bottom: 6px;">🗑️</div>
+  <div class="modal-panel compact" style="text-align: center;">
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:var(--unread-terra-soft);color:var(--unread-terra);margin-bottom:10px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+    </div>
     <h3 id="confirmModalTitle" style="margin: 0 0 6px; font-size: 16px; color: var(--plum-noir-dark);">確定要刪除嗎？</h3>
     <p id="confirmModalDesc" style="font-size: 12px; color: var(--brushed-pewter); margin: 0 0 16px; line-height: 1.5;">此操作將同步移除資料且無法復原。</p>
     <div style="display: flex; gap: 10px;">
@@ -3805,7 +3708,7 @@ function getBrandChipStyle(brandName) {
 
 function renderBrandChipHtml(brandName) {
   if (!brandName || brandName === '__CUSTOM__') {
-    return `<span class="brand-color-chip" style="background:#FAF9F0;color:#415A77;border-color:#D4C4A8;">✏️ 手動輸入新品牌...</span>`;
+    return `<span class="brand-color-chip" style="background:#FAF9F0;color:#415A77;border-color:#D4C4A8;">手動輸入新品牌...</span>`;
   }
   const st = getBrandChipStyle(brandName);
   return `<span class="brand-color-chip" style="background:${st.bg};color:${st.text};border-color:${st.border};"><i class="chip-dot" style="background:${st.dot};"></i>${escHtml(brandName)}</span>`;
@@ -3880,7 +3783,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.4.0';
+const APP_WEB_VERSION = '4.4.1';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -3912,40 +3815,31 @@ function nativeHaptic(type = 'light') {
   } catch (e) {}
 }
 function syncHapticLevelButtons() {
-  [['pfHapOff', 'vhHapOff', 'off'], ['pfHapSoft', 'vhHapSoft', 'soft'], ['pfHapCrisp', 'vhHapCrisp', 'crisp']].forEach(([id1, id2, val]) => {
-    const e1 = document.getElementById(id1); if (e1) e1.classList.toggle('active', hapticLevel === val);
-    const e2 = document.getElementById(id2); if (e2) e2.classList.toggle('active', hapticLevel === val);
+  [['vhHapOff', 'off'], ['vhHapSoft', 'soft'], ['vhHapCrisp', 'crisp']].forEach(([id, val]) => {
+    const el = document.getElementById(id); if (el) el.classList.toggle('active', hapticLevel === val);
   });
   let ver = '';
   try { if (hasVaultNative() && window.VaultNative.getAppVersion) ver = String(window.VaultNative.getAppVersion()); } catch (e) {}
-  ['pfNativeVerBadge', 'vhNativeVerBadge'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = ver ? `原生 v${ver}` : '網頁模式';
-  });
+  const verEl = document.getElementById('vhNativeVerBadge');
+  if (verEl) verEl.textContent = ver ? `原生 v${ver}` : '網頁模式';
   const hMap = {
-    fluted_photo: ['pfHeroFlutedPhoto', 'vhHeroFlutedPhoto'],
-    fluted_frame: ['pfHeroFlutedFrame', 'vhHeroFlutedFrame'],
-    fluted_pure:  ['pfHeroFlutedPure',  'vhHeroFlutedPure'],
-    original:     ['pfHeroOriginal',    'vhHeroOriginal']
+    fluted_photo: 'vhHeroFlutedPhoto',
+    fluted_frame: 'vhHeroFlutedFrame',
+    fluted_pure:  'vhHeroFlutedPure',
+    original:     'vhHeroOriginal'
   };
-  Object.entries(hMap).forEach(([k, ids]) => {
-    ids.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('active', homeHeroStyle === k);
-    });
+  Object.entries(hMap).forEach(([k, id]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', homeHeroStyle === k);
   });
   const showNotif = (hasVaultNative() && typeof window.VaultNative.openNotificationSettings === 'function') ? 'block' : 'none';
-  ['pfNativeNotifRow', 'vhNativeNotifRow'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = showNotif;
-  });
-  ['pfXmasToggleBtn', 'vhXmasToggleBtn'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.textContent = xmasDecorEnabled ? '已開啟' : '已關閉';
-      el.classList.toggle('active', xmasDecorEnabled);
-    }
-  });
+  const notifEl = document.getElementById('vhNativeNotifRow');
+  if (notifEl) notifEl.style.display = showNotif;
+  const xmasEl = document.getElementById('vhXmasToggleBtn');
+  if (xmasEl) {
+    xmasEl.textContent = xmasDecorEnabled ? '已開啟' : '已關閉';
+    xmasEl.classList.toggle('active', xmasDecorEnabled);
+  }
 }
 
 // ====== 首頁區塊自訂排序・隱藏・自定義高度（各手機獨立本機記憶，支援 1:1 透視即時預覽） ======
@@ -4436,7 +4330,6 @@ function openProfileModal() {
   document.getElementById('pf_icon_b').value = coupleProfiles.b.icon;
   document.getElementById('pf_name_b').value = coupleProfiles.b.name;
   syncProfileModalIdentityButtons();
-  syncHapticLevelButtons();
   document.getElementById('profileModal').classList.add('open');
   pushBackHistory('profileModal');
 }
@@ -4543,7 +4436,8 @@ const UI_SVG = {
   up: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`,
   down: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
   eyeOn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
-  eyeOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.77 21.77 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+  eyeOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.77 21.77 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
+  chart: `<svg class="ui-svg sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`
 };
 
 // ====== 三星手機「側滑返回手勢」原生級體驗連動（免重裝 APK！） ======
@@ -5179,7 +5073,7 @@ function openFullLightbox(photosArr, startIndex = 0) {
   `).join('');
 
   dots.innerHTML = photosArr.map((_, i) => `<span class="${i === startIndex ? 'on' : ''}"></span>`).join('');
-  counter.textContent = `📷 ${startIndex + 1} / ${photosArr.length}`;
+  counter.textContent = `${startIndex + 1} / ${photosArr.length}`;
   document.getElementById('fullPhotoLightbox').classList.add('open');
   pushBackHistory('lightbox');
 
@@ -6115,7 +6009,7 @@ function renderHomeMilestoneCardHtml() {
   const todayStr = getLocalTodayStr();
   const startStr = milestones && milestones.startDate ? normEvDate(milestones.startDate) : '';
   let daysTogether = 0;
-  let nextHint = '點此設定交往起始日與紀念倒數 ✨';
+  let nextHint = '設定紀念日與倒數';
   if (startStr) {
     daysTogether = Math.max(1, evDiffDays(startStr, todayStr) + 1);
     const nextHundred = Math.ceil(daysTogether / 100) * 100;
@@ -6564,7 +6458,7 @@ function renderHomeTab() {
           <div class="home-sec-wrap" data-home-sec="chart">
             <div class="chart-card">
               <div class="chart-top-bar">
-                <div class="chart-coin-badge"><span class="diamond">📊</span><span>單日購買統計</span></div>
+                <div class="chart-coin-badge"><span class="diamond">${UI_SVG.chart}</span><span>單日購買統計</span></div>
                 <div class="chart-period-pills">
                   <span class="period-pill ${chartMode==='recent'?'active':''}" onclick="setChartMode('recent')">近期日期</span>
                   <span class="period-pill ${chartMode==='top'?'active':''}" onclick="setChartMode('top')">最多購買日</span>
@@ -6610,14 +6504,14 @@ function renderHomeTab() {
           <div class="home-sec-wrap" data-home-sec="recent" style="--recent-h:${sec.height}px;">
             <div class="dark-Showcase-box">
               <div class="dark-box-header">
-                <span style="font-size:13px;font-weight:800;">✨ 最近動態追蹤</span>
+                <span style="font-size:13px;font-weight:800;">最近動態追蹤</span>
                 <div class="dark-box-tabs">
                   <span class="dark-tab ${homeRecentMode==='preorder'?'active':''}" onclick="setHomeRecentMode('preorder')">最近預購</span>
                   <span class="dark-tab ${homeRecentMode==='got'?'active':''}" onclick="setHomeRecentMode('got')">最近購買/到貨</span>
                 </div>
               </div>
               <div class="home-recent-scroll">
-                ${recentList.length === 0 ? `<div style="text-align:center;padding:24px 10px;font-size:12px;color:var(--frosted-blue);">☁️ 尚無資料，請點選右上角「☁️」設定網址或「🔄」同步</div>` : ''}
+                ${recentList.length === 0 ? `<div style="text-align:center;padding:24px 10px;font-size:12px;color:var(--frosted-blue);">尚無收藏動態</div>` : ''}
                 ${recentList.map(it => {
                   const icon = it.category === '娃娃/公仔' ? '🧸' : (it.category === '周邊/其他' ? '🏞️' : '🏎️');
                   const stars = formatRatingStars(it.rating);
@@ -6747,9 +6641,7 @@ function setAddMode(mode) {
 
   const subText = document.getElementById('addModeSubText');
   if (subText) {
-    subText.textContent = isGotMode
-      ? '✅ 現有收藏模式 · 免填預購資訊，可直接為收藏評分'
-      : '⏳ 預購登記模式 · 記錄預購店家、下單時間與預計到貨日';
+    subText.textContent = isGotMode ? '現有收藏' : '預購登記';
   }
 
   const ratingGroup = document.getElementById('ratingFieldGroup');
@@ -6784,7 +6676,7 @@ function buildBrandMenuItemsHtml(brandList, selectedVal) {
 
   const isCustomSel = (selectedVal === '__CUSTOM__');
   const emptyHint = brandList.length === 0
-    ? `<div style="font-size:11px;color:var(--brushed-pewter);padding:6px 8px;font-weight:700;">🧸 尚無已存的娃娃品牌，請點選下方新增：</div>`
+    ? `<div style="font-size:11px;color:var(--brushed-pewter);padding:6px 8px;font-weight:700;">尚無已存品牌</div>`
     : '';
 
   return `
@@ -6916,7 +6808,7 @@ function renderAddTab() {
       <div class="bell-btn" onclick="switchTab('${it ? 'detail' : 'home'}')">✕</div>
     </div>
     <p class="greet-sub" id="addModeSubText" style="margin-bottom:12px;">
-      ${isGotMode ? '✅ 現有收藏模式 · 免填預購資訊，可直接為收藏評分' : '⏳ 預購登記模式 · 記錄預購店家、下單時間與預計到貨日'}
+      ${isGotMode ? '現有收藏' : '預購登記'}
     </p>
 
     <div class="form-card">
@@ -6985,7 +6877,7 @@ function renderAddTab() {
       </div>
 
       <div class="f-group" id="customBrandBox" style="display: ${isCustomBrand ? 'block' : 'none'};">
-        <label class="f-label">✏️ 輸入新品牌名稱（儲存後將自動加入專屬彩色選單）</label>
+        <label class="f-label">新品牌名稱</label>
         <input type="text" class="f-input" id="f_brand_custom" placeholder="例如：T1 / POP MART / 三麗鷗">
       </div>
 
@@ -6999,13 +6891,13 @@ function renderAddTab() {
           <input type="hidden" id="f_rating" value="${currentStars}">
           <div class="holst-select-wrap" id="ratingSelectWrap">
             <div class="holst-select-trigger" onclick="toggleHolstSelect('ratingSelectWrap')">
-              <span id="ratingTriggerLabel" style="color:#D97706;font-weight:900;">${currentStars}</span>
+              <span id="ratingTriggerLabel" style="color:#C9953B;font-weight:900;">${currentStars}</span>
               <span class="holst-select-arrow">▾</span>
             </div>
             <div class="holst-select-menu" style="right:0;left:auto;">
               ${ratingOptions.map(ro => `
                 <div class="holst-select-item ${ro.val===currentStars?'selected':''}" onclick="selectHolstRating('${ro.val}', '${ro.val}')">
-                  <span style="color:#D97706;font-weight:900;">${ro.label}</span><span class="sel-check">✓</span>
+                  <span style="color:#C9953B;font-weight:900;">${ro.label}</span><span class="sel-check">✓</span>
                 </div>
               `).join('')}
             </div>
@@ -7035,19 +6927,18 @@ function renderAddTab() {
         <label class="f-label">收藏照片</label>
         <label class="photo-upload-box">
           <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoPick(event)">
-          <div id="photoPreviewHolder">${it && it.photo ? `<img src="${escHtml(it.photo)}">` : '<span style="font-size:24px;">📸</span>'}</div>
+          <div id="photoPreviewHolder">${it && it.photo ? `<img src="${escHtml(it.photo)}">` : `<span style="color:var(--frosted-blue);display:inline-flex;">${UI_SVG.gallery}</span>`}</div>
           <div style="text-align:left;font-size:12px;">
-            <div style="font-weight:800;color:var(--frosted-blue);">點擊拍攝或上傳照片</div>
-            <div style="color:var(--cloud-cream);opacity:0.75;font-size:10px;">自動壓縮並同步顯示於 Google 試算表與 App</div>
+            <div style="font-weight:800;color:var(--frosted-blue);">上傳照片</div>
           </div>
         </label>
       </div>
     </div>
 
     <button class="submit-pill-btn" onclick="saveCollectible()">
-      <span id="addSubmitBtnText">✓ ${it ? '儲存修改並同步雲端' : (isGotMode ? '新增現有收藏並同步雲端' : '新增預購至收藏庫並同步雲端')}</span>
+      <span id="addSubmitBtnText">${it ? '儲存修改並同步雲端' : (isGotMode ? '新增現有收藏並同步雲端' : '新增預購至收藏庫並同步雲端')}</span>
     </button>
-    ${it ? `<div style="text-align:center;margin-bottom:20px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askRemoveCollectible('${escHtml(it.id)}')">🗑️ 刪除此筆收藏</span></div>` : ''}
+    ${it ? `<div style="text-align:center;margin-bottom:20px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askRemoveCollectible('${escHtml(it.id)}')">刪除此筆收藏</span></div>` : ''}
   `;
 }
 
@@ -7545,7 +7436,7 @@ function toggleEvAllDayFields() {
 
 function openNewEventModal(prefillStart) {
   editingEventId = null;
-  document.getElementById('eventModalTitle').textContent = '🗓️ 新增行事曆事件';
+  document.getElementById('eventModalTitle').textContent = '新增行事曆事件';
   document.getElementById('ev_title').value = '';
   document.getElementById('ev_location').value = '';
   const dashDt = slashToDashDate(selectedCalDate || getLocalTodayStr());
@@ -7572,7 +7463,7 @@ function openEditEventModal(id) {
   const ev = events.find(x => String(x.id) === String(id));
   if (!ev) return;
   editingEventId = ev.id;
-  document.getElementById('eventModalTitle').textContent = '✏️ 編輯行事曆事件';
+  document.getElementById('eventModalTitle').textContent = '編輯行事曆事件';
   document.getElementById('ev_title').value = ev.title || '';
   document.getElementById('ev_location').value = ev.location || '';
   document.getElementById('ev_startDate').value = slashToDashDate(ev.startDate || selectedCalDate);
@@ -7899,7 +7790,7 @@ function renderCalendarTab() {
             <span class="banff-outlined-badge">${escHtml(dr.withWho || '實實 & 寶寶')}</span>
           </div>
           <div class="banff-meta">${escHtml(dr.date)} · ${escHtml(dr.timePoint || '19:00')} ${photos.length > 0 ? `· 📷 已選 ${photos.length} 張照片` : ''}</div>
-          <p class="banff-desc">${escHtml(dr.content || '（草稿尚未填寫完畢，點擊繼續編寫...）')}</p>
+          <p class="banff-desc">${escHtml(dr.content || '尚未填寫內文')}</p>
         </div>
         <div class="banff-footer">
           <div class="banff-foot-left"><span style="color:var(--brushed-pewter);">草稿</span></div>
@@ -7913,10 +7804,8 @@ function renderCalendarTab() {
 
   const dayDiaryCardsHtml = (dayDiaries.length === 0 && dayDrafts.length === 0) ? `
       <div class="banff-diary-card" style="text-align:center;padding:24px 16px;margin-bottom:0;">
-        <div style="font-size:30px;margin-bottom:6px;">📖</div>
-        <div style="font-size:13.5px;font-weight:800;color:var(--plum-noir-dark);margin-bottom:4px;">${escHtml(selectedCalDate)} 尚無日記紀錄</div>
-        <div style="font-size:11px;color:var(--brushed-pewter);margin-bottom:12px;">點擊下方按鈕，紀錄實實與寶寶今天去哪裡、做了什麼吧！</div>
-        <button class="banff-action-btn" style="margin:0 auto;" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')"><span>立即新增當日日記</span><span class="arr-cir">↗</span></button>
+        <div style="font-size:13.5px;font-weight:800;color:var(--plum-noir-dark);margin-bottom:12px;">${escHtml(selectedCalDate)} 尚無日記紀錄</div>
+        <button class="banff-action-btn" style="margin:0 auto;" onclick="openNewDiaryForDate('${escHtml(selectedCalDate)}')"><span>新增當日日記</span><span class="arr-cir">↗</span></button>
       </div>
     ` : dayDiaries.map(d => {
       const photos = getDiaryPhotos(d);
@@ -8142,7 +8031,7 @@ function updateCarouselDots(trackEl, counterId) {
   if (counterId) {
     const cEl = document.getElementById(counterId);
     const total = trackEl.children.length;
-    if (cEl) cEl.textContent = `📷 ${idx + 1} / ${total}`;
+    if (cEl) cEl.textContent = `${idx + 1} / ${total}`;
   }
 }
 
@@ -8172,7 +8061,7 @@ function openDiaryViewModal(id, skipPushHistory = false) {
           <div class="cb-strip-tile" onclick="openChalkboardContinue('${escJsAttr(d.id)}', '${escJsAttr(b.boardId)}')">
             <div class="cb-strip-frame">
               <img src="${escHtml(getBoardPreviewSrc(b))}" alt="黑板 ${i + 1}">
-              <span class="cb-strip-badge">✏️ 接畫</span>
+              <span class="cb-strip-badge">接畫</span>
             </div>
             <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">第 ${i + 1} 張</div>
           </div>
@@ -8183,7 +8072,7 @@ function openDiaryViewModal(id, skipPushHistory = false) {
 
   box.innerHTML = `
     <div class="diary-modal-gallery">
-      ${photos.length > 0 ? `<div class="diary-modal-counter" id="modalPhotoCounter">📷 1 / ${photos.length}</div>` : ''}
+      ${photos.length > 0 ? `<div class="diary-modal-counter" id="modalPhotoCounter">1 / ${photos.length}</div>` : ''}
       <div class="diary-modal-close" onclick="closeDiaryViewModal()">✕</div>
       ${photos.length > 0 ? `
         <div class="diary-carousel-track" onscroll="updateCarouselDots(this, 'modalPhotoCounter')">
@@ -8495,11 +8384,11 @@ function renderVaultBody() {
     });
     window._vaultGalleryUrls = allPhotoEntries.map(p => p.url);
     if (allPhotoEntries.length === 0) {
-      body.innerHTML = `<div style="text-align:center;padding:34px 12px;font-size:12.5px;font-weight:800;color:var(--brushed-pewter);">尚未上傳任何日記照片 📸</div>`;
+      body.innerHTML = `<div style="text-align:center;padding:34px 12px;font-size:12.5px;font-weight:800;color:var(--brushed-pewter);">尚無日記照片</div>`;
       return;
     }
     body.innerHTML = `
-      <div style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-bottom:8px;padding:0 2px;">共收藏 ${allPhotoEntries.length} 張雙人回憶照 · 點照片放大，點右上 📖 讀日記</div>
+      <div style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-bottom:8px;padding:0 2px;font-variant-numeric:tabular-nums;">共 ${allPhotoEntries.length} 張回憶照</div>
       <div class="vault-photo-grid">
         ${allPhotoEntries.map((p, idx) => `
           <div class="vault-photo-tile" onclick="openPhotoFromVault(${idx})">
@@ -8601,8 +8490,8 @@ function renderDiaryTab() {
   return `
     <div class="header-row">
       <div>
-        <h1 class="greet-title">${dr ? '📝 繼續編寫日記草稿' : (d ? '✏️ 編輯日記回憶' : '📖 新增雙人日記')}</h1>
-        <p class="greet-sub">${dr ? '編輯完成後可點擊下方正式發佈' : '記錄今天的回憶與照片'}</p>
+        <h1 class="greet-title">${dr ? '繼續編寫草稿' : (d ? '編輯日記回憶' : '新增雙人日記')}</h1>
+        <p class="greet-sub">${dr ? '草稿續寫' : '今日回憶與照片'}</p>
       </div>
       <div class="bell-btn" onclick="switchTab('calendar')">✕</div>
     </div>
@@ -8612,7 +8501,7 @@ function renderDiaryTab() {
     ${diaryDrafts.length > 0 && !dr ? `
       <div class="draft-box-panel">
         <div class="draft-box-header">
-          <span>📝 草稿箱 (${diaryDrafts.length} 篇)</span>
+          <span>草稿箱 (${diaryDrafts.length} 篇)</span>
         </div>
         ${diaryDrafts.map(item => `
           <div class="draft-item-row" onclick="openDraftForContinue('${escHtml(item.draftId)}')">
@@ -8629,7 +8518,7 @@ function renderDiaryTab() {
 
     <div class="form-card">
       <div class="f-group">
-        <label class="f-label">📅 日記日期</label>
+        <label class="f-label">日記日期</label>
         <input type="text" class="f-input" id="d_date" placeholder="YYYY/MM/DD" value="${escHtml(defaultDate)}" oninput="autoBackupTypingDiary()">
       </div>
 
@@ -8637,7 +8526,7 @@ function renderDiaryTab() {
       <input type="hidden" id="d_time" value="${escHtml(defaultTime)}">
       <div class="holst-time-picker-box">
         <div class="tp-header-row">
-          <span class="tp-header-label">🕒 時間點 (24H 滑動選擇)</span>
+          <span class="tp-header-label">時間</span>
           <div class="tp-header-right">
             <span class="tp-live-time-text" id="tpLiveDisplay">${escHtml(defaultTime)}</span>
           </div>
@@ -8689,32 +8578,31 @@ function renderDiaryTab() {
       </div>
 
       <div class="f-group">
-        <label class="f-label">👥 與誰 (With Whom)</label>
+        <label class="f-label">與誰</label>
         <input type="text" class="f-input" id="d_who" value="${escHtml(d ? d.withWho : coupleProfiles.b.name)}" oninput="autoBackupTypingDiary()">
         <div class="chip-row">
           <span class="mini-chip" onclick="document.getElementById('d_who').value='${escJsAttr(getCouplePairLabel())}';autoBackupTypingDiary();">👩‍❤️‍👨 ${escHtml(getCouplePairLabel())}</span>
           <span class="mini-chip" onclick="document.getElementById('d_who').value='${escJsAttr(coupleProfiles.a.name)}';autoBackupTypingDiary();">${escHtml(getProfileFull('a'))}</span>
           <span class="mini-chip" onclick="document.getElementById('d_who').value='${escJsAttr(coupleProfiles.b.name)}';autoBackupTypingDiary();">${escHtml(getProfileFull('b'))}</span>
-          <span class="mini-chip" onclick="document.getElementById('d_who').value='與朋友們';autoBackupTypingDiary();">🎉 與朋友們</span>
+          <span class="mini-chip" onclick="document.getElementById('d_who').value='與朋友們';autoBackupTypingDiary();">與朋友們</span>
         </div>
       </div>
-      <div class="f-group" style="margin-bottom:0;"><label class="f-label">📍 去哪裡 (Location / 地點)</label><input type="text" class="f-input" id="d_location" placeholder="例如：實實心裡 / 桃園楊梅 / 台北約會" value="${escHtml(d && d.location !== '（未填地點草稿）' ? d.location : '')}" oninput="autoBackupTypingDiary()"></div>
+      <div class="f-group" style="margin-bottom:0;"><label class="f-label">地點</label><input type="text" class="f-input" id="d_location" placeholder="例如：實實心裡 / 桃園楊梅 / 台北約會" value="${escHtml(d && d.location !== '（未填地點草稿）' ? d.location : '')}" oninput="autoBackupTypingDiary()"></div>
     </div>
     <div class="form-card dark-part">
-      <div class="f-group"><label class="f-label">📝 做什麼 / 今日心情日記</label><textarea class="f-textarea" id="d_content" placeholder="寫下今天發生的事情、心情、吃了什麼好料（可隨時按下方先暫存草稿）..." oninput="autoBackupTypingDiary()">${escHtml(d ? d.content : '')}</textarea></div>
+      <div class="f-group"><label class="f-label">今日內容</label><textarea class="f-textarea" id="d_content" placeholder="寫下今天發生的事情與心情..." oninput="autoBackupTypingDiary()">${escHtml(d ? d.content : '')}</textarea></div>
       <div class="f-group" style="margin-bottom:0;">
-        <label class="f-label">📸 回憶照片</label>
+        <label class="f-label">回憶照片</label>
         <label class="photo-upload-box">
           <input type="file" accept="image/*" multiple style="display:none;" onchange="handleDiaryPhotoPick(event)">
-          <span style="font-size:24px;">➕</span>
+          <span style="color:var(--frosted-blue);display:inline-flex;">${UI_SVG.plus}</span>
           <div style="text-align:left;font-size:12px;">
-            <div style="font-weight:800;color:var(--frosted-blue);">點擊選擇照片（目前已選 <span id="diaryPhotoCount">${tempDiaryPhotos.length}</span> 張）</div>
-            <div style="color:var(--cloud-cream);opacity:0.75;font-size:10px;">在相簿內長按照片即可一次勾選多張上傳</div>
+            <div style="font-weight:800;color:var(--frosted-blue);">選擇照片（已選 <span id="diaryPhotoCount">${tempDiaryPhotos.length}</span> 張）</div>
           </div>
         </label>
         <button type="button" class="cb-diary-draw-btn" onclick="openChalkboardForDiaryForm()">
-          <span>🖍️</span>
-          <span>用 S Pen 畫一塊留言黑板（附在這篇日記裡）</span>
+          <span>${UI_SVG.chalk}</span>
+          <span>附加留言黑板</span>
         </button>
         <div class="multi-thumb-strip" id="diaryMultiThumbStrip">
           ${renderDiaryThumbStripHtml()}
@@ -8723,15 +8611,15 @@ function renderDiaryTab() {
     </div>
 
     <button type="button" class="draft-save-pill-btn" onclick="saveDiaryAsDraft()">
-      <span>📝 ${dr ? '更新草稿' : '先暫存為草稿'}</span>
+      <span>${dr ? '更新草稿' : '暫存為草稿'}</span>
     </button>
 
     <button type="button" class="submit-pill-btn" onclick="saveDiaryEntry()">
-      <span>✓ ${editingDiaryId ? '正式儲存修改並同步雲端' : '正式完成日記並同步至雲端'}</span>
+      <span>${editingDiaryId ? '儲存修改並同步雲端' : '發佈日記並同步雲端'}</span>
     </button>
 
-    ${dr ? `<div style="text-align:center;margin-bottom:20px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}')">🗑️ 刪除此篇本機草稿</span></div>` : ''}
-    ${editingDiaryId && !dr ? `<div style="text-align:center;margin-bottom:20px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askRemoveDiaryEntry('${escHtml(editingDiaryId)}')">🗑️ 刪除此篇已發佈日記</span></div>` : ''}
+    ${dr ? `<div style="text-align:center;margin-bottom:20px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}')">刪除此篇草稿</span></div>` : ''}
+    ${editingDiaryId && !dr ? `<div style="text-align:center;margin-bottom:20px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askRemoveDiaryEntry('${escHtml(editingDiaryId)}')">刪除此篇日記</span></div>` : ''}
   `;
 }
 
@@ -8739,7 +8627,7 @@ function renderDiaryThumbStripHtml() {
   return tempDiaryPhotos.map((src, idx) => {
     const matchedBoard = (tempDiaryBoards || []).find(b => b.photoIdx === idx);
     return `
-      <div class="thumb-item" ${matchedBoard ? `onclick="openChalkboardForDiaryForm('${escJsAttr(matchedBoard.boardId)}')" style="cursor:pointer;border:2px solid #8A7459;" title="點擊可接著畫"` : ''}>
+      <div class="thumb-item" ${matchedBoard ? `onclick="openChalkboardForDiaryForm('${escJsAttr(matchedBoard.boardId)}')" style="cursor:pointer;border:2px solid #8A7459;" title="編輯黑板"` : ''}>
         <img src="${escHtml(src)}">
         ${matchedBoard ? `<div style="position:absolute;bottom:2px;left:2px;padding:1px 5px;border-radius:8px;background:rgba(13,27,42,0.78);color:#FAF9F0;font-size:8.5px;font-weight:900;">🖍️ 黑板</div>` : ''}
         <div class="thumb-del" onclick="event.stopPropagation();removeTempDiaryPhoto(${idx})">✕</div>
@@ -9157,7 +9045,7 @@ function buildBudgetDonutHtml(exp, inc, filteredTxs) {
 
   return `
     <div class="bd-donut-wrap">
-      <svg width="168" height="168" viewBox="0 0 168 168">
+      <svg width="168" height="168" viewBox="0 0 168 168" style="max-width:44vw;height:auto;">
         <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(24,36,46,0.10)" stroke-width="15"/>
         ${circlesHtml}
       </svg>
@@ -9178,14 +9066,14 @@ function buildBudgetDonutHtml(exp, inc, filteredTxs) {
 function buildBudgetTrendChartHtml(filteredTxs) {
   const isAllMode = (bdFilterMode === 'all');
   const pts = [];
-  let titleText = '📈 每日消費折線圖';
+  let titleText = '每日消費折線圖';
   let subPrefix = '日均';
   let avgV = 0;
   let activeKey = 1;
   let pillLabel = '';
 
   if (isAllMode) {
-    titleText = `📈 ${bdViewYear}年 每月消費折線圖`;
+    titleText = `${bdViewYear}年 每月消費折線圖`;
     subPrefix = '月均';
     const monthMap = {};
     const monthCntMap = {};
@@ -9265,7 +9153,7 @@ function buildBudgetTrendChartHtml(filteredTxs) {
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
         <div>
           <div style="font-size:12px;font-weight:900;color:#18242E;">${titleText}</div>
-          <div style="font-size:10px;font-weight:700;color:#435966;margin-top:1px;"><span style="color:#355244;font-weight:900;">┄ ${subPrefix} ${fmtBdMoney(avgV)}</span> · 左右滑動並點圓點看明細</div>
+          <div style="font-size:10px;font-weight:700;color:#435966;margin-top:1px;font-variant-numeric:tabular-nums;"><span style="color:#355244;font-weight:900;">┄ ${subPrefix} ${fmtBdMoney(avgV)}</span></div>
         </div>
         <div style="padding:4px 10px;border-radius:99px;font-size:10.5px;font-weight:900;background:rgba(24,36,46,0.84);color:#FAF9F0;white-space:nowrap;font-variant-numeric:tabular-nums;">
           ${pillLabel}
@@ -9760,7 +9648,7 @@ function openStockTxModal(opts = {}) {
     }
   }
 
-  document.getElementById('stockTxModalTitle').textContent = stxEditingId ? '✏️ 編輯台股紀錄' : '📈 記錄台股交易';
+  document.getElementById('stockTxModalTitle').textContent = stxEditingId ? '編輯台股紀錄' : '記錄台股交易';
   document.getElementById('stx_code').value = code;
   document.getElementById('stx_name').value = name;
   document.getElementById('stx_date').value = slashToDashDate(dateStr);
@@ -9859,7 +9747,7 @@ let stManualPriceCode = '';
 function openStockManualPriceModal(code, name, curPrice, ev) {
   if (ev) ev.stopPropagation();
   stManualPriceCode = normalizeStockCode(code);
-  document.getElementById('stManPriceTitle').textContent = `✏️ ${stManualPriceCode} ${name || ''} 現價`;
+  document.getElementById('stManPriceTitle').textContent = `${stManualPriceCode} ${name || ''} 現價`;
   document.getElementById('stManPriceInput').value = curPrice > 0 ? curPrice : '';
   document.getElementById('stockManualPriceModal').classList.add('open');
   pushBackHistory('stockManualPriceModal');
@@ -9922,7 +9810,7 @@ function buildStockAllocDonutHtml(port) {
   }).join('');
   return `
     <div style="display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(24,36,46,0.08);">
-      <svg width="148" height="148" viewBox="0 0 148 148" style="flex-shrink:0;">
+      <svg width="148" height="148" viewBox="0 0 148 148" style="max-width:38vw;height:auto;flex-shrink:0;">
         <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(24,36,46,0.10)" stroke-width="14"/>
         ${circles}
         <text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#435966" font-size="9.5" font-weight="800">持股檔數</text>
@@ -10126,7 +10014,7 @@ function renderStockLedgerBodyHtml() {
                   ${holdingInfo ? `<span style="font-size:9px;font-weight:900;padding:2px 6px;border-radius:99px;background:rgba(78,107,92,0.16);color:#355244;flex-shrink:0;">持有 ${holdingInfo.shares.toLocaleString()}股</span>` : ''}
                 </div>
                 <div style="font-size:10px;font-weight:700;color:#546975;margin-top:3px;">
-                  ${q && q.market ? escHtml(q.market) + ' · ' : ''}${q && q.updatedAt ? '更新 ' + escHtml(q.updatedAt) : '點擊上方「🔄 股價」抓行情'}
+                  ${q && q.market ? escHtml(q.market) + ' · ' : ''}${q && q.updatedAt ? '更新 ' + escHtml(q.updatedAt) : '尚未更新報價'}
                 </div>
               </div>
               <div style="text-align:right;flex-shrink:0;">
@@ -10576,7 +10464,7 @@ function renderBudgetMoreNotesList() {
   const lbl = document.getElementById('bdMoreCatLabel');
   if (lbl) lbl.textContent = `${bdEntryCat} · ${notes.length} 筆常用`;
   const btn = document.getElementById('bdToggleManageNotesBtn');
-  if (btn) btn.textContent = bdManageNotesMode ? '✓ 完成' : '✏️ 管理';
+  if (btn) btn.textContent = bdManageNotesMode ? '完成' : '管理';
   const addRow = document.getElementById('bdAddQuickNoteRow');
   if (addRow) addRow.style.display = bdManageNotesMode ? 'flex' : 'none';
 
@@ -11164,7 +11052,7 @@ function cbToggleBrushStyle() {
   cbBrushStyle = cbBrushStyle === 'chalk' ? 'marker' : 'chalk';
   nativeHaptic('tick');
   const btn = document.getElementById('cbBrushStyleBtn');
-  if (btn) btn.textContent = cbBrushStyle === 'chalk' ? '🖍️ 粉筆' : '🖊️ 馬克筆';
+  if (btn) btn.textContent = cbBrushStyle === 'chalk' ? '粉筆' : '馬克筆';
 }
 function cbPickColor(hex, btn) {
   cbIsEraser = false; cbPanMode = false;
@@ -11272,7 +11160,7 @@ function openChalkboardStudioInternal(opts) {
   if (eBtn) eBtn.classList.remove('active');
   document.querySelectorAll('.cb-bg-swatch').forEach(b => b.classList.toggle('active', b.dataset.cbbg === cbCurrentBg));
   const hud = document.getElementById('cbModeHud');
-  if (hud) hud.textContent = opts.hudText || '✨ 新增空白黑板';
+  if (hud) hud.textContent = opts.hudText || '新增空白黑板';
 
   syncCbTopHeaderUI();
   document.getElementById('chalkboardStudioModal').classList.add('open');
@@ -11646,7 +11534,7 @@ function renderDateChalkboardsStripHtml(dateStr) {
           <div class="cb-strip-tile" onclick="openChalkboardContinue('${escJsAttr(b.diaryId)}', '${escJsAttr(b.boardId)}')">
             <div class="cb-strip-frame">
               <img src="${escHtml(getBoardPreviewSrc(b))}" loading="lazy" decoding="async" alt="黑板 ${i + 1}">
-              <span class="cb-strip-badge">✏️ 接畫</span>
+              <span class="cb-strip-badge">接畫</span>
             </div>
             <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">第 ${i + 1} 張 · ${escHtml(formatAuthorDisplay(b.author))}</div>
           </div>
@@ -11721,7 +11609,7 @@ function renderHomePostsPreviewCardHtml() {
           </div>
           <button type="button" style="border:none;background:rgba(13,27,42,0.08);color:var(--plum-noir-dark);border-radius:99px;padding:5px 10px;font-size:10.5px;font-weight:900;cursor:pointer;flex-shrink:0;" onclick="switchTab('posts')">全部 ›</button>
         </div>
-        <button type="button" class="cb-act-btn dark" style="width:100%;height:38px;margin-top:9px;" onclick="openPostSaveModal({ isPrivate: false })">
+        <button type="button" class="cb-act-btn dark" style="width:100%;height:40px;margin-top:9px;" onclick="openPostSaveModal({ isPrivate: false })">
           ${UI_SVG.plus}<span>新增共享貼文</span>
         </button>
       </div>
@@ -13500,7 +13388,7 @@ function openPostSaveModal(opts = {}) {
     }
   }
 
-  document.getElementById('postSaveModalTitle').textContent = psEditingPostId ? '✏️ 編輯貼文收藏' : '🔖 快速收藏貼文';
+  document.getElementById('postSaveModalTitle').textContent = psEditingPostId ? '編輯貼文收藏' : '快速收藏貼文';
   document.getElementById('ps_url').value = initUrl;
   document.getElementById('ps_platform').value = ['IG', 'Threads', 'YouTube', '蝦皮', 'Maps', '其他'].includes(initPlatform) ? initPlatform : '其他';
   document.getElementById('ps_title').value = initTitle;
@@ -13932,14 +13820,14 @@ function openPostDetailModal(postId, isPrivate) {
   box.innerHTML = `
     <div style="position:relative;">
       ${thumb
-        ? `<div style="width:100%;max-height:280px;overflow:hidden;background:#0D1B2A;cursor:pointer;" onclick="openFullLightbox(['${escJsAttr(thumb)}'], 0)">
-             <img src="${escHtml(thumb)}" style="width:100%;max-height:280px;object-fit:cover;display:block;">
+        ? `<div style="width:100%;max-height:clamp(200px, 32dvh, 280px);overflow:hidden;background:#0D1B2A;cursor:pointer;" onclick="openFullLightbox(['${escJsAttr(thumb)}'], 0)">
+             <img src="${escHtml(thumb)}" style="width:100%;max-height:clamp(200px, 32dvh, 280px);object-fit:cover;display:block;">
            </div>`
         : `<div style="height:120px;background:linear-gradient(135deg, rgba(212,196,168,0.45), rgba(119,141,122,0.28));display:flex;align-items:center;justify-content:center;font-size:40px;">${escHtml(fMeta.icon || '🔖')}</div>`}
       <button type="button" class="diary-modal-close" style="position:absolute;top:10px;right:10px;border:none;cursor:pointer;" onclick="closePostDetailModal()">✕</button>
       <div style="position:absolute;top:10px;left:10px;display:flex;gap:6px;">
         <span class="post-plat-badge ${pCls}">${escHtml(p.platform || '其他')}</span>
-        <span class="post-plat-badge" style="background:${isPrivate ? 'rgba(13,27,42,0.84)' : 'rgba(250,249,240,0.92)'};color:${isPrivate ? '#FAF9F0' : '#355244'};">${isPrivate ? '🔒 私藏' : '💞 共享'}</span>
+        <span class="post-plat-badge" style="background:${isPrivate ? 'rgba(13,27,42,0.84)' : 'rgba(250,249,240,0.92)'};color:${isPrivate ? '#FAF9F0' : '#355244'};">${isPrivate ? '私藏' : '共享'}</span>
       </div>
     </div>
     <div style="padding:14px 16px 16px;overflow-y:auto;">
@@ -13949,14 +13837,14 @@ function openPostDetailModal(postId, isPrivate) {
       </div>
       ${p.note ? `<div style="display:inline-block;padding:4px 10px;border-radius:10px;background:var(--muted-jade-soft);color:#355244;font-size:11.5px;font-weight:900;margin-bottom:10px;"># ${escHtml(p.note)}</div>` : ''}
       ${p.summary ? `<div style="font-size:12.5px;line-height:1.55;color:var(--plum-noir);background:rgba(244,241,222,0.55);padding:10px 12px;border-radius:14px;margin-bottom:11px;white-space:pre-wrap;word-break:break-word;">${escHtml(p.summary)}</div>` : ''}
-      ${p.url ? `<div style="font-size:10.5px;color:var(--brushed-pewter);word-break:break-all;margin-bottom:12px;opacity:0.85;">🔗 ${escHtml(p.url)}</div>` : ''}
+      ${p.url ? `<div style="font-size:10.5px;color:var(--brushed-pewter);word-break:break-all;margin-bottom:12px;opacity:0.85;">${escHtml(p.url)}</div>` : ''}
 
       <div style="display:flex;flex-direction:column;gap:8px;">
-        ${p.url ? `<button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="nativeOpenExternalUrl('${escJsAttr(p.url)}')">🚀 前往原 App 開啟貼文 (${escHtml(p.platform || '連結')})</button>` : ''}
+        ${p.url ? `<button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="nativeOpenExternalUrl('${escJsAttr(p.url)}')">前往原 App 開啟 (${escHtml(p.platform || '連結')})</button>` : ''}
         <div style="display:flex;gap:8px;">
-          ${thumb ? `<button type="button" class="ev-leave-pill" style="flex:1;padding:9px 6px;" onclick="nativeSaveImage('${escJsAttr(thumb)}', 'post_${escJsAttr(p.id)}.jpg')">📥 存相簿</button>` : ''}
-          <button type="button" class="ev-leave-pill" style="flex:1;padding:9px 6px;" onclick="closePostDetailModal();openPostSaveModal({ editId:'${escJsAttr(p.id)}', isPrivate:${isPrivate ? 'true' : 'false'} })">✏️ 編輯/移動</button>
-          <button type="button" class="ev-leave-pill" style="flex:0.8;padding:9px 6px;color:#843830;background:rgba(168,82,72,0.12);" onclick="askDeletePost('${escJsAttr(p.id)}', ${isPrivate ? 'true' : 'false'})">🗑️ 刪除</button>
+          ${thumb ? `<button type="button" class="ev-leave-pill" style="flex:1;padding:9px 6px;" onclick="nativeSaveImage('${escJsAttr(thumb)}', 'post_${escJsAttr(p.id)}.jpg')">存相簿</button>` : ''}
+          <button type="button" class="ev-leave-pill" style="flex:1;padding:9px 6px;" onclick="closePostDetailModal();openPostSaveModal({ editId:'${escJsAttr(p.id)}', isPrivate:${isPrivate ? 'true' : 'false'} })">編輯 / 移動</button>
+          <button type="button" class="ev-leave-pill" style="flex:0.8;padding:9px 6px;color:#843830;background:rgba(168,82,72,0.12);" onclick="askDeletePost('${escJsAttr(p.id)}', ${isPrivate ? 'true' : 'false'})">刪除</button>
         </div>
       </div>
     </div>
@@ -14946,7 +14834,7 @@ function renderWidgetTodoEditor() {
   const m = getActiveWidgetMemoModel();
   const list = Array.isArray(m.todos) ? m.todos : [];
   if (list.length === 0) {
-    box.innerHTML = `<div style="font-size:11px;color:var(--brushed-pewter);padding:4px 2px;">尚無待辦項目，可在下方新增（桌面可直接打勾！）</div>`;
+    box.innerHTML = `<div style="font-size:11px;color:var(--brushed-pewter);padding:4px 2px;">尚無待辦項目</div>`;
     return;
   }
   box.innerHTML = list.map((t, idx) => `
@@ -15173,7 +15061,7 @@ function renderWidgetDiaryPreview() {
         ${d.showDays ? `<span style="background:rgba(13,27,42,0.58);border:1px solid rgba(255,255,255,0.28);color:#F4F1DE;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:99px;">💞 ${daysNum > 0 ? daysNum + ' DAYS' : 'DAYS'}</span>` : ''}
         ${isAuto ? `<span style="background:rgba(94,116,97,0.86);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;">🔄 最新照</span>` : ''}
       </div>
-      ${d.showUnread && unreadCnt > 0 ? `<span style="background:#C85A32;color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;">${unreadCnt} 篇未讀</span>` : ''}
+      ${d.showUnread && unreadCnt > 0 ? `<span style="background:#B85248;color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;">${unreadCnt} 篇未讀</span>` : ''}
     </div>
     <div style="position:absolute;left:11px;right:11px;bottom:${isPol ? 6 : 10}px;display:flex;align-items:flex-end;justify-content:space-between;gap:6px;">
       ${d.showCaption ? `
@@ -15235,7 +15123,7 @@ function toggleWidgetDiaryRecentPicker() {
     });
   });
   if (photoUrls.length === 0) {
-    strip.innerHTML = `<div style="font-size:11px;color:var(--brushed-pewter);padding:6px 2px;">目前尚無日記照片，請先從相簿挑選～</div>`;
+    strip.innerHTML = `<div style="font-size:11px;color:var(--brushed-pewter);padding:6px 2px;">尚無日記照片</div>`;
     return;
   }
   strip.innerHTML = photoUrls.map(u => `
