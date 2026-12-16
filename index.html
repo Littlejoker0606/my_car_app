@@ -1928,8 +1928,8 @@
   .tab-num, .val-main, .dark-row-price, .detail-big-price, .cal-day-cell, .cal-day-badge-num,
   .ms-days-num, .ms-cd-num, .ms-cd-date, .cal-hero-date-title, .cal-hero-stats, .cal-agenda-time,
   .cal-sub-count, .unread-date-chip, .ps-folder-cnt, .hist-val, .hist-date, .tp-live-time-text,
-  .diary-modal-counter, .cl-date, .bd-date-bar, .mag-v1-issue, .mag-v2-page, .mag-v3-bignum,
-  .mag-v3-total, .detail-spec-val {
+  .diary-modal-counter, .cl-date, .bd-date-bar, .mag-v1-issue, .mag-v3-bignum,
+  .mag-v3-total, .mag-v4-kicker, .mag-v5-cell, .detail-spec-val {
     font-variant-numeric: tabular-nums;
   }
   .ui-svg {
@@ -1941,29 +1941,89 @@
   .ui-svg.xs { width: 12px; height: 12px; }
   .ui-svg.lg { width: 19px; height: 19px; }
 
-  /* 專為貼文層疊雜誌準備的全螢幕 3D 抽殼動畫層 */
-  .ps-peel-overlay {
-    position: absolute; inset: 0; z-index: 260; pointer-events: none; overflow: hidden;
+  /* ===== Web 4.5.0：A1 真 DOM 景深層（資料夾開啟／收回零覆蓋層、零閃白、零比例突變） ===== */
+  .screen-scroll {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease;
+    transform-origin: center 42%;
   }
-  .ps-peel-bg-snap {
-    position: absolute; inset: 0; z-index: 1; background: var(--cloud-cream);
-    overflow: hidden; pointer-events: none;
-    transform-origin: center center; will-change: transform, opacity;
+  .screen-scroll.ps-grid-receded {
+    transform: scale(0.935);
+    opacity: 0.24;
+    pointer-events: none;
   }
-  .ps-peel-bg-snap-inner {
-    padding: calc(var(--sat) + 2px) 18px calc(140px + var(--sab));
-    will-change: transform;
+  .ps-open-layer {
+    position: absolute; inset: 0; z-index: 60;
+    background: var(--cloud-cream);
+    padding: calc(var(--sat) + 2px) 18px 0;
+    display: flex; flex-direction: column; overflow: hidden;
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.94);
+    pointer-events: none;
+    transition:
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 230ms ease;
+    will-change: transform, opacity;
   }
-  body.fullscreen-mode .ps-peel-overlay {
-    position: fixed; max-width: 480px; margin: 0 auto;
+  body.fullscreen-mode .ps-open-layer {
+    position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
   }
-  .screen-scroll.posts-mag-mode {
+  .ps-open-layer.is-open {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+  }
+  .ps-open-layer.is-closing {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0) scale(0.93);
+    pointer-events: none;
+    transition:
+      transform 250ms cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 210ms ease;
+  }
+  .ps-open-stage {
+    flex: 1 1 auto; min-height: 0; position: relative; overflow: visible;
+  }
+  .ps-stack-stage {
+    position: absolute; inset: 0;
     display: flex; flex-direction: column;
-    padding-bottom: 0 !important;
-    overflow-y: hidden;
+    transition: opacity 230ms ease, transform 290ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+  .ps-stack-stage.hidden-mode {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+  }
+  .ps-grid-stage {
+    position: absolute; inset: 0 -18px;
+    padding: 4px 18px calc(130px + var(--sab));
+    overflow-y: auto; scrollbar-width: none;
+    opacity: 0; transform: scale(0.96); pointer-events: none;
+    transition: opacity 230ms ease, transform 290ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+  .ps-grid-stage::-webkit-scrollbar { display: none; }
+  .ps-grid-stage.active-mode {
+    opacity: 1; transform: scale(1); pointer-events: auto;
+  }
+  @keyframes psGridCardRise {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  .ps-grid-stage.active-mode .ps-post-card {
+    animation: psGridCardRise 270ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
-  /* 貼文資料夾：齒輪風格設定按鈕 ＋ 右下角風格膠囊與毛玻璃懸浮下拉 */
+  /* B1 底部 10° 資料夾列純局部換頁淡入（零覆蓋層、零陰影重疊閃爍） */
+  @keyframes psMagDeckSwapIn {
+    0%   { opacity: 0.14; transform: translate3d(0, 16px, 0) scale(0.975); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  .ps-mag-deck-wrap.swap-in {
+    animation: psMagDeckSwapIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 貼文資料夾：齒輪整合管理模式 ＋ 統一編輯彈窗樣式 */
   .ps-gear-btn {
     width: 31px; height: 31px; border-radius: 50%;
     border: 1px solid rgba(13, 27, 42, 0.12);
@@ -1978,75 +2038,115 @@
     border-color: var(--plum-noir-dark); box-shadow: 0 4px 12px rgba(13, 27, 42, 0.24);
   }
   .ps-gear-btn.active svg { transform: rotate(60deg); }
-  .ps-folder-item.is-style-mode { cursor: default; }
-  .ps-folder-item.is-style-mode:active { transform: none; }
-  .ps-folder-item.menu-open { z-index: 85; }
-  .ps-style-pill-wrap { position: relative; z-index: 20; }
+  .ps-folder-item.is-style-mode { cursor: pointer; }
+  .ps-folder-item.is-style-mode .ps-pocket-stage {
+    box-shadow: 0 0 0 2px rgba(13, 27, 42, 0.16);
+    border-radius: 20px;
+  }
   .ps-style-pill-btn {
     border: 1px solid rgba(255, 255, 255, 0.85);
-    background: rgba(13, 27, 42, 0.84); color: var(--cloud-cream-pure);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-radius: 99px; padding: 4px 8px 4px 9px;
+    background: rgba(13, 27, 42, 0.86); color: var(--cloud-cream-pure);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 99px; padding: 4px 9px;
     font-family: inherit; font-size: 10px; font-weight: 800;
     display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
-    box-shadow: 0 5px 14px rgba(13, 27, 42, 0.24);
-    animation: psStylePillPop 0.24s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+    box-shadow: 0 5px 14px rgba(13, 27, 42, 0.22);
+    animation: psStylePillPop 0.22s cubic-bezier(0.22, 1.2, 0.36, 1) both;
   }
   @keyframes psStylePillPop {
     0% { opacity: 0; transform: scale(0.84) translateY(4px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
   }
-  .ps-style-pill-btn svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
-  .ps-style-pill-btn.open svg { transform: rotate(180deg); }
   .ps-pocket-front.is-private .ps-style-pill-btn { background: rgba(250, 249, 240, 0.92); color: var(--plum-noir-dark); }
-  .ps-style-dropdown {
-    position: absolute; right: 0; top: calc(100% + 6px); min-width: 152px; padding: 5px; border-radius: 16px;
-    background: linear-gradient(145deg, rgba(250, 249, 240, 0.96) 0%, rgba(244, 241, 222, 0.94) 100%);
-    backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%);
-    border: 1.2px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 14px 32px rgba(13, 27, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    z-index: 120; display: flex; flex-direction: column; gap: 3px;
-    animation: psStyleDropIn 0.18s cubic-bezier(0.22, 1.18, 0.36, 1) both;
-  }
-  .ps-style-dropdown.align-left { right: auto; left: -34px; }
-  .ps-style-dropdown.open-up { top: auto; bottom: calc(100% + 6px); }
-  @keyframes psStyleDropIn {
-    0% { opacity: 0; transform: scale(0.92) translateY(-4px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  .ps-style-opt {
-    border: none; background: transparent; width: 100%; text-align: left; font-family: inherit;
-    padding: 7px 9px; border-radius: 11px; display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; cursor: pointer; color: var(--plum-noir-dark);
-  }
-  .ps-style-opt.selected { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
-  .ps-style-opt-main { display: flex; flex-direction: column; gap: 1px; }
-  .ps-style-opt-name { font-size: 11.5px; font-weight: 900; line-height: 1.2; }
-  .ps-style-opt-sub { font-size: 9.5px; font-weight: 700; opacity: 0.72; }
-  .ps-style-opt-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--muted-jade); opacity: 0; }
-  .ps-style-opt.selected .ps-style-opt-dot { opacity: 1; background: var(--cloud-cream); }
 
-  /* Grid ↔ Stack 同步變大閉合覆蓋層（純 GPU transform/opacity 零重排、嚴格 2D 層級零穿幫） */
-  .ps-converge-card {
-    position: absolute; left: 0; top: 0; overflow: hidden;
-    background: var(--cloud-cream-pure);
-    border-radius: 26px;
-    box-shadow: 0 18px 36px rgba(13, 27, 42, 0.20);
-    border: 1.5px solid rgba(255, 255, 255, 0.90);
-    transform-origin: center center;
-    will-change: transform, opacity;
-    contain: layout style;
+  /* 統一資料夾新增／編輯彈窗（12色票＋調色盤＋30 Emoji＋4雜誌版型） */
+  .pf-live-wrap {
+    display: flex; align-items: center; gap: 13px;
+    padding: 11px 12px; border-radius: 18px; margin-bottom: 12px;
+    background: var(--cloud-cream); border: 1px solid rgba(13,27,42,0.08);
   }
-  .ps-conv-layer-mag {
-    position: absolute; left: 0; top: 0; z-index: 1;
-    transform-origin: top left; pointer-events: none;
-    will-change: transform;
+  .pf-mini-folder { width: 76px; height: 64px; position: relative; flex-shrink: 0; }
+  .pf-mini-tab { position: absolute; top: 0; left: 4px; width: 30px; height: 11px; border-radius: 6px 6px 0 0; }
+  .pf-mini-back { position: absolute; left: 0; right: 0; top: 7px; bottom: 0; border-radius: 9px 11px 12px 12px; }
+  .pf-mini-glass {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 44px;
+    border-radius: 10px 10px 12px 12px;
+    background: linear-gradient(155deg, rgba(255,255,255,0.54), rgba(255,255,255,0.22));
+    border: 1px solid rgba(255,255,255,0.65);
+    padding: 5px 7px; display: flex; flex-direction: column; justify-content: space-between;
   }
-  .ps-conv-layer-grid {
-    position: absolute; left: 0; top: 0; z-index: 2;
-    background: var(--cloud-cream-pure);
-    transform-origin: top left; pointer-events: none;
-    will-change: opacity;
+  .pf-mini-glass.is-private {
+    background: linear-gradient(155deg, rgba(27,38,59,0.72), rgba(13,27,42,0.54));
+    border-color: rgba(255,255,255,0.32);
+  }
+  .pf-mini-emoji { font-size: 14px; line-height: 1; }
+  .pf-mini-name { font-size: 9.5px; font-weight: 900; color: #FFF; text-shadow: 0 1px 4px rgba(13,27,42,0.40); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pf-tone-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; justify-items: center; align-items: center;
+  }
+  .pf-tone-dot {
+    width: 32px; height: 32px; border-radius: 11px; border: 2px solid transparent;
+    cursor: pointer; transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 3px 8px rgba(13,27,42,0.12);
+    padding: 0;
+  }
+  .pf-tone-dot:active { transform: scale(0.90); }
+  .pf-tone-dot.active {
+    border-color: var(--plum-noir-dark);
+    box-shadow: 0 0 0 2px #FFF, 0 0 0 4px var(--plum-noir-dark);
+  }
+  .pf-tone-custom {
+    width: 32px; height: 32px; border-radius: 11px; position: relative; overflow: hidden;
+    background: conic-gradient(#D98A7C, #D8B474, #87A38B, #6E91AE, #9985A8, #D98A7C);
+    border: 2px solid rgba(13,27,42,0.16); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px rgba(13,27,42,0.12);
+  }
+  .pf-tone-custom.active {
+    border-color: var(--plum-noir-dark);
+    box-shadow: 0 0 0 2px #FFF, 0 0 0 4px var(--plum-noir-dark);
+  }
+  .pf-tone-custom input[type="color"] {
+    position: absolute; inset: -6px; width: 46px; height: 46px; opacity: 0; cursor: pointer;
+  }
+  .pf-tone-plus {
+    width: 15px; height: 15px; border-radius: 50%; background: rgba(250,249,240,0.92);
+    color: var(--plum-noir-dark); font-size: 11px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; pointer-events: none;
+  }
+  .pf-style-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .pf-style-opt {
+    border-radius: 13px; border: 1.5px solid rgba(13,27,42,0.11);
+    background: var(--cloud-cream); padding: 8px 9px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; text-align: left; font-family: inherit;
+    transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pf-style-opt.active {
+    border-color: var(--plum-noir-dark); background: #FFFFFF;
+    box-shadow: 0 5px 14px rgba(13,27,42,0.10);
+  }
+  .pf-style-wire {
+    width: 28px; height: 38px; border-radius: 5px; background: var(--cloud-cream-pure);
+    border: 1px solid rgba(13,27,42,0.18); padding: 3px; flex-shrink: 0;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .pf-sw-l { height: 2px; border-radius: 2px; background: rgba(13,27,42,0.34); }
+  .pf-sw-b { border-radius: 2px; background: rgba(119,141,122,0.44); }
+  .pf-style-name { font-size: 11.5px; font-weight: 900; color: var(--plum-noir-dark); line-height: 1.2; }
+  .pf-style-sub { font-size: 9.5px; font-weight: 600; color: var(--brushed-pewter); margin-top: 2px; }
+  .pf-emoji-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px;
+  }
+  .pf-emoji-chip {
+    height: 32px; border-radius: 9px; border: 1px solid rgba(13,27,42,0.09);
+    background: var(--cloud-cream); font-size: 15px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.14s ease, background 0.14s ease; padding: 0;
+  }
+  .pf-emoji-chip.active {
+    background: var(--plum-noir-dark); border-color: var(--plum-noir-dark); transform: scale(1.06);
   }
 
   /* 貼文資料夾排序模式 */
@@ -2119,46 +2219,7 @@
     box-shadow: 0 3px 8px rgba(13,27,42,0.22);
   }
 
-  /* 3D 抽殼動畫組件 */
-  .ps-peel-assembly { position: absolute; left: 0; top: 0; z-index: 4; transform-origin: center center; will-change: transform; }
-  .ps-peel-shell-back {
-    position: absolute; left: 0; right: 0; top: 10%; bottom: 0; z-index: 1;
-    transform-origin: center bottom; will-change: transform, opacity;
-  }
-  .ps-peel-tab { position: absolute; top: -15px; left: 0; width: 38%; height: 20px; border-radius: 10px 10px 0 0; }
-  .ps-peel-back-panel { position: absolute; inset: 0; border-radius: 24px; box-shadow: 0 14px 30px rgba(13,27,42,0.16); }
-  .ps-peel-pages-wrap { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 2; transform-origin: center center; will-change: transform; }
-  .ps-peel-sheet-item {
-    position: absolute; left: 0; right: 0; top: 0; height: 100%; border-radius: 26px; overflow: hidden;
-    box-shadow: 0 18px 36px rgba(13,27,42,0.18); border: 1.5px solid rgba(255,255,255,0.88);
-    transform-origin: center top; will-change: transform, opacity;
-  }
-  .ps-peel-shell-front {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 64%; z-index: 3;
-    border-radius: 22px 22px 26px 26px;
-    background: linear-gradient(155deg, rgba(250,249,240,0.90), rgba(244,241,222,0.74));
-    border: 1.5px solid rgba(255,255,255,0.80); border-top: 2px solid rgba(255,255,255,0.94);
-    box-shadow: 0 16px 32px rgba(13,27,42,0.16);
-    padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;
-    transform-origin: center bottom; will-change: transform, opacity;
-  }
-  .ps-peel-shell-front.is-private {
-    background: linear-gradient(155deg, rgba(27,38,59,0.90), rgba(13,27,42,0.78));
-    border-color: rgba(255,255,255,0.34); color: var(--cloud-cream-pure);
-  }
-  .ps-peel-front-badge {
-    width: 48px; height: 48px; border-radius: 16px; background: rgba(250,249,240,0.88);
-    display: grid; place-items: center; font-size: 24px; box-shadow: 0 6px 14px rgba(13,27,42,0.12);
-  }
-  .ps-peel-front-title {
-    font-size: 17px; font-weight: 900; color: var(--plum-noir-dark);
-    text-shadow: 0 1px 8px rgba(255,255,255,0.75);
-  }
-  .ps-peel-shell-front.is-private .ps-peel-front-title {
-    color: var(--cloud-cream-pure); text-shadow: 0 1px 6px rgba(0,0,0,0.45);
-  }
-
-  /* 方案 A 彈性層疊雜誌卡片堆（上下滑動翻頁 ＋ 右側直排圓點） */
+  /* 彈性層疊雜誌卡片堆（上下滑動翻頁 ＋ 右側直排圓點） */
   .ps-mag-stage-row {
     flex: 1 1 auto; min-height: clamp(250px, 42dvh, 360px); margin-top: 6px;
     display: flex; align-items: stretch; gap: 8px; position: relative;
@@ -2191,7 +2252,7 @@
   }
   .ps-mag-rail-dot.on { width: 5px; height: 18px; background: var(--plum-noir-dark); }
 
-  /* 3 款北歐編輯感雜誌版型（Kinfolk / POPEYE / Casa BRUTUS） */
+  /* 4 款奶油北歐雜誌版型（Kinfolk / Casa BRUTUS / Cereal / &Premium） */
   .mag-link-pill {
     display: inline-flex; align-items: center; gap: 5px;
     border-radius: 999px; padding: 7px 13px;
@@ -2218,22 +2279,7 @@
   .mag-v1-author { font-size: 10.5px; font-weight: 700; color: var(--brushed-pewter); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mag-v1-cta { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
 
-  /* 02 POPEYE 全出血封面誌 */
-  .mag-v2 { width: 100%; height: 100%; position: relative; background: var(--plum-noir-dark); color: var(--cloud-cream-pure); overflow: hidden; cursor: pointer; }
-  .mag-v2 img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-  .mag-v2-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,27,42,0.42) 0%, rgba(13,27,42,0.04) 24%, rgba(13,27,42,0.06) 48%, rgba(13,27,42,0.78) 76%, rgba(13,27,42,0.96) 100%); }
-  .mag-v2-masthead { position: absolute; top: 15px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid rgba(250,249,240,0.28); }
-  .mag-v2-plat { font-size: 10.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 6px rgba(13,27,42,0.45); }
-  .mag-v2-page { padding: 3px 9px; border-radius: 99px; background: rgba(13,27,42,0.44); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(250,249,240,0.24); font-size: 10px; font-weight: 800; flex-shrink: 0; }
-  .mag-v2-bottom { position: absolute; left: 17px; right: 17px; bottom: 16px; }
-  .mag-v2-tag-outline { display: inline-flex; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(250,249,240,0.42); background: rgba(13,27,42,0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 10px; font-weight: 800; margin-bottom: 9px; }
-  .mag-v2-title { font-size: 20.5px; font-weight: 900; line-height: 1.24; letter-spacing: -0.4px; }
-  .mag-v2-summary { margin-top: 7px; font-size: 11.8px; font-weight: 500; line-height: 1.54; color: rgba(250,249,240,0.84); }
-  .mag-v2-foot { margin-top: 13px; padding-top: 10px; border-top: 1px solid rgba(250,249,240,0.20); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .mag-v2-author { font-size: 10.5px; font-weight: 700; color: rgba(250,249,240,0.80); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mag-v2-cta { background: rgba(250,249,240,0.92); color: var(--plum-noir-dark); }
-
-  /* 03 Casa BRUTUS 非對稱編輯索引頁 */
+  /* 02 Casa BRUTUS 非對稱編輯索引頁 */
   .mag-v3 { width: 100%; height: 100%; background: linear-gradient(168deg, #F6F3E4 0%, #FAF9F0 58%, #EFEAD4 100%); color: var(--plum-noir-dark); padding: 15px 15px 14px; display: flex; flex-direction: column; cursor: pointer; }
   .mag-v3-split { flex: 1 1 auto; min-height: 155px; display: grid; grid-template-columns: 1.85fr 1fr; gap: 12px; padding-bottom: 13px; border-bottom: 1.2px solid rgba(13,27,42,0.14); }
   .mag-v3-photo { border-radius: 14px; overflow: hidden; position: relative; background: linear-gradient(150deg, #5F7763 0%, #273A4F 100%); box-shadow: 0 10px 22px rgba(13,27,42,0.12); }
@@ -2248,11 +2294,50 @@
   .mag-v3-meta-v { font-size: 11px; font-weight: 800; color: var(--plum-noir-dark); margin-top: 2px; line-height: 1.3; word-break: break-word; }
   .mag-v3-meta-v.terra { color: var(--unread-terra-deep); }
   .mag-v3-lower { flex-shrink: 0; padding-top: 12px; }
-  .mag-v3-title { font-size: 17.5px; font-weight: 900; line-height: 1.30; }
+  .mag-v3-title { font-family: 'Noto Serif TC', 'Noto Sans TC', serif; font-size: 17.5px; font-weight: 900; line-height: 1.30; }
   .mag-v3-summary { margin-top: 6px; font-size: 11.8px; font-weight: 500; line-height: 1.58; color: var(--brushed-pewter); }
   .mag-v3-foot { margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(13,27,42,0.09); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .mag-v3-author { font-size: 10.5px; font-weight: 700; color: var(--brushed-pewter); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mag-v3-cta { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
+
+  /* 03 Cereal 藝廊明信片（照片零遮擋・內細框置中） */
+  .mag-v4 { width: 100%; height: 100%; background: #FBF9F2; color: var(--plum-noir-dark); padding: 11px; display: flex; cursor: pointer; }
+  .mag-v4-inner { flex: 1; border-radius: 17px; border: 1px solid rgba(13,27,42,0.11); padding: 14px 15px 12px; display: flex; flex-direction: column; min-width: 0; }
+  .mag-v4-head { text-align: center; flex-shrink: 0; }
+  .mag-v4-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--brushed-pewter); opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mag-v4-title { margin-top: 6px; font-family: 'Noto Serif TC', 'Noto Sans TC', serif; font-size: 17.5px; font-weight: 900; line-height: 1.32; color: var(--plum-noir-dark); }
+  .mag-v4-rule { width: 26px; height: 1.5px; background: var(--muted-jade); margin: 9px auto 11px; border-radius: 2px; }
+  .mag-v4-frame { flex: 1 1 auto; min-height: 140px; border-radius: 6px; overflow: hidden; position: relative; box-shadow: 0 8px 20px rgba(13,27,42,0.08); margin: 0 2px; }
+  .mag-v4-frame img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .mag-v4-caption-area { flex-shrink: 0; text-align: center; padding: 11px 6px 2px; }
+  .mag-v4-tag { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 10px; border-radius: 6px; background: rgba(184,82,72,0.10); color: var(--unread-terra-deep); font-size: 10px; font-weight: 800; letter-spacing: 0.3px; }
+  .mag-v4-summary { margin-top: 6px; font-size: 11.5px; font-weight: 500; line-height: 1.56; color: var(--brushed-pewter); }
+  .mag-v4-foot { margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(13,27,42,0.09); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+  .mag-v4-author { font-size: 10.5px; font-weight: 700; color: var(--brushed-pewter); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 04 &Premium 印刷格線誌（三格刊頭・雙欄報刊排版） */
+  .mag-v5 { width: 100%; height: 100%; background: #F5F2E4; color: var(--plum-noir-dark); padding: 12px; display: flex; cursor: pointer; }
+  .mag-v5-sheet { flex: 1; border: 1px solid rgba(13,27,42,0.18); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .mag-v5-topbar { display: grid; grid-template-columns: 1fr 1.3fr 0.85fr; border-bottom: 1px solid rgba(13,27,42,0.18); flex-shrink: 0; }
+  .mag-v5-cell { padding: 7px 6px; font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mag-v5-cell:not(:last-child) { border-right: 1px solid rgba(13,27,42,0.18); }
+  .mag-v5-cell.num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 13.5px; font-weight: 700; }
+  .mag-v5-photo-wrap { flex: 1 1 auto; min-height: 148px; padding: 10px 10px 0; display: flex; flex-direction: column; border-bottom: 1px solid rgba(13,27,42,0.18); }
+  .mag-v5-photo { flex: 1; border-radius: 6px; overflow: hidden; min-height: 112px; position: relative; }
+  .mag-v5-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .mag-v5-figbar { height: 26px; display: flex; align-items: center; justify-content: space-between; font-size: 9px; font-weight: 800; letter-spacing: 0.9px; color: var(--brushed-pewter); }
+  .mag-v5-figdot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted-jade); flex-shrink: 0; }
+  .mag-v5-lower { flex-shrink: 0; display: grid; grid-template-columns: 1.5fr 1fr; min-height: 148px; }
+  .mag-v5-left { padding: 11px 11px 11px 12px; border-right: 1px solid rgba(13,27,42,0.18); display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; }
+  .mag-v5-title { font-family: 'Noto Serif TC', 'Noto Sans TC', serif; font-size: 16px; font-weight: 900; line-height: 1.32; }
+  .mag-v5-summary { margin-top: 6px; font-size: 11px; font-weight: 500; line-height: 1.54; color: var(--brushed-pewter); }
+  .mag-v5-right { padding: 10px 9px 10px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .mag-v5-meta-row { padding-bottom: 7px; border-bottom: 1px solid rgba(13,27,42,0.11); }
+  .mag-v5-meta-row.no-border { border-bottom: none; padding-bottom: 0; padding-top: 6px; }
+  .mag-v5-mk { font-size: 8.5px; font-weight: 800; letter-spacing: 0.9px; color: var(--brushed-pewter); opacity: 0.78; }
+  .mag-v5-mv { font-size: 10.8px; font-weight: 800; margin-top: 2px; line-height: 1.3; color: var(--plum-noir-dark); word-break: break-word; }
+  .mag-v5-mv.terra { color: var(--unread-terra-deep); }
+  .mag-v5-cta { width: 100%; justify-content: center; padding: 6px 7px; font-size: 10px; margin-top: 7px; background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
 
   /* 底部無縫過渡 ＋ 10° 側置層疊液態毛玻璃資料夾快切列（固定高度貼齊導覽列正上方） */
   .ps-shelf-section {
@@ -2266,8 +2351,13 @@
       rgba(223,216,186,0.80) 52%,
       rgba(211,202,169,0.96) 100%
     );
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     will-change: transform, opacity;
+  }
+  .ps-shelf-section.slide-away {
+    transform: translate3d(0, 105%, 0);
+    opacity: 0;
+    pointer-events: none;
   }
   .ps-shelf-section::before {
     content: ""; position: absolute; left: 16%; right: 16%; top: 14px; height: 22px;
@@ -2612,7 +2702,7 @@
 <div class="phone-frame">
   <div class="bd-alpine-backdrop" id="budgetAlpineBackdrop"></div>
   <div class="screen-scroll home-mode" id="screenContent"></div>
-  <div class="ps-peel-overlay" id="postPeelOverlay"></div>
+  <div class="ps-open-layer" id="psOpenLayer"></div>
 
   <div class="trantor-dock-container">
     <div class="pill-expand-dock" id="pillExpandDock">
@@ -3131,52 +3221,64 @@
   </div>
 </div>
 
-<!-- 新增貼文資料夾彈窗（支援共享／私藏 ＋ Holst 液態毛玻璃底色） -->
+<!-- 新增／編輯貼文資料夾統一彈窗（12色票＋自由調色盤＋30 Emoji＋4雜誌版型） -->
 <div class="modal-overlay" id="postFolderModal" style="z-index:2330;" onclick="if(event.target===this)closePostFolderModal()">
-  <div class="modal-panel compact">
-    <div class="event-modal-head">
-      <h3 style="margin:0;font-size:15.5px;font-weight:900;">新增貼文資料夾</h3>
+  <div class="modal-panel compact" style="max-height:88dvh;display:flex;flex-direction:column;">
+    <div class="event-modal-head" style="flex-shrink:0;">
+      <h3 id="pfModalTitle" style="margin:0;font-size:15.5px;font-weight:900;">新增貼文資料夾</h3>
       <button type="button" class="event-modal-close" onclick="closePostFolderModal()">✕</button>
     </div>
 
-    <div class="f-group">
-      <label class="f-label">資料夾隱私模式</label>
-      <div style="display:flex;gap:8px;">
-        <button type="button" id="pfScopeSharedBtn" class="ev-leave-pill active" style="flex:1;padding:8px;" onclick="setNewFolderScope('shared')">雙人共享</button>
-        <button type="button" id="pfScopePrivateBtn" class="ev-leave-pill" style="flex:1;padding:8px;" onclick="setNewFolderScope('private')">個人私藏</button>
+    <div style="overflow-y:auto;scrollbar-width:none;padding-bottom:4px;">
+      <div class="pf-live-wrap">
+        <div class="pf-mini-folder">
+          <div class="pf-mini-tab" id="pfLiveTab"></div>
+          <div class="pf-mini-back" id="pfLiveBack"></div>
+          <div class="pf-mini-glass" id="pfLiveGlass">
+            <div class="pf-mini-emoji" id="pfLiveEmoji">📁</div>
+            <div class="pf-mini-name" id="pfLiveName">新資料夾</div>
+          </div>
+        </div>
+        <div style="min-width:0;flex:1;">
+          <div id="pfLiveMeta" style="font-size:11.5px;font-weight:800;color:var(--brushed-pewter);margin-bottom:6px;"></div>
+          <input type="text" class="f-input" id="pf_folder_name" maxlength="16" placeholder="輸入資料夾名稱" style="width:100%;padding:8px 11px;font-size:13px;" oninput="updatePostFolderModalPreview()">
+        </div>
+      </div>
+
+      <div class="f-group" id="pfScopeGroup">
+        <label class="f-label">資料夾隱私模式</label>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="pfScopeSharedBtn" class="ev-leave-pill active" style="flex:1;padding:8px;" onclick="setNewFolderScope('shared')">雙人共享</button>
+          <button type="button" id="pfScopePrivateBtn" class="ev-leave-pill" style="flex:1;padding:8px;" onclick="setNewFolderScope('private')">個人私藏</button>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label class="f-label" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>資料夾顏色</span>
+          <span id="pfToneNameLabel" style="font-size:10px;opacity:0.78;font-weight:800;"></span>
+        </label>
+        <div class="pf-tone-grid" id="pfTonePickRow"></div>
+      </div>
+
+      <div class="f-group">
+        <label class="f-label">雜誌卡片版型</label>
+        <div class="pf-style-grid" id="pfStylePickRow"></div>
+      </div>
+
+      <div class="f-group" style="margin-bottom:12px;">
+        <label class="f-label" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>圖示</span>
+          <input type="text" class="f-input" id="pf_folder_icon" value="📁" maxlength="6" placeholder="自訂" style="width:58px;height:30px;text-align:center;font-size:15px;padding:2px 4px;" oninput="onPostFolderCustomEmojiInput(this.value)">
+        </label>
+        <div class="pf-emoji-grid" id="pfEmojiPickRow"></div>
       </div>
     </div>
 
-    <div class="f-group">
-      <label class="f-label">圖示與資料夾名稱</label>
-      <div style="display:flex;gap:8px;">
-        <input type="text" class="f-input" id="pf_folder_icon" value="📁" maxlength="6" style="width:54px;text-align:center;font-size:18px;padding:6px;">
-        <input type="text" class="f-input" id="pf_folder_name" placeholder="例：台北咖啡廳 / 穿搭靈感" style="flex:1;padding:9px 11px;font-size:13px;">
-      </div>
-      <div class="chip-row" style="margin-top:7px;">
-        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🍜'">🍜</span>
-        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='☕'">☕</span>
-        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='✈️'">✈️</span>
-        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🏎️'">🏎️</span>
-        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🧸'">🧸</span>
-        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🛍️'">🛍️</span>
-        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🎬'">🎬</span>
-        <span class="mini-chip" onclick="document.getElementById('pf_folder_icon').value='🔒'">🔒</span>
-      </div>
+    <div style="display:flex;gap:8px;flex-shrink:0;padding-top:8px;border-top:1px solid rgba(13,27,42,0.07);">
+      <button type="button" id="pfDeleteBtn" style="display:none;height:42px;padding:0 14px;border-radius:99px;border:1px solid rgba(184,82,72,0.28);background:rgba(184,82,72,0.10);color:var(--unread-terra-deep);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;flex-shrink:0;" onclick="deleteEditingPostFolderFromModal()">刪除</button>
+      <button type="button" id="pfSubmitBtn" class="submit-pill-btn" style="flex:1;height:42px;font-size:13px;margin-bottom:0;" onclick="confirmSavePostFolder()">建立資料夾</button>
     </div>
-
-    <div class="f-group">
-      <label class="f-label">Holst 毛玻璃口袋底色</label>
-      <div style="display:flex;gap:8px;" id="pfTonePickRow">
-        <button type="button" class="ev-leave-pill active" data-tone="jade" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('jade')">鼠尾草</button>
-        <button type="button" class="ev-leave-pill" data-tone="sand" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('sand')">暖沙金</button>
-        <button type="button" class="ev-leave-pill" data-tone="pewter" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('pewter')">岩石藍</button>
-        <button type="button" class="ev-leave-pill" data-tone="terra" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('terra')">赤陶粉</button>
-        <button type="button" class="ev-leave-pill" data-tone="noir" style="flex:1;padding:7px 4px;" onclick="setNewFolderTone('noir')">私密黑</button>
-      </div>
-    </div>
-
-    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmCreatePostFolder()">建立資料夾</button>
   </div>
 </div>
 
@@ -3529,7 +3631,15 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 4.4.2 · 最新</span><span class="cl-date">2026/12/16</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 4.5.0 · 最新</span><span class="cl-date">2026/12/16</span></div>
+          <ul class="cl-list">
+            <li>貼文收藏全面改用 A1/B1/C1 真 DOM 景深動畫架構，徹底移除覆蓋層假影，根治收回比例突變與底部資料夾列切換陰影閃爍</li>
+            <li>升級 4 款奶油北歐雜誌卡片版型（保留 Kinfolk、Casa BRUTUS，新增 Cereal 藝廊明信片與 &amp;Premium 印刷格線誌，移除 POPEYE）</li>
+            <li>新增 12 款北歐低飽和資料夾色票＋自由調色盤與 30 款快選 Emoji，並於齒輪管理模式整合編輯與「完成」按鈕</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.4.2</span><span class="cl-date">2026/12/16</span></div>
           <ul class="cl-list">
             <li>貼文收藏新增縮圖預解碼快取池與 img.decode() 啟動閘門，根治展開 2 欄網格與收回層疊瞬間的空白卡片問題</li>
             <li>點開與收合資料夾升級漸退底層快照＋雙幀重疊交接，徹底消滅起頭閃白與結尾眨眼</li>
@@ -3802,7 +3912,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.4.2';
+const APP_WEB_VERSION = '4.5.0';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -5897,9 +6007,17 @@ function switchTab(tab, fromPopState = false, fromScrub = false) {
   if (tab !== 'posts') {
     psAnimToken++;
     postPeelAnimating = false;
+    postFolderAnimatingClose = false;
+    postOpenFolderId = null;
     postSortMode = false;
-    const peelOv = document.getElementById('postPeelOverlay');
-    if (peelOv) peelOv.innerHTML = '';
+    postStyleMode = false;
+    const scEl = document.getElementById('screenContent');
+    if (scEl) scEl.classList.remove('ps-grid-receded');
+    const openLayer = document.getElementById('psOpenLayer');
+    if (openLayer) {
+      openLayer.classList.remove('is-open', 'is-closing');
+      openLayer.innerHTML = '';
+    }
   } else {
     psPrewarmPostsTabFolders();
   }
@@ -11625,14 +11743,72 @@ function renderDateChalkboardsStripHtml(dateStr) {
   `;
 }
 
-// ====== v4.0 跨平台貼文收藏夾引擎（方案 C：雲端雙人共享 ＋ 本機獨立私藏 ＋ 液態毛玻璃口袋） ======
-const POST_FOLDER_TONE_STYLES = {
-  jade:   { tab: '#5F7462', back: 'linear-gradient(145deg, #7C9480, #59705D)' },
-  sand:   { tab: '#B8A280', back: 'linear-gradient(145deg, #DACBB0, #B8A07B)' },
-  pewter: { tab: '#354C66', back: 'linear-gradient(145deg, #546F8D, #3A526E)' },
-  terra:  { tab: '#A35E56', back: 'linear-gradient(145deg, #C7827A, #A45E56)' },
-  noir:   { tab: '#0F1A2A', back: 'linear-gradient(145deg, #21324A, #0D1B2A)' }
-};
+// ====== v4.5 跨平台貼文收藏夾引擎（12色票＋自由調色盤＋A1/B1/C1 真 DOM 零閃爍動畫） ======
+const POST_FOLDER_TONE_LIST = [
+  { id: 'jade',   name: '霧鼠尾草', hex: '#7C9480', tab: '#5F7462', back: 'linear-gradient(145deg, #95AC98, #647D68)' },
+  { id: 'pewter', name: '峽灣霧藍', hex: '#546F8D', tab: '#354C66', back: 'linear-gradient(145deg, #748FA9, #45607D)' },
+  { id: 'sand',   name: '焦糖暖沙', hex: '#C2A783', tab: '#9A815E', back: 'linear-gradient(145deg, #D5BE9E, #A88D68)' },
+  { id: 'terra',  name: '暖磚陶紅', hex: '#BA7169', tab: '#8F4C44', back: 'linear-gradient(145deg, #CE8B83, #A05951)' },
+  { id: 'plum',   name: '靜謐紫藤', hex: '#8A7B99', tab: '#5C4F6B', back: 'linear-gradient(145deg, #A496B3, #706280)' },
+  { id: 'oat',    name: '奶油燕麥', hex: '#A99C85', tab: '#766B56', back: 'linear-gradient(145deg, #C0B5A0, #8E826B)' },
+  { id: 'olive',  name: '灰調抹茶', hex: '#7F8D6A', tab: '#546143', back: 'linear-gradient(145deg, #9AA785, #687655)' },
+  { id: 'rose',   name: '煙燻玫瑰', hex: '#B58086', tab: '#825158', back: 'linear-gradient(145deg, #CA999E, #9A666D)' },
+  { id: 'amber',  name: '暖杏琥珀', hex: '#C28F5E', tab: '#8E6036', back: 'linear-gradient(145deg, #D5A87C, #A77547)' },
+  { id: 'teal',   name: '深海墨青', hex: '#557E82', tab: '#335558', back: 'linear-gradient(145deg, #719B9F, #41686C)' },
+  { id: 'pine',   name: '霧灰松木', hex: '#5D706A', tab: '#394A45', back: 'linear-gradient(145deg, #778A84, #485B55)' },
+  { id: 'noir',   name: '深海墨黑', hex: '#1B263B', tab: '#0F1A2A', back: 'linear-gradient(145deg, #2B3D57, #0D1B2A)' }
+];
+const POST_FOLDER_TONE_STYLES = POST_FOLDER_TONE_LIST.reduce((acc, t) => { acc[t.id] = t; return acc; }, {});
+
+const POST_FOLDER_EMOJI_PRESETS = [
+  '🍜','☕','🍰','🍣','🍷','🍳','🥐','🧋',
+  '✈️','🗻','🏖️','🏕️','🚂','🎡','📸','🗺️',
+  '🧸','🛍️','🪴','🕯️','📚','🎬','🎧','🎨',
+  '🚗','🏍️','🏋️','🐾','🔒','✨'
+];
+
+function psHexToHsl(hex) {
+  let c = String(hex || '').replace('#', '');
+  if (c.length === 3) c = c.split('').map(x => x + x).join('');
+  if (!/^[0-9a-fA-F]{6}$/.test(c)) return { h: 140, s: 18, l: 52 };
+  const r = parseInt(c.slice(0, 2), 16) / 255;
+  const g = parseInt(c.slice(2, 4), 16) / 255;
+  const b = parseInt(c.slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0, l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+      case g: h = (b - r) / d + 2; break;
+      case b: h = (r - g) / d + 4; break;
+    }
+    h *= 60;
+  }
+  return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+function resolvePostFolderToneStyle(toneVal, isPrivate) {
+  const key = String(toneVal || '').trim();
+  if (POST_FOLDER_TONE_STYLES[key]) return POST_FOLDER_TONE_STYLES[key];
+  if (/^#[0-9a-fA-F]{6}$/.test(key)) {
+    const { h, s, l } = psHexToHsl(key);
+    const sClean = Math.min(s, 58);
+    const lMid = Math.max(32, Math.min(l, 62));
+    const lLight = Math.min(lMid + 11, 74);
+    const lDark = Math.max(lMid - 10, 22);
+    const lTab = Math.max(lMid - 17, 17);
+    return {
+      id: key,
+      name: '自訂色',
+      hex: key,
+      back: `linear-gradient(145deg, hsl(${h}, ${sClean}%, ${lLight}%), hsl(${h}, ${sClean}%, ${lDark}%))`,
+      tab: `hsl(${h}, ${sClean}%, ${lTab}%)`
+    };
+  }
+  return isPrivate ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand;
+}
 
 function detectPostPlatform(urlStr) {
   const u = String(urlStr || '').toLowerCase();
@@ -11752,11 +11928,12 @@ function setPostFilterScope(sc) {
   renderScreen();
 }
 
-// ====== 資料夾雜誌內頁風格（獨立本機映射，雲端同步絕不覆蓋遺失；既有資料夾初次隨機分派） ======
+// ====== 資料夾雜誌內頁風格（4 款奶油北歐版型：Kinfolk / Casa BRUTUS / Cereal / &Premium） ======
 const POST_MAG_STYLE_OPTIONS = [
-  { id: 'kinfolk', short: 'Kinfolk', name: 'Kinfolk 留白', sub: '極簡奶油畫報' },
-  { id: 'popeye',  short: 'POPEYE',  name: 'POPEYE 滿版',  sub: '全出血封面誌' },
-  { id: 'brutus',  short: 'BRUTUS',  name: 'Casa BRUTUS',  sub: '非對稱編輯分欄' }
+  { id: 'kinfolk',    short: 'Kinfolk',  name: 'Kinfolk',     sub: '極簡留白畫報' },
+  { id: 'brutus',     short: 'BRUTUS',   name: 'Casa BRUTUS', sub: '非對稱索引頁' },
+  { id: 'cereal',     short: 'Cereal',   name: 'Cereal',      sub: '藝廊明信片' },
+  { id: 'andpremium', short: '&Premium', name: '&Premium',    sub: '印刷格線誌' }
 ];
 const POST_MAG_STYLE_STORAGE_KEY = 'vault_post_folder_styles_v1';
 let postStyleMode = false;
@@ -11781,7 +11958,10 @@ function getPostFolderMagStyle(folderId, isPrivate) {
   const fKey = (isPrivate ? 'priv:' : 'pub:') + String(folderId || '');
   const cur = postFolderStylesMap[fKey];
   if (cur && POST_MAG_STYLE_OPTIONS.some(s => s.id === cur)) return cur;
-  const pick = POST_MAG_STYLE_OPTIONS[Math.floor(Math.random() * POST_MAG_STYLE_OPTIONS.length)].id;
+  // 舊版 POPEYE 自動升級為 Cereal 或 &Premium
+  const pick = (cur === 'popeye')
+    ? (String(folderId || '').length % 2 === 0 ? 'cereal' : 'andpremium')
+    : POST_MAG_STYLE_OPTIONS[Math.floor(Math.random() * POST_MAG_STYLE_OPTIONS.length)].id;
   postFolderStylesMap[fKey] = pick;
   savePostFolderStylesMap();
   return pick;
@@ -11795,36 +11975,6 @@ function togglePostStyleMode() {
   nativeHaptic('tick');
   renderScreen();
 }
-
-function togglePostStyleDropdown(fKey, ev) {
-  if (ev) ev.stopPropagation();
-  postStyleDropdownKey = (postStyleDropdownKey === fKey) ? null : fKey;
-  nativeHaptic('tick');
-  const dyn = document.getElementById('psDynamicBody');
-  if (dyn) dyn.innerHTML = renderPostsBodyHtml();
-  else renderScreen();
-}
-
-function pickPostFolderStyle(fKey, styleId, ev) {
-  if (ev) ev.stopPropagation();
-  postFolderStylesMap[fKey] = styleId;
-  savePostFolderStylesMap();
-  postStyleDropdownKey = null;
-  nativeHaptic('confirm');
-  const dyn = document.getElementById('psDynamicBody');
-  if (dyn) dyn.innerHTML = renderPostsBodyHtml();
-  else renderScreen();
-}
-
-document.addEventListener('click', () => {
-  if (postStyleDropdownKey) {
-    postStyleDropdownKey = null;
-    if (activeTab === 'posts' && !postOpenFolderId) {
-      const dyn = document.getElementById('psDynamicBody');
-      if (dyn) dyn.innerHTML = renderPostsBodyHtml();
-    }
-  }
-});
 
 function togglePostSortMode() {
   if (postPeelAnimating) return;
@@ -11897,12 +12047,12 @@ function getAllPostFolderEntries() {
   return out;
 }
 
-// ===== 3 款北歐雜誌版型（依資料夾統一套用：Kinfolk / POPEYE / Casa BRUTUS） =====
+// ===== 4 款奶油北歐雜誌版型（Kinfolk / Casa BRUTUS / Cereal / &Premium） =====
 function buildPostMagazinePageHtml(p, idx, totalCount) {
   const isPriv = !!p._isPrivate;
   const thumb = getPostThumbSrc(p, isPriv);
   const fMeta = getPostFolderMeta(p.folderId, isPriv);
-  const toneObj = POST_FOLDER_TONE_STYLES[fMeta.tone] || (isPriv ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand);
+  const toneObj = resolvePostFolderToneStyle(fMeta.tone, isPriv);
   const num2 = String(idx + 1).padStart(2, '0');
   const tot2 = String(Math.max(1, totalCount)).padStart(2, '0');
   const plat = p.platform || '其他';
@@ -11910,15 +12060,18 @@ function buildPostMagazinePageHtml(p, idx, totalCount) {
   const title = p.title || p.note || p.url || '未命名貼文';
   const summary = p.summary || '';
   const shortDate = String(p.savedAt || '').slice(5, 10) || '';
+  const dotDate = shortDate ? shortDate.replace('-', '.').replace('/', '.') : 'TODAY';
   const authorOnly = formatAuthorDisplay(p.author);
   const authorLine = `${authorOnly}${shortDate ? ' · ' + shortDate : ''}`;
   const openDetailJs = `openPostDetailModal('${escJsAttr(p.id)}', ${isPriv ? 'true' : 'false'})`;
   const openAppBtn = (cls) => p.url
     ? `<button type="button" class="mag-link-pill ${cls}" onclick="event.stopPropagation();nativeOpenExternalUrl('${escJsAttr(p.url)}')">前往原 App ${UI_SVG.arrowUpRight}</button>`
     : `<button type="button" class="mag-link-pill ${cls}" onclick="event.stopPropagation();${openDetailJs}">檢視詳情 ${UI_SVG.arrowUpRight}</button>`;
+  const noImgBlock = `<div class="mag-v3-noimg"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:52px;line-height:0.75;opacity:0.45;">“</div><div style="font-family:'Noto Serif TC',serif;font-size:14.5px;font-weight:700;line-height:1.55;">${escHtml(title)}</div><div style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;opacity:0.72;">NOTE ARCHIVE</div></div>`;
 
   const styleId = getPostFolderMagStyle(p.folderId, isPriv);
 
+  // 01 · Kinfolk 極簡留白畫報
   if (styleId === 'kinfolk') {
     return `
       <div class="mag-v1" onclick="${openDetailJs}">
@@ -11927,9 +12080,7 @@ function buildPostMagazinePageHtml(p, idx, totalCount) {
           <span class="mag-v1-issue tab-num">NO. ${num2} / ${tot2}</span>
         </div>
         <div class="mag-v1-frame" style="${thumb ? '' : `background:${toneObj.back};`}">
-          ${thumb
-            ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">`
-            : `<div class="mag-v3-noimg"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:54px;line-height:0.75;opacity:0.45;">“</div><div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;line-height:1.55;">${escHtml(title)}</div><div style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;opacity:0.72;">NOTE ARCHIVE</div></div>`}
+          ${thumb ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">` : noImgBlock}
           ${p.note ? `<span class="mag-v1-tag-float"># ${escHtml(p.note)}</span>` : ''}
         </div>
         <div class="mag-v1-body">
@@ -11944,38 +12095,78 @@ function buildPostMagazinePageHtml(p, idx, totalCount) {
     `;
   }
 
-  if (styleId === 'popeye') {
+  // 03 · Cereal 藝廊明信片（照片零遮擋・內細框置中）
+  if (styleId === 'cereal') {
     return `
-      <div class="mag-v2" style="${thumb ? '' : `background:${toneObj.back};`}" onclick="${openDetailJs}">
-        ${thumb
-          ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">`
-          : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:74px;opacity:0.22;padding-bottom:110px;">${escHtml(fMeta.icon || '🔖')}</div>`}
-        <div class="mag-v2-scrim"></div>
-        <div class="mag-v2-masthead">
-          <span class="mag-v2-plat">${escHtml(plat)} · ${escHtml(folderName)}</span>
-          <span class="mag-v2-page tab-num">${num2} / ${tot2}</span>
-        </div>
-        <div class="mag-v2-bottom">
-          ${p.note ? `<span class="mag-v2-tag-outline"># ${escHtml(p.note)}</span>` : ''}
-          <div class="mag-v2-title ps-mag-clamp-2">${escHtml(title)}</div>
-          ${summary ? `<div class="mag-v2-summary ps-mag-clamp-2">${escHtml(summary)}</div>` : ''}
-          <div class="mag-v2-foot">
-            <span class="mag-v2-author tab-num">${escHtml(authorLine)}</span>
-            ${openAppBtn('mag-v2-cta')}
+      <div class="mag-v4" onclick="${openDetailJs}">
+        <div class="mag-v4-inner">
+          <div class="mag-v4-head">
+            <div class="mag-v4-kicker tab-num">ISSUE ${num2} · ${escHtml(plat)} · ${escHtml(folderName)}</div>
+            <div class="mag-v4-title ps-mag-clamp-2">${escHtml(title)}</div>
+            <div class="mag-v4-rule"></div>
+          </div>
+          <div class="mag-v4-frame" style="${thumb ? '' : `background:${toneObj.back};`}">
+            ${thumb ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">` : noImgBlock}
+          </div>
+          <div class="mag-v4-caption-area">
+            ${p.note ? `<span class="mag-v4-tag"># ${escHtml(p.note)}</span>` : ''}
+            ${summary ? `<div class="mag-v4-summary ps-mag-clamp-2">${escHtml(summary)}</div>` : ''}
+          </div>
+          <div class="mag-v4-foot">
+            <span class="mag-v4-author tab-num">${escHtml(authorLine)}</span>
+            ${openAppBtn('mag-v1-cta')}
           </div>
         </div>
       </div>
     `;
   }
 
-  // Casa BRUTUS 非對稱編輯索引頁
+  // 04 · &Premium 印刷格線誌（三格刊頭・雙欄報刊排版）
+  if (styleId === 'andpremium') {
+    return `
+      <div class="mag-v5" onclick="${openDetailJs}">
+        <div class="mag-v5-sheet">
+          <div class="mag-v5-topbar">
+            <div class="mag-v5-cell num tab-num">№ ${num2}/${tot2}</div>
+            <div class="mag-v5-cell">${escHtml(folderName)}</div>
+            <div class="mag-v5-cell tab-num">${escHtml(dotDate)}</div>
+          </div>
+          <div class="mag-v5-photo-wrap">
+            <div class="mag-v5-photo" style="${thumb ? '' : `background:${toneObj.back};`}">
+              ${thumb ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">` : noImgBlock}
+            </div>
+            <div class="mag-v5-figbar">
+              <span class="tab-num">FIG. ${num2} — ${escHtml(plat)} ARCHIVE</span>
+              <span class="mag-v5-figdot"></span>
+            </div>
+          </div>
+          <div class="mag-v5-lower">
+            <div class="mag-v5-left">
+              <div class="mag-v5-title ps-mag-clamp-2">${escHtml(title)}</div>
+              ${summary ? `<div class="mag-v5-summary ps-mag-clamp-3">${escHtml(summary)}</div>` : ''}
+            </div>
+            <div class="mag-v5-right">
+              <div>
+                ${p.note ? `<div class="mag-v5-meta-row"><div class="mag-v5-mk">TAG</div><div class="mag-v5-mv terra"># ${escHtml(p.note)}</div></div>` : ''}
+                <div class="mag-v5-meta-row ${p.note ? 'no-border' : ''}">
+                  <div class="mag-v5-mk">CURATED</div>
+                  <div class="mag-v5-mv">${escHtml(authorOnly)}</div>
+                </div>
+              </div>
+              ${openAppBtn('mag-v5-cta')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 02 · Casa BRUTUS 非對稱編輯索引頁
   return `
     <div class="mag-v3" onclick="${openDetailJs}">
       <div class="mag-v3-split">
         <div class="mag-v3-photo" style="${thumb ? '' : `background:${toneObj.back};`}">
-          ${thumb
-            ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">`
-            : `<div class="mag-v3-noimg"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:52px;line-height:0.75;opacity:0.45;">“</div><div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;line-height:1.55;">${escHtml(title)}</div><div style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;opacity:0.72;">NOTE ARCHIVE</div></div>`}
+          ${thumb ? `<img src="${escHtml(thumb)}" decoding="sync" alt="">` : noImgBlock}
         </div>
         <div class="mag-v3-rail">
           <div>
@@ -12066,546 +12257,7 @@ function psWaitImgsDecoded(rootEl, maxWaitMs = 60) {
   ]);
 }
 
-function psFinishOverlayDoubleRaf(revealFn, cleanupFn) {
-  try { if (typeof revealFn === 'function') revealFn(); } catch (_) {}
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      try { if (typeof cleanupFn === 'function') cleanupFn(); } catch (_) {}
-    });
-  });
-}
-
-function psBuildFolderGridBackdropSnapshot(screenEl, tappedKey, savedScrollTop) {
-  if (!screenEl) return null;
-  const snap = document.createElement('div');
-  snap.className = 'ps-peel-bg-snap';
-  const inner = document.createElement('div');
-  inner.className = 'ps-peel-bg-snap-inner';
-  inner.style.transform = `translate3d(0, ${-(savedScrollTop || 0)}px, 0)`;
-  Array.from(screenEl.children).forEach(child => {
-    const clone = child.cloneNode(true);
-    clone.removeAttribute('id');
-    clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-    clone.querySelectorAll('.ps-folder-item').forEach(fi => {
-      fi.classList.remove('anim-in', 'catching');
-      if (tappedKey && fi.getAttribute('data-fkey') === tappedKey) {
-        fi.style.opacity = '0';
-      }
-    });
-    inner.appendChild(clone);
-  });
-  snap.appendChild(inner);
-  return snap;
-}
-
-function psClamp01(v) { return Math.max(0, Math.min(1, v)); }
-function psEaseOutCubic(x) { return 1 - Math.pow(1 - psClamp01(x), 3); }
-function psEaseInOutCubic(x) { const c = psClamp01(x); return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2; }
-function psSmoothstep(e0, e1, x) { const t = psClamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); }
-
-function buildPostPeelOverlayDom(overlay, folder, isPrivate, geom, postsToShow, pageIdxs, totalCount, bgSnapEl) {
-  const toneObj = POST_FOLDER_TONE_STYLES[folder.tone] || (isPrivate ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand);
-  overlay.innerHTML = '';
-  if (bgSnapEl) overlay.appendChild(bgSnapEl);
-  const wrap = document.createElement('div');
-  wrap.innerHTML = `
-    <div class="ps-peel-assembly" id="psPeelAssembly" style="left:${geom.finalLeft}px;top:${geom.finalTop}px;width:${geom.finalWidth}px;height:${geom.finalHeight}px;">
-      <div class="ps-peel-shell-back" id="psPeelShellBack">
-        <div class="ps-peel-tab" style="background:${toneObj.tab};"></div>
-        <div class="ps-peel-back-panel" style="background:${toneObj.back};"></div>
-      </div>
-      <div class="ps-peel-pages-wrap" id="psPeelPagesWrap">
-        ${postsToShow.map((p, i) => `
-          <div class="ps-peel-sheet-item" data-idx="${i}" style="z-index:${3 - i};">
-            ${buildPostMagazinePageHtml(p, pageIdxs[i], totalCount)}
-          </div>
-        `).join('')}
-      </div>
-      <div class="ps-peel-shell-front ${isPrivate ? 'is-private' : ''}" id="psPeelShellFront">
-        <div class="ps-peel-front-badge">${escHtml(folder.icon || '📁')}</div>
-        <div class="ps-peel-front-title">${escHtml(folder.name || '')}</div>
-      </div>
-    </div>
-  `;
-  if (wrap.firstElementChild) overlay.appendChild(wrap.firstElementChild);
-}
-
-function applyPostPeelFrame(t, refs, geom) {
-  const pMove = psEaseOutCubic(t);
-  const tx = geom.startDx * (1 - pMove);
-  const ty = geom.startDy * (1 - pMove);
-  const sc = geom.startScale + (1 - geom.startScale) * pMove;
-  refs.assembly.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
-
-  const shellFlip = psSmoothstep(0.10, 0.42, t);
-  const shellOp = 1 - psSmoothstep(0.16, 0.38, t);
-  const frontRotX = -86 * shellFlip;
-  const frontDropY = 145 * Math.pow(shellFlip, 1.3);
-  refs.shellFront.style.transform = `perspective(950px) translate3d(0, ${frontDropY.toFixed(2)}px, 0) rotateX(${frontRotX.toFixed(2)}deg)`;
-  refs.shellFront.style.opacity = shellOp.toFixed(3);
-
-  // 後頁提早溫柔淡出並內縮，避免拉高版面後露出一整塊深色大背板
-  const backFade = psSmoothstep(0.04, 0.26, t);
-  const backOp = 1 - backFade;
-  const backDropY = 48 * backFade;
-  const backScale = 0.96 - 0.14 * backFade;
-  refs.shellBack.style.transform = `translate3d(0, ${backDropY.toFixed(2)}px, 0) scale(${backScale.toFixed(4)})`;
-  refs.shellBack.style.opacity = backOp.toFixed(3);
-
-  const innerBloom = psSmoothstep(0.24, 0.90, t);
-  const pageInnerScale = 0.88 + 0.12 * innerBloom;
-  const pageInnerY = -6 * (1 - innerBloom);
-  refs.pagesWrap.style.transform = `translate3d(0, ${pageInnerY.toFixed(2)}px, 0) scale(${pageInnerScale.toFixed(4)})`;
-
-  const fanP = psSmoothstep(0.28, 0.92, t);
-  refs.sheets.forEach((sh, i) => {
-    if (i === 0) {
-      sh.style.transform = 'translate3d(0, 0, 0) scale(1)';
-      sh.style.opacity = '1';
-    } else if (i === 1) {
-      const sy = -13 * fanP;
-      const ssc = 0.985 - 0.04 * fanP;
-      sh.style.transform = `translate3d(0, ${sy.toFixed(2)}px, 0) scale(${ssc.toFixed(4)})`;
-      sh.style.opacity = (0.35 + 0.51 * fanP).toFixed(3);
-    } else if (i === 2) {
-      const sy = -24 * fanP;
-      const ssc = 0.97 - 0.08 * fanP;
-      sh.style.transform = `translate3d(0, ${sy.toFixed(2)}px, 0) scale(${ssc.toFixed(4)})`;
-      sh.style.opacity = (0.14 + 0.38 * fanP).toFixed(3);
-    }
-  });
-}
-
-async function runPostPeelOpenAnimation(folderId, isPrivate, originRect, isFromShelf) {
-  const key = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
-  const fMeta = getPostFolderMeta(folderId, isPrivate);
-  const folderPosts = getPostsForFolderKey(key);
-  const overlay = document.getElementById('postPeelOverlay');
-
-  psPrewarmFolderPosts(key, 12);
-
-  if (!isFromShelf) {
-    postLastTappedFolderRect = originRect;
-    pushBackHistory('postFolder');
-  }
-
-  // 空資料夾直接開啟，不跑抽殼空畫面
-  if (!overlay || !originRect || folderPosts.length === 0) {
-    postOpenFolderId = key;
-    postFolderDisplayMode = 'stack';
-    postMagDeckIdx = 0;
-    renderScreen();
-    const scAfter = document.getElementById('screenContent');
-    if (scAfter) scAfter.scrollTop = 0;
-    return;
-  }
-
-  // 同步鎖定防連點
-  postPeelAnimating = true;
-  const myToken = ++psAnimToken;
-  let startedRaf = false;
-  let realDeck = null;
-  let validChrome = [];
-
-  try {
-    const scBefore = document.getElementById('screenContent');
-    // 修復 2：起頭漸退底層快照，先蓋住原本 2 欄資料夾網格再切 DOM，消除第 1 幀閃白
-    const bgSnap = (!isFromShelf && scBefore)
-      ? psBuildFolderGridBackdropSnapshot(scBefore, key, postSavedFolderScrollTop)
-      : null;
-    if (bgSnap) {
-      overlay.innerHTML = '';
-      overlay.appendChild(bgSnap);
-    }
-
-    postOpenFolderId = key;
-    postFolderDisplayMode = 'stack';
-    postMagDeckIdx = 0;
-    renderScreen();
-    const scAfter = document.getElementById('screenContent');
-    if (scAfter) scAfter.scrollTop = 0;
-
-    realDeck = document.getElementById('psMagDeckWrap');
-    const realSheet0 = realDeck ? realDeck.querySelector('.ps-mag-sheet.pos-0') : null;
-    const ovRect = overlay.getBoundingClientRect();
-    const shRect = realSheet0 ? realSheet0.getBoundingClientRect() : (realDeck ? realDeck.getBoundingClientRect() : null);
-    if (!shRect || shRect.width < 100 || !realDeck) {
-      overlay.innerHTML = '';
-      return;
-    }
-
-    // 保持 opacity:0.001（而非 visibility:hidden），讓瀏覽器在抽殼動畫期間先完成光柵化與 GPU 紋理上傳
-    realDeck.style.opacity = '0.001';
-    realDeck.style.pointerEvents = 'none';
-    const finalWidth = shRect.width;
-    const finalHeight = realSheet0 ? shRect.height : Math.max(340, shRect.height - 26);
-    const finalLeft = shRect.left - ovRect.left;
-    const finalTop = realSheet0 ? (shRect.top - ovRect.top) : (shRect.top - ovRect.top + 22);
-    const startScale = Math.max(0.22, Math.min(0.85, originRect.width / finalWidth));
-    const geom = {
-      finalLeft, finalTop, finalWidth, finalHeight,
-      startDx: (originRect.left + originRect.width / 2) - (finalLeft + finalWidth / 2),
-      startDy: (originRect.top + originRect.height / 2) - (finalTop + finalHeight / 2),
-      startScale
-    };
-
-    const showSlice = folderPosts.slice(0, 3);
-    buildPostPeelOverlayDom(overlay, fMeta, isPrivate, geom, showSlice, showSlice.map((_, i) => i), folderPosts.length, bgSnap);
-    overlay.querySelectorAll('.ps-peel-sheet-item').forEach(shEl => psReuseDecodedImg(shEl, null));
-    realDeck.querySelectorAll('.ps-mag-sheet').forEach(shEl => psReuseDecodedImg(shEl, null));
-
-    const refs = {
-      assembly: document.getElementById('psPeelAssembly'),
-      shellBack: document.getElementById('psPeelShellBack'),
-      shellFront: document.getElementById('psPeelShellFront'),
-      pagesWrap: document.getElementById('psPeelPagesWrap'),
-      sheets: Array.from(overlay.querySelectorAll('.ps-peel-sheet-item'))
-    };
-
-    const shelfSecEl = document.getElementById('psFolderShelfSec');
-    const activeSfPre = shelfSecEl ? shelfSecEl.querySelector('.ps-shelf-folder.active') : null;
-    if (activeSfPre && typeof activeSfPre.scrollIntoView === 'function') {
-      activeSfPre.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
-    }
-
-    const chromeEls = isFromShelf
-      ? [document.querySelector('.ps-open-head'), document.getElementById('psMagRailDots')]
-      : [document.querySelector('.ps-open-head'), document.getElementById('psMagRailDots'), shelfSecEl];
-    validChrome = chromeEls.filter(Boolean);
-    validChrome.forEach(el => {
-      el.style.transition = 'none';
-      el.style.opacity = isFromShelf ? '0.7' : '0';
-      el.style.transform = el === shelfSecEl ? 'translate3d(0, 26px, 0)' : 'translate3d(0, 8px, 0)';
-    });
-
-    applyPostPeelFrame(0, refs, geom);
-
-    // 修復 1：img.decode() 啟動閘門，確保覆蓋層與底層實圖就緒再起跑
-    await Promise.all([psWaitImgsDecoded(overlay, 55), psWaitImgsDecoded(realDeck, 55)]);
-    if (myToken !== psAnimToken) return;
-
-    const totalMs = isFromShelf ? 460 : 520;
-    let t0 = null;
-    startedRaf = true;
-
-    function tick(now) {
-      if (myToken !== psAnimToken) {
-        postPeelAnimating = false;
-        return;
-      }
-      if (t0 === null) t0 = now;
-      const t = psClamp01((now - t0) / totalMs);
-      applyPostPeelFrame(t, refs, geom);
-      if (bgSnap) {
-        if (t < 0.36) {
-          const snapFade = psSmoothstep(0, 0.34, t);
-          bgSnap.style.opacity = (1 - snapFade).toFixed(3);
-          bgSnap.style.transform = `scale(${(1 - 0.06 * snapFade).toFixed(4)})`;
-        } else if (bgSnap.style.display !== 'none') {
-          bgSnap.style.opacity = '0';
-          bgSnap.style.display = 'none';
-        }
-      }
-      const chromeFade = psSmoothstep(0.32, 0.88, t);
-      validChrome.forEach(el => {
-        const maxY = (el === shelfSecEl) ? 26 : 8;
-        const cy = (1 - chromeFade) * maxY;
-        el.style.opacity = (isFromShelf ? (0.7 + 0.3 * chromeFade) : chromeFade).toFixed(3);
-        el.style.transform = `translate3d(0, ${cy.toFixed(2)}px, 0)`;
-      });
-      if (t < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        // 修復 2：雙幀重疊交接，先顯示底層 realDeck，隔 2 幀再撤除覆蓋層，零眨眼
-        psFinishOverlayDoubleRaf(
-          () => {
-            const dk = document.getElementById('psMagDeckWrap');
-            if (dk) { dk.style.opacity = ''; dk.style.pointerEvents = ''; }
-            validChrome.forEach(el => { el.style.opacity = ''; el.style.transform = ''; });
-          },
-          () => {
-            if (myToken === psAnimToken) {
-              overlay.innerHTML = '';
-              postPeelAnimating = false;
-            }
-            validChrome.forEach(el => { el.style.transition = ''; });
-          }
-        );
-      }
-    }
-    requestAnimationFrame(tick);
-  } catch (_) {
-    if (realDeck) { realDeck.style.opacity = ''; realDeck.style.pointerEvents = ''; }
-    validChrome.forEach(el => { el.style.opacity = ''; el.style.transform = ''; el.style.transition = ''; });
-    if (overlay) overlay.innerHTML = '';
-  } finally {
-    if (!startedRaf) {
-      if (myToken === psAnimToken) {
-        if (realDeck) { realDeck.style.opacity = ''; realDeck.style.pointerEvents = ''; }
-        validChrome.forEach(el => { el.style.opacity = ''; el.style.transform = ''; el.style.transition = ''; });
-        if (overlay) overlay.innerHTML = '';
-      }
-      postPeelAnimating = false;
-    }
-  }
-}
-
-function openPostFolder(folderId, isPrivate, el) {
-  if (postSortMode || postStyleMode || postPeelAnimating || postFolderAnimatingClose) return;
-  postCatchingFolderKey = null;
-  const sc = document.getElementById('screenContent');
-  postSavedFolderScrollTop = sc ? sc.scrollTop : 0;
-  nativeHaptic('light');
-
-  const overlay = document.getElementById('postPeelOverlay');
-  if (el && overlay && typeof el.getBoundingClientRect === 'function') {
-    const ovRect = overlay.getBoundingClientRect();
-    const stageEl = el.querySelector('.ps-pocket-stage') || el;
-    const pRect = stageEl.getBoundingClientRect();
-    const origin = {
-      left: pRect.left - ovRect.left,
-      top: pRect.top - ovRect.top,
-      width: pRect.width,
-      height: pRect.height
-    };
-    postFolderFlyOrigin = { cx: pRect.left + pRect.width / 2, cy: pRect.top + pRect.height * 0.45 };
-    runPostPeelOpenAnimation(folderId, isPrivate, origin, false);
-  } else {
-    postFolderFlyOrigin = null;
-    runPostPeelOpenAnimation(folderId, isPrivate, null, false);
-  }
-}
-
-function switchPostFolderFromShelf(folderId, isPrivate, el) {
-  if (postPeelAnimating) return;
-  const nextKey = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
-  if (nextKey === postOpenFolderId) return;
-  nativeHaptic('light');
-  const overlay = document.getElementById('postPeelOverlay');
-  if (el && overlay) {
-    const ovRect = overlay.getBoundingClientRect();
-    const bRect = el.getBoundingClientRect();
-    const origin = {
-      left: bRect.left - ovRect.left,
-      top: bRect.top - ovRect.top,
-      width: bRect.width,
-      height: bRect.height
-    };
-    runPostPeelOpenAnimation(folderId, isPrivate, origin, true);
-  } else {
-    postOpenFolderId = nextKey;
-    postMagDeckIdx = 0;
-    renderScreen();
-  }
-}
-
-async function exitPostFolder() {
-  if (postPeelAnimating || postFolderAnimatingClose || !postOpenFolderId) return;
-  nativeHaptic('tick');
-  const returningKey = postOpenFolderId;
-  const info = parsePostFolderKey(returningKey);
-  const fMeta = info ? getPostFolderMeta(info.id, info.isPrivate) : null;
-  const overlay = document.getElementById('postPeelOverlay');
-
-  // 網格攤開模式：卡片快速飛回資料夾
-  if (postFolderDisplayMode === 'grid') {
-    const grid = document.getElementById('psPostsGrid');
-    const allCards = grid ? Array.from(grid.querySelectorAll('.ps-post-card')) : [];
-    const vh = window.innerHeight || 900;
-    const visibleCards = [];
-    const offscreenCards = [];
-    allCards.forEach(card => {
-      const cr = card.getBoundingClientRect();
-      if (cr.bottom > 0 && cr.top < vh) visibleCards.push(card);
-      else offscreenCards.push(card);
-    });
-    if (visibleCards.length === 0) {
-      postOpenFolderId = null;
-      postCatchingFolderKey = returningKey;
-      renderScreen();
-      const scBack = document.getElementById('screenContent');
-      if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
-      setTimeout(() => { postCatchingFolderKey = null; }, 420);
-      return;
-    }
-    postFolderAnimatingClose = true;
-    offscreenCards.forEach(card => { card.style.visibility = 'hidden'; });
-    const origin = postFolderFlyOrigin;
-    const rots = [-13, 11, -8, 9, -6, 7, -5, 5];
-    visibleCards.forEach((card, i) => {
-      let dx = 0, dy = 38;
-      if (origin) {
-        const cr = card.getBoundingClientRect();
-        dx = Math.round(origin.cx - (cr.left + cr.width / 2));
-        dy = Math.round(origin.cy - (cr.top + cr.height / 2));
-      }
-      card.classList.remove('fly-in');
-      void card.offsetWidth;
-      card.style.setProperty('--fly-x', dx + 'px');
-      card.style.setProperty('--fly-y', dy + 'px');
-      card.style.setProperty('--fly-rot', rots[i % rots.length] + 'deg');
-      card.style.setProperty('--stagger-back', ((visibleCards.length - 1 - i) * 20) + 'ms');
-      card.classList.add('fly-out');
-    });
-    setTimeout(() => {
-      postOpenFolderId = null;
-      postCatchingFolderKey = returningKey;
-      postFolderAnimatingClose = false;
-      renderScreen();
-      const scBack = document.getElementById('screenContent');
-      if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
-      setTimeout(() => { postCatchingFolderKey = null; }, 420);
-    }, 200 + Math.min(visibleCards.length, 6) * 20);
-    return;
-  }
-
-  // 層疊雜誌模式：對稱反向 3D 抽殼收合（t: 1 → 0），先畫實覆蓋層並 decode 就緒，再切回底層網格
-  const curPosts = getPostsForFolderKey(returningKey);
-  const realDeck = document.getElementById('psMagDeckWrap');
-  if (!overlay || !fMeta || curPosts.length === 0 || !realDeck) {
-    postOpenFolderId = null;
-    postCatchingFolderKey = returningKey;
-    renderScreen();
-    const scBack = document.getElementById('screenContent');
-    if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
-    setTimeout(() => { postCatchingFolderKey = null; }, 420);
-    return;
-  }
-
-  // 同步鎖定防連點
-  postPeelAnimating = true;
-  const myToken = ++psAnimToken;
-  let startedRaf = false;
-  let targetTile = null;
-  let gridEl = null;
-
-  try {
-    const ovRect = overlay.getBoundingClientRect();
-    const realSheet0 = realDeck.querySelector('.ps-mag-sheet.pos-0');
-    const shRect = realSheet0 ? realSheet0.getBoundingClientRect() : realDeck.getBoundingClientRect();
-    const finalWidth = shRect.width;
-    const finalHeight = realSheet0 ? shRect.height : Math.max(340, shRect.height - 26);
-    const finalLeft = shRect.left - ovRect.left;
-    const finalTop = realSheet0 ? (shRect.top - ovRect.top) : (shRect.top - ovRect.top + 22);
-
-    const count = Math.min(3, curPosts.length);
-    const idxs = [];
-    for (let off = 0; off < count; off++) idxs.push((postMagDeckIdx + off) % curPosts.length);
-    const ordered = idxs.map(i => curPosts[i]);
-    const exitDecodedImgs = {};
-    realDeck.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => {
-      const im = sh.querySelector('img');
-      if (im && im.complete && im.naturalWidth > 0) exitDecodedImgs[Number(sh.getAttribute('data-post-idx'))] = im;
-    });
-
-    const fallbackOrigin = postLastTappedFolderRect || { left: 18, top: 180, width: 165, height: 145 };
-    const geom = {
-      finalLeft, finalTop, finalWidth, finalHeight,
-      startDx: (fallbackOrigin.left + fallbackOrigin.width / 2) - (finalLeft + finalWidth / 2),
-      startDy: (fallbackOrigin.top + fallbackOrigin.height / 2) - (finalTop + finalHeight / 2),
-      startScale: Math.max(0.22, Math.min(0.85, fallbackOrigin.width / finalWidth))
-    };
-
-    // 修復 1：先建好收合覆蓋層（t=1 完整蓋住現有雜誌卡）並等圖解碼就緒，再呼叫 renderScreen() 切回資料夾網格
-    buildPostPeelOverlayDom(overlay, fMeta, info.isPrivate, geom, ordered, idxs, curPosts.length, null);
-    overlay.querySelectorAll('.ps-peel-sheet-item').forEach((shEl, si) => {
-      psReuseDecodedImg(shEl, exitDecodedImgs[idxs[si]]);
-    });
-    const refs = {
-      assembly: document.getElementById('psPeelAssembly'),
-      shellBack: document.getElementById('psPeelShellBack'),
-      shellFront: document.getElementById('psPeelShellFront'),
-      pagesWrap: document.getElementById('psPeelPagesWrap'),
-      sheets: Array.from(overlay.querySelectorAll('.ps-peel-sheet-item'))
-    };
-    applyPostPeelFrame(1, refs, geom);
-
-    await psWaitImgsDecoded(overlay, 55);
-    if (myToken !== psAnimToken) return;
-
-    // 覆蓋層已 100% 畫實，安全切回底層資料夾清單並精準量測目標資料夾
-    postOpenFolderId = null;
-    renderScreen();
-    const scBack = document.getElementById('screenContent');
-    if (scBack) scBack.scrollTop = postSavedFolderScrollTop;
-
-    gridEl = document.querySelector('.ps-folders-grid');
-    if (gridEl) {
-      gridEl.querySelectorAll('.ps-folder-item').forEach(el => el.classList.remove('anim-in'));
-    }
-    targetTile = Array.from(document.querySelectorAll('.ps-folder-item')).find(el => el.getAttribute('data-fkey') === returningKey);
-    if (targetTile) {
-      const stEl = targetTile.querySelector('.ps-pocket-stage') || targetTile;
-      const tRect = stEl.getBoundingClientRect();
-      if (tRect.width > 40) {
-        const origin = {
-          left: tRect.left - ovRect.left,
-          top: tRect.top - ovRect.top,
-          width: tRect.width,
-          height: tRect.height
-        };
-        geom.startDx = (origin.left + origin.width / 2) - (finalLeft + finalWidth / 2);
-        geom.startDy = (origin.top + origin.height / 2) - (finalTop + finalHeight / 2);
-        geom.startScale = Math.max(0.22, Math.min(0.85, origin.width / finalWidth));
-      }
-      targetTile.style.opacity = '0';
-    }
-    if (gridEl) gridEl.classList.add('receding');
-
-    let restoredGrid = false;
-    const totalMs = 490;
-    let t0 = null;
-    startedRaf = true;
-
-    function tickRev(now) {
-      if (myToken !== psAnimToken) {
-        postPeelAnimating = false;
-        return;
-      }
-      if (t0 === null) t0 = now;
-      const progress = psClamp01((now - t0) / totalMs);
-      const t = 1 - psEaseInOutCubic(progress);
-      applyPostPeelFrame(t, refs, geom);
-      if (!restoredGrid && progress >= 0.44) {
-        restoredGrid = true;
-        if (gridEl) gridEl.classList.remove('receding');
-      }
-      if (progress < 1) {
-        requestAnimationFrame(tickRev);
-      } else {
-        // 修復 2：雙幀重疊交接，先顯示目標資料夾，隔 2 幀再清空覆蓋層
-        psFinishOverlayDoubleRaf(
-          () => {
-            if (gridEl) gridEl.classList.remove('receding');
-            if (targetTile) targetTile.style.opacity = '';
-          },
-          () => {
-            if (myToken === psAnimToken) {
-              overlay.innerHTML = '';
-              postPeelAnimating = false;
-            }
-          }
-        );
-      }
-    }
-    requestAnimationFrame(tickRev);
-  } catch (_) {
-    if (gridEl) gridEl.classList.remove('receding');
-    if (targetTile) targetTile.style.opacity = '';
-    if (overlay) overlay.innerHTML = '';
-  } finally {
-    if (!startedRaf) {
-      if (myToken === psAnimToken) {
-        if (gridEl) gridEl.classList.remove('receding');
-        if (targetTile) targetTile.style.opacity = '';
-        if (overlay) overlay.innerHTML = '';
-      }
-      postPeelAnimating = false;
-    }
-  }
-}
-
-// ===== 層疊雜誌 ↔ 2 欄全部攤開（純 GPU transform/opacity 對稱無閃切換 ＋ 已解碼圖片直用 ＋ decode 閘門） =====
+// ===== v4.5.0：A1/B1/C1 真 DOM 零覆蓋層動畫引擎（零閃白、零陰影重疊、零空白卡片） =====
 function psReuseDecodedImg(containerEl, decodedImg) {
   if (!containerEl) return;
   const targetImg = containerEl.querySelector('img');
@@ -12630,497 +12282,329 @@ function psReuseDecodedImg(containerEl, decodedImg) {
   targetImg.replaceWith(cloneImg);
 }
 
-async function switchPostFolderDisplay(targetMode, focusIndex) {
-  if (postPeelAnimating || postFolderDisplayMode === targetMode) return;
-  nativeHaptic('tick');
-  const overlay = document.getElementById('postPeelOverlay');
+function psBuildMagStageHolderHtml(fMeta, rawFid, isPrivFolder, list) {
+  const dotCount = Math.min(list.length, 12);
+  const activeDotIdx = dotCount > 0 ? (postMagDeckIdx % dotCount) : 0;
+  if (list.length === 0) {
+    return `
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px 0;text-align:center;padding:42px 20px;border-radius:26px;background:var(--cloud-cream-pure);border:1px solid rgba(13,27,42,0.08);box-shadow:0 10px 26px rgba(13,27,42,0.06);">
+        <div style="font-size:34px;margin-bottom:8px;">${escHtml(fMeta.icon || '📁')}</div>
+        <div style="font-size:14px;font-weight:900;color:var(--plum-noir-dark);margin-bottom:12px;">尚無收藏貼文</div>
+        <button type="button" class="mag-link-pill mag-v1-cta" style="padding:9px 18px;font-size:12px;" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">＋ 新增貼文</button>
+      </div>
+    `;
+  }
+  return `
+    <div class="ps-mag-stage-row">
+      <div class="ps-mag-deck-wrap" id="psMagDeckWrap">
+        ${buildPostMagDeckSlotsHtml(list)}
+      </div>
+      ${list.length > 1 ? `
+        <div class="ps-mag-rail-dots" id="psMagRailDots">
+          ${Array.from({ length: dotCount }).map((_, i) => `<span class="ps-mag-rail-dot ${i === activeDotIdx ? 'on' : ''}" onclick="jumpPostMagDeck(${i})"></span>`).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function psBuildOpenGridBodyHtml(fMeta, list) {
+  if (list.length === 0) {
+    return `
+      <div style="text-align:center;padding:40px 18px;border-radius:24px;background:var(--cloud-cream-pure);border:1px solid rgba(13,27,42,0.08);">
+        <div style="font-size:30px;margin-bottom:6px;">${escHtml(fMeta.icon || '📁')}</div>
+        <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">尚無收藏貼文</div>
+      </div>
+    `;
+  }
+  return `
+    <div class="ps-posts-grid" id="psPostsGrid">
+      ${list.map((p, i) => {
+        const html = renderSinglePostCardHtml(p, i);
+        return html.replace('class="ps-post-card"', `class="ps-post-card" style="animation-delay:${Math.min(i, 10) * 28}ms;"`);
+      }).join('')}
+    </div>
+  `;
+}
+
+function psRenderOpenFolderLayer(keepOpenClass) {
+  const openLayer = document.getElementById('psOpenLayer');
+  if (!openLayer || !postOpenFolderId) return;
+  const info = parsePostFolderKey(postOpenFolderId);
+  const isPrivFolder = info ? info.isPrivate : false;
+  const rawFid = info ? info.id : '';
+  const fMeta = getPostFolderMeta(rawFid, isPrivFolder);
+  const list = getPostsForFolderKey(postOpenFolderId);
+  const folderArr = isPrivFolder ? privatePostFolders : sharedPostFolders;
+  const canDeleteFolder = folderArr.length > 1;
+  if (postMagDeckIdx >= list.length || postMagDeckIdx < 0) postMagDeckIdx = 0;
+  const isGrid = (postFolderDisplayMode === 'grid');
+
+  openLayer.innerHTML = `
+    <div class="ps-open-head">
+      <button type="button" class="ps-open-back-pill" onclick="exitPostFolder()">
+        <span style="font-size:15px;line-height:1;">‹</span>
+        <span id="psOpenBackIcon">${escHtml(fMeta.icon || '📁')}</span>
+        <span class="name-txt" id="psOpenBackName">${escHtml(fMeta.name)}</span>
+      </button>
+      <div class="ps-open-right">
+        <button type="button" id="psOpenDeleteBtn" class="ps-open-icon-btn danger" style="display:${canDeleteFolder ? 'inline-flex' : 'none'};" aria-label="刪除資料夾" onclick="askDeletePostFolder('${escJsAttr(rawFid)}', ${isPrivFolder ? 'true' : 'false'})">${UI_SVG.trash}</button>
+        <button type="button" id="psOpenAddBtn" class="ps-open-icon-btn dark" aria-label="新增貼文" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">${UI_SVG.plus}</button>
+        <div class="ps-mag-mode-switch">
+          <button type="button" id="psModeStackBtn" class="${!isGrid ? 'active' : ''}" aria-label="層疊雜誌" onclick="switchPostFolderDisplay('stack')">${UI_SVG.stack}</button>
+          <button type="button" id="psModeGridBtn" class="${isGrid ? 'active' : ''}" aria-label="展開網格" onclick="switchPostFolderDisplay('grid')">${UI_SVG.grid}</button>
+        </div>
+      </div>
+    </div>
+    <div class="ps-open-stage">
+      <div class="ps-stack-stage ${isGrid ? 'hidden-mode' : ''}" id="psStackStage">
+        <div id="psMagStageHolder" style="flex:1 1 auto;min-height:0;display:flex;flex-direction:column;">
+          ${psBuildMagStageHolderHtml(fMeta, rawFid, isPrivFolder, list)}
+        </div>
+        ${renderPostShelfFoldersHtml(postOpenFolderId)}
+      </div>
+      <div class="ps-grid-stage ${isGrid ? 'active-mode' : ''}" id="psGridStage">
+        ${psBuildOpenGridBodyHtml(fMeta, list)}
+      </div>
+    </div>
+  `;
+
+  if (isGrid) {
+    const shSec = document.getElementById('psFolderShelfSec');
+    if (shSec) shSec.classList.add('slide-away');
+  }
+
+  openLayer.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => psReuseDecodedImg(sh, null));
+  bindPostMagDeckSwipe();
+
+  const activeSf = openLayer.querySelector('.ps-shelf-folder.active');
+  if (activeSf && typeof activeSf.scrollIntoView === 'function') {
+    activeSf.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
+  }
+  if (keepOpenClass) {
+    openLayer.classList.remove('is-closing');
+    openLayer.classList.add('is-open');
+  }
+}
+
+async function openPostFolder(folderId, isPrivate, el) {
+  if (postSortMode || postPeelAnimating || postFolderAnimatingClose) return;
+  if (postStyleMode) {
+    openEditPostFolderModal(folderId, isPrivate);
+    return;
+  }
+  const key = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
+  const openLayer = document.getElementById('psOpenLayer');
   const sc = document.getElementById('screenContent');
-  if (!overlay || !sc) {
-    postFolderDisplayMode = targetMode;
-    if (typeof focusIndex === 'number') postMagDeckIdx = focusIndex;
-    renderScreen();
-    return;
-  }
-  const ovRect = overlay.getBoundingClientRect();
-  const curPosts = getPostsForFolderKey(postOpenFolderId);
-  psPrewarmFolderPosts(postOpenFolderId, 12);
+  if (!openLayer) return;
 
-  if (targetMode === 'grid') {
-    postPeelAnimating = true;
-    const myToken = ++psAnimToken;
-    let startedRaf = false;
-    let gridEl = null;
-    let items = [];
-
-    try {
-      const shelfEl = document.getElementById('psFolderShelfSec');
-      const deckEl = document.getElementById('psMagDeckWrap');
-      const sheet0 = deckEl ? deckEl.querySelector('.ps-mag-sheet.pos-0') : null;
-      const deckRect = sheet0 ? sheet0.getBoundingClientRect() : (deckEl ? deckEl.getBoundingClientRect() : null);
-      const deckCx = deckRect ? (deckRect.left + deckRect.width / 2) : (ovRect.left + ovRect.width / 2);
-      const deckCy = deckRect ? (deckRect.top + deckRect.height / 2) : (ovRect.top + 300);
-
-      // 擷取層疊頁已解碼的圖片快取，切到 2 欄網格時直接重用
-      const decodedFromDeck = {};
-      if (deckEl) {
-        deckEl.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => {
-          const im = sh.querySelector('img');
-          if (im && im.complete && im.naturalWidth > 0) decodedFromDeck[Number(sh.getAttribute('data-post-idx'))] = im;
-        });
-      }
-
-      overlay.innerHTML = '';
-      let sheet0Clone = null;
-      if (sheet0 && deckRect && deckRect.width > 40) {
-        sheet0Clone = sheet0.cloneNode(true);
-        sheet0Clone.style.transition = 'none';
-        sheet0Clone.style.position = 'absolute';
-        sheet0Clone.style.left = (deckRect.left - ovRect.left) + 'px';
-        sheet0Clone.style.top = (deckRect.top - ovRect.top) + 'px';
-        sheet0Clone.style.right = 'auto';
-        sheet0Clone.style.bottom = 'auto';
-        sheet0Clone.style.width = deckRect.width + 'px';
-        sheet0Clone.style.height = deckRect.height + 'px';
-        sheet0Clone.style.margin = '0';
-        sheet0Clone.style.zIndex = '5';
-        sheet0Clone.style.pointerEvents = 'none';
-        sheet0Clone.style.transformOrigin = 'center center';
-        sheet0Clone.style.transform = 'translate3d(0, 0, 0) scale(1)';
-        sheet0Clone.style.opacity = '1';
-        overlay.appendChild(sheet0Clone);
-      }
-
-      let shelfClone = null;
-      if (shelfEl) {
-        const shRect = shelfEl.getBoundingClientRect();
-        shelfClone = shelfEl.cloneNode(true);
-        shelfClone.id = 'psShelfSlideOutClone';
-        shelfClone.style.transition = 'none';
-        shelfClone.style.position = 'absolute';
-        shelfClone.style.left = (shRect.left - ovRect.left) + 'px';
-        shelfClone.style.top = (shRect.top - ovRect.top) + 'px';
-        shelfClone.style.width = shRect.width + 'px';
-        shelfClone.style.margin = '0';
-        shelfClone.style.zIndex = '6';
-        overlay.appendChild(shelfClone);
-      }
-
-      const fromDeckIdx = postMagDeckIdx;
-      postFolderDisplayMode = 'grid';
-      renderScreen();
-      sc.scrollTop = 0;
-
-      gridEl = document.getElementById('psPostsGrid');
-      if (gridEl) gridEl.style.opacity = '0.001';
-
-      const allGridCards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card'));
-      const visibleCards = [];
-      allGridCards.forEach((card, idx) => {
-        const r = card.getBoundingClientRect();
-        if (visibleCards.length < 8 && r.top < ovRect.bottom + 36) {
-          psReuseDecodedImg(card.querySelector('.ps-post-thumb'), decodedFromDeck[idx] || null);
-          visibleCards.push({ card, idx, r });
-        } else if (decodedFromDeck[idx]) {
-          psReuseDecodedImg(card.querySelector('.ps-post-thumb'), decodedFromDeck[idx]);
-        }
-      });
-
-      // 修復 1：等待網格前 8 張縮圖全部解碼就緒，再顯示 gridEl 並起跑飛出動畫
-      if (gridEl) await psWaitImgsDecoded(gridEl, 65);
-      if (myToken !== psAnimToken) return;
-
-      items = visibleCards.map((entry, i) => {
-        const card = entry.card;
-        card.style.transition = 'none';
-        card.style.position = 'relative';
-        card.style.zIndex = (entry.idx === fromDeckIdx) ? '30' : String(20 - i);
-        return {
-          el: card,
-          dx: deckCx - (entry.r.left + entry.r.width / 2),
-          dy: deckCy - (entry.r.top + entry.r.height / 2),
-          rot: (i % 2 === 0 ? -3.4 : 3.4),
-          delay: i * 16
-        };
-      });
-
-      const dur = 420;
-      const sheetFadeDur = 210;
-      const shelfDur = 300;
-      const totalMs = Math.max(dur + Math.max(0, items.length - 1) * 16, shelfDur);
-
-      function applyExpand(elapsed) {
-        if (sheet0Clone) {
-          const cp = psEaseOutCubic(elapsed / sheetFadeDur);
-          const sVal = 1 - 0.14 * cp;
-          const opVal = 1 - psSmoothstep(0.06, 0.94, cp);
-          sheet0Clone.style.transform = `translate3d(0, 0, 0) scale(${sVal.toFixed(4)})`;
-          sheet0Clone.style.opacity = opVal.toFixed(3);
-        }
-        items.forEach(it => {
-          const p = psEaseOutCubic((elapsed - it.delay) / dur);
-          const x = it.dx * (1 - p);
-          const y = it.dy * (1 - p);
-          const scVal = 0.84 + 0.16 * p;
-          const rot = it.rot * (1 - p);
-          it.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scVal.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-          it.el.style.opacity = (0.18 + 0.82 * psSmoothstep(0, 0.34, p)).toFixed(3);
-        });
-        if (shelfClone) {
-          const sp = psEaseOutCubic(elapsed / shelfDur);
-          shelfClone.style.transform = `translate3d(0, ${(150 * sp).toFixed(2)}px, 0)`;
-          shelfClone.style.opacity = (1 - sp).toFixed(3);
-        }
-      }
-
-      applyExpand(0);
-      if (gridEl) gridEl.style.opacity = '1';
-      let t0 = null;
-      startedRaf = true;
-
-      function tickExpand(now) {
-        if (myToken !== psAnimToken) {
-          postPeelAnimating = false;
-          return;
-        }
-        if (t0 === null) t0 = now;
-        const elapsed = now - t0;
-        applyExpand(elapsed);
-        if (elapsed < totalMs) {
-          requestAnimationFrame(tickExpand);
-        } else {
-          psFinishOverlayDoubleRaf(
-            () => {
-              if (gridEl) gridEl.style.opacity = '';
-              items.forEach(it => {
-                it.el.style.transform = '';
-                it.el.style.opacity = '';
-                it.el.style.zIndex = '';
-                it.el.style.position = '';
-              });
-            },
-            () => {
-              if (myToken === psAnimToken) {
-                overlay.innerHTML = '';
-                postPeelAnimating = false;
-              }
-              items.forEach(it => { it.el.style.transition = ''; });
-            }
-          );
-        }
-      }
-      requestAnimationFrame(tickExpand);
-    } catch (_) {
-      if (gridEl) gridEl.style.opacity = '';
-      items.forEach(it => { it.el.style.transform = ''; it.el.style.opacity = ''; it.el.style.zIndex = ''; it.el.style.position = ''; it.el.style.transition = ''; });
-      if (overlay) overlay.innerHTML = '';
-    } finally {
-      if (!startedRaf) {
-        if (myToken === psAnimToken) {
-          if (gridEl) gridEl.style.opacity = '';
-          if (overlay) overlay.innerHTML = '';
-        }
-        postPeelAnimating = false;
-      }
-    }
-    return;
-  }
-
-  // Grid → Stack：100% 純 GPU transform/opacity 合成 ＋ decode 閘門 ＋ 雙幀重疊交接
+  nativeHaptic('light');
+  postCatchingFolderKey = null;
   postPeelAnimating = true;
   const myToken = ++psAnimToken;
-  let startedRaf = false;
-  let realDeck = null;
-  let shelfEl = null;
-  let railDots = null;
 
   try {
-    const gridCards = Array.from(document.querySelectorAll('#psPostsGrid .ps-post-card'));
-    const visibleEntries = [];
-    const decodedImgByIdx = {};
-    gridCards.forEach((card, idx) => {
-      const r = card.getBoundingClientRect();
-      const isFocused = (typeof focusIndex === 'number' && idx === focusIndex);
-      if (isFocused || (r.bottom > ovRect.top + 30 && r.top < ovRect.bottom - 10)) {
-        const origImg = card.querySelector('.ps-post-thumb img');
-        if (origImg && origImg.complete && origImg.naturalWidth > 0) {
-          decodedImgByIdx[idx] = origImg;
-        }
-        const clonedNode = card.cloneNode(true);
-        clonedNode.classList.remove('fly-in', 'fly-out');
-        clonedNode.removeAttribute('onclick');
-        clonedNode.style.animation = 'none';
-        clonedNode.style.transition = 'none';
-        clonedNode.style.transform = 'none';
-        clonedNode.querySelectorAll('img').forEach(im => {
-          im.removeAttribute('loading');
-          im.setAttribute('decoding', 'sync');
-        });
-        visibleEntries.push({ idx, rect: r, clonedNode });
-      }
-    });
-
-    if (visibleEntries.length === 0 || curPosts.length === 0) {
-      if (typeof focusIndex === 'number') postMagDeckIdx = focusIndex;
-      postFolderDisplayMode = 'stack';
-      renderScreen();
-      sc.scrollTop = 0;
-      return;
-    }
-
-    const N = curPosts.length;
-    const topVisibleIdx = (typeof focusIndex === 'number') ? focusIndex : visibleEntries[0].idx;
-    postMagDeckIdx = topVisibleIdx;
-    const nextIdx1 = N >= 2 ? ((topVisibleIdx + 1) % N) : -1;
-    const nextIdx2 = N >= 3 ? ((topVisibleIdx + 2) % N) : -1;
-
-    const orderedVisible = visibleEntries.slice().sort((a, b) => {
-      const prio = (x) => (x.idx === topVisibleIdx ? 0 : (x.idx === nextIdx1 ? 1 : (x.idx === nextIdx2 ? 2 : 3)));
-      const pa = prio(a), pb = prio(b);
-      if (pa !== pb) return pa - pb;
-      return Math.abs(a.idx - topVisibleIdx) - Math.abs(b.idx - topVisibleIdx);
-    }).slice(0, 6);
-
+    psPrewarmFolderPosts(key, 12);
+    postOpenFolderId = key;
     postFolderDisplayMode = 'stack';
-    renderScreen();
-    sc.scrollTop = 0;
+    postMagDeckIdx = 0;
+    pushBackHistory('postFolder');
 
-    realDeck = document.getElementById('psMagDeckWrap');
-    const realSheet0 = realDeck ? realDeck.querySelector('.ps-mag-sheet.pos-0') : null;
-    const realSheet1 = realDeck ? realDeck.querySelector('.ps-mag-sheet.pos-1') : null;
-    const realSheet2 = realDeck ? realDeck.querySelector('.ps-mag-sheet.pos-2') : null;
-    railDots = document.getElementById('psMagRailDots');
-    shelfEl = document.getElementById('psFolderShelfSec');
-    if (!realDeck || !realSheet0) return;
+    openLayer.classList.remove('is-open', 'is-closing');
+    psRenderOpenFolderLayer(false);
 
-    // 直接將網格已解碼（或預熱池）的圖片節點複用到真實層疊卡
-    realDeck.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => {
-      const pidx = Number(sh.getAttribute('data-post-idx'));
-      psReuseDecodedImg(sh, decodedImgByIdx[pidx] || null);
-    });
-
-    const toRelRect = (el) => {
-      const rr = el.getBoundingClientRect();
-      return { left: rr.left - ovRect.left, top: rr.top - ovRect.top, width: rr.width, height: rr.height };
-    };
-    const slot0 = toRelRect(realSheet0);
-    const baseW = Math.max(120, slot0.width);
-    const baseH = Math.max(160, slot0.height);
-    const slot1 = realSheet1 ? toRelRect(realSheet1) : { left: slot0.left + baseW * 0.0275, top: slot0.top - 13, width: baseW * 0.945, height: baseH * 0.945 };
-    const slot2 = realSheet2 ? toRelRect(realSheet2) : { left: slot0.left + baseW * 0.055,  top: slot0.top - 24, width: baseW * 0.89,  height: baseH * 0.89 };
-    const slotBack = { left: slot0.left + baseW * 0.08, top: slot0.top - 28, width: baseW * 0.84, height: baseH * 0.84 };
-
-    realDeck.style.opacity = '0.001';
-    realDeck.style.pointerEvents = 'none';
-    if (railDots) { railDots.style.transition = 'none'; railDots.style.opacity = '0'; railDots.style.transform = 'translateX(8px)'; }
-    if (shelfEl) {
-      shelfEl.style.transition = 'none';
-      shelfEl.style.opacity = '0';
-      shelfEl.style.transform = 'translate3d(0, 120px, 0)';
-    }
-
-    overlay.innerHTML = '';
-    const finalCx = slot0.left + baseW / 2;
-    let hasSlot1 = false;
-    let hasSlot2 = false;
-
-    const flyItems = orderedVisible.map((entry, idxInOrd) => {
-      const p = curPosts[entry.idx];
-      const r = entry.rect;
-      const startLeft = r.left - ovRect.left;
-      const startTop = r.top - ovRect.top;
-      const startW = Math.max(40, r.width);
-      const startH = Math.max(40, r.height);
-
-      let role = 3;
-      let endRect = slotBack;
-      let endOp = 0;
-      let zIdx = 34 - idxInOrd;
-      if (entry.idx === topVisibleIdx) {
-        role = 0; endRect = slot0; endOp = 1.0; zIdx = 40;
-      } else if (entry.idx === nextIdx1) {
-        role = 1; endRect = slot1; endOp = 0.86; zIdx = 39; hasSlot1 = true;
-      } else if (entry.idx === nextIdx2) {
-        role = 2; endRect = slot2; endOp = 0.52; zIdx = 38; hasSlot2 = true;
-      }
-
-      const fromLeft = (startLeft + startW / 2) < finalCx;
-      const peakRotZ = (fromLeft ? -2.2 : 2.2) * (role === 0 ? 0.45 : 0.85);
-
-      const cardEl = document.createElement('div');
-      cardEl.className = 'ps-converge-card';
-      cardEl.style.width = baseW + 'px';
-      cardEl.style.height = baseH + 'px';
-      cardEl.style.zIndex = String(zIdx);
-
-      const magLayer = document.createElement('div');
-      magLayer.className = 'ps-conv-layer-mag';
-      magLayer.style.width = baseW + 'px';
-      magLayer.style.height = baseH + 'px';
-      magLayer.innerHTML = buildPostMagazinePageHtml(p, entry.idx, N);
-      psReuseDecodedImg(magLayer, decodedImgByIdx[entry.idx] || null);
-
-      const gridLayer = document.createElement('div');
-      gridLayer.className = 'ps-conv-layer-grid';
-      gridLayer.style.width = startW + 'px';
-      gridLayer.style.height = startH + 'px';
-      gridLayer.style.transform = `scale(${(baseW / startW).toFixed(4)}, ${(baseH / startH).toFixed(4)})`;
-      const innerCard = entry.clonedNode;
-      innerCard.style.width = '100%';
-      innerCard.style.height = '100%';
-      innerCard.style.borderRadius = '0';
-      innerCard.style.border = 'none';
-      innerCard.style.boxShadow = 'none';
-      innerCard.style.margin = '0';
-      gridLayer.appendChild(innerCard);
-
-      cardEl.appendChild(magLayer);
-      cardEl.appendChild(gridLayer);
-
-      return {
-        el: cardEl, gridLayer, magLayer, role, magOnly: false,
-        startCx: startLeft + startW / 2, startCy: startTop + startH / 2,
-        endCx: endRect.left + endRect.width / 2, endCy: endRect.top + endRect.height / 2,
-        startSx: startW / baseW, startSy: startH / baseH,
-        endSx: endRect.width / baseW, endSy: endRect.height / baseH,
-        endOp, peakRotZ,
-        delay: role === 0 ? 0 : Math.min(idxInOrd, 5) * 14
-      };
-    });
-
-    const addSyntheticPeek = (targetIdx, roleNum, slotObj, endOpVal, zIdxVal) => {
-      const p = curPosts[targetIdx];
-      if (!p) return;
-      const cardEl = document.createElement('div');
-      cardEl.className = 'ps-converge-card';
-      cardEl.style.width = baseW + 'px';
-      cardEl.style.height = baseH + 'px';
-      cardEl.style.zIndex = String(zIdxVal);
-      const magLayer = document.createElement('div');
-      magLayer.className = 'ps-conv-layer-mag';
-      magLayer.style.width = baseW + 'px';
-      magLayer.style.height = baseH + 'px';
-      magLayer.innerHTML = buildPostMagazinePageHtml(p, targetIdx, N);
-      psReuseDecodedImg(magLayer, decodedImgByIdx[targetIdx] || null);
-      cardEl.appendChild(magLayer);
-      flyItems.push({
-        el: cardEl, gridLayer: null, magLayer, role: roleNum, magOnly: true,
-        endCx: slotObj.left + slotObj.width / 2, endCy: slotObj.top + slotObj.height / 2,
-        endSx: slotObj.width / baseW, endSy: slotObj.height / baseH,
-        endOp: endOpVal, delay: 0
-      });
-    };
-    if (!hasSlot1 && nextIdx1 >= 0) addSyntheticPeek(nextIdx1, 1, slot1, 0.86, 39);
-    if (!hasSlot2 && nextIdx2 >= 0) addSyntheticPeek(nextIdx2, 2, slot2, 0.52, 38);
-
-    const moveDur = 480;
-    const maxDelay = flyItems.reduce((m, it) => Math.max(m, it.delay), 0);
-    const totalMs = moveDur + maxDelay + 16;
-
-    function applyGather(elapsed) {
-      flyItems.forEach(it => {
-        if (it.magOnly) {
-          const rawM = psClamp01(elapsed / totalMs);
-          const sp = psEaseOutCubic((rawM - 0.46) / 0.54);
-          const tx = it.endCx - baseW / 2;
-          const ty = (it.endCy + 14 * (1 - sp)) - baseH / 2;
-          it.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${it.endSx.toFixed(4)}, ${it.endSy.toFixed(4)})`;
-          it.el.style.opacity = (it.endOp * sp).toFixed(3);
-          return;
-        }
-
-        const raw = psClamp01((elapsed - it.delay) / moveDur);
-        const p = psEaseInOutCubic(raw);
-
-        const curCx = it.startCx + (it.endCx - it.startCx) * p;
-        const curCy = it.startCy + (it.endCy - it.startCy) * p;
-        const curSx = it.startSx + (it.endSx - it.startSx) * p;
-        const curSy = it.startSy + (it.endSy - it.startSy) * p;
-        const tx = curCx - baseW / 2;
-        const ty = curCy - baseH / 2;
-        const rz = it.peakRotZ * Math.sin(Math.PI * p);
-
-        it.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rz.toFixed(2)}deg) scale(${curSx.toFixed(4)}, ${curSy.toFixed(4)})`;
-
-        if (curSx >= curSy) {
-          it.magLayer.style.transform = `scale(1, ${(curSx / Math.max(0.001, curSy)).toFixed(4)})`;
-        } else {
-          it.magLayer.style.transform = `scale(${(curSy / Math.max(0.001, curSx)).toFixed(4)}, 1)`;
-        }
-
-        it.gridLayer.style.opacity = (1 - psSmoothstep(0.14, 0.50, p)).toFixed(3);
-
-        if (it.role === 0) it.el.style.opacity = '1';
-        else if (it.role <= 2) it.el.style.opacity = (1 - (1 - it.endOp) * psSmoothstep(0.50, 1.0, p)).toFixed(3);
-        else it.el.style.opacity = (1 - psSmoothstep(0.42, 0.86, p)).toFixed(3);
-      });
-
-      if (shelfEl) {
-        const sp = psEaseOutCubic((elapsed - 80) / 380);
-        shelfEl.style.transform = `translate3d(0, ${(120 * (1 - sp)).toFixed(2)}px, 0)`;
-        shelfEl.style.opacity = psSmoothstep(0, 0.72, sp).toFixed(3);
-      }
-      if (railDots) {
-        const rp = psSmoothstep(0.55, 0.96, elapsed / totalMs);
-        railDots.style.opacity = rp.toFixed(3);
-        railDots.style.transform = `translateX(${(8 * (1 - rp)).toFixed(2)}px)`;
-      }
-    }
-
-    applyGather(0);
-    flyItems.forEach(it => overlay.appendChild(it.el));
-
-    // 修復 1：等待所有飛行動畫卡與底層真實層疊卡的縮圖解碼完成，再起跑收攏動畫
-    await Promise.all([psWaitImgsDecoded(overlay, 65), psWaitImgsDecoded(realDeck, 65)]);
+    // 等頂層卡片圖片解碼就緒（上限 50ms），避免展開瞬間出現空白圖
+    await psWaitImgsDecoded(openLayer, 50);
     if (myToken !== psAnimToken) return;
 
-    let t0 = null;
-    startedRaf = true;
-
-    function tickGather(now) {
-      if (myToken !== psAnimToken) {
-        postPeelAnimating = false;
-        return;
-      }
-      if (t0 === null) t0 = now;
-      const elapsed = now - t0;
-      applyGather(elapsed);
-      if (elapsed < totalMs) {
-        requestAnimationFrame(tickGather);
-      } else {
-        // 修復 2：雙幀重疊交接，先顯示 realDeck，隔 2 幀再移除覆蓋層
-        psFinishOverlayDoubleRaf(
-          () => {
-            if (realDeck) { realDeck.style.opacity = ''; realDeck.style.pointerEvents = ''; }
-            if (shelfEl) { shelfEl.style.transform = ''; shelfEl.style.opacity = ''; }
-            if (railDots) { railDots.style.transform = ''; railDots.style.opacity = ''; }
-          },
-          () => {
-            if (myToken === psAnimToken) {
-              overlay.innerHTML = '';
-              postPeelAnimating = false;
-            }
-            if (shelfEl) shelfEl.style.transition = '';
-            if (railDots) railDots.style.transition = '';
-          }
-        );
-      }
-    }
-    requestAnimationFrame(tickGather);
+    requestAnimationFrame(() => {
+      if (myToken !== psAnimToken) return;
+      if (sc) sc.classList.add('ps-grid-receded');
+      openLayer.classList.add('is-open');
+      setTimeout(() => {
+        if (myToken === psAnimToken) postPeelAnimating = false;
+      }, 320);
+    });
   } catch (_) {
-    if (realDeck) { realDeck.style.opacity = ''; realDeck.style.pointerEvents = ''; }
-    if (shelfEl) { shelfEl.style.transform = ''; shelfEl.style.opacity = ''; shelfEl.style.transition = ''; }
-    if (railDots) { railDots.style.transform = ''; railDots.style.opacity = ''; railDots.style.transition = ''; }
-    if (overlay) overlay.innerHTML = '';
-  } finally {
-    if (!startedRaf) {
-      if (myToken === psAnimToken) {
-        if (realDeck) { realDeck.style.opacity = ''; realDeck.style.pointerEvents = ''; }
-        if (shelfEl) { shelfEl.style.transform = ''; shelfEl.style.opacity = ''; shelfEl.style.transition = ''; }
-        if (railDots) { railDots.style.transform = ''; railDots.style.opacity = ''; railDots.style.transition = ''; }
-        if (overlay) overlay.innerHTML = '';
+    postPeelAnimating = false;
+  }
+}
+
+function exitPostFolder() {
+  if (postFolderAnimatingClose || !postOpenFolderId) return;
+  nativeHaptic('tick');
+  const returningKey = postOpenFolderId;
+  const openLayer = document.getElementById('psOpenLayer');
+  const sc = document.getElementById('screenContent');
+
+  postOpenFolderId = null;
+  postFolderAnimatingClose = true;
+  postPeelAnimating = false;
+  const myToken = ++psAnimToken;
+
+  if (openLayer) {
+    openLayer.classList.remove('is-open');
+    openLayer.classList.add('is-closing');
+  }
+  if (sc) sc.classList.remove('ps-grid-receded');
+
+  // 目標資料夾輕微承接彈跳，零比例突變、零閃白
+  const tile = Array.from(document.querySelectorAll('#screenContent .ps-folder-item')).find(el => el.getAttribute('data-fkey') === returningKey);
+  if (tile) {
+    tile.classList.remove('anim-in', 'catching');
+    void tile.offsetWidth;
+    tile.classList.add('catching');
+    setTimeout(() => { tile.classList.remove('catching'); }, 380);
+  }
+
+  setTimeout(() => {
+    if (myToken === psAnimToken) {
+      if (openLayer) {
+        openLayer.classList.remove('is-closing');
+        openLayer.innerHTML = '';
       }
-      postPeelAnimating = false;
+      postFolderAnimatingClose = false;
     }
+  }, 260);
+}
+
+// B1：底部 10° 資料夾列純局部換頁（絕不重建底部列、絕無陰影重疊閃爍）
+async function switchPostFolderFromShelf(folderId, isPrivate, el) {
+  const nextKey = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
+  if (nextKey === postOpenFolderId) return;
+  nativeHaptic('light');
+
+  const myToken = ++psAnimToken;
+  postOpenFolderId = nextKey;
+  postMagDeckIdx = 0;
+  psPrewarmFolderPosts(nextKey, 12);
+
+  const fMeta = getPostFolderMeta(folderId, isPrivate);
+  const list = getPostsForFolderKey(nextKey);
+  const folderArr = isPrivate ? privatePostFolders : sharedPostFolders;
+  const canDeleteFolder = folderArr.length > 1;
+
+  // 1. 僅局部更新頂部列圖示、名稱與按鈕參數
+  const icoEl = document.getElementById('psOpenBackIcon');
+  const nameEl = document.getElementById('psOpenBackName');
+  const delBtn = document.getElementById('psOpenDeleteBtn');
+  const addBtn = document.getElementById('psOpenAddBtn');
+  if (icoEl) icoEl.textContent = fMeta.icon || '📁';
+  if (nameEl) nameEl.textContent = fMeta.name || '';
+  if (delBtn) {
+    delBtn.style.display = canDeleteFolder ? 'inline-flex' : 'none';
+    delBtn.setAttribute('onclick', `askDeletePostFolder('${escJsAttr(folderId)}', ${isPrivate ? 'true' : 'false'})`);
+  }
+  if (addBtn) {
+    addBtn.setAttribute('onclick', `openPostSaveModal({ folderId:'${escJsAttr(folderId)}', isPrivate:${isPrivate ? 'true' : 'false'} })`);
+  }
+
+  // 2. 僅切換底部 10° 資料夾列的 .active 狀態（整排書架紋絲不動）
+  document.querySelectorAll('#psFolderShelfSec .ps-shelf-folder').forEach(sf => {
+    const isAct = sf.getAttribute('data-fkey') === nextKey;
+    sf.classList.toggle('active', isAct);
+    if (isAct && typeof sf.scrollIntoView === 'function') {
+      sf.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  });
+
+  // 3. 僅局部更新卡片堆舞台與備用 2 欄網格
+  const holder = document.getElementById('psMagStageHolder');
+  if (holder) {
+    holder.innerHTML = psBuildMagStageHolderHtml(fMeta, folderId, isPrivate, list);
+    holder.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => psReuseDecodedImg(sh, null));
+    await psWaitImgsDecoded(holder, 45);
+    if (myToken !== psAnimToken) return;
+    const deck = document.getElementById('psMagDeckWrap');
+    if (deck) {
+      deck.classList.remove('swap-in');
+      void deck.offsetWidth;
+      deck.classList.add('swap-in');
+    }
+    bindPostMagDeckSwipe();
+  }
+
+  const gridStage = document.getElementById('psGridStage');
+  if (gridStage) {
+    gridStage.innerHTML = psBuildOpenGridBodyHtml(fMeta, list);
+    gridStage.scrollTop = 0;
+  }
+}
+
+// C1：層疊雜誌 ↔ 2 欄全部攤開（純真 DOM 景深淡換 ＋ 書架滑出／滑入，零空白卡）
+function switchPostFolderDisplay(targetMode, focusIndex) {
+  if (!postOpenFolderId) return;
+  const needSwitch = (postFolderDisplayMode !== targetMode) || (typeof focusIndex === 'number');
+  if (!needSwitch) return;
+  nativeHaptic('tick');
+
+  const isToGrid = (targetMode === 'grid');
+  const stackStage = document.getElementById('psStackStage');
+  const gridStage = document.getElementById('psGridStage');
+  const shelfSec = document.getElementById('psFolderShelfSec');
+  const btnStack = document.getElementById('psModeStackBtn');
+  const btnGrid = document.getElementById('psModeGridBtn');
+
+  if (!stackStage || !gridStage) {
+    postFolderDisplayMode = targetMode;
+    if (typeof focusIndex === 'number') postMagDeckIdx = focusIndex;
+    psRenderOpenFolderLayer(true);
+    return;
+  }
+
+  psPrewarmFolderPosts(postOpenFolderId, 12);
+
+  if (isToGrid) {
+    // 擷取層疊頁已解碼縮圖直接復用到 2 欄網格
+    const decodedByIdx = {};
+    const deck = document.getElementById('psMagDeckWrap');
+    if (deck) {
+      deck.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => {
+        const im = sh.querySelector('img');
+        if (im && im.complete && im.naturalWidth > 0) decodedByIdx[Number(sh.getAttribute('data-post-idx'))] = im;
+      });
+    }
+    const info = parsePostFolderKey(postOpenFolderId);
+    const fMeta = info ? getPostFolderMeta(info.id, info.isPrivate) : { icon: '📁', name: '' };
+    const list = getPostsForFolderKey(postOpenFolderId);
+    gridStage.innerHTML = psBuildOpenGridBodyHtml(fMeta, list);
+    gridStage.scrollTop = 0;
+    gridStage.querySelectorAll('.ps-post-card').forEach((card, idx) => {
+      psReuseDecodedImg(card.querySelector('.ps-post-thumb'), decodedByIdx[idx] || null);
+    });
+
+    postFolderDisplayMode = 'grid';
+    if (btnStack) btnStack.classList.remove('active');
+    if (btnGrid) btnGrid.classList.add('active');
+    stackStage.classList.add('hidden-mode');
+    if (shelfSec) shelfSec.classList.add('slide-away');
+    requestAnimationFrame(() => {
+      gridStage.classList.add('active-mode');
+    });
+  } else {
+    // 擷取網格已解碼縮圖直接復用到層疊卡
+    const decodedFromGrid = {};
+    gridStage.querySelectorAll('.ps-post-card').forEach((card, idx) => {
+      const im = card.querySelector('.ps-post-thumb img');
+      if (im && im.complete && im.naturalWidth > 0) decodedFromGrid[idx] = im;
+    });
+
+    if (typeof focusIndex === 'number') postMagDeckIdx = focusIndex;
+    postFolderDisplayMode = 'stack';
+    if (btnStack) btnStack.classList.add('active');
+    if (btnGrid) btnGrid.classList.remove('active');
+    gridStage.classList.remove('active-mode');
+
+    const wrap = document.getElementById('psMagDeckWrap');
+    if (wrap) {
+      psRefreshMagDeckOnly(decodedFromGrid);
+      wrap.classList.remove('swap-in');
+      void wrap.offsetWidth;
+      wrap.classList.add('swap-in');
+    }
+
+    stackStage.classList.remove('hidden-mode');
+    if (shelfSec) shelfSec.classList.remove('slide-away');
   }
 }
 
@@ -13140,17 +12624,17 @@ function buildPostMagDeckSlotsHtml(list) {
   return visibleHtml + prevHtml;
 }
 
-function psRefreshMagDeckOnly() {
+function psRefreshMagDeckOnly(extraDecodedMap) {
   const wrap = document.getElementById('psMagDeckWrap');
   const list = getPostsForFolderKey(postOpenFolderId);
   if (!wrap || list.length === 0) {
-    renderScreen();
+    psRenderOpenFolderLayer(true);
     return;
   }
   if (postMagDeckIdx >= list.length || postMagDeckIdx < 0) postMagDeckIdx = 0;
 
   // 1. 採集目前已解碼的 <img>（以 data-post-idx 建表）
-  const decodedByIdx = {};
+  const decodedByIdx = Object.assign({}, extraDecodedMap || {});
   wrap.querySelectorAll('.ps-mag-sheet[data-post-idx]').forEach(sh => {
     const im = sh.querySelector('img');
     if (im && im.complete && im.naturalWidth > 0) {
@@ -13247,7 +12731,8 @@ function bindPostMagDeckSwipe() {
     const h = el0.offsetHeight || 500;
     if (dy < 0) {
       const p = Math.min(1, Math.abs(dy) / 220);
-      el0.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${(1 - 0.04 * p).toFixed(4)})`;
+      const rotX = Math.min(5.5, Math.abs(dy) * 0.028);
+      el0.style.transform = `perspective(1100px) translate3d(0, ${dy.toFixed(1)}px, 0) rotateX(${rotX.toFixed(2)}deg) scale(${(1 - 0.035 * p).toFixed(4)})`;
       el0.style.opacity = (1 - 0.55 * p).toFixed(3);
       if (el1) {
         el1.style.transform = `translate3d(0, ${(-13 * (1 - p)).toFixed(2)}px, 0) scale(${(0.945 + 0.055 * p).toFixed(4)})`;
@@ -13390,9 +12875,9 @@ function renderPostShelfFoldersHtml(curKey) {
             const s = getPostThumbSrc(matched[i], isPriv);
             if (s) { peekSrc = s; break; }
           }
-          const toneObj = POST_FOLDER_TONE_STYLES[f.tone] || (isPriv ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand);
+          const toneObj = resolvePostFolderToneStyle(f.tone, isPriv);
           return `
-            <div class="ps-shelf-folder ${fKey === curKey ? 'active' : ''}" style="z-index:${fIdx + 1};" onclick="switchPostFolderFromShelf('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, this)">
+            <div class="ps-shelf-folder ${fKey === curKey ? 'active' : ''}" data-fkey="${escHtml(fKey)}" style="z-index:${fIdx + 1};" onclick="switchPostFolderFromShelf('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, this)">
               <div class="ps-sf-tab" style="background:${toneObj.tab};"></div>
               <div class="ps-sf-back" style="background:${toneObj.back};"></div>
               <div class="ps-sf-peek">${peekSrc ? `<img src="${escHtml(peekSrc)}" loading="lazy" decoding="async" alt="">` : `<span style="opacity:0.45;">${escHtml(f.icon || '📁')}</span>`}</div>
@@ -13414,83 +12899,6 @@ function renderPostShelfFoldersHtml(curKey) {
 function renderPostsBodyHtml() {
   const kw = postSearchKeyword.trim().toLowerCase();
   const isPlatformFilter = !['ALL', 'shared', 'private'].includes(postFilterScope);
-
-  // ===== 資料夾內頁（預設層疊雜誌 ＋ 10° 底部資料夾列，可切換至 2 欄全部攤開） =====
-  if (postOpenFolderId && !kw) {
-    const info = parsePostFolderKey(postOpenFolderId);
-    const isPrivFolder = info ? info.isPrivate : false;
-    const rawFid = info ? info.id : '';
-    const fMeta = getPostFolderMeta(rawFid, isPrivFolder);
-    const list = getPostsForFolderKey(postOpenFolderId);
-    const folderArr = isPrivFolder ? privatePostFolders : sharedPostFolders;
-    const canDeleteFolder = folderArr.length > 1;
-    if (postMagDeckIdx >= list.length || postMagDeckIdx < 0) postMagDeckIdx = 0;
-
-    const headHtml = `
-      <div class="ps-open-head">
-        <button type="button" class="ps-open-back-pill" onclick="exitPostFolder()">
-          <span style="font-size:15px;line-height:1;">‹</span>
-          <span>${escHtml(fMeta.icon || '📁')}</span>
-          <span class="name-txt">${escHtml(fMeta.name)}</span>
-        </button>
-        <div class="ps-open-right">
-          ${canDeleteFolder ? `<button type="button" class="ps-open-icon-btn danger" aria-label="刪除資料夾" onclick="askDeletePostFolder('${escJsAttr(rawFid)}', ${isPrivFolder ? 'true' : 'false'})">${UI_SVG.trash}</button>` : ''}
-          <button type="button" class="ps-open-icon-btn dark" aria-label="新增貼文" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">${UI_SVG.plus}</button>
-          <div class="ps-mag-mode-switch">
-            <button type="button" class="${postFolderDisplayMode === 'stack' ? 'active' : ''}" aria-label="層疊雜誌" onclick="switchPostFolderDisplay('stack')">${UI_SVG.stack}</button>
-            <button type="button" class="${postFolderDisplayMode === 'grid' ? 'active' : ''}" aria-label="展開網格" onclick="switchPostFolderDisplay('grid')">${UI_SVG.grid}</button>
-          </div>
-        </div>
-      </div>
-    `;
-
-    if (postFolderDisplayMode === 'stack') {
-      const dotCount = Math.min(list.length, 12);
-      const activeDotIdx = dotCount > 0 ? (postMagDeckIdx % dotCount) : 0;
-      const deckBody = list.length === 0
-        ? `
-          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px 0;text-align:center;padding:42px 20px;border-radius:26px;background:var(--cloud-cream-pure);border:1px solid rgba(13,27,42,0.08);box-shadow:0 10px 26px rgba(13,27,42,0.06);">
-            <div style="font-size:34px;margin-bottom:8px;">${escHtml(fMeta.icon || '📁')}</div>
-            <div style="font-size:14px;font-weight:900;color:var(--plum-noir-dark);margin-bottom:12px;">尚無收藏貼文</div>
-            <button type="button" class="mag-link-pill mag-v1-cta" style="padding:9px 18px;font-size:12px;" onclick="openPostSaveModal({ folderId:'${escJsAttr(rawFid)}', isPrivate:${isPrivFolder ? 'true' : 'false'} })">＋ 新增貼文</button>
-          </div>
-        `
-        : `
-          <div class="ps-mag-stage-row">
-            <div class="ps-mag-deck-wrap" id="psMagDeckWrap">
-              ${buildPostMagDeckSlotsHtml(list)}
-            </div>
-            ${list.length > 1 ? `
-              <div class="ps-mag-rail-dots" id="psMagRailDots">
-                ${Array.from({ length: dotCount }).map((_, i) => `<span class="ps-mag-rail-dot ${i === activeDotIdx ? 'on' : ''}" onclick="jumpPostMagDeck(${i})"></span>`).join('')}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      return `
-        ${headHtml}
-        ${deckBody}
-        ${renderPostShelfFoldersHtml(postOpenFolderId)}
-      `;
-    }
-
-    // 展開 2 欄網格模式
-    if (list.length === 0) {
-      return `
-        ${headHtml}
-        <div style="text-align:center;padding:40px 18px;border-radius:24px;background:var(--cloud-cream-pure);border:1px solid rgba(13,27,42,0.08);">
-          <div style="font-size:30px;margin-bottom:6px;">${escHtml(fMeta.icon || '📁')}</div>
-          <div style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">尚無收藏貼文</div>
-        </div>
-      `;
-    }
-    return `
-      ${headHtml}
-      <div class="ps-posts-grid" id="psPostsGrid">
-        ${list.map((p, i) => renderSinglePostCardHtml(p, i)).join('')}
-      </div>
-    `;
-  }
 
   // ===== 搜尋 / 全部清單 / 平台篩選 =====
   const showFlatList = Boolean(kw) || postViewMode === 'all' || isPlatformFilter;
@@ -13546,7 +12954,7 @@ function renderPostsBodyHtml() {
       const src = getPostThumbSrc(matched[i], isPriv);
       if (src) peekThumbs.push(src);
     }
-    const toneObj = POST_FOLDER_TONE_STYLES[f.tone] || (isPriv ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand);
+    const toneObj = resolvePostFolderToneStyle(f.tone, isPriv);
 
     let peekHtml = '';
     if (peekThumbs.length === 2) {
@@ -13564,12 +12972,9 @@ function renderPostsBodyHtml() {
 
     const curStyleId = getPostFolderMagStyle(f.id, isPriv);
     const curStyleMeta = getPostFolderMagStyleMeta(curStyleId);
-    const isDropOpen = (postStyleMode && postStyleDropdownKey === fKey);
-    const isLeftCol = (fIdx % 2 === 0);
-    const openUp = (fIdx >= Math.max(2, folderEntries.length - 2));
 
     return `
-      <div class="ps-folder-item ${folderAnimCls} ${postStyleMode ? 'is-style-mode' : ''} ${isDropOpen ? 'menu-open' : ''}" data-fkey="${escHtml(fKey)}" style="position:relative;--dly:${Math.min(fIdx, 6) * 50}ms;" onclick="openPostFolder('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, this)">
+      <div class="ps-folder-item ${folderAnimCls} ${postStyleMode ? 'is-style-mode' : ''}" data-fkey="${escHtml(fKey)}" style="position:relative;--dly:${Math.min(fIdx, 6) * 50}ms;" onclick="openPostFolder('${escJsAttr(f.id)}', ${isPriv ? 'true' : 'false'}, this)">
         ${postSortMode ? `
           <div class="ps-sort-order-pill">${f._scopeIdx + 1}</div>
           <div class="ps-sort-bar">
@@ -13589,25 +12994,10 @@ function renderPostsBodyHtml() {
             <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:4px;">
               <span style="font-size:22px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.16));">${escHtml(f.icon || '📁')}</span>
               ${postStyleMode ? `
-                <div class="ps-style-pill-wrap">
-                  <button type="button" class="ps-style-pill-btn ${isDropOpen ? 'open' : ''}" onclick="togglePostStyleDropdown('${escJsAttr(fKey)}', event)">
-                    <span>${escHtml(curStyleMeta.short)}</span>
-                    ${UI_SVG.chevDown}
-                  </button>
-                  ${isDropOpen ? `
-                    <div class="ps-style-dropdown ${isLeftCol ? 'align-left' : ''} ${openUp ? 'open-up' : ''}" onclick="event.stopPropagation()">
-                      ${POST_MAG_STYLE_OPTIONS.map(opt => `
-                        <button type="button" class="ps-style-opt ${opt.id === curStyleId ? 'selected' : ''}" onclick="pickPostFolderStyle('${escJsAttr(fKey)}', '${opt.id}', event)">
-                          <span class="ps-style-opt-main">
-                            <span class="ps-style-opt-name">${escHtml(opt.name)}</span>
-                            <span class="ps-style-opt-sub">${escHtml(opt.sub)}</span>
-                          </span>
-                          <span class="ps-style-opt-dot"></span>
-                        </button>
-                      `).join('')}
-                    </div>
-                  ` : ''}
-                </div>
+                <span class="ps-style-pill-btn">
+                  ${UI_SVG.pen}
+                  <span>${escHtml(curStyleMeta.short)}</span>
+                </span>
               ` : `<span class="tab-num" style="font-size:10px;font-weight:900;opacity:0.78;">${matched.length} 篇 ›</span>`}
             </div>
           </div>
@@ -13639,11 +13029,6 @@ function renderPostsBodyHtml() {
 }
 
 function renderPostsTab() {
-  const kw = postSearchKeyword.trim();
-  // 在資料夾內頁且無搜尋字時，進入沉浸式雜誌／攤開內頁（零多餘頂部雜訊）
-  if (postOpenFolderId && !kw) {
-    return renderPostsBodyHtml();
-  }
   psPrewarmPostsTabFolders();
 
   const totalShared = (sharedPosts || []).length;
@@ -13660,7 +13045,7 @@ function renderPostsTab() {
     { key: 'Maps', label: 'Maps' },
     { key: '其他', label: '其他' }
   ];
-  const showSortBtn = postViewMode === 'folders' && ['ALL', 'shared', 'private'].includes(postFilterScope);
+  const showManageBtns = postViewMode === 'folders' && ['ALL', 'shared', 'private'].includes(postFilterScope);
 
   return `
     <div class="ps-top-row">
@@ -13669,18 +13054,30 @@ function renderPostsTab() {
         <div class="tab-num" style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">共 ${totalAll} 篇 · 共享 ${totalShared} · 私藏 ${totalPrivate}</div>
       </div>
       <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-        ${showSortBtn ? `
-          <button type="button" class="ps-gear-btn ${postStyleMode ? 'active' : ''}" onclick="togglePostStyleMode()" aria-label="資料夾內頁風格設定">${UI_SVG.settings}</button>
-          <button type="button" class="ps-sort-pill-btn ${postSortMode ? 'active' : ''}" onclick="togglePostSortMode()">
-            ${postSortMode ? UI_SVG.check : UI_SVG.sort}
-            <span>${postSortMode ? '完成' : '排序'}</span>
+        ${showManageBtns && postStyleMode ? `
+          <button type="button" class="ps-sort-pill-btn active" onclick="togglePostStyleMode()">
+            ${UI_SVG.check}
+            <span>完成</span>
           </button>
-        ` : ''}
-        <div class="ps-mode-seg">
-          <button type="button" class="ps-mode-btn ${postViewMode === 'folders' ? 'active' : ''}" onclick="setPostViewMode('folders')">資料夾</button>
-          <button type="button" class="ps-mode-btn ${postViewMode === 'all' ? 'active' : ''}" onclick="setPostViewMode('all')">全部</button>
-        </div>
-        <button type="button" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);cursor:pointer;box-shadow:0 5px 14px rgba(13,27,42,0.22);display:inline-flex;align-items:center;justify-content:center;" onclick="openPostSaveModal()" aria-label="新增貼文">${UI_SVG.plus}</button>
+        ` : (showManageBtns && postSortMode ? `
+          <button type="button" class="ps-sort-pill-btn active" onclick="togglePostSortMode()">
+            ${UI_SVG.check}
+            <span>完成</span>
+          </button>
+        ` : `
+          ${showManageBtns ? `
+            <button type="button" class="ps-gear-btn" onclick="togglePostStyleMode()" aria-label="資料夾管理">${UI_SVG.settings}</button>
+            <button type="button" class="ps-sort-pill-btn" onclick="togglePostSortMode()">
+              ${UI_SVG.sort}
+              <span>排序</span>
+            </button>
+          ` : ''}
+          <div class="ps-mode-seg">
+            <button type="button" class="ps-mode-btn ${postViewMode === 'folders' ? 'active' : ''}" onclick="setPostViewMode('folders')">資料夾</button>
+            <button type="button" class="ps-mode-btn ${postViewMode === 'all' ? 'active' : ''}" onclick="setPostViewMode('all')">全部</button>
+          </div>
+          <button type="button" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);cursor:pointer;box-shadow:0 5px 14px rgba(13,27,42,0.22);display:inline-flex;align-items:center;justify-content:center;" onclick="openPostSaveModal()" aria-label="新增貼文">${UI_SVG.plus}</button>
+        `)}
       </div>
     </div>
 
@@ -14106,22 +13503,147 @@ async function confirmSavePost() {
   }
 }
 
-// ====== 新增 / 刪除貼文資料夾 ======
+// ====== 新增 / 編輯 / 刪除貼文資料夾（12色票＋自由調色盤＋30 Emoji＋4雜誌版型） ======
 let pfNewScope = 'shared';
 let pfNewTone = 'jade';
+let pfNewStyle = 'kinfolk';
+let pfEditingFolderId = null;
+let pfEditingIsPrivate = false;
+
+function pfBuildStyleWireframeHtml(id) {
+  if (id === 'kinfolk') {
+    return `<div class="pf-style-wire"><div class="pf-sw-l"></div><div class="pf-sw-b" style="flex:1;"></div><div class="pf-sw-l" style="width:76%;"></div><div class="pf-sw-l" style="width:52%;opacity:0.5;"></div></div>`;
+  }
+  if (id === 'brutus') {
+    return `<div class="pf-style-wire"><div style="display:grid;grid-template-columns:1.6fr 1fr;gap:2px;flex:1;"><div class="pf-sw-b"></div><div style="display:flex;flex-direction:column;gap:2px;"><div class="pf-sw-l" style="height:6px;background:rgba(13,27,42,0.55);"></div><div class="pf-sw-l" style="width:80%;"></div><div class="pf-sw-l" style="width:70%;background:rgba(184,82,72,0.65);"></div></div></div><div class="pf-sw-l" style="width:82%;"></div><div class="pf-sw-l" style="width:58%;opacity:0.5;"></div></div>`;
+  }
+  if (id === 'cereal') {
+    return `<div class="pf-style-wire" style="align-items:center;border-color:rgba(13,27,42,0.28);"><div class="pf-sw-l" style="width:68%;"></div><div class="pf-sw-b" style="width:90%;flex:1;margin:1px 0;"></div><div class="pf-sw-l" style="width:42%;background:rgba(184,82,72,0.55);"></div><div class="pf-sw-l" style="width:74%;opacity:0.5;"></div></div>`;
+  }
+  return `<div class="pf-style-wire" style="gap:1.5px;"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5px;"><div class="pf-sw-l"></div><div class="pf-sw-l"></div><div class="pf-sw-l"></div></div><div class="pf-sw-b" style="height:12px;"></div><div style="display:grid;grid-template-columns:1.5fr 1fr;gap:2px;flex:1;"><div style="display:flex;flex-direction:column;gap:2px;"><div class="pf-sw-l"></div><div class="pf-sw-l" style="width:70%;"></div></div><div style="display:flex;flex-direction:column;gap:2px;border-left:1px solid rgba(13,27,42,0.2);padding-left:2px;"><div class="pf-sw-l" style="background:rgba(184,82,72,0.6);"></div><div class="pf-sw-l" style="margin-top:auto;"></div></div></div></div>`;
+}
+
+function renderPostFolderModalControls() {
+  const toneRow = document.getElementById('pfTonePickRow');
+  const styleRow = document.getElementById('pfStylePickRow');
+  const emojiRow = document.getElementById('pfEmojiPickRow');
+  const isCustomHex = !POST_FOLDER_TONE_STYLES[pfNewTone];
+  const customHexVal = /^#[0-9a-fA-F]{6}$/.test(pfNewTone) ? pfNewTone : '#6B8CAE';
+  const curIcon = (document.getElementById('pf_folder_icon') ? document.getElementById('pf_folder_icon').value : '') || '📁';
+
+  if (toneRow) {
+    toneRow.innerHTML = POST_FOLDER_TONE_LIST.map(t => `
+      <button type="button" class="pf-tone-dot ${pfNewTone === t.id ? 'active' : ''}" data-tone="${t.id}" style="background:${t.back};" title="${t.name}" onclick="setNewFolderTone('${t.id}')"></button>
+    `).join('') + `
+      <label class="pf-tone-custom ${isCustomHex ? 'active' : ''}" id="pfCustomColorWrap" title="自訂顏色">
+        <span class="pf-tone-plus">+</span>
+        <input type="color" id="pfCustomColorInput" value="${customHexVal}" oninput="setNewFolderCustomColor(this.value)">
+      </label>
+    `;
+  }
+
+  if (styleRow) {
+    styleRow.innerHTML = POST_MAG_STYLE_OPTIONS.map(s => `
+      <button type="button" class="pf-style-opt ${pfNewStyle === s.id ? 'active' : ''}" data-style="${s.id}" onclick="setNewFolderMagStyle('${s.id}')">
+        ${pfBuildStyleWireframeHtml(s.id)}
+        <div style="min-width:0;">
+          <div class="pf-style-name">${escHtml(s.name)}</div>
+          <div class="pf-style-sub">${escHtml(s.sub)}</div>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  if (emojiRow) {
+    emojiRow.innerHTML = POST_FOLDER_EMOJI_PRESETS.map(em => `
+      <button type="button" class="pf-emoji-chip ${curIcon === em ? 'active' : ''}" data-em="${em}" onclick="pickPostFolderEmoji('${em}')">${em}</button>
+    `).join('');
+  }
+}
+
+function updatePostFolderModalPreview() {
+  const isPriv = pfEditingFolderId ? pfEditingIsPrivate : (pfNewScope === 'private');
+  const toneObj = resolvePostFolderToneStyle(pfNewTone, isPriv);
+  const styleMeta = getPostFolderMagStyleMeta(pfNewStyle);
+  const iconVal = (document.getElementById('pf_folder_icon')?.value || '').trim() || (isPriv ? '🔒' : '📁');
+  const nameVal = (document.getElementById('pf_folder_name')?.value || '').trim() || '未命名資料夾';
+
+  const tab = document.getElementById('pfLiveTab');
+  const back = document.getElementById('pfLiveBack');
+  const glass = document.getElementById('pfLiveGlass');
+  const emoji = document.getElementById('pfLiveEmoji');
+  const nameEl = document.getElementById('pfLiveName');
+  const metaEl = document.getElementById('pfLiveMeta');
+  const toneLbl = document.getElementById('pfToneNameLabel');
+
+  if (tab) tab.style.background = toneObj.tab;
+  if (back) back.style.background = toneObj.back;
+  if (glass) glass.classList.toggle('is-private', isPriv);
+  if (emoji) emoji.textContent = iconVal;
+  if (nameEl) nameEl.textContent = nameVal;
+  if (metaEl) metaEl.textContent = `${isPriv ? '私藏' : '共享'} · ${toneObj.name} · ${styleMeta.name}`;
+  if (toneLbl) toneLbl.textContent = POST_FOLDER_TONE_STYLES[pfNewTone] ? toneObj.name : String(pfNewTone || '').toUpperCase();
+}
 
 function openPostFolderModal(defaultScope) {
+  pfEditingFolderId = null;
+  pfEditingIsPrivate = false;
   pfNewScope = (defaultScope === 'private') ? 'private' : 'shared';
   pfNewTone = (pfNewScope === 'private') ? 'noir' : 'jade';
+  pfNewStyle = 'kinfolk';
+
+  const titleEl = document.getElementById('pfModalTitle');
+  const scopeGrp = document.getElementById('pfScopeGroup');
+  const submitBtn = document.getElementById('pfSubmitBtn');
+  const delBtn = document.getElementById('pfDeleteBtn');
   const iconEl = document.getElementById('pf_folder_icon');
   const nameEl = document.getElementById('pf_folder_name');
+
+  if (titleEl) titleEl.textContent = '新增貼文資料夾';
+  if (scopeGrp) scopeGrp.style.display = '';
+  if (submitBtn) submitBtn.textContent = '建立資料夾';
+  if (delBtn) delBtn.style.display = 'none';
   if (iconEl) iconEl.value = (pfNewScope === 'private') ? '🔒' : '📁';
   if (nameEl) nameEl.value = '';
+
   setNewFolderScope(pfNewScope);
-  setNewFolderTone(pfNewTone);
+  renderPostFolderModalControls();
+  updatePostFolderModalPreview();
   document.getElementById('postFolderModal').classList.add('open');
   pushBackHistory('postFolderModal');
   setTimeout(() => { if (nameEl) nameEl.focus(); }, 80);
+}
+
+function openEditPostFolderModal(folderId, isPrivate) {
+  const arr = isPrivate ? privatePostFolders : sharedPostFolders;
+  const target = arr.find(f => String(f.id) === String(folderId));
+  if (!target) return;
+
+  nativeHaptic('tick');
+  pfEditingFolderId = String(target.id);
+  pfEditingIsPrivate = !!isPrivate;
+  pfNewScope = isPrivate ? 'private' : 'shared';
+  pfNewTone = target.tone || (isPrivate ? 'noir' : 'jade');
+  pfNewStyle = getPostFolderMagStyle(target.id, isPrivate);
+
+  const titleEl = document.getElementById('pfModalTitle');
+  const scopeGrp = document.getElementById('pfScopeGroup');
+  const submitBtn = document.getElementById('pfSubmitBtn');
+  const delBtn = document.getElementById('pfDeleteBtn');
+  const iconEl = document.getElementById('pf_folder_icon');
+  const nameEl = document.getElementById('pf_folder_name');
+
+  if (titleEl) titleEl.textContent = '編輯資料夾';
+  if (scopeGrp) scopeGrp.style.display = 'none';
+  if (submitBtn) submitBtn.textContent = '儲存變更';
+  if (delBtn) delBtn.style.display = (arr.length > 1) ? 'inline-flex' : 'none';
+  if (iconEl) iconEl.value = target.icon || (isPrivate ? '🔒' : '📁');
+  if (nameEl) nameEl.value = target.name || '';
+
+  renderPostFolderModalControls();
+  updatePostFolderModalPreview();
+  document.getElementById('postFolderModal').classList.add('open');
+  pushBackHistory('postFolderModal');
 }
 
 function closePostFolderModal() {
@@ -14135,34 +13657,127 @@ function setNewFolderScope(sc) {
   const pBtn = document.getElementById('pfScopePrivateBtn');
   if (sBtn) sBtn.classList.toggle('active', pfNewScope === 'shared');
   if (pBtn) pBtn.classList.toggle('active', pfNewScope === 'private');
-  if (pfNewScope === 'private') setNewFolderTone('noir');
+  if (!pfEditingFolderId && pfNewScope === 'private') setNewFolderTone('noir');
+  updatePostFolderModalPreview();
 }
 
 function setNewFolderTone(tone) {
   pfNewTone = tone || 'jade';
-  document.querySelectorAll('#pfTonePickRow button').forEach(b => {
+  document.querySelectorAll('#pfTonePickRow .pf-tone-dot').forEach(b => {
     b.classList.toggle('active', b.getAttribute('data-tone') === pfNewTone);
   });
+  const cw = document.getElementById('pfCustomColorWrap');
+  if (cw) cw.classList.remove('active');
+  nativeHaptic('tick');
+  updatePostFolderModalPreview();
 }
 
-async function confirmCreatePostFolder() {
+function setNewFolderCustomColor(hexVal) {
+  if (!/^#[0-9a-fA-F]{6}$/.test(String(hexVal || ''))) return;
+  pfNewTone = hexVal;
+  document.querySelectorAll('#pfTonePickRow .pf-tone-dot').forEach(b => b.classList.remove('active'));
+  const cw = document.getElementById('pfCustomColorWrap');
+  if (cw) cw.classList.add('active');
+  updatePostFolderModalPreview();
+}
+
+function setNewFolderMagStyle(styleId) {
+  pfNewStyle = styleId || 'kinfolk';
+  document.querySelectorAll('#pfStylePickRow .pf-style-opt').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-style') === pfNewStyle);
+  });
+  nativeHaptic('tick');
+  updatePostFolderModalPreview();
+}
+
+function pickPostFolderEmoji(em) {
+  const iconEl = document.getElementById('pf_folder_icon');
+  if (iconEl) iconEl.value = em;
+  document.querySelectorAll('#pfEmojiPickRow .pf-emoji-chip').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-em') === em);
+  });
+  nativeHaptic('tick');
+  updatePostFolderModalPreview();
+}
+
+function onPostFolderCustomEmojiInput(val) {
+  const v = String(val || '').trim();
+  document.querySelectorAll('#pfEmojiPickRow .pf-emoji-chip').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-em') === v);
+  });
+  updatePostFolderModalPreview();
+}
+
+function deleteEditingPostFolderFromModal() {
+  if (!pfEditingFolderId) return;
+  const fid = pfEditingFolderId;
+  const isPriv = pfEditingIsPrivate;
+  closePostFolderModal();
+  askDeletePostFolder(fid, isPriv);
+}
+
+async function confirmSavePostFolder() {
   const name = (document.getElementById('pf_folder_name').value || '').trim();
-  const icon = (document.getElementById('pf_folder_icon').value || '').trim() || (pfNewScope === 'private' ? '🔒' : '📁');
+  const isPriv = pfEditingFolderId ? pfEditingIsPrivate : (pfNewScope === 'private');
+  const icon = (document.getElementById('pf_folder_icon').value || '').trim() || (isPriv ? '🔒' : '📁');
   if (!name) { showAutoPopup('⚠️', '請輸入資料夾名稱', '', 1200); return; }
 
+  // 編輯既有資料夾
+  if (pfEditingFolderId) {
+    const arr = isPriv ? privatePostFolders : sharedPostFolders;
+    const target = arr.find(f => String(f.id) === String(pfEditingFolderId));
+    if (target) {
+      target.name = name;
+      target.icon = icon;
+      target.tone = pfNewTone;
+      const fKey = (isPriv ? 'priv:' : 'pub:') + String(target.id);
+      postFolderStylesMap[fKey] = pfNewStyle;
+      savePostFolderStylesMap();
+      saveLocal();
+      closePostFolderModal();
+      nativeHaptic('confirm');
+      renderScreen();
+
+      if (!isPriv && gasUrl) {
+        enqueueBgCloudJob({
+          kind: 'postFolders',
+          entityId: 'shared_post_folders_edit_' + target.id,
+          label: '更新資料夾',
+          doneText: '資料夾設定已同步',
+          timeoutMs: 20000,
+          payload: { action: 'savePostFolders', postFolders: sharedPostFolders },
+          onSuccess: (data) => {
+            if (Array.isArray(data.postFolders) && data.postFolders.length > 0) {
+              sharedPostFolders = data.postFolders;
+              saveLocal();
+              renderScreen();
+            }
+          }
+        });
+      }
+      showAutoPopup('✅', '已更新資料夾', `${icon} ${name}`, 1300);
+    }
+    return;
+  }
+
+  // 新增資料夾
   const newFolder = {
-    id: (pfNewScope === 'private' ? 'pf_' : 'f_') + Date.now(),
+    id: (isPriv ? 'pf_' : 'f_') + Date.now(),
     name,
     icon,
     tone: pfNewTone
   };
+  const newKey = (isPriv ? 'priv:' : 'pub:') + String(newFolder.id);
+  postFolderStylesMap[newKey] = pfNewStyle;
+  savePostFolderStylesMap();
 
-  if (pfNewScope === 'private') {
+  if (isPriv) {
     privatePostFolders.push(newFolder);
     psTargetFolderId = newFolder.id;
     psTargetIsPrivate = true;
     saveLocal();
     closePostFolderModal();
+    nativeHaptic('confirm');
     if (document.getElementById('postSaveModal').classList.contains('open')) renderPostFolderPickers();
     renderScreen();
     showAutoPopup('🔒', '已建立私藏資料夾', `${icon} ${name}`, 1400);
@@ -14174,25 +13789,30 @@ async function confirmCreatePostFolder() {
   psTargetIsPrivate = false;
   saveLocal();
   closePostFolderModal();
+  nativeHaptic('confirm');
   if (document.getElementById('postSaveModal').classList.contains('open')) renderPostFolderPickers();
   renderScreen();
 
   if (gasUrl) {
-    try {
-      const data = await fetchCloudJsonWithRetry(gasUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'savePostFolders', postFolders: sharedPostFolders })
-      }, 20000);
-      if (data.status === 'success' && Array.isArray(data.postFolders)) {
-        sharedPostFolders = data.postFolders;
-        saveLocal();
-        renderScreen();
+    enqueueBgCloudJob({
+      kind: 'postFolders',
+      entityId: 'shared_post_folders_new_' + newFolder.id,
+      label: '新增資料夾',
+      doneText: '共享資料夾已同步',
+      timeoutMs: 20000,
+      payload: { action: 'savePostFolders', postFolders: sharedPostFolders },
+      onSuccess: (data) => {
+        if (Array.isArray(data.postFolders) && data.postFolders.length > 0) {
+          sharedPostFolders = data.postFolders;
+          saveLocal();
+          renderScreen();
+        }
       }
-    } catch (e) {}
+    });
   }
   showAutoPopup('✅', '已建立共享資料夾', `${icon} ${name}`, 1400);
 }
+const confirmCreatePostFolder = confirmSavePostFolder;
 
 function askDeletePostFolder(folderId, isPrivate) {
   const arr = isPrivate ? privatePostFolders : sharedPostFolders;
@@ -14691,8 +14311,9 @@ function mountHomeHeroFlutedEngine() {
 function renderScreen() {
   const container = document.getElementById('screenContent');
   if (activeTab !== 'home') stopHomeHeroFlutedEngine();
-  const isPostsMagStack = (activeTab === 'posts' && Boolean(postOpenFolderId) && postFolderDisplayMode === 'stack' && !postSearchKeyword.trim());
-  container.classList.toggle('posts-mag-mode', isPostsMagStack);
+  const isPostsFolderOpen = (activeTab === 'posts' && Boolean(postOpenFolderId) && !postSearchKeyword.trim());
+  container.classList.remove('posts-mag-mode');
+  container.classList.toggle('ps-grid-receded', isPostsFolderOpen);
 
   if (activeTab === 'home') {
     container.innerHTML = renderHomeTab();
@@ -14725,9 +14346,18 @@ function renderScreen() {
   }
   else if (activeTab === 'posts') {
     container.innerHTML = renderPostsTab();
-    if (isPostsMagStack) bindPostMagDeckSwipe();
   }
   else container.innerHTML = renderAllTab();
+
+  const openLayer = document.getElementById('psOpenLayer');
+  if (openLayer) {
+    if (isPostsFolderOpen) {
+      psRenderOpenFolderLayer(true);
+    } else if (!postFolderAnimatingClose) {
+      openLayer.classList.remove('is-open', 'is-closing');
+      openLayer.innerHTML = '';
+    }
+  }
   updateDockUnreadBadge();
 }
 
