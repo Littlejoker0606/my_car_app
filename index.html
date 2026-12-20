@@ -3231,15 +3231,15 @@
   }
   .fp-county-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 
-  /* 第二層：MapLibre GL JS 2D/3D 自由跨縣市真實地圖 */
+  /* 第二層：MapLibre GL JS 2D/3D 冷靜純白建築風格地圖 */
   .fp-layer2 {
     position: absolute; inset: 0;
     opacity: 0; pointer-events: none; transform: scale(1.03);
     transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-    background: #EFECE0;
+    background: #F5F6F6;
   }
   .fp-layer2.active { opacity: 1; pointer-events: auto; transform: scale(1); }
-  #fpLiveMapContainer { width: 100%; height: 100%; background: #EFECE0; }
+  #fpLiveMapContainer { width: 100%; height: 100%; background: #F5F6F6; }
   .maplibregl-ctrl-attrib { display: none !important; }
 
   .fp-map-loading {
@@ -3396,7 +3396,7 @@
   .fp-picker-map-box {
     width: 100%; height: 48dvh; min-height: 290px; max-height: 410px;
     border-radius: 18px; overflow: hidden; position: relative;
-    border: 1px solid rgba(13, 27, 42, 0.10); background: #EFECE0; margin-bottom: 10px;
+    border: 1px solid rgba(13, 27, 42, 0.10); background: #F5F6F6; margin-bottom: 10px;
   }
   #fpPickerMapContainer { width: 100%; height: 100%; }
   .fp-picker-crosshair {
@@ -4509,7 +4509,19 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 4.8.1 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 4.8.3 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <ul class="cl-list">
+            <li>足跡地圖與手動選點地圖升級為「冷靜純白建築風格」（方案 C 實心霧灰建築層次 ＋ 方案 B 精品單色「• 」小圓點純中文地標），去除雜亂英文拼音與橘黃公路色塊</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.8.2</span><span class="cl-date">2026/12/20</span></div>
+          <ul class="cl-list">
+            <li>根治 Google Maps 連結偶發抓到美國預設假座標 (37.0625, -95.6771) 導致台灣大頭針飛去美國消失的問題，新增假座標攔截、跨區校驗與 Photon 商場地標模糊定位備援</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.8.1</span><span class="cl-date">2026/12/20</span></div>
           <ul class="cl-list">
             <li>修復從首頁／足跡地圖「待釘選」或大頭針點開日記後按「編輯日記」會誤跳成「新增雙人日記」的問題</li>
           </ul>
@@ -4844,7 +4856,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.8.1';
+const APP_WEB_VERSION = '4.8.3';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -9252,8 +9264,31 @@ function askDeleteCurrentExp() {
   });
 }
 
-// ===== Google Maps 短連結 ＋ 純地名座標解析共用函式（GAS 優先 ＋ 前端 Nominatim 備援） =====
-async function clientNominatimGeocode(rawText, extraHint) {
+// ===== Google Maps 短連結 ＋ 純地名座標解析共用函式（假座標攔截 ＋ GAS ＋ Nominatim ＋ Photon） =====
+function isFakeGoogleDefaultCoord(lat, lng) {
+  const la = Number(lat), ln = Number(lng);
+  if (!Number.isFinite(la) || !Number.isFinite(ln)) return true;
+  if (Math.abs(la - 37.0625) < 0.08 && Math.abs(ln - (-95.6771)) < 0.08) return true;
+  if (Math.abs(la - 37.0902) < 0.08 && Math.abs(ln - (-95.7129)) < 0.08) return true;
+  if (Math.abs(la - 37.4220) < 0.03 && Math.abs(ln - (-122.0841)) < 0.03) return true;
+  if (Math.abs(la) < 0.05 && Math.abs(ln) < 0.05) return true;
+  return false;
+}
+
+function isValidFootprintCoord(lat, lng, expectedCity) {
+  const la = Number(lat), ln = Number(lng);
+  if (!Number.isFinite(la) || !Number.isFinite(ln) || la < -85 || la > 85 || ln < -180 || ln > 180) return false;
+  if (isFakeGoogleDefaultCoord(la, ln)) return false;
+  const ec = String(expectedCity || '').trim();
+  if (ec) {
+    const isTw = ec !== '日本' && ec !== '海外';
+    if (isTw && (la < 21.5 || la > 26.6 || ln < 118.0 || ln > 122.5)) return false;
+    if (ec === '日本' && (la < 23.8 || la > 46.2 || ln < 122.5 || ln > 146.5)) return false;
+  }
+  return true;
+}
+
+async function clientNominatimGeocode(rawText, extraHint, expectedCity) {
   const cands = [];
   const pushC = (s) => {
     const t = String(s || '').replace(/\s+/g, ' ').trim();
@@ -9261,19 +9296,31 @@ async function clientNominatimGeocode(rawText, extraHint) {
   };
   const base = String(rawText || '').trim();
   const noZip = base.replace(/^\d{3,6}\s*/, '').trim();
+  const noFloor = noZip.replace(/\d+\s*[樓Ff]|B\d+/gi, '').trim();
   const afterNum = noZip.match(/\d+\s*號\s*(.+)$/);
-  const upToNum = noZip.match(/^(.+?\d+\s*號)/);
+  const upToNum = noFloor.match(/^(.+?\d+\s*號)/);
   if (afterNum && afterNum[1] && afterNum[1].trim().length >= 2) pushC(afterNum[1].trim());
-  if (extraHint) pushC(extraHint);
   pushC(noZip);
+  const parts = noZip.split(/\s+/);
+  if (parts.length >= 2) {
+    const tail = parts.slice(1).join(' ').trim();
+    if (tail.length >= 3) pushC(tail);
+    const tailClean = tail.replace(/(牧場|門市|分店|旗艦店|概念店|餐廳|專櫃)$/g, '').trim();
+    if (tailClean.length >= 3) pushC(tailClean);
+  }
   if (upToNum && upToNum[1]) pushC(upToNum[1].replace(/[^\s,，]+?[里村]/g, '').trim());
-  pushC(noZip.replace(/[^\s,，]+?[里村]/g, '').trim());
+  pushC(noFloor.replace(/[^\s,，]+?[里村]/g, '').trim());
+  if (extraHint) pushC(extraHint);
 
+  const isTw = expectedCity && expectedCity !== '日本' && expectedCity !== '海外';
+  const ccParam = isTw ? '&countrycodes=tw' : '';
+
+  // 1. Nominatim
   for (let i = 0; i < cands.length; i++) {
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 7000);
-      const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&accept-language=zh-TW&q=' + encodeURIComponent(cands[i]);
+      const timer = setTimeout(() => ctrl.abort(), 6500);
+      const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&accept-language=zh-TW' + ccParam + '&q=' + encodeURIComponent(cands[i]);
       const resp = await fetch(url, { signal: ctrl.signal });
       clearTimeout(timer);
       if (!resp.ok) continue;
@@ -9281,10 +9328,36 @@ async function clientNominatimGeocode(rawText, extraHint) {
       if (Array.isArray(arr) && arr.length > 0 && arr[0].lat && arr[0].lon) {
         const lat = Number(parseFloat(arr[0].lat).toFixed(6));
         const lng = Number(parseFloat(arr[0].lon).toFixed(6));
-        if (Number.isFinite(lat) && Number.isFinite(lng)) {
+        if (isValidFootprintCoord(lat, lng, expectedCity)) {
           const geo = (typeof detectFootprintGeo === 'function') ? detectFootprintGeo('', cands[i], arr[0].display_name || '', lat, lng) : null;
-          const city = geo ? (geo.region === 'tw' ? geo.county : (geo.region === 'jp' ? '日本' : '海外')) : '';
+          const city = geo ? (geo.region === 'tw' ? geo.county : (geo.region === 'jp' ? '日本' : '海外')) : (expectedCity || '');
           return { lat, lng, city, displayName: String(arr[0].name || '').trim() };
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 2. Photon (Komoot) 商場／餐廳地標模糊定位備援
+  for (let j = 0; j < Math.min(cands.length, 4); j++) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 6500);
+      const pUrl = 'https://photon.komoot.io/api/?limit=3&lat=25.0338&lon=121.5645&q=' + encodeURIComponent(cands[j]);
+      const resp = await fetch(pUrl, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!resp.ok) continue;
+      const data = await resp.json();
+      const feats = Array.isArray(data.features) ? data.features : [];
+      for (let k = 0; k < feats.length; k++) {
+        const coords = feats[k] && feats[k].geometry && feats[k].geometry.coordinates;
+        if (!Array.isArray(coords) || coords.length < 2) continue;
+        const lng = Number(parseFloat(coords[0]).toFixed(6));
+        const lat = Number(parseFloat(coords[1]).toFixed(6));
+        if (isValidFootprintCoord(lat, lng, expectedCity)) {
+          const props = feats[k].properties || {};
+          const geo = (typeof detectFootprintGeo === 'function') ? detectFootprintGeo('', [props.city, props.county, props.name].filter(Boolean).join(' '), '', lat, lng) : null;
+          const city = geo ? (geo.region === 'tw' ? geo.county : (geo.region === 'jp' ? '日本' : '海外')) : (expectedCity || '');
+          return { lat, lng, city, displayName: String(props.name || '').trim() };
         }
       }
     } catch (e) {}
@@ -9296,6 +9369,8 @@ async function callGasResolveMapUrl(rawInput, extraHint) {
   const cleanIn = String(rawInput || '').trim();
   if (!cleanIn) return { status: 'error', message: '請先輸入地名或貼上地圖連結' };
   const isUrl = /https?:\/\//i.test(cleanIn);
+  const hintGeo = (typeof detectFootprintGeo === 'function') ? detectFootprintGeo('', isUrl ? '' : cleanIn, extraHint || '', null, null) : null;
+  const initExpectedCity = hintGeo ? (hintGeo.region === 'tw' ? hintGeo.county : (hintGeo.region === 'jp' ? '日本' : '海外')) : '';
   let res = null;
 
   if (gasUrl) {
@@ -9310,11 +9385,14 @@ async function callGasResolveMapUrl(rawInput, extraHint) {
     }
   }
 
-  // 若 GAS 成功但未抓到經緯度（例如舊版 GAS 或 Google 手機純地址短網址），自動補跑前端 Nominatim 座標查詢
+  // 若 GAS 成功，先過濾 Google 美國假座標 (37.0625, -95.6771) 與跨區錯誤座標，無效即自動補跑前端 Nominatim ＋ Photon
   if (res && res.status === 'success') {
-    const hasCoord = res.lat !== null && res.lat !== undefined && res.lng !== null && res.lng !== undefined && Number.isFinite(Number(res.lat)) && Number.isFinite(Number(res.lng));
-    if (!hasCoord) {
-      const fb = await clientNominatimGeocode(res.placeName || (!isUrl ? cleanIn : ''), extraHint);
+    const expCity = res.city || initExpectedCity;
+    const coordValid = res.lat !== null && res.lat !== undefined && res.lng !== null && res.lng !== undefined && isValidFootprintCoord(res.lat, res.lng, expCity);
+    if (!coordValid) {
+      res.lat = null;
+      res.lng = null;
+      const fb = await clientNominatimGeocode(res.placeName || (!isUrl ? cleanIn : ''), extraHint, expCity);
       if (fb) {
         res.lat = fb.lat;
         res.lng = fb.lng;
@@ -9336,14 +9414,14 @@ async function callGasResolveMapUrl(rawInput, extraHint) {
     return res;
   }
 
-  // 若輸入的是純地名／地址且 GAS 尚未部署新版或離線，直接走前端 Nominatim 查詢
+  // 若輸入的是純地名／地址且 GAS 尚未部署新版或離線，直接走前端 Nominatim ＋ Photon 查詢
   if (!isUrl) {
-    const fb = await clientNominatimGeocode(cleanIn, extraHint);
+    const fb = await clientNominatimGeocode(cleanIn, extraHint, initExpectedCity);
     if (fb) {
       return {
         status: 'success',
         placeName: cleanIn.replace(/^\d{3,6}\s*/, '').trim() || fb.displayName || cleanIn,
-        city: fb.city || '',
+        city: fb.city || initExpectedCity || '',
         lat: fb.lat,
         lng: fb.lng,
         resolvedUrl: ''
@@ -10766,8 +10844,11 @@ function openEditDiary(id) {
     boardId: b.boardId, bg: b.bg, photoIdx: b.photoIdx,
     author: b.author, time: b.time, rev: b.rev, strokes: b.strokes
   })) : [];
-  tempDiaryLat = (d && d.lat !== undefined && d.lat !== null && d.lat !== '') ? Number(d.lat) : null;
-  tempDiaryLng = (d && d.lng !== undefined && d.lng !== null && d.lng !== '') ? Number(d.lng) : null;
+  const rawLat = (d && d.lat !== undefined && d.lat !== null && d.lat !== '') ? Number(d.lat) : null;
+  const rawLng = (d && d.lng !== undefined && d.lng !== null && d.lng !== '') ? Number(d.lng) : null;
+  const okCoord = rawLat !== null && rawLng !== null && isValidFootprintCoord(rawLat, rawLng, d && d.city ? d.city : '');
+  tempDiaryLat = okCoord ? rawLat : null;
+  tempDiaryLng = okCoord ? rawLng : null;
   tempDiaryMapUrl = (d && d.mapUrl) ? String(d.mapUrl) : '';
   switchTab('diary');
 }
@@ -17724,10 +17805,12 @@ function collectFootprintEntries() {
   const entries = [];
   (diaries || []).forEach(d => {
     if (!d) return;
-    const lat = (d.lat !== undefined && d.lat !== null && d.lat !== '') ? Number(d.lat) : null;
-    const lng = (d.lng !== undefined && d.lng !== null && d.lng !== '') ? Number(d.lng) : null;
-    const hasCoord = Number.isFinite(lat) && Number.isFinite(lng);
-    const geo = detectFootprintGeo(d.city, d.location, d.title, hasCoord ? lat : null, hasCoord ? lng : null);
+    const rawLat = (d.lat !== undefined && d.lat !== null && d.lat !== '') ? Number(d.lat) : null;
+    const rawLng = (d.lng !== undefined && d.lng !== null && d.lng !== '') ? Number(d.lng) : null;
+    const geoFirst = detectFootprintGeo(d.city, d.location, d.title, null, null);
+    const expCity = geoFirst ? (geoFirst.region === 'tw' ? geoFirst.county : (geoFirst.region === 'jp' ? '日本' : '海外')) : (d.city || '');
+    const hasCoord = rawLat !== null && rawLng !== null && isValidFootprintCoord(rawLat, rawLng, expCity);
+    const geo = geoFirst || detectFootprintGeo(d.city, d.location, d.title, hasCoord ? rawLat : null, hasCoord ? rawLng : null);
     if (!geo && !hasCoord) return;
     const photos = getDiaryPhotos(d);
     entries.push({
@@ -17741,17 +17824,19 @@ function collectFootprintEntries() {
       date: String(d.date || ''),
       thumb: photos[0] || '',
       hasCoord,
-      lat: hasCoord ? lat : null,
-      lng: hasCoord ? lng : null
+      lat: hasCoord ? rawLat : null,
+      lng: hasCoord ? rawLng : null
     });
   });
 
   (experiences || []).forEach(it => {
     if (!it || it.status === 'wish') return;
-    const lat = (it.lat !== undefined && it.lat !== null && it.lat !== '') ? Number(it.lat) : null;
-    const lng = (it.lng !== undefined && it.lng !== null && it.lng !== '') ? Number(it.lng) : null;
-    const hasCoord = Number.isFinite(lat) && Number.isFinite(lng);
-    const geo = detectFootprintGeo(it.city, it.location || it.venue, it.title, hasCoord ? lat : null, hasCoord ? lng : null);
+    const rawLat = (it.lat !== undefined && it.lat !== null && it.lat !== '') ? Number(it.lat) : null;
+    const rawLng = (it.lng !== undefined && it.lng !== null && it.lng !== '') ? Number(it.lng) : null;
+    const geoFirst = detectFootprintGeo(it.city, it.location || it.venue, it.title, null, null);
+    const expCity = geoFirst ? (geoFirst.region === 'tw' ? geoFirst.county : (geoFirst.region === 'jp' ? '日本' : '海外')) : (it.city || '');
+    const hasCoord = rawLat !== null && rawLng !== null && isValidFootprintCoord(rawLat, rawLng, expCity);
+    const geo = geoFirst || detectFootprintGeo(it.city, it.location || it.venue, it.title, hasCoord ? rawLat : null, hasCoord ? rawLng : null);
     if (!geo && !hasCoord) return;
     entries.push({
       uid: 'exp_' + it.id,
@@ -17765,8 +17850,8 @@ function collectFootprintEntries() {
       date: String(it.date || ''),
       thumb: String(it.cover || ''),
       hasCoord,
-      lat: hasCoord ? lat : null,
-      lng: hasCoord ? lng : null
+      lat: hasCoord ? rawLat : null,
+      lng: hasCoord ? rawLng : null
     });
   });
 
@@ -18000,6 +18085,156 @@ function clickFootprintCounty(countyName) {
   openFootprintLayer2(targetLat, targetLng, targetZoom, countyName, false, countyName);
 }
 
+// ===== 冷靜純白極簡建築風格地圖調色引擎（方案 C 建築層次 ＋ 方案 B「• 」小圓點純中文地標） =====
+function applyMinimalArchitecturalMapTheme(map) {
+  if (!map || !map.getStyle) return;
+  const setP = (id, prop, val) => { try { map.setPaintProperty(id, prop, val); } catch (_) {} };
+  const setL = (id, prop, val) => { try { map.setLayoutProperty(id, prop, val); } catch (_) {} };
+  const zhExpr = ['coalesce', ['get', 'name:zh-Hant'], ['get', 'name:zh'], ['get', 'name'], ''];
+  const dotZhExpr = ['case', ['!=', zhExpr, ''], ['concat', '• ', zhExpr], ''];
+
+  try {
+    const layers = (map.getStyle() && map.getStyle().layers) || [];
+    layers.forEach(l => {
+      const id = String(l.id || '');
+      const sl = String(l['source-layer'] || '');
+      const type = String(l.type || '');
+
+      if (type === 'background') {
+        setP(id, 'background-color', '#F5F6F6');
+        return;
+      }
+
+      // 水域與河川：平靜淡霧藍
+      if (sl === 'water' || /water/i.test(id) && type === 'fill') {
+        if (type === 'fill') {
+          setP(id, 'fill-color', '#B8D6E7');
+          setP(id, 'fill-opacity', 1);
+        }
+        return;
+      }
+      if (sl === 'waterway' && type === 'line') {
+        setP(id, 'line-color', '#B8D6E7');
+        return;
+      }
+
+      // 建築物（2D 平面 ＋ 3D 立體模型）：俐落建築霧灰兩層明暗
+      if (sl === 'building' || /building/i.test(id)) {
+        if (type === 'fill') {
+          setP(id, 'fill-color', '#C9CCD1');
+          setP(id, 'fill-outline-color', '#BFC3C9');
+          setP(id, 'fill-opacity', 0.94);
+        } else if (type === 'fill-extrusion') {
+          setP(id, 'fill-extrusion-color', [
+            'interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 12],
+            0, '#D2D5D9',
+            24, '#C4C8CE',
+            80, '#B5BAC2'
+          ]);
+          setP(id, 'fill-extrusion-opacity', 0.92);
+        }
+        return;
+      }
+
+      // 公園綠地與土地使用：柔和低飽和淡草綠 ＋ 極簡灰白基底（去除粉紅/螢光黃區塊）
+      if (type === 'fill' && (sl === 'park' || sl === 'landcover' || sl === 'landuse' || sl === 'aeroway')) {
+        if (sl === 'park' || /park|garden|pitch|stadium|golf|cemetery/i.test(id)) {
+          setP(id, 'fill-color', '#BDD2A8');
+          setP(id, 'fill-opacity', 0.88);
+        } else if (sl === 'landcover' || /wood|forest|grass|meadow|wetland|green|nature/i.test(id)) {
+          setP(id, 'fill-color', '#CBE0B6');
+          setP(id, 'fill-opacity', 0.70);
+        } else if (/sand|beach/i.test(id)) {
+          setP(id, 'fill-color', '#ECECE8');
+          setP(id, 'fill-opacity', 0.65);
+        } else {
+          setP(id, 'fill-color', '#EEF0F1');
+          setP(id, 'fill-opacity', 0.60);
+        }
+        return;
+      }
+
+      // 道路與交通網：全數改為純白道路 ＋ 極淡細灰描邊（完全移除橘黃高速公路色）
+      if (type === 'line' && (sl === 'transportation' || sl === 'aeroway' || /road|highway|tunnel|bridge|path|street|motorway|trunk/i.test(id))) {
+        if (/rail|transit|tram|subway|ferry/i.test(id)) {
+          setP(id, 'line-color', '#D4D8DD');
+          setP(id, 'line-opacity', 0.62);
+        } else if (/casing|outline|border/i.test(id)) {
+          setP(id, 'line-color', '#DFE2E5');
+          setP(id, 'line-opacity', 0.90);
+        } else if (/path|footway|cycleway|pedestrian|track/i.test(id)) {
+          setP(id, 'line-color', '#FFFFFF');
+          setP(id, 'line-opacity', 0.85);
+        } else {
+          setP(id, 'line-color', '#FFFFFF');
+          setP(id, 'line-opacity', 1);
+        }
+        return;
+      }
+
+      // 行政邊界線
+      if (sl === 'boundary' && type === 'line') {
+        setP(id, 'line-color', '#CFD4DA');
+        setP(id, 'line-opacity', 0.58);
+        return;
+      }
+
+      // 符號與地名標籤：純繁中去英文拼音 ＋ 地標與行政區前加「• 」小圓點
+      if (type === 'symbol') {
+        // 隱藏公路盾牌、門牌號、單行道箭頭與過密雜訊
+        if (/shield|ref|housenumber|oneway|arrow|junction|r20|z16|hamlet|isolated/i.test(id)) {
+          setL(id, 'visibility', 'none');
+          return;
+        }
+        // 地標 POI / 捷運站 / 公園名：去雜亂彩色小圖示，改為「• 地名」精品單色灰墨
+        if (sl === 'poi' || sl === 'aerodrome_label' || /poi|station|transit|park|airport/i.test(id)) {
+          setL(id, 'icon-image', '');
+          setL(id, 'text-field', dotZhExpr);
+          setL(id, 'text-size', 11);
+          setL(id, 'text-offset', [0, 0]);
+          setL(id, 'text-padding', 13);
+          setP(id, 'text-color', '#2E3D4E');
+          setP(id, 'text-halo-color', '#FFFFFF');
+          setP(id, 'text-halo-width', 1.8);
+          setP(id, 'text-halo-blur', 0.4);
+          return;
+        }
+        // 行政區、鄉鎮、鄰里與城市名稱
+        if (sl === 'place' || /place|label_city|label_town|label_village|label_other|label_country|label_state/i.test(id)) {
+          setL(id, 'icon-image', '');
+          const isMajorCity = /city|capital|country|state/i.test(id);
+          setL(id, 'text-field', isMajorCity ? zhExpr : dotZhExpr);
+          setL(id, 'text-padding', isMajorCity ? 10 : 15);
+          setL(id, 'text-letter-spacing', isMajorCity ? 0.06 : 0.02);
+          setP(id, 'text-color', isMajorCity ? '#263445' : '#3E4E5E');
+          setP(id, 'text-halo-color', '#FFFFFF');
+          setP(id, 'text-halo-width', isMajorCity ? 2.1 : 1.8);
+          setP(id, 'text-halo-blur', 0.4);
+          return;
+        }
+        // 道路中文名：沿路貼合純中文、加寬字距防雜亂
+        if (sl === 'transportation_name' || /road|highway|street|motorway/i.test(id)) {
+          setL(id, 'icon-image', '');
+          setL(id, 'text-field', zhExpr);
+          setL(id, 'symbol-spacing', 380);
+          setP(id, 'text-color', '#5B6876');
+          setP(id, 'text-halo-color', '#FFFFFF');
+          setP(id, 'text-halo-width', 1.6);
+          return;
+        }
+        // 水域名稱
+        if (sl === 'water_name' || /water/i.test(id)) {
+          setL(id, 'text-field', zhExpr);
+          setP(id, 'text-color', '#5C7E96');
+          setP(id, 'text-halo-color', '#FFFFFF');
+          setP(id, 'text-halo-width', 1.4);
+          return;
+        }
+      }
+    });
+  } catch (_) {}
+}
+
 async function openFootprintLayer2(lat, lng, zoom, areaTitle, start3D, focusCounty, autoSelectUid) {
   fpFocusedCounty = focusCounty || '';
   const titleEl = document.getElementById('fpM2AreaTitle');
@@ -18035,15 +18270,7 @@ async function openFootprintLayer2(lat, lng, zoom, areaTitle, start3D, focusCoun
       });
       fpMlMap.on('load', () => {
         if (mask) mask.classList.remove('show');
-        try {
-          const layers = fpMlMap.getStyle().layers || [];
-          layers.forEach(l => {
-            if (l.type === 'fill-extrusion') {
-              fpMlMap.setPaintProperty(l.id, 'fill-extrusion-color', '#E5DDC8');
-              fpMlMap.setPaintProperty(l.id, 'fill-extrusion-opacity', 0.88);
-            }
-          });
-        } catch (_) {}
+        applyMinimalArchitecturalMapTheme(fpMlMap);
         renderFootprintMapPins();
         if (autoSelectUid) {
           const found = collectFootprintEntries().find(e => e.uid === autoSelectUid && e.hasCoord);
@@ -18318,6 +18545,9 @@ async function openMapPinPicker(initLat, initLng, initZoom, onConfirm) {
         center: [fpPickerCurLng, fpPickerCurLat],
         zoom: z,
         attributionControl: false
+      });
+      fpPickerMap.on('load', () => {
+        applyMinimalArchitecturalMapTheme(fpPickerMap);
       });
       fpPickerMap.on('move', () => {
         const ctr = fpPickerMap.getCenter();
