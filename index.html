@@ -2999,6 +2999,341 @@
     font-size: 13px; font-weight: 900; margin-bottom: 8px;
   }
   .gmap-choice-btn.primary { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: var(--plum-noir-dark); }
+
+  /* =========================================================
+     🗺️ v4.7.0 雙人足跡地圖（首頁卡片 ＋ 日曆入口 ＋ 2D/3D 兩層地圖 ＋ 手動選點）
+     ========================================================= */
+  .fp-cal-map-btn {
+    background: var(--plum-noir-dark) !important;
+    color: var(--cloud-cream-pure) !important;
+    border-color: var(--plum-noir-dark) !important;
+    box-shadow: 0 6px 14px rgba(13, 27, 42, 0.22) !important;
+  }
+  .home-map-card {
+    background: var(--cloud-cream-pure);
+    border-radius: 26px;
+    padding: 15px 15px 14px;
+    border: 1px solid rgba(13, 27, 42, 0.08);
+    box-shadow: 0 10px 24px rgba(13, 27, 42, 0.06);
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-map-card:active { transform: scale(0.985); }
+  .hmc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .hmc-title {
+    font-size: 13.5px; font-weight: 900; color: var(--plum-noir-dark);
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .hmc-btn {
+    border: none; background: rgba(13, 27, 42, 0.08); color: var(--plum-noir-dark);
+    border-radius: 99px; padding: 5px 11px; font-family: inherit; font-size: 11px; font-weight: 900; cursor: pointer;
+  }
+  .hmc-body { display: grid; grid-template-columns: 102px 1fr; gap: 13px; align-items: center; }
+  .hmc-mini-map {
+    height: var(--fp-home-h, 134px); min-height: 112px; max-height: 210px;
+    border-radius: 16px; background: var(--cloud-cream);
+    border: 1px solid rgba(13, 27, 42, 0.07);
+    display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden;
+  }
+  .hmc-mini-map svg { width: 100%; height: 100%; display: block; }
+  .hmc-stat-big {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px; font-weight: 700; line-height: 0.96; color: var(--plum-noir-dark);
+  }
+  .hmc-bar {
+    height: 6px; border-radius: 99px; background: rgba(13, 27, 42, 0.08);
+    overflow: hidden; margin: 8px 0 9px;
+  }
+  .hmc-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--muted-jade), var(--unread-terra));
+    transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hmc-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .hmc-chip {
+    font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+    background: var(--cloud-cream); color: var(--plum-noir-dark);
+    border: 1px solid rgba(13, 27, 42, 0.08);
+  }
+
+  /* 全螢幕兩層雙人足跡地圖覆蓋層（覆蓋底部導覽列，並位於詳情彈窗下方） */
+  .fp-map-overlay {
+    position: absolute; inset: 0; z-index: 650;
+    background: var(--cloud-cream);
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translate3d(0, 26px, 0) scale(0.965);
+    pointer-events: none; visibility: hidden;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 230ms ease, visibility 260ms ease;
+    overflow: hidden;
+  }
+  body.fullscreen-mode .fp-map-overlay {
+    position: fixed; inset: 0; width: 100%; max-width: 480px; margin: 0 auto;
+  }
+  .fp-map-overlay.open {
+    opacity: 1; transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto; visibility: visible;
+  }
+
+  /* 第一層：縣市點亮總覽 */
+  .fp-layer1 {
+    position: absolute; inset: 0;
+    padding: calc(var(--sat) + 6px) 16px calc(16px + var(--sab));
+    display: flex; flex-direction: column; gap: 10px;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    background: var(--cloud-cream);
+  }
+  .fp-layer1.hidden { opacity: 0; transform: scale(0.94); pointer-events: none; }
+  .fp-m1-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+  .fp-m1-back {
+    display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent;
+    font-family: inherit; font-size: 19px; font-weight: 900; color: var(--plum-noir-dark);
+    cursor: pointer; padding: 2px 4px 2px 0;
+  }
+  .fp-m1-seg {
+    display: inline-flex; padding: 3px; border-radius: 99px;
+    background: rgba(13, 27, 42, 0.08);
+  }
+  .fp-m1-seg button {
+    border: none; background: transparent; color: var(--brushed-pewter);
+    font-family: inherit; font-size: 11px; font-weight: 800; padding: 5px 11px;
+    border-radius: 99px; cursor: pointer; transition: all 0.18s;
+  }
+  .fp-m1-seg button.active { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
+
+  .fp-m1-prog-pill {
+    background: var(--cloud-cream-pure); border: 1px solid rgba(13, 27, 42, 0.08);
+    border-radius: 15px; padding: 9px 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11.5px; font-weight: 800; color: var(--plum-noir-dark);
+  }
+  .fp-prog-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--muted-jade);
+    display: inline-block; margin-right: 6px;
+  }
+  .fp-world-btn {
+    border: none; background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 6px 11px;
+    border-radius: 99px; cursor: pointer; flex-shrink: 0;
+  }
+  .fp-m1-canvas-card {
+    flex: 1; min-height: 0; background: var(--cloud-cream-pure); border-radius: 26px;
+    border: 1px solid rgba(13, 27, 42, 0.08);
+    box-shadow: 0 12px 28px rgba(13, 27, 42, 0.06);
+    position: relative; display: flex; align-items: center; justify-content: center;
+    padding: 10px; overflow: hidden;
+  }
+  .fp-svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+  .fp-county {
+    fill: #E7DFCA; stroke: #FAF9F0; stroke-width: 1.5; stroke-linejoin: round;
+    cursor: pointer; transition: fill 0.2s ease, opacity 0.2s ease;
+  }
+  .fp-county.lit-sage { fill: #7E9682; }
+  .fp-county.lit-terra { fill: #C07368; }
+  .fp-county:active { opacity: 0.78; }
+  .fp-pin-badge { cursor: pointer; }
+
+  .fp-overseas-grid {
+    width: 100%; height: 100%; overflow-y: auto; scrollbar-width: none;
+    display: flex; flex-direction: column; gap: 8px; padding: 6px 4px;
+  }
+  .fp-overseas-row {
+    background: var(--cloud-cream); border: 1px solid rgba(13, 27, 42, 0.08);
+    border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .fp-m1-bottom-scroll {
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    padding: 2px 0 2px; flex-shrink: 0; min-height: 54px;
+  }
+  .fp-m1-bottom-scroll::-webkit-scrollbar { display: none; }
+  .fp-county-card {
+    flex: 0 0 auto; background: var(--cloud-cream-pure); border: 1px solid rgba(13, 27, 42, 0.09);
+    border-radius: 16px; padding: 9px 13px; display: flex; align-items: center; gap: 9px;
+    cursor: pointer; box-shadow: 0 5px 14px rgba(13, 27, 42, 0.05);
+  }
+  .fp-county-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* 第二層：MapLibre GL JS 2D/3D 自由跨縣市真實地圖 */
+  .fp-layer2 {
+    position: absolute; inset: 0;
+    opacity: 0; pointer-events: none; transform: scale(1.03);
+    transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    background: #EFECE0;
+  }
+  .fp-layer2.active { opacity: 1; pointer-events: auto; transform: scale(1); }
+  #fpLiveMapContainer { width: 100%; height: 100%; background: #EFECE0; }
+  .maplibregl-ctrl-attrib { display: none !important; }
+
+  .fp-map-loading {
+    position: absolute; inset: 0; z-index: 12;
+    background: rgba(244, 241, 222, 0.90);
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    font-size: 12.5px; font-weight: 800; color: var(--plum-noir-dark);
+  }
+  .fp-map-loading.show { display: flex; }
+
+  .fp-m2-top-bar {
+    position: absolute; top: calc(var(--sat) + 6px); left: 14px; right: 14px; z-index: 16;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none;
+  }
+  .fp-m2-pill {
+    pointer-events: auto; height: 36px; padding: 0 13px; border-radius: 99px;
+    background: rgba(250, 249, 240, 0.92);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(13, 27, 42, 0.11); color: var(--plum-noir-dark);
+    font-family: inherit; font-size: 12px; font-weight: 900;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(13, 27, 42, 0.14); max-width: 48%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .fp-m2-filter-seg {
+    pointer-events: auto; display: inline-flex; padding: 3px; border-radius: 99px;
+    background: rgba(250, 249, 240, 0.92);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(13, 27, 42, 0.11);
+    box-shadow: 0 8px 20px rgba(13, 27, 42, 0.14);
+  }
+  .fp-m2-filter-seg button {
+    border: none; background: transparent; color: var(--brushed-pewter);
+    font-family: inherit; font-size: 11px; font-weight: 800; padding: 5px 10px;
+    border-radius: 99px; cursor: pointer;
+  }
+  .fp-m2-filter-seg button.active { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
+
+  .fp-m2-side-ctrls {
+    position: absolute; right: 14px; top: calc(var(--sat) + 56px); z-index: 16;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .fp-m2-ctrl-btn {
+    width: 44px; height: 44px; border-radius: 15px;
+    border: 1px solid rgba(13, 27, 42, 0.12);
+    background: rgba(250, 249, 240, 0.94); color: var(--plum-noir-dark);
+    font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(13, 27, 42, 0.16);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fp-m2-ctrl-btn:active { transform: scale(0.93); }
+  .fp-m2-ctrl-btn.is-3d {
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: var(--plum-noir-dark);
+  }
+
+  /* 待釘選舊回憶快捷氣泡與抽屜 */
+  .fp-unpinned-pill {
+    position: absolute; left: 14px; top: calc(var(--sat) + 54px); z-index: 16;
+    height: 32px; padding: 0 12px; border-radius: 99px;
+    background: rgba(184, 82, 72, 0.92); color: #FAF9F0;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(132, 56, 48, 0.28);
+    display: none; align-items: center; gap: 5px;
+  }
+  .fp-unpinned-pill.show { display: inline-flex; }
+  .fp-unpinned-sheet {
+    position: absolute; left: 14px; right: 14px; bottom: calc(16px + var(--sab)); z-index: 22;
+    max-height: 54dvh; background: rgba(250, 249, 240, 0.97);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(13, 27, 42, 0.11); border-radius: 24px; padding: 14px;
+    box-shadow: 0 20px 42px rgba(13, 27, 42, 0.26);
+    display: flex; flex-direction: column;
+    transform: translate3d(0, 130%, 0); opacity: 0; pointer-events: none;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  }
+  .fp-unpinned-sheet.show { transform: translate3d(0, 0, 0); opacity: 1; pointer-events: auto; }
+  .fp-unpinned-list {
+    overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 7px; margin-top: 8px;
+  }
+  .fp-unpinned-row {
+    background: var(--cloud-cream); border: 1px solid rgba(13, 27, 42, 0.08);
+    border-radius: 14px; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  /* 圓形相片大頭針 */
+  .fp-photo-pin {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 3px solid #FAF9F0; background: #FAF9F0;
+    box-shadow: 0 8px 18px rgba(13, 27, 42, 0.28);
+    position: relative; cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  }
+  .fp-photo-pin.selected { transform: scale(1.22); border-color: var(--plum-noir-dark); z-index: 25 !important; }
+  .fp-photo-pin-inner {
+    width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+    background: linear-gradient(145deg, #D5CCB6, #A89C84);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .fp-photo-pin-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fp-photo-pin-dot {
+    position: absolute; top: -2px; right: -2px; width: 13px; height: 13px;
+    border-radius: 50%; border: 2px solid #FAF9F0;
+  }
+  .fp-photo-pin-dot.diary { background: var(--muted-jade); }
+  .fp-photo-pin-dot.exp { background: var(--unread-terra); }
+  .fp-photo-pin::after {
+    content: ""; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
+    border-left: 6px solid transparent; border-right: 6px solid transparent;
+    border-top: 8px solid #FAF9F0;
+  }
+  .fp-photo-pin.selected::after { border-top-color: var(--plum-noir-dark); }
+
+  /* 第二層底部浮動回憶預覽卡 */
+  .fp-m2-preview-card {
+    position: absolute; left: 14px; right: 14px; bottom: calc(18px + var(--sab)); z-index: 18;
+    background: rgba(250, 249, 240, 0.96);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(13, 27, 42, 0.11); border-radius: 22px; padding: 12px;
+    box-shadow: 0 18px 36px rgba(13, 27, 42, 0.22);
+    display: flex; gap: 12px; align-items: center;
+    transform: translate3d(0, 140%, 0); opacity: 0; pointer-events: none;
+    transition: transform 290ms cubic-bezier(0.22, 1, 0.36, 1), opacity 210ms ease;
+  }
+  .fp-m2-preview-card.show { transform: translate3d(0, 0, 0); opacity: 1; pointer-events: auto; }
+  .fp-m2-thumb {
+    width: 76px; height: 76px; border-radius: 14px; overflow: hidden; flex-shrink: 0;
+    background: linear-gradient(145deg, #D5CCB6, #A89C84);
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+  }
+  .fp-m2-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fp-m2-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 99px;
+    font-size: 9.5px; font-weight: 800;
+  }
+  .fp-m2-tag.diary { background: var(--muted-jade-soft); color: #355244; }
+  .fp-m2-tag.exp { background: rgba(184, 82, 72, 0.14); color: var(--unread-terra-deep); }
+  .fp-m2-title {
+    font-family: 'Noto Serif TC', serif; font-size: 15.5px; font-weight: 900; margin-top: 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--plum-noir-dark);
+  }
+  .fp-m2-loc {
+    font-size: 11px; font-weight: 700; color: var(--brushed-pewter); margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .fp-m2-cta {
+    margin-top: 7px; border: none; border-radius: 99px; padding: 6px 13px;
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer;
+  }
+
+  /* 手動地圖插針選點彈窗 */
+  .fp-picker-map-box {
+    width: 100%; height: 48dvh; min-height: 290px; max-height: 410px;
+    border-radius: 18px; overflow: hidden; position: relative;
+    border: 1px solid rgba(13, 27, 42, 0.10); background: #EFECE0; margin-bottom: 10px;
+  }
+  #fpPickerMapContainer { width: 100%; height: 100%; }
+  .fp-picker-crosshair {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%);
+    pointer-events: none; z-index: 8; font-size: 28px; line-height: 1;
+    filter: drop-shadow(0 4px 8px rgba(13, 27, 42, 0.35));
+  }
+  .diary-map-pick-btn {
+    height: 42px; padding: 0 10px; border-radius: 14px; border: 1.4px solid rgba(13, 27, 42, 0.16);
+    flex-shrink: 0; background: var(--cloud-cream-pure); color: var(--plum-noir-dark);
+    font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -3041,6 +3376,55 @@
   <div class="bd-alpine-backdrop" id="budgetAlpineBackdrop"></div>
   <div class="screen-scroll home-mode" id="screenContent"></div>
   <div class="ps-open-layer" id="psOpenLayer"></div>
+
+  <!-- 全螢幕兩層 2D/3D 雙人足跡地圖 -->
+  <div class="fp-map-overlay" id="footprintMapOverlay">
+    <div class="fp-layer1" id="fpMapLayer1">
+      <div class="fp-m1-head">
+        <button type="button" class="fp-m1-back" onclick="closeFootprintMap()">‹ 足跡地圖</button>
+        <div class="fp-m1-seg">
+          <button type="button" class="active" id="fpRegTwBtn" onclick="setFootprintRegion('tw')">台灣</button>
+          <button type="button" id="fpRegJpBtn" onclick="setFootprintRegion('jp')">日本</button>
+          <button type="button" id="fpRegWorldBtn" onclick="setFootprintRegion('world')">海外</button>
+        </div>
+      </div>
+      <div class="fp-m1-prog-pill tab-num">
+        <span id="fpM1ProgText"><span class="fp-prog-dot"></span>已點亮 0 / 22 縣市</span>
+        <button type="button" class="fp-world-btn" id="fpWorldOpenBtn" onclick="openFootprintRegionFullMap()">展開全圖</button>
+      </div>
+      <div class="fp-m1-canvas-card" id="fpM1CanvasCard"></div>
+      <div class="fp-m1-bottom-scroll" id="fpM1CountyCards"></div>
+    </div>
+
+    <div class="fp-layer2" id="fpMapLayer2">
+      <div id="fpLiveMapContainer"></div>
+      <div class="fp-map-loading" id="fpMapLoadingMask">
+        <span class="bg-sync-spinner" style="display:inline-block;width:22px;height:22px;border-color:rgba(13,27,42,0.18);border-top-color:var(--plum-noir-dark);"></span>
+        <span id="fpMapLoadingText">載入立體地圖中...</span>
+      </div>
+      <div class="fp-m2-top-bar">
+        <button type="button" class="fp-m2-pill" onclick="backToFootprintLayer1()">‹ <span id="fpM2AreaTitle">全台灣</span></button>
+        <div class="fp-m2-filter-seg">
+          <button type="button" class="active" data-fpf="all" onclick="setFootprintPinFilter('all')">全部</button>
+          <button type="button" data-fpf="diary" onclick="setFootprintPinFilter('diary')">日記</button>
+          <button type="button" data-fpf="exp" onclick="setFootprintPinFilter('exp')">體驗</button>
+        </div>
+      </div>
+      <button type="button" class="fp-unpinned-pill tab-num" id="fpUnpinnedPill" onclick="toggleFpUnpinnedSheet()">📌 待釘選 0</button>
+      <div class="fp-m2-side-ctrls">
+        <button type="button" class="fp-m2-ctrl-btn" id="fpBtnToggle3D" onclick="toggleFootprint3D()">3D</button>
+        <button type="button" class="fp-m2-ctrl-btn" aria-label="縮放至全部足跡" onclick="fitFootprintMapToPins()">◎</button>
+      </div>
+      <div class="fp-m2-preview-card" id="fpM2PreviewCard"></div>
+      <div class="fp-unpinned-sheet" id="fpUnpinnedSheet">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <strong style="font-size:14px;color:var(--plum-noir-dark);" id="fpUnpinnedTitle">待釘選回憶</strong>
+          <button type="button" class="event-modal-close" style="width:28px;height:28px;" onclick="closeFpUnpinnedSheet()">✕</button>
+        </div>
+        <div class="fp-unpinned-list" id="fpUnpinnedList"></div>
+      </div>
+    </div>
+  </div>
 
   <div class="trantor-dock-container">
     <div class="pill-expand-dock" id="pillExpandDock">
@@ -3668,6 +4052,22 @@
   </div>
 </div>
 
+<!-- 手動地圖插針選點彈窗 -->
+<div class="modal-overlay" id="mapPinPickerModal" style="z-index:2370;" onclick="if(event.target===this)closeMapPinPicker()">
+  <div class="modal-panel compact" style="max-width:min(94vw, 372px);padding:16px;">
+    <div class="event-modal-head" style="margin-bottom:10px;">
+      <h3 style="margin:0;font-size:15px;font-weight:900;">🗺️ 地圖選點</h3>
+      <button type="button" class="event-modal-close" onclick="closeMapPinPicker()">✕</button>
+    </div>
+    <div class="fp-picker-map-box">
+      <div id="fpPickerMapContainer"></div>
+      <div class="fp-picker-crosshair">📍</div>
+    </div>
+    <div class="tab-num" id="fpPickerCoordLabel" style="font-size:11px;font-weight:800;color:var(--brushed-pewter);margin-bottom:10px;text-align:center;">25.0338, 121.5645</div>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:0;" onclick="confirmMapPinPicker()">確認此位置</button>
+  </div>
+</div>
+
 <!-- 全螢幕 S Pen 雙人留言黑板工作室 -->
 <div class="cb-studio-overlay" id="chalkboardStudioModal">
   <div class="cb-studio-top">
@@ -4012,7 +4412,15 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 4.6.0 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 4.7.0 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <ul class="cl-list">
+            <li>正式實裝「雙人足跡地圖」兩層 2D / 3D 奶油立體建築視角（MapLibre GL JS × OpenFreeMap，零 API 費用），支援台灣 22 縣市／日本／海外即時點亮、自由跨縣市滑動與圓形相片大頭針（日記 ＆ 體驗誌共用）</li>
+            <li>新增首頁「雙人足跡地圖」可排序與調高區塊，並將日曆頁右上角重複的新增「＋」按鈕升級為專屬足跡地圖入口</li>
+            <li>日記詳情與明信片背面地點皆可一鍵飛往地圖定位，並於寫日記／明信片與舊回憶待釘選清單加入「🗺️ 選點」手動插針定位功能</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.6.0</span><span class="cl-date">2026/12/20</span></div>
           <ul class="cl-list">
             <li>「所有收藏」頂部新增「藏品預購 ｜ 體驗誌」切換，打造雙人實體紀念空間：復古電影票根、純封面 3D 開盒實體遊戲片（PS5 / Switch / PC）與 3D 翻面紀念明信片，支援雙人並排評分、默契印章、願望清單與自訂分類</li>
             <li>寫日記頁正式拆分獨立「標題」與「地點（含縣市選單與 Google Maps 連結自動解析座標）」兩欄，並加寬底部按鈕安全留白</li>
@@ -4325,7 +4733,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.6.0';
+const APP_WEB_VERSION = '4.7.0';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -4387,12 +4795,13 @@ function syncHapticLevelButtons() {
 // ====== 首頁區塊自訂排序・隱藏・自定義高度（各手機獨立本機記憶，支援 1:1 透視即時預覽） ======
 const HOME_LAYOUT_STORAGE_KEY = 'vault_home_layout_v1';
 const DEFAULT_HOME_LAYOUT = [
-  { id: 'milestones', name: '紀念日與倒數日', visible: true, height: 158, minH: 120, maxH: 240 },
-  { id: 'memory',     name: '回憶膠捲',       visible: true, height: 226, minH: 170, maxH: 370 },
-  { id: 'chalkboard', name: '今日留言黑板',   visible: true, height: 270, minH: 150, maxH: 360 },
-  { id: 'posts',      name: '最新共享貼文',   visible: true, height: 118, minH: 86,  maxH: 190 },
-  { id: 'chart',      name: '單日購買統計',   visible: true, height: 152, minH: 116, maxH: 236 },
-  { id: 'recent',     name: '最近動態追蹤',   visible: true, height: 280, minH: 150, maxH: 440 }
+  { id: 'milestones',    name: '紀念日與倒數日', visible: true, height: 158, minH: 120, maxH: 240 },
+  { id: 'memory',        name: '回憶膠捲',       visible: true, height: 226, minH: 170, maxH: 370 },
+  { id: 'footprint_map', name: '雙人足跡地圖',   visible: true, height: 138, minH: 112, maxH: 210 },
+  { id: 'chalkboard',    name: '今日留言黑板',   visible: true, height: 270, minH: 150, maxH: 360 },
+  { id: 'posts',         name: '最新共享貼文',   visible: true, height: 118, minH: 86,  maxH: 190 },
+  { id: 'chart',         name: '單日購買統計',   visible: true, height: 152, minH: 116, maxH: 236 },
+  { id: 'recent',        name: '最近動態追蹤',   visible: true, height: 280, minH: 150, maxH: 440 }
 ];
 let versionHubTab = 'layout';
 let homeLayoutConfig = loadHomeLayoutConfig();
@@ -4418,7 +4827,15 @@ function loadHomeLayoutConfig() {
       });
     });
     DEFAULT_HOME_LAYOUT.forEach(def => {
-      if (!seen.has(def.id)) out.push({ ...def });
+      if (!seen.has(def.id)) {
+        if (def.id === 'footprint_map') {
+          const memIdx = out.findIndex(x => x.id === 'memory');
+          if (memIdx > -1) out.splice(memIdx + 1, 0, { ...def });
+          else out.unshift({ ...def });
+        } else {
+          out.push({ ...def });
+        }
+      }
     });
     return out;
   } catch (e) {
@@ -4525,6 +4942,8 @@ function applyHomeSectionHeightDom(secId, hVal) {
     wrap.style.setProperty('--ms-h', px);
   } else if (secId === 'memory') {
     wrap.style.setProperty('--mem-h', px);
+  } else if (secId === 'footprint_map') {
+    wrap.style.setProperty('--fp-home-h', px);
   } else if (secId === 'chalkboard') {
     wrap.style.setProperty('--cb-h', px);
   } else if (secId === 'posts') {
@@ -4979,7 +5398,8 @@ const UI_SVG = {
   down: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
   eyeOn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
   eyeOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.77 21.77 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
-  chart: `<svg class="ui-svg sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`
+  chart: `<svg class="ui-svg sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+  map: `<svg class="ui-svg" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`
 };
 
 // ====== 三星手機「側滑返回手勢」原生級體驗連動（免重裝 APK！） ======
@@ -5014,6 +5434,10 @@ window.addEventListener('popstate', function() {
   }
   if (document.getElementById('profileModal').classList.contains('open')) {
     closeProfileModal();
+    return;
+  }
+  if (document.getElementById('mapPinPickerModal') && document.getElementById('mapPinPickerModal').classList.contains('open')) {
+    closeMapPinPicker();
     return;
   }
   if (document.getElementById('gmapShareChoiceModal') && document.getElementById('gmapShareChoiceModal').classList.contains('open')) {
@@ -5096,6 +5520,20 @@ window.addEventListener('popstate', function() {
   }
   if (document.getElementById('cloudModal').classList.contains('open')) {
     document.getElementById('cloudModal').classList.remove('open');
+    return;
+  }
+  if (document.getElementById('footprintMapOverlay') && document.getElementById('footprintMapOverlay').classList.contains('open')) {
+    const uSheet = document.getElementById('fpUnpinnedSheet');
+    if (uSheet && uSheet.classList.contains('show')) {
+      closeFpUnpinnedSheet();
+      return;
+    }
+    const l2 = document.getElementById('fpMapLayer2');
+    if (l2 && l2.classList.contains('active')) {
+      backToFootprintLayer1();
+    } else {
+      closeFootprintMap();
+    }
     return;
   }
   if (activeTab === 'detail') {
@@ -6441,6 +6879,10 @@ function initHomeHeroParallax() {
 }
 
 function switchTab(tab, fromPopState = false, fromScrub = false) {
+  const fpOv = document.getElementById('footprintMapOverlay');
+  if (fpOv && fpOv.classList.contains('open') && typeof closeFootprintMap === 'function') {
+    closeFootprintMap();
+  }
   if (tab === 'add' && activeTab !== 'add' && activeTab !== 'detail') {
     editingId = null;
     tempPhotoBase64 = '';
@@ -7098,6 +7540,10 @@ function renderHomeTab() {
       if (sec.id === 'memory') {
         const inner = renderHomeMemoryCardHtml();
         return inner ? `<div class="home-sec-wrap" data-home-sec="memory" style="--mem-h:${sec.height}px;">${inner}</div>` : '';
+      }
+      if (sec.id === 'footprint_map') {
+        const inner = renderHomeFootprintCardHtml();
+        return inner ? `<div class="home-sec-wrap" data-home-sec="footprint_map" style="--fp-home-h:${sec.height}px;">${inner}</div>` : '';
       }
       if (sec.id === 'chalkboard') {
         const inner = renderHomeTodayChalkboardCardHtml();
@@ -7902,6 +8348,7 @@ function renderExperienceJournalTabHtml(topSegHtml) {
       </div>
       <div class="header-icons">
         <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
+        <div class="bell-btn" onclick="openFootprintMap()" aria-label="足跡地圖">${UI_SVG.map}</div>
         <div class="bell-btn" onclick="openCloudModal()">${UI_SVG.cloud}</div>
         <div class="bell-btn" style="background:var(--plum-noir-dark);color:var(--cloud-cream-pure);" onclick="openExpEditModal()">${UI_SVG.plus}</div>
       </div>
@@ -8069,7 +8516,7 @@ function openExpDetailModal(id) {
                     ${it.sNote ? `<div style="margin-top:10px;font-size:11px;font-weight:700;line-height:1.52;"><span style="color:var(--brushed-pewter);font-size:9.5px;">${escHtml(sName)}：</span><br>${escHtml(it.sNote)}</div>` : ''}
                     ${it.bNote ? `<div style="margin-top:9px;font-size:11px;font-weight:700;line-height:1.52;"><span style="color:var(--unread-terra-deep);font-size:9.5px;">${escHtml(bName)}：</span><br>${escHtml(it.bNote)}</div>` : ''}
                   </div>
-                  ${it.location ? `<div style="margin-top:10px;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);font-size:10.5px;font-weight:800;align-self:flex-start;">📍 ${escHtml(it.location)}</div>` : ''}
+                  ${(it.location || it.city || (it.lat !== null && it.lat !== undefined)) ? `<button type="button" style="margin-top:10px;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;border:none;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);font-family:inherit;font-size:10.5px;font-weight:800;align-self:flex-start;cursor:pointer;" onclick="event.stopPropagation();openFootprintMapForEntry('exp','${escJsAttr(it.id)}')">📍 ${escHtml(it.location || it.city || '在地圖上查看')} ›</button>` : ''}
                 </div>
                 <div style="display:flex;flex-direction:column;justify-content:space-between;">
                   <div class="pc-stamp-box tab-num">
@@ -8348,6 +8795,7 @@ function renderExpEditModalBody() {
         <div class="diary-loc-row">
           <input type="text" class="f-input" id="exp_location" value="${escHtml(expDraft.location)}" placeholder="地名或貼上 Google Maps 連結" style="flex:1;">
           <button type="button" class="diary-map-parse-btn" onclick="resolveExpMapLinkFromInput()">📍 解析</button>
+          <button type="button" class="diary-map-pick-btn" onclick="openMapPinPickerForExp()">🗺️ 選點</button>
         </div>
         ${(expDraft.lat !== null && expDraft.lng !== null) ? `
           <div class="diary-geo-pill tab-num">
@@ -9312,7 +9760,7 @@ function renderCalendarTab() {
         <div class="bell-btn" onclick="openMemoryVault('search')">${UI_SVG.search}</div>
         <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
         <div class="bell-btn" onclick="openCloudModal()">${UI_SVG.cloud}</div>
-        <div class="bell-btn" onclick="openNewEventModal()">${UI_SVG.plus}</div>
+        <div class="bell-btn fp-cal-map-btn" onclick="openFootprintMap()" aria-label="足跡地圖">${UI_SVG.map}</div>
       </div>
     </div>
 
@@ -9531,7 +9979,7 @@ function openDiaryViewModal(id, skipPushHistory = false) {
         <span class="banff-outlined-badge">${escHtml(formatWithWhoDisplay(d.withWho))}</span>
       </div>
       <div class="banff-meta tab-num" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(d.date)} · ${escHtml(d.timePoint || '全天')}${d.title && d.location ? ' · 📍 ' + escHtml(d.location) : ''}</span>
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(d.date)} · ${escHtml(d.timePoint || '全天')}${(d.location || d.city || (d.lat !== null && d.lat !== undefined && d.lat !== '')) ? ` · <span style="color:var(--plum-noir-dark);font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:2px;" onclick="openFootprintMapForEntry('diary','${escJsAttr(d.id)}')">📍 ${escHtml(d.location || d.city || '查看地圖')}</span>` : ''}</span>
         <span style="color:var(--unread-terra);cursor:pointer;font-weight:800;flex-shrink:0;" onclick="markDiaryAsUnread('${escHtml(d.id)}')">標回未讀</span>
       </div>
 
@@ -10087,6 +10535,7 @@ function renderDiaryTab() {
         <div class="diary-loc-row">
           <input type="text" class="f-input" id="d_location" placeholder="輸入地名或貼上 Google Maps 連結" value="${escHtml(defaultLoc)}" style="flex:1;" oninput="autoBackupTypingDiary()">
           <button type="button" class="diary-map-parse-btn" onclick="resolveDiaryMapLink()">📍 解析</button>
+          <button type="button" class="diary-map-pick-btn" onclick="openMapPinPickerForDiary()">🗺️ 選點</button>
         </div>
         <div id="diaryGeoBadgeWrap">
           ${(tempDiaryLat !== null && tempDiaryLng !== null) ? `
@@ -16651,6 +17100,970 @@ function pinNativeWidget(kind) {
     }
   } catch (e) {}
   showAutoPopup('ℹ️', '請從桌面長按新增', '長按三星桌面空白處 →「Widget」→ 搜尋「實實與寶寶收藏庫」', 2600);
+}
+
+// =========================================================
+// 🗺️ v4.7.0 雙人足跡地圖引擎（兩層點亮 ＋ MapLibre 2D/3D 立體建築 ＋ 手動選點）
+// =========================================================
+const FP_TW_COUNTIES = [
+  { name: '新北市', short: '新北', lat: 25.012, lng: 121.465, zoom: 11.4, bx: 196, by: 62, path: 'M162,28 L192,22 L212,32 L218,48 L206,66 L182,66 L160,52 Z' },
+  { name: '基隆市', short: '基隆', lat: 25.128, lng: 121.742, zoom: 13.0, bx: 214, by: 24, path: 'M192,22 L208,24 L214,34 L199,37 L190,30 Z' },
+  { name: '台北市', short: '台北', lat: 25.037, lng: 121.560, zoom: 13.8, bx: 185, by: 41, path: 'M176,34 L192,32 L196,48 L180,50 L174,42 Z' },
+  { name: '桃園市', short: '桃園', lat: 24.960, lng: 121.225, zoom: 11.6, bx: 154, by: 66, path: 'M138,44 L160,52 L182,66 L168,86 L138,76 Z' },
+  { name: '宜蘭縣', short: '宜蘭', lat: 24.757, lng: 121.753, zoom: 11.4, bx: 194, by: 94, path: 'M182,66 L206,66 L218,86 L206,120 L176,112 L168,86 Z' },
+  { name: '新竹縣', short: '新竹縣', lat: 24.770, lng: 121.110, zoom: 11.6, bx: 150, by: 99, path: 'M126,76 L138,76 L168,86 L176,112 L144,116 L120,102 Z' },
+  { name: '新竹市', short: '新竹市', lat: 24.806, lng: 120.969, zoom: 13.0, bx: 118, by: 88, path: 'M114,82 L128,80 L132,96 L116,98 Z' },
+  { name: '苗栗縣', short: '苗栗', lat: 24.560, lng: 120.821, zoom: 11.5, bx: 126, by: 124, path: 'M106,102 L120,102 L144,116 L154,138 L108,142 L94,124 Z' },
+  { name: '台中市', short: '台中', lat: 24.151, lng: 120.664, zoom: 12.2, bx: 126, by: 154, path: 'M94,124 L108,142 L154,138 L174,142 L164,168 L94,170 L82,150 Z' },
+  { name: '花蓮縣', short: '花蓮', lat: 23.987, lng: 121.601, zoom: 10.6, bx: 184, by: 184, path: 'M176,112 L206,120 L194,196 L176,246 L156,238 L164,168 L174,142 Z' },
+  { name: '彰化縣', short: '彰化', lat: 24.051, lng: 120.516, zoom: 12.0, bx: 88, by: 184, path: 'M82,150 L94,170 L110,170 L106,204 L74,198 L72,174 Z' },
+  { name: '南投縣', short: '南投', lat: 23.915, lng: 120.971, zoom: 11.0, bx: 136, by: 204, path: 'M110,170 L164,168 L156,238 L124,234 L106,204 Z' },
+  { name: '雲林縣', short: '雲林', lat: 23.709, lng: 120.431, zoom: 11.8, bx: 88, by: 215, path: 'M74,198 L106,204 L118,228 L66,228 L64,212 Z' },
+  { name: '嘉義縣', short: '嘉義縣', lat: 23.458, lng: 120.574, zoom: 11.2, bx: 118, by: 248, path: 'M66,228 L118,228 L124,234 L144,242 L134,264 L64,256 Z' },
+  { name: '嘉義市', short: '嘉義市', lat: 23.480, lng: 120.449, zoom: 13.0, bx: 94, by: 244, path: 'M86,238 L102,238 L102,250 L86,250 Z' },
+  { name: '台南市', short: '台南', lat: 22.991, lng: 120.205, zoom: 12.2, bx: 94, by: 278, path: 'M64,256 L134,264 L122,296 L74,296 L60,276 Z' },
+  { name: '高雄市', short: '高雄', lat: 22.627, lng: 120.301, zoom: 12.0, bx: 110, by: 310, path: 'M74,296 L122,296 L144,242 L156,238 L142,306 L104,334 L82,318 Z' },
+  { name: '台東縣', short: '台東', lat: 22.758, lng: 121.144, zoom: 10.6, bx: 152, by: 294, path: 'M156,238 L176,246 L154,328 L134,344 L124,316 L142,306 Z' },
+  { name: '屏東縣', short: '屏東', lat: 22.551, lng: 120.548, zoom: 10.8, bx: 122, by: 354, path: 'M104,334 L124,316 L134,344 L132,374 L118,376 L108,354 Z' },
+  { name: '澎湖縣', short: '澎湖', lat: 23.571, lng: 119.579, zoom: 11.4, bx: 36, by: 242, path: 'M27,237 L38,234 L42,244 L31,249 Z M40,250 L46,249 L45,256 L39,255 Z' },
+  { name: '金門縣', short: '金門', lat: 24.449, lng: 118.376, zoom: 11.8, bx: 36, by: 136, path: 'M24,132 L42,128 L46,139 L28,143 Z' },
+  { name: '連江縣', short: '馬祖', lat: 26.150, lng: 119.928, zoom: 12.0, bx: 39, by: 71, path: 'M32,68 L45,65 L47,74 L33,76 Z' }
+];
+
+const FP_JP_REGIONS = [
+  { name: '北海道', short: '北海道', lat: 43.062, lng: 141.354, zoom: 8.6, bx: 212, by: 62, path: 'M188,36 L226,26 L250,54 L232,86 L194,92 L176,74 Z' },
+  { name: '東北', short: '東北', lat: 38.268, lng: 140.869, zoom: 8.8, bx: 192, by: 140, path: 'M182,102 L208,108 L206,166 L176,174 L170,136 Z' },
+  { name: '東京都', short: '東京・關東', lat: 35.676, lng: 139.650, zoom: 11.8, bx: 188, by: 196, path: 'M176,174 L206,166 L204,216 L168,224 L162,196 Z' },
+  { name: '中部・富士山', short: '中部', lat: 35.490, lng: 138.750, zoom: 9.2, bx: 148, by: 214, path: 'M136,184 L176,174 L162,196 L168,224 L138,236 L128,208 Z' },
+  { name: '京阪神', short: '關西', lat: 34.693, lng: 135.502, zoom: 11.0, bx: 114, by: 228, path: 'M104,212 L136,184 L128,208 L138,236 L112,248 L98,234 Z' },
+  { name: '中國・廣島', short: '廣島', lat: 34.385, lng: 132.455, zoom: 9.8, bx: 78, by: 240, path: 'M58,224 L104,212 L98,234 L106,252 L54,252 Z' },
+  { name: '四國', short: '四國', lat: 33.841, lng: 133.531, zoom: 9.6, bx: 94, by: 271, path: 'M78,260 L114,256 L110,282 L76,282 Z' },
+  { name: '九州・福岡', short: '九州', lat: 33.590, lng: 130.402, zoom: 9.6, bx: 49, by: 290, path: 'M36,262 L66,264 L64,316 L40,322 L30,286 Z' },
+  { name: '沖繩', short: '沖繩', lat: 26.212, lng: 127.679, zoom: 10.6, bx: 28, by: 342, path: 'M20,336 L34,330 L38,342 L24,349 Z' }
+];
+
+const FP_TW_ALIASES = [
+  ['台北市', ['台北', '臺北', '信義區', '大安區', '中山區', '松山區', '內湖區', '士林區', '北投區', '萬華區', '文山區', '南港區', '大同區', '中正區', '松菸', '101', '西門町', '華山']],
+  ['新北市', ['新北', '板橋', '淡水', '九份', '瑞芳', '新店', '烏來', '三重', '中和', '永和', '林口', '三峽', '鶯歌', '金山', '萬里', '平溪', '十分', '汐止', '蘆洲', '新莊', '樹林', '八里']],
+  ['基隆市', ['基隆', '廟口', '和平島', '正濱']],
+  ['桃園市', ['桃園', '楊梅', '中壢', '青埔', '大溪', '龍潭', '八德', '平鎮', '蘆竹', '龜山', '林口長庚', '華泰']],
+  ['新竹市', ['新竹市', '巨城', '南寮', '城隍廟']],
+  ['新竹縣', ['新竹縣', '竹北', '內灣', '北埔', '關西', '尖石', '司馬庫斯', '六福村', '新竹']],
+  ['苗栗縣', ['苗栗', '三義', '大湖', '南庄', '頭份', '竹南', '通霄', '苑裡']],
+  ['台中市', ['台中', '臺中', '逢甲', '勤美', '審計新村', '西屯', '南屯', '北屯', '清水', '高美濕地', '谷關', '麗寶', '一中']],
+  ['彰化縣', ['彰化', '鹿港', '員林', '田尾', '八卦山']],
+  ['南投縣', ['南投', '日月潭', '清境', '埔里', '溪頭', '合歡山', '集集', '杉林溪']],
+  ['雲林縣', ['雲林', '斗六', '北港', '虎尾', '古坑', '劍湖山']],
+  ['嘉義市', ['嘉義市', '文化路夜市']],
+  ['嘉義縣', ['嘉義縣', '阿里山', '奮起湖', '民雄', '布袋', '故宮南院', '嘉義']],
+  ['台南市', ['台南', '臺南', '安平', '中西區', '漁光島', '奇美', '赤崁', '國華街', '永康', '北門', '七股']],
+  ['高雄市', ['高雄', '駁二', '旗津', '西子灣', '左營', '夢時代', '義大', '愛河', '六合', '瑞豐', '鹽埕']],
+  ['屏東縣', ['屏東', '墾丁', '恆春', '小琉球', '東港', '潮州', '車城', '海生館']],
+  ['宜蘭縣', ['宜蘭', '礁溪', '羅東', '頭城', '蘇澳', '冬山', '三星', '太平山', '龜山島']],
+  ['花蓮縣', ['花蓮', '七星潭', '太魯閣', '瑞穗', '玉里', '壽豐', '新城', '吉安', '遠雄']],
+  ['台東縣', ['台東', '臺東', '池上', '知本', '鹿野', '關山', '成功', '太麻里', '綠島', '蘭嶼', '三仙台']],
+  ['澎湖縣', ['澎湖', '馬公', '七美', '吉貝']],
+  ['金門縣', ['金門']],
+  ['連江縣', ['連江', '馬祖', '南竿', '北竿']]
+];
+
+const FP_JP_ALIASES = [
+  ['東京都', ['東京', '涉谷', '澀谷', '新宿', '淺草', '銀座', '原宿', '秋葉原', '上野', '橫濱', '鎌倉', '江之島', '迪士尼', '成田', '羽田', '台場', '表參道', '關東']],
+  ['京阪神', ['大阪', '京都', '神戶', '奈良', '難波', '心齋橋', '梅田', '道頓堀', '嵐山', '祇園', '清水寺', '伏見', '宇治', '環球影城', '關西']],
+  ['北海道', ['北海道', '札幌', '小樽', '函館', '富良野', '美瑛', '旭川', '洞爺湖', '登別', '二世谷']],
+  ['沖繩', ['沖繩', '那霸', '石垣', '宮古', '美麗海', '美國村']],
+  ['九州・福岡', ['九州', '福岡', '博多', '天神', '由布院', '湯布院', '熊本', '長崎', '鹿兒島', '別府', '阿蘇']],
+  ['中部・富士山', ['富士山', '河口湖', '箱根', '輕井澤', '名古屋', '金澤', '合掌村', '高山', '靜岡', '長野', '山梨']],
+  ['東北', ['仙台', '青森', '秋田', '岩手', '山形', '藏王', '銀山溫泉', '東北']],
+  ['中國・廣島', ['廣島', '宮島', '岡山', '倉敷', '鳥取', '島根']],
+  ['四國', ['四國', '高松', '松山', '道後溫泉', '德島', '高知']]
+];
+
+const FP_OVERSEAS_ALIASES = [
+  ['韓國', ['韓國', '首爾', '釜山', '濟州', '明洞', '弘大']],
+  ['泰國', ['泰國', '曼谷', '清邁', '普吉', '芭達雅']],
+  ['港澳', ['香港', '澳門']],
+  ['新加坡', ['新加坡']],
+  ['越南', ['越南', '富國島', '峴港', '河內', '胡志明']],
+  ['歐洲', ['歐洲', '巴黎', '法國', '倫敦', '英國', '義大利', '羅馬', '瑞士', '德國', '奧地利', '捷克', '西班牙', '冰島', '挪威', '芬蘭']],
+  ['美加澳', ['美國', '紐約', '洛杉磯', '舊金山', '夏威夷', '加拿大', '溫哥華', '班夫', '澳洲', '雪梨', '墨爾本', '紐西蘭']]
+];
+
+function fpNearestTwCounty(lat, lng) {
+  let best = '台北市';
+  let bestDist = Infinity;
+  FP_TW_COUNTIES.forEach(c => {
+    const d = Math.hypot(c.lat - lat, c.lng - lng);
+    if (d < bestDist) { bestDist = d; best = c.name; }
+  });
+  return best;
+}
+
+function fpNearestJpRegion(lat, lng) {
+  let best = '東京都';
+  let bestDist = Infinity;
+  FP_JP_REGIONS.forEach(c => {
+    const d = Math.hypot(c.lat - lat, c.lng - lng);
+    if (d < bestDist) { bestDist = d; best = c.name; }
+  });
+  return best;
+}
+
+function detectFootprintGeo(explicitCity, rawLocation, rawTitle, lat, lng) {
+  const cityStr = String(explicitCity || '').trim().replace(/臺/g, '台');
+  const locStr = String(rawLocation || '').trim().replace(/臺/g, '台');
+  const titleStr = String(rawTitle || '').trim().replace(/臺/g, '台');
+  const hasCoord = (lat !== null && lat !== undefined && lat !== '' && lng !== null && lng !== undefined && lng !== '' && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng)));
+  const nLat = hasCoord ? Number(lat) : null;
+  const nLng = hasCoord ? Number(lng) : null;
+
+  // 1. 優先精準匹配明確縣市欄
+  if (cityStr) {
+    const exactTw = FP_TW_COUNTIES.find(c => c.name === cityStr);
+    if (exactTw) return { region: 'tw', county: exactTw.name };
+    for (const [k, kws] of FP_TW_ALIASES) {
+      if (kws.some(w => cityStr.includes(w))) return { region: 'tw', county: k };
+    }
+    for (const [k, kws] of FP_JP_ALIASES) {
+      if (kws.some(w => cityStr.includes(w))) return { region: 'jp', county: k };
+    }
+    if (cityStr === '日本' || cityStr.includes('日本')) {
+      for (const [k, kws] of FP_JP_ALIASES) {
+        if (kws.some(w => (locStr + ' ' + titleStr).includes(w))) return { region: 'jp', county: k };
+      }
+      if (hasCoord) return { region: 'jp', county: fpNearestJpRegion(nLat, nLng) };
+      return { region: 'jp', county: '東京都' };
+    }
+    for (const [k, kws] of FP_OVERSEAS_ALIASES) {
+      if (kws.some(w => cityStr.includes(w))) return { region: 'world', county: k };
+    }
+    if (cityStr === '海外') {
+      for (const [k, kws] of FP_OVERSEAS_ALIASES) {
+        if (kws.some(w => (locStr + ' ' + titleStr).includes(w))) return { region: 'world', county: k };
+      }
+      return { region: 'world', county: '海外足跡' };
+    }
+  }
+
+  // 2. 從地點與標題文字自動辨識（向下相容所有舊日記）
+  const hay = `${locStr} ${titleStr}`;
+  if (hay.trim()) {
+    for (const [k, kws] of FP_TW_ALIASES) {
+      if (kws.some(w => hay.includes(w))) return { region: 'tw', county: k };
+    }
+    for (const [k, kws] of FP_JP_ALIASES) {
+      if (kws.some(w => hay.includes(w))) return { region: 'jp', county: k };
+    }
+    if (hay.includes('日本')) {
+      return { region: 'jp', county: hasCoord ? fpNearestJpRegion(nLat, nLng) : '東京都' };
+    }
+    for (const [k, kws] of FP_OVERSEAS_ALIASES) {
+      if (kws.some(w => hay.includes(w))) return { region: 'world', county: k };
+    }
+  }
+
+  // 3. 有經緯度時以座標推算地區
+  if (hasCoord) {
+    if (nLat >= 21.7 && nLat <= 26.5 && nLng >= 118.0 && nLng <= 122.3) {
+      return { region: 'tw', county: fpNearestTwCounty(nLat, nLng) };
+    }
+    if (nLat >= 24.0 && nLat <= 46.0 && nLng >= 122.8 && nLng <= 146.5) {
+      return { region: 'jp', county: fpNearestJpRegion(nLat, nLng) };
+    }
+    return { region: 'world', county: '海外足跡' };
+  }
+
+  return null;
+}
+
+function collectFootprintEntries() {
+  const entries = [];
+  (diaries || []).forEach(d => {
+    if (!d) return;
+    const lat = (d.lat !== undefined && d.lat !== null && d.lat !== '') ? Number(d.lat) : null;
+    const lng = (d.lng !== undefined && d.lng !== null && d.lng !== '') ? Number(d.lng) : null;
+    const hasCoord = Number.isFinite(lat) && Number.isFinite(lng);
+    const geo = detectFootprintGeo(d.city, d.location, d.title, hasCoord ? lat : null, hasCoord ? lng : null);
+    if (!geo && !hasCoord) return;
+    const photos = getDiaryPhotos(d);
+    entries.push({
+      uid: 'diary_' + d.id,
+      id: String(d.id),
+      type: 'diary',
+      region: geo ? geo.region : 'tw',
+      county: geo ? geo.county : '台北市',
+      title: getDiaryDisplayTitle(d),
+      loc: String(d.location || d.city || '').trim() || (geo ? geo.county : ''),
+      date: String(d.date || ''),
+      thumb: photos[0] || '',
+      hasCoord,
+      lat: hasCoord ? lat : null,
+      lng: hasCoord ? lng : null
+    });
+  });
+
+  (experiences || []).forEach(it => {
+    if (!it || it.status === 'wish') return;
+    const lat = (it.lat !== undefined && it.lat !== null && it.lat !== '') ? Number(it.lat) : null;
+    const lng = (it.lng !== undefined && it.lng !== null && it.lng !== '') ? Number(it.lng) : null;
+    const hasCoord = Number.isFinite(lat) && Number.isFinite(lng);
+    const geo = detectFootprintGeo(it.city, it.location || it.venue, it.title, hasCoord ? lat : null, hasCoord ? lng : null);
+    if (!geo && !hasCoord) return;
+    entries.push({
+      uid: 'exp_' + it.id,
+      id: String(it.id),
+      type: 'exp',
+      carrier: it.carrier || 'postcard',
+      region: geo ? geo.region : 'tw',
+      county: geo ? geo.county : '台北市',
+      title: String(it.title || '雙人紀念'),
+      loc: String(it.location || it.venue || it.city || '').trim() || (geo ? geo.county : ''),
+      date: String(it.date || ''),
+      thumb: String(it.cover || ''),
+      hasCoord,
+      lat: hasCoord ? lat : null,
+      lng: hasCoord ? lng : null
+    });
+  });
+
+  entries.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  return entries;
+}
+
+function buildDynamicTaiwanSvg(entries, interactive) {
+  const counts = {};
+  const expCounts = {};
+  entries.filter(e => e.region === 'tw').forEach(e => {
+    counts[e.county] = (counts[e.county] || 0) + 1;
+    if (e.type === 'exp') expCounts[e.county] = (expCounts[e.county] || 0) + 1;
+  });
+
+  const pathsHtml = FP_TW_COUNTIES.map(c => {
+    const cnt = counts[c.name] || 0;
+    const litCls = cnt > 0 ? ((cnt >= 3 || (expCounts[c.name] || 0) > 0) ? ' lit-terra' : ' lit-sage') : '';
+    const clickAttr = interactive ? `onclick="clickFootprintCounty('${escJsAttr(c.name)}')"` : '';
+    return `<path class="fp-county${litCls}" ${clickAttr} d="${c.path}"/>`;
+  }).join('');
+
+  let badgesHtml = '';
+  if (interactive) {
+    const litList = FP_TW_COUNTIES
+      .filter(c => (counts[c.name] || 0) > 0)
+      .sort((a, b) => (counts[b.name] || 0) - (counts[a.name] || 0))
+      .slice(0, 9);
+    const maxCnt = litList.length > 0 ? counts[litList[0].name] : 1;
+    badgesHtml = litList.map((c, idx) => {
+      const cnt = counts[c.name];
+      const isTop = idx === 0 && cnt === maxCnt;
+      const lbl = `${c.short} ${cnt}`;
+      const w = Math.max(46, lbl.length * 10 + 16);
+      const x = Math.max(4, Math.min(256 - w, c.bx - w / 2));
+      const y = Math.max(4, Math.min(364, c.by - 11));
+      const bg = isTop ? '#0D1B2A' : '#FAF9F0';
+      const fg = isTop ? '#FAF9F0' : '#0D1B2A';
+      const stroke = isTop ? 'none' : '#0D1B2A';
+      return `
+        <g class="fp-pin-badge" onclick="clickFootprintCounty('${escJsAttr(c.name)}')">
+          <rect x="${x}" y="${y}" width="${w}" height="21" rx="10.5" fill="${bg}" ${stroke !== 'none' ? `stroke="${stroke}" stroke-width="1.2"` : ''}/>
+          <text x="${x + w / 2}" y="${y + 14.2}" text-anchor="middle" fill="${fg}" font-size="10" font-weight="800">${escHtml(lbl)}</text>
+        </g>`;
+    }).join('');
+  }
+
+  return `<svg class="fp-svg" viewBox="0 0 260 390" xmlns="http://www.w3.org/2000/svg">${pathsHtml}${badgesHtml}</svg>`;
+}
+
+function buildDynamicJapanSvg(entries, interactive) {
+  const counts = {};
+  entries.filter(e => e.region === 'jp').forEach(e => {
+    counts[e.county] = (counts[e.county] || 0) + 1;
+  });
+  const pathsHtml = FP_JP_REGIONS.map(c => {
+    const cnt = counts[c.name] || 0;
+    const litCls = cnt > 0 ? ' lit-terra' : '';
+    const clickAttr = interactive ? `onclick="clickFootprintCounty('${escJsAttr(c.name)}')"` : '';
+    return `<path class="fp-county${litCls}" ${clickAttr} d="${c.path}"/>`;
+  }).join('');
+
+  let badgesHtml = '';
+  if (interactive) {
+    badgesHtml = FP_JP_REGIONS.filter(c => (counts[c.name] || 0) > 0).map((c, idx) => {
+      const lbl = `${c.short} ${counts[c.name]}`;
+      const w = Math.max(50, lbl.length * 10 + 16);
+      const x = Math.max(4, Math.min(276 - w, c.bx - w / 2));
+      const y = Math.max(4, Math.min(336, c.by - 11));
+      const bg = idx === 0 ? '#0D1B2A' : '#FAF9F0';
+      const fg = idx === 0 ? '#FAF9F0' : '#0D1B2A';
+      return `
+        <g class="fp-pin-badge" onclick="clickFootprintCounty('${escJsAttr(c.name)}')">
+          <rect x="${x}" y="${y}" width="${w}" height="21" rx="10.5" fill="${bg}" ${idx > 0 ? 'stroke="#0D1B2A" stroke-width="1.2"' : ''}/>
+          <text x="${x + w / 2}" y="${y + 14.2}" text-anchor="middle" fill="${fg}" font-size="10" font-weight="800">${escHtml(lbl)}</text>
+        </g>`;
+    }).join('');
+  }
+
+  return `<svg class="fp-svg" viewBox="0 0 280 364" xmlns="http://www.w3.org/2000/svg">${pathsHtml}${badgesHtml}</svg>`;
+}
+
+function renderHomeFootprintCardHtml() {
+  const entries = collectFootprintEntries();
+  const twEntries = entries.filter(e => e.region === 'tw');
+  const jpEntries = entries.filter(e => e.region === 'jp');
+  const worldEntries = entries.filter(e => e.region === 'world');
+  const twCountyMap = {};
+  twEntries.forEach(e => { twCountyMap[e.county] = (twCountyMap[e.county] || 0) + 1; });
+  const litTwCount = Object.keys(twCountyMap).length;
+  const pct = Math.min(100, Math.round((litTwCount / 22) * 100));
+
+  const allCountyMap = {};
+  entries.forEach(e => { allCountyMap[e.county] = (allCountyMap[e.county] || 0) + 1; });
+  const topChips = Object.entries(allCountyMap)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([name, cnt]) => {
+      const shortName = name.replace(/[市縣都府]/g, '');
+      return `<span class="hmc-chip">${escHtml(shortName)} ${cnt}</span>`;
+    }).join('');
+
+  const subParts = [];
+  if (twEntries.length > 0) subParts.push(`台灣 ${twEntries.length}`);
+  if (jpEntries.length > 0) subParts.push(`日本 ${jpEntries.length}`);
+  if (worldEntries.length > 0) subParts.push(`海外 ${worldEntries.length}`);
+  const subTxt = entries.length > 0
+    ? `共 ${entries.length} 筆足跡${subParts.length > 0 ? ' · ' + subParts.join(' · ') : ''}`
+    : '尚無足跡紀錄';
+
+  return `
+    <div class="home-map-card" onclick="openFootprintMap()">
+      <div class="hmc-head">
+        <div class="hmc-title">${UI_SVG.map}<span>雙人足跡地圖</span></div>
+        <button type="button" class="hmc-btn">展開 ›</button>
+      </div>
+      <div class="hmc-body">
+        <div class="hmc-mini-map">${buildDynamicTaiwanSvg(entries, false)}</div>
+        <div style="min-width:0;">
+          <div class="hmc-stat-big tab-num">${litTwCount} <span style="font-size:13.5px;font-family:'Plus Jakarta Sans','Noto Sans TC',sans-serif;font-weight:800;color:var(--brushed-pewter);">/ 22 縣市</span></div>
+          <div class="tab-num" style="font-size:11px;font-weight:800;color:var(--brushed-pewter);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(subTxt)}</div>
+          <div class="hmc-bar"><div class="hmc-bar-fill" style="width:${Math.max(litTwCount > 0 ? 8 : 0, pct)}%;"></div></div>
+          <div class="hmc-chips tab-num">${topChips || '<span class="hmc-chip">台灣 22 縣市</span>'}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== MapLibre GL JS 4.7.1 動態延遲載入器（不影響首頁啟動速度） =====
+let _fpMapLibrePromise = null;
+function ensureMapLibreLoaded() {
+  if (window.maplibregl) return Promise.resolve(window.maplibregl);
+  if (_fpMapLibrePromise) return _fpMapLibrePromise;
+  _fpMapLibrePromise = new Promise((resolve, reject) => {
+    const cssId = 'maplibre-gl-css-cdn';
+    if (!document.getElementById(cssId)) {
+      const link = document.createElement('link');
+      link.id = cssId;
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
+      document.head.appendChild(link);
+    }
+    const urls = [
+      'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
+      'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js'
+    ];
+    let idx = 0;
+    const loadNext = () => {
+      if (window.maplibregl) { resolve(window.maplibregl); return; }
+      if (idx >= urls.length) {
+        _fpMapLibrePromise = null;
+        reject(new Error('地圖元件載入失敗，請確認網路連線'));
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = urls[idx++];
+      s.async = true;
+      const timer = setTimeout(() => { s.onerror(); }, 10000);
+      s.onload = () => {
+        clearTimeout(timer);
+        if (window.maplibregl) resolve(window.maplibregl);
+        else loadNext();
+      };
+      s.onerror = () => {
+        clearTimeout(timer);
+        loadNext();
+      };
+      document.head.appendChild(s);
+    };
+    loadNext();
+  });
+  return _fpMapLibrePromise;
+}
+
+// ===== 兩層足跡地圖互動狀態與控制器 =====
+let fpMapRegion = 'tw';
+let fpPinFilter = 'all';
+let fpIs3D = false;
+let fpSelectedUid = null;
+let fpFocusedCounty = '';
+let fpMlMap = null;
+let fpMlMarkers = [];
+
+function openFootprintMap() {
+  nativeHaptic('light');
+  const ov = document.getElementById('footprintMapOverlay');
+  if (!ov) return;
+  ov.classList.add('open');
+  document.getElementById('fpMapLayer1').classList.remove('hidden');
+  document.getElementById('fpMapLayer2').classList.remove('active');
+  closeFpUnpinnedSheet();
+  hideFootprintPinPreview();
+  renderFootprintLayer1();
+  pushBackHistory('footprintMap');
+}
+
+function closeFootprintMap() {
+  const ov = document.getElementById('footprintMapOverlay');
+  if (ov) ov.classList.remove('open');
+  closeFpUnpinnedSheet();
+  hideFootprintPinPreview();
+}
+
+function setFootprintRegion(r) {
+  fpMapRegion = ['tw', 'jp', 'world'].includes(r) ? r : 'tw';
+  nativeHaptic('tick');
+  document.getElementById('fpRegTwBtn').classList.toggle('active', fpMapRegion === 'tw');
+  document.getElementById('fpRegJpBtn').classList.toggle('active', fpMapRegion === 'jp');
+  document.getElementById('fpRegWorldBtn').classList.toggle('active', fpMapRegion === 'world');
+  renderFootprintLayer1();
+}
+
+function renderFootprintLayer1() {
+  const entries = collectFootprintEntries();
+  const card = document.getElementById('fpM1CanvasCard');
+  const prog = document.getElementById('fpM1ProgText');
+  const listEl = document.getElementById('fpM1CountyCards');
+  if (!card || !prog || !listEl) return;
+
+  if (fpMapRegion === 'tw') {
+    const twList = entries.filter(e => e.region === 'tw');
+    const byCounty = {};
+    twList.forEach(e => {
+      if (!byCounty[e.county]) byCounty[e.county] = { total: 0, pinned: 0, hasExp: false };
+      byCounty[e.county].total += 1;
+      if (e.hasCoord) byCounty[e.county].pinned += 1;
+      if (e.type === 'exp') byCounty[e.county].hasExp = true;
+    });
+    const litCounties = Object.entries(byCounty).sort((a, b) => b[1].total - a[1].total);
+    prog.innerHTML = `<span class="fp-prog-dot"></span>已點亮 ${litCounties.length} / 22 縣市 · ${twList.length} 筆回憶`;
+    card.innerHTML = buildDynamicTaiwanSvg(entries, true);
+
+    if (litCounties.length === 0) {
+      listEl.innerHTML = `<div style="width:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--brushed-pewter);">尚未點亮縣市</div>`;
+    } else {
+      listEl.innerHTML = litCounties.map(([cName, info]) => {
+        const dotCol = (info.total >= 3 || info.hasExp) ? '#C07368' : '#7E9682';
+        return `
+          <div class="fp-county-card tab-num" onclick="clickFootprintCounty('${escJsAttr(cName)}')">
+            <span class="fp-county-dot" style="background:${dotCol};"></span>
+            <div>
+              <div style="font-size:12.5px;font-weight:900;color:var(--plum-noir-dark);">${escHtml(cName)}</div>
+              <div style="font-size:10px;font-weight:700;color:var(--brushed-pewter);">${info.total} 筆回憶</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    return;
+  }
+
+  if (fpMapRegion === 'jp') {
+    const jpList = entries.filter(e => e.region === 'jp');
+    const byJp = {};
+    jpList.forEach(e => { byJp[e.county] = (byJp[e.county] || 0) + 1; });
+    const litJp = Object.entries(byJp).sort((a, b) => b[1] - a[1]);
+    prog.innerHTML = `<span class="fp-prog-dot" style="background:var(--unread-terra);"></span>日本已點亮 ${litJp.length} 區 · ${jpList.length} 筆回憶`;
+    card.innerHTML = buildDynamicJapanSvg(entries, true);
+    listEl.innerHTML = litJp.length === 0
+      ? `<div style="width:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--brushed-pewter);">尚無日本足跡</div>`
+      : litJp.map(([cName, cnt]) => `
+        <div class="fp-county-card tab-num" onclick="clickFootprintCounty('${escJsAttr(cName)}')">
+          <span class="fp-county-dot" style="background:#C07368;"></span>
+          <div>
+            <div style="font-size:12.5px;font-weight:900;color:var(--plum-noir-dark);">${escHtml(cName)}</div>
+            <div style="font-size:10px;font-weight:700;color:var(--brushed-pewter);">${cnt} 筆回憶</div>
+          </div>
+        </div>`).join('');
+    return;
+  }
+
+  // 海外
+  const worldList = entries.filter(e => e.region === 'world');
+  const byW = {};
+  worldList.forEach(e => { byW[e.county] = (byW[e.county] || 0) + 1; });
+  const litW = Object.entries(byW).sort((a, b) => b[1] - a[1]);
+  prog.innerHTML = `<span class="fp-prog-dot" style="background:var(--brushed-pewter);"></span>海外已點亮 ${litW.length} 區 · ${worldList.length} 筆回憶`;
+  card.innerHTML = litW.length === 0
+    ? `<div style="text-align:center;color:var(--brushed-pewter);"><div style="font-size:34px;margin-bottom:8px;">✈️</div><div style="font-size:13px;font-weight:900;color:var(--plum-noir-dark);">尚無海外足跡</div></div>`
+    : `<div class="fp-overseas-grid">${litW.map(([cName, cnt]) => `
+        <div class="fp-overseas-row tab-num" onclick="clickFootprintCounty('${escJsAttr(cName)}')">
+          <strong style="font-size:14px;color:var(--plum-noir-dark);">${escHtml(cName)}</strong>
+          <span style="font-size:11.5px;font-weight:800;color:var(--brushed-pewter);">${cnt} 筆回憶 ›</span>
+        </div>`).join('')}</div>`;
+  listEl.innerHTML = '';
+}
+
+function getFootprintCountyCenter(name) {
+  const tw = FP_TW_COUNTIES.find(c => c.name === name);
+  if (tw) return { lat: tw.lat, lng: tw.lng, zoom: tw.zoom };
+  const jp = FP_JP_REGIONS.find(c => c.name === name);
+  if (jp) return { lat: jp.lat, lng: jp.lng, zoom: jp.zoom };
+  const entries = collectFootprintEntries().filter(e => e.county === name && e.hasCoord);
+  if (entries.length > 0) return { lat: entries[0].lat, lng: entries[0].lng, zoom: 12.5 };
+  return { lat: 23.75, lng: 120.95, zoom: 7.2 };
+}
+
+function openFootprintRegionFullMap() {
+  if (fpMapRegion === 'jp') {
+    openFootprintLayer2(36.2, 138.2, 4.9, '全日本', false, '');
+  } else if (fpMapRegion === 'world') {
+    openFootprintLayer2(26.0, 124.0, 3.2, '世界足跡', false, '');
+  } else {
+    openFootprintLayer2(23.75, 120.95, 7.1, '全台灣', false, '');
+  }
+}
+
+function clickFootprintCounty(countyName) {
+  nativeHaptic('tick');
+  const entries = collectFootprintEntries().filter(e => e.county === countyName && e.hasCoord);
+  const c = getFootprintCountyCenter(countyName);
+  const targetLat = entries.length > 0 ? entries[0].lat : c.lat;
+  const targetLng = entries.length > 0 ? entries[0].lng : c.lng;
+  const targetZoom = entries.length > 0 ? Math.max(c.zoom, 13.6) : c.zoom;
+  openFootprintLayer2(targetLat, targetLng, targetZoom, countyName, false, countyName);
+}
+
+async function openFootprintLayer2(lat, lng, zoom, areaTitle, start3D, focusCounty, autoSelectUid) {
+  fpFocusedCounty = focusCounty || '';
+  const titleEl = document.getElementById('fpM2AreaTitle');
+  if (titleEl) titleEl.textContent = areaTitle || '足跡總覽';
+  fpIs3D = !!start3D;
+  syncFootprint3DBtnUI();
+  hideFootprintPinPreview();
+  closeFpUnpinnedSheet();
+
+  document.getElementById('fpMapLayer1').classList.add('hidden');
+  document.getElementById('fpMapLayer2').classList.add('active');
+  refreshFootprintUnpinnedUI();
+
+  const mask = document.getElementById('fpMapLoadingMask');
+  const maskText = document.getElementById('fpMapLoadingText');
+  if (mask && !fpMlMap) {
+    if (maskText) maskText.textContent = '載入立體地圖中...';
+    mask.classList.add('show');
+  }
+
+  try {
+    const maplibregl = await ensureMapLibreLoaded();
+    if (!fpMlMap) {
+      fpMlMap = new maplibregl.Map({
+        container: 'fpLiveMapContainer',
+        style: 'https://tiles.openfreemap.org/styles/liberty',
+        center: [lng, lat],
+        zoom: zoom,
+        pitch: fpIs3D ? 58 : 0,
+        bearing: fpIs3D ? -18 : 0,
+        maxPitch: 75,
+        attributionControl: false
+      });
+      fpMlMap.on('load', () => {
+        if (mask) mask.classList.remove('show');
+        try {
+          const layers = fpMlMap.getStyle().layers || [];
+          layers.forEach(l => {
+            if (l.type === 'fill-extrusion') {
+              fpMlMap.setPaintProperty(l.id, 'fill-extrusion-color', '#E5DDC8');
+              fpMlMap.setPaintProperty(l.id, 'fill-extrusion-opacity', 0.88);
+            }
+          });
+        } catch (_) {}
+        renderFootprintMapPins();
+        if (autoSelectUid) {
+          const found = collectFootprintEntries().find(e => e.uid === autoSelectUid && e.hasCoord);
+          if (found) selectFootprintPin(found);
+        }
+      });
+      fpMlMap.on('click', (e) => {
+        if (!e.originalEvent || !e.originalEvent.target || !e.originalEvent.target.closest('.fp-photo-pin')) {
+          hideFootprintPinPreview();
+        }
+      });
+    } else {
+      if (mask) mask.classList.remove('show');
+      fpMlMap.resize();
+      fpMlMap.flyTo({
+        center: [lng, lat],
+        zoom: zoom,
+        pitch: fpIs3D ? 58 : 0,
+        bearing: fpIs3D ? -18 : 0,
+        duration: 820
+      });
+      renderFootprintMapPins();
+      if (autoSelectUid) {
+        const found = collectFootprintEntries().find(e => e.uid === autoSelectUid && e.hasCoord);
+        if (found) setTimeout(() => selectFootprintPin(found), 260);
+      }
+    }
+  } catch (err) {
+    if (maskText) maskText.textContent = err.message || '目前離線，無法載入地圖圖磚';
+  }
+}
+
+function backToFootprintLayer1() {
+  nativeHaptic('tick');
+  hideFootprintPinPreview();
+  closeFpUnpinnedSheet();
+  document.getElementById('fpMapLayer2').classList.remove('active');
+  document.getElementById('fpMapLayer1').classList.remove('hidden');
+  renderFootprintLayer1();
+}
+
+function syncFootprint3DBtnUI() {
+  const b = document.getElementById('fpBtnToggle3D');
+  if (!b) return;
+  b.textContent = fpIs3D ? '2D' : '3D';
+  b.classList.toggle('is-3d', fpIs3D);
+}
+
+function toggleFootprint3D() {
+  fpIs3D = !fpIs3D;
+  nativeHaptic('tick');
+  syncFootprint3DBtnUI();
+  if (!fpMlMap) return;
+  const curZ = fpMlMap.getZoom();
+  fpMlMap.easeTo({
+    pitch: fpIs3D ? 58 : 0,
+    bearing: fpIs3D ? -18 : 0,
+    zoom: fpIs3D ? Math.max(curZ, 15.2) : Math.min(curZ, 14.2),
+    duration: 620
+  });
+}
+
+function setFootprintPinFilter(f) {
+  fpPinFilter = ['all', 'diary', 'exp'].includes(f) ? f : 'all';
+  nativeHaptic('tick');
+  document.querySelectorAll('.fp-m2-filter-seg button').forEach(b => b.classList.toggle('active', b.dataset.fpf === fpPinFilter));
+  hideFootprintPinPreview();
+  renderFootprintMapPins();
+  refreshFootprintUnpinnedUI();
+}
+
+function fitFootprintMapToPins() {
+  if (!fpMlMap || !window.maplibregl) return;
+  nativeHaptic('tick');
+  const pinned = collectFootprintEntries().filter(e => e.hasCoord && (fpPinFilter === 'all' || e.type === fpPinFilter));
+  if (pinned.length === 0) {
+    fpMlMap.flyTo({ center: [120.95, 23.75], zoom: 7.1, pitch: 0, bearing: 0, duration: 750 });
+    return;
+  }
+  if (pinned.length === 1) {
+    fpMlMap.flyTo({ center: [pinned[0].lng, pinned[0].lat], zoom: 14.4, duration: 700 });
+    return;
+  }
+  const bounds = new window.maplibregl.LngLatBounds();
+  pinned.forEach(p => bounds.extend([p.lng, p.lat]));
+  fpMlMap.fitBounds(bounds, { padding: { top: 110, bottom: 130, left: 48, right: 56 }, maxZoom: 14.8, duration: 820 });
+}
+
+function renderFootprintMapPins() {
+  if (!fpMlMap || !window.maplibregl) return;
+  fpMlMarkers.forEach(m => m.remove());
+  fpMlMarkers = [];
+
+  const pinned = collectFootprintEntries().filter(e => e.hasCoord && (fpPinFilter === 'all' || e.type === fpPinFilter));
+  const usedCoords = [];
+
+  pinned.forEach(p => {
+    let dispLat = p.lat;
+    let dispLng = p.lng;
+    const sameCnt = usedCoords.filter(c => Math.abs(c[0] - p.lat) < 0.00018 && Math.abs(c[1] - p.lng) < 0.00018).length;
+    usedCoords.push([p.lat, p.lng]);
+    if (sameCnt > 0) {
+      const ang = sameCnt * 2.39996;
+      const rad = 0.00026 * Math.sqrt(sameCnt);
+      dispLat += Math.sin(ang) * rad;
+      dispLng += Math.cos(ang) * rad;
+    }
+
+    const fallbackIco = p.type === 'diary' ? '📖' : (p.carrier === 'gamebox' ? '🎮' : (p.carrier === 'ticket' ? '🎬' : '📮'));
+    const el = document.createElement('div');
+    el.className = 'fp-photo-pin' + (fpSelectedUid === p.uid ? ' selected' : '');
+    el.dataset.fpuid = p.uid;
+    el.innerHTML = `
+      <div class="fp-photo-pin-inner">
+        ${p.thumb ? `<img src="${escHtml(p.thumb)}" loading="lazy" decoding="async" alt="">` : fallbackIco}
+      </div>
+      <span class="fp-photo-pin-dot ${p.type}"></span>
+    `;
+    el.onclick = (ev) => {
+      ev.stopPropagation();
+      selectFootprintPin(p, dispLat, dispLng);
+    };
+    const mk = new window.maplibregl.Marker({ element: el, anchor: 'bottom' })
+      .setLngLat([dispLng, dispLat])
+      .addTo(fpMlMap);
+    fpMlMarkers.push(mk);
+  });
+}
+
+function selectFootprintPin(p, focusLat, focusLng) {
+  fpSelectedUid = p.uid;
+  nativeHaptic('tick');
+  closeFpUnpinnedSheet();
+  document.querySelectorAll('.fp-photo-pin').forEach(el => el.classList.toggle('selected', el.dataset.fpuid === p.uid));
+  if (fpMlMap) {
+    fpMlMap.easeTo({
+      center: [focusLng ?? p.lng, focusLat ?? p.lat],
+      zoom: Math.max(fpMlMap.getZoom(), 14.2),
+      duration: 460
+    });
+  }
+  const fallbackIco = p.type === 'diary' ? '📖' : (p.carrier === 'gamebox' ? '🎮' : (p.carrier === 'ticket' ? '🎬' : '📮'));
+  const card = document.getElementById('fpM2PreviewCard');
+  if (!card) return;
+  card.innerHTML = `
+    <div class="fp-m2-thumb">${p.thumb ? `<img src="${escHtml(p.thumb)}" alt="">` : fallbackIco}</div>
+    <div style="flex:1;min-width:0;">
+      <span class="fp-m2-tag ${p.type} tab-num">${p.type === 'diary' ? '📖 日記' : '📮 體驗誌'}${p.date ? ' · ' + escHtml(p.date) : ''}</span>
+      <div class="fp-m2-title">${escHtml(p.title)}</div>
+      <div class="fp-m2-loc">${escHtml(p.loc || p.county)}</div>
+      <button type="button" class="fp-m2-cta" onclick="openFootprintEntryModal('${escJsAttr(p.type)}','${escJsAttr(p.id)}')">查看回憶 ›</button>
+    </div>
+  `;
+  card.classList.add('show');
+}
+
+function hideFootprintPinPreview() {
+  fpSelectedUid = null;
+  document.querySelectorAll('.fp-photo-pin').forEach(el => el.classList.remove('selected'));
+  const card = document.getElementById('fpM2PreviewCard');
+  if (card) card.classList.remove('show');
+}
+
+function openFootprintEntryModal(type, id) {
+  if (type === 'exp') openExpDetailModal(id);
+  else openDiaryViewModal(id);
+}
+
+// ===== 待釘選舊回憶管理（可直讀或一鍵在地圖定錨） =====
+function getFpUnpinnedEntries() {
+  return collectFootprintEntries().filter(e => {
+    if (e.hasCoord) return false;
+    if (fpPinFilter !== 'all' && e.type !== fpPinFilter) return false;
+    if (fpFocusedCounty && e.county !== fpFocusedCounty) return false;
+    return true;
+  });
+}
+
+function refreshFootprintUnpinnedUI() {
+  const pill = document.getElementById('fpUnpinnedPill');
+  const list = getFpUnpinnedEntries();
+  if (!pill) return;
+  if (list.length > 0) {
+    pill.textContent = `📌 待釘選 ${list.length}`;
+    pill.classList.add('show');
+  } else {
+    pill.classList.remove('show');
+    closeFpUnpinnedSheet();
+  }
+}
+
+function toggleFpUnpinnedSheet() {
+  const sheet = document.getElementById('fpUnpinnedSheet');
+  if (!sheet) return;
+  if (sheet.classList.contains('show')) {
+    closeFpUnpinnedSheet();
+    return;
+  }
+  hideFootprintPinPreview();
+  const list = getFpUnpinnedEntries();
+  const titleEl = document.getElementById('fpUnpinnedTitle');
+  const box = document.getElementById('fpUnpinnedList');
+  if (titleEl) titleEl.textContent = `${fpFocusedCounty || '全部'} · 待釘選 (${list.length})`;
+  if (box) {
+    box.innerHTML = list.map(e => `
+      <div class="fp-unpinned-row">
+        <div style="flex:1;min-width:0;cursor:pointer;" onclick="openFootprintEntryModal('${escJsAttr(e.type)}','${escJsAttr(e.id)}')">
+          <div style="font-size:12.5px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(e.title)}</div>
+          <div class="tab-num" style="font-size:10px;font-weight:700;color:var(--brushed-pewter);margin-top:2px;">${escHtml(e.date)}${e.loc ? ' · ' + escHtml(e.loc) : ''}</div>
+        </div>
+        <button type="button" class="fp-world-btn" style="padding:6px 10px;" onclick="openMapPinPickerForUnpinned('${escJsAttr(e.type)}','${escJsAttr(e.id)}','${escJsAttr(e.county)}')">📍 定錨</button>
+      </div>
+    `).join('');
+  }
+  sheet.classList.add('show');
+}
+
+function closeFpUnpinnedSheet() {
+  const sheet = document.getElementById('fpUnpinnedSheet');
+  if (sheet) sheet.classList.remove('show');
+}
+
+// ===== 跨頁跳轉：從日記詳情 / 明信片背面一鍵直飛該點位 =====
+function openFootprintMapForEntry(type, id) {
+  closeDiaryViewModal();
+  closeExpDetailModal();
+  const entries = collectFootprintEntries();
+  const target = entries.find(e => e.type === type && String(e.id) === String(id));
+  openFootprintMap();
+  if (!target) return;
+  if (target.hasCoord) {
+    openFootprintLayer2(target.lat, target.lng, 15.0, target.county || target.loc, false, target.county, target.uid);
+  } else {
+    const c = getFootprintCountyCenter(target.county);
+    openFootprintLayer2(c.lat, c.lng, c.zoom, target.county || '足跡', false, target.county);
+    setTimeout(() => {
+      if (getFpUnpinnedEntries().length > 0) toggleFpUnpinnedSheet();
+    }, 360);
+  }
+}
+
+// ===== 手動地圖插針選點彈窗（寫日記 / 經驗明信片 / 舊回憶定錨共用） =====
+let fpPickerMap = null;
+let fpPickerCallback = null;
+let fpPickerCurLat = 25.0338;
+let fpPickerCurLng = 121.5645;
+
+function updateFpPickerCoordLabel() {
+  const el = document.getElementById('fpPickerCoordLabel');
+  if (!el) return;
+  const g = detectFootprintGeo('', '', '', fpPickerCurLat, fpPickerCurLng);
+  const cTxt = g ? ` · ${g.county}` : '';
+  el.textContent = `${fpPickerCurLat.toFixed(5)}, ${fpPickerCurLng.toFixed(5)}${cTxt}`;
+}
+
+async function openMapPinPicker(initLat, initLng, initZoom, onConfirm) {
+  fpPickerCallback = onConfirm;
+  fpPickerCurLat = Number.isFinite(Number(initLat)) ? Number(initLat) : 25.0338;
+  fpPickerCurLng = Number.isFinite(Number(initLng)) ? Number(initLng) : 121.5645;
+  const z = Number.isFinite(Number(initZoom)) ? Number(initZoom) : 13.5;
+
+  updateFpPickerCoordLabel();
+  document.getElementById('mapPinPickerModal').classList.add('open');
+  pushBackHistory('mapPinPickerModal');
+
+  try {
+    const maplibregl = await ensureMapLibreLoaded();
+    if (!fpPickerMap) {
+      fpPickerMap = new maplibregl.Map({
+        container: 'fpPickerMapContainer',
+        style: 'https://tiles.openfreemap.org/styles/liberty',
+        center: [fpPickerCurLng, fpPickerCurLat],
+        zoom: z,
+        attributionControl: false
+      });
+      fpPickerMap.on('move', () => {
+        const ctr = fpPickerMap.getCenter();
+        fpPickerCurLat = ctr.lat;
+        fpPickerCurLng = ctr.lng;
+        updateFpPickerCoordLabel();
+      });
+      fpPickerMap.on('click', (ev) => {
+        fpPickerMap.easeTo({ center: [ev.lngLat.lng, ev.lngLat.lat], duration: 300 });
+      });
+    } else {
+      setTimeout(() => {
+        fpPickerMap.resize();
+        fpPickerMap.jumpTo({ center: [fpPickerCurLng, fpPickerCurLat], zoom: z });
+      }, 60);
+    }
+  } catch (e) {
+    showAutoPopup('⚠️', '離線無法載入選點地圖', '', 1400);
+  }
+}
+
+function closeMapPinPicker() {
+  const m = document.getElementById('mapPinPickerModal');
+  if (m) m.classList.remove('open');
+  fpPickerCallback = null;
+}
+
+function confirmMapPinPicker() {
+  const cb = fpPickerCallback;
+  const lat = Math.round(fpPickerCurLat * 100000) / 100000;
+  const lng = Math.round(fpPickerCurLng * 100000) / 100000;
+  const geo = detectFootprintGeo('', '', '', lat, lng);
+  closeMapPinPicker();
+  nativeHaptic('confirm');
+  if (typeof cb === 'function') cb({ lat, lng, city: geo ? (geo.region === 'tw' ? geo.county : (geo.region === 'jp' ? '日本' : '海外')) : '' });
+}
+
+function openMapPinPickerForDiary() {
+  const cityVal = document.getElementById('d_city') ? document.getElementById('d_city').value : '';
+  const ctr = cityVal ? getFootprintCountyCenter(cityVal) : { lat: 25.0338, lng: 121.5645, zoom: 12.2 };
+  const initLat = tempDiaryLat !== null ? tempDiaryLat : ctr.lat;
+  const initLng = tempDiaryLng !== null ? tempDiaryLng : ctr.lng;
+  openMapPinPicker(initLat, initLng, tempDiaryLat !== null ? 15.0 : ctr.zoom, (res) => {
+    tempDiaryLat = res.lat;
+    tempDiaryLng = res.lng;
+    const cityEl = document.getElementById('d_city');
+    if (cityEl && !cityEl.value && res.city && TW_CITY_OPTIONS.includes(res.city)) {
+      cityEl.value = res.city;
+    }
+    updateDiaryGeoBadgeUI();
+    autoBackupTypingDiary();
+    showAutoPopup('📍', '已手動定錨座標', res.city || '', 1200);
+  });
+}
+
+function openMapPinPickerForExp() {
+  syncExpDraftFromInputs();
+  const ctr = expDraft && expDraft.city ? getFootprintCountyCenter(expDraft.city) : { lat: 25.0338, lng: 121.5645, zoom: 12.2 };
+  const hasC = expDraft && expDraft.lat !== null && expDraft.lat !== undefined;
+  openMapPinPicker(hasC ? expDraft.lat : ctr.lat, hasC ? expDraft.lng : ctr.lng, hasC ? 15.0 : ctr.zoom, (res) => {
+    if (!expDraft) return;
+    expDraft.lat = res.lat;
+    expDraft.lng = res.lng;
+    if (!expDraft.city && res.city && TW_CITY_OPTIONS.includes(res.city)) expDraft.city = res.city;
+    renderExpEditModalBody();
+    showAutoPopup('📍', '已手動定錨座標', res.city || '', 1200);
+  });
+}
+
+function openMapPinPickerForUnpinned(type, id, county) {
+  const ctr = getFootprintCountyCenter(county);
+  openMapPinPicker(ctr.lat, ctr.lng, ctr.zoom, (res) => {
+    if (type === 'diary') {
+      const d = diaries.find(x => String(x.id) === String(id));
+      if (!d) return;
+      d.lat = res.lat;
+      d.lng = res.lng;
+      if (!d.city && res.city) d.city = res.city;
+      saveLocal();
+      if (gasUrl) {
+        const cleanDiary = { ...d, photos: [], photo: '' };
+        enqueueBgCloudJob({
+          kind: 'diary',
+          entityId: String(d.id),
+          label: '更新日記座標',
+          doneText: `座標已同步：${getDiaryDisplayTitle(d)}`,
+          timeoutMs: 28000,
+          payload: { action: 'saveDiary', diary: cleanDiary, photosList: getDiaryPhotos(d) }
+        });
+      }
+    } else {
+      const it = experiences.find(x => String(x.id) === String(id));
+      if (!it) return;
+      it.lat = res.lat;
+      it.lng = res.lng;
+      if (!it.city && res.city) it.city = res.city;
+      saveLocal();
+      syncExperienceToCloud(it, '');
+    }
+    renderFootprintMapPins();
+    refreshFootprintUnpinnedUI();
+    closeFpUnpinnedSheet();
+    if (fpMlMap) fpMlMap.flyTo({ center: [res.lng, res.lat], zoom: 14.8, duration: 680 });
+    if (activeTab === 'home') renderScreen();
+    showAutoPopup('📍', '已釘上足跡地圖', '', 1300);
+  });
 }
 
 syncEventLeaveLabels();
