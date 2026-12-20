@@ -2681,15 +2681,15 @@
   }
 
   .exp-stats-row {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;
   }
   .exp-stat-tile {
     background: var(--cloud-cream-pure); border: 1px solid rgba(13,27,42,0.07);
-    border-radius: 16px; padding: 9px 8px; text-align: center;
+    border-radius: 15px; padding: 8px 4px; text-align: center;
     box-shadow: 0 5px 14px rgba(13,27,42,0.04);
   }
-  .exp-stat-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 700; line-height: 1; color: var(--plum-noir-dark); }
-  .exp-stat-lbl { font-size: 10px; font-weight: 800; color: var(--brushed-pewter); margin-top: 3px; }
+  .exp-stat-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 700; line-height: 1; color: var(--plum-noir-dark); }
+  .exp-stat-lbl { font-size: 9.5px; font-weight: 800; color: var(--brushed-pewter); margin-top: 3px; white-space: nowrap; }
 
   .exp-ctrl-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
@@ -2727,6 +2727,14 @@
     padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease;
   }
   .exp-cat-chip.active { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: var(--plum-noir-dark); }
+  .exp-cat-add-chip {
+    flex-shrink: 0; border: 1.4px dashed rgba(13,27,42,0.32);
+    background: rgba(250,249,240,0.72); color: var(--plum-noir-dark);
+    font-family: inherit; font-size: 11.5px; font-weight: 900;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .exp-cat-add-chip:active { transform: scale(0.95); }
 
   .exp-gallery-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; align-items: start; padding-bottom: 16px;
@@ -2853,6 +2861,71 @@
   .ks-pc-cap { margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
   .ks-pc-title { font-family: 'Noto Serif TC', serif; font-size: 12.5px; font-weight: 900; color: var(--plum-noir-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+  /* 4. 精裝書封 ／ 黑膠唱片套 (Gallery Card) */
+  .ks-book {
+    width: 100%; aspect-ratio: 0.74; border-radius: 5px 13px 13px 5px;
+    background: linear-gradient(155deg, #243447 0%, #162232 100%);
+    position: relative; overflow: hidden; cursor: pointer;
+    padding: 10px 10px 11px 18px; display: flex; flex-direction: column;
+    box-shadow: 0 14px 26px rgba(13,27,42,0.22), 3px 3px 0 #ECE6D4, 4px 4px 0 rgba(13,27,42,0.14);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ks-book:active { transform: scale(0.96); }
+  .ks-book::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 13px; z-index: 4; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,0.16) 0%, rgba(0,0,0,0.34) 48%, rgba(255,255,255,0.22) 66%, rgba(0,0,0,0.18) 100%);
+    border-right: 1px solid rgba(255,255,255,0.14);
+  }
+  .ks-book-art {
+    flex: 1; border-radius: 6px; overflow: hidden; position: relative;
+    background: linear-gradient(150deg, #3D566E, #778D7A);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16);
+  }
+  .ks-book-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ks-book-meta { margin-top: 8px; color: var(--cloud-cream-pure); }
+  .ks-book-title {
+    font-family: 'Noto Serif TC', serif; font-size: 13px; font-weight: 900; line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ks-book-author {
+    font-size: 9.5px; font-weight: 700; color: rgba(244,241,222,0.74); margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ks-vinyl-wrap {
+    width: 100%; padding-right: 16px; position: relative; cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ks-vinyl-wrap:active { transform: scale(0.96); }
+  .ks-vinyl-disc {
+    position: absolute; right: 0; top: 9%; width: 72%; aspect-ratio: 1; border-radius: 50%;
+    background: repeating-radial-gradient(circle at center, #12161E 0 2px, #232A36 2px 4px, #12161E 4px 7px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.28);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ks-vinyl-label {
+    width: 34%; height: 34%; border-radius: 50%;
+    background: radial-gradient(circle, #0D1B2A 18%, #FAF9F0 19% 25%, #B85248 26% 100%);
+  }
+  .ks-vinyl-sleeve {
+    position: relative; z-index: 2; width: 100%; aspect-ratio: 0.96; border-radius: 10px;
+    overflow: hidden; background: var(--cloud-cream-pure);
+    border: 1px solid rgba(13,27,42,0.12);
+    box-shadow: 0 12px 24px rgba(13,27,42,0.18);
+    display: flex; flex-direction: column;
+  }
+  .ks-vinyl-cover {
+    flex: 1; background: linear-gradient(145deg, #273A4F, #8D5A52); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ks-vinyl-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ks-vinyl-foot { padding: 7px 9px; background: var(--cloud-cream-pure); }
+  .exp-cat-mgr-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 11px; border-radius: 13px; background: var(--cloud-cream);
+    border: 1px solid rgba(13,27,42,0.08); margin-bottom: 6px;
+  }
+
   /* Timeline & Ranked Lists */
   .exp-tl-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 16px; }
   .exp-tl-row {
@@ -2971,7 +3044,7 @@
     font-size: 10px; font-weight: 700; color: var(--brushed-pewter);
     display: flex; align-items: flex-end; padding-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .exp-carrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .exp-carrier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
   .exp-carrier-opt {
     border-radius: 12px; border: 1.5px solid rgba(13,27,42,0.12); background: var(--cloud-cream);
     padding: 8px 5px; text-align: center; cursor: pointer; font-family: inherit;
@@ -3123,10 +3196,13 @@
     position: relative; display: flex; align-items: center; justify-content: center;
     padding: 10px; overflow: hidden;
   }
-  .fp-svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+  .fp-svg {
+    width: 100%; height: 100%; max-height: 100%; display: block;
+    filter: drop-shadow(0 6px 14px rgba(13, 27, 42, 0.08));
+  }
   .fp-county {
-    fill: #E7DFCA; stroke: #FAF9F0; stroke-width: 1.5; stroke-linejoin: round;
-    cursor: pointer; transition: fill 0.2s ease, opacity 0.2s ease;
+    fill: #E7DFCA; stroke: #FAF9F0; stroke-width: 2.2; stroke-linejoin: round;
+    cursor: pointer; transition: fill 0.22s ease, opacity 0.2s ease;
   }
   .fp-county.lit-sage { fill: #7E9682; }
   .fp-county.lit-terra { fill: #C07368; }
@@ -3382,11 +3458,6 @@
     <div class="fp-layer1" id="fpMapLayer1">
       <div class="fp-m1-head">
         <button type="button" class="fp-m1-back" onclick="closeFootprintMap()">‹ 足跡地圖</button>
-        <div class="fp-m1-seg">
-          <button type="button" class="active" id="fpRegTwBtn" onclick="setFootprintRegion('tw')">台灣</button>
-          <button type="button" id="fpRegJpBtn" onclick="setFootprintRegion('jp')">日本</button>
-          <button type="button" id="fpRegWorldBtn" onclick="setFootprintRegion('world')">海外</button>
-        </div>
       </div>
       <div class="fp-m1-prog-pill tab-num">
         <span id="fpM1ProgText"><span class="fp-prog-dot"></span>已點亮 0 / 22 縣市</span>
@@ -4052,6 +4123,32 @@
   </div>
 </div>
 
+<!-- 體驗誌自訂分類管理彈窗 -->
+<div class="modal-overlay" id="expCatManagerModal" style="z-index:2365;" onclick="if(event.target===this)closeExpCatManagerModal()">
+  <div class="modal-panel compact" style="max-height:84dvh;display:flex;flex-direction:column;">
+    <div class="event-modal-head" style="flex-shrink:0;">
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">體驗誌分類管理</h3>
+      <button type="button" class="event-modal-close" onclick="closeExpCatManagerModal()">✕</button>
+    </div>
+    <div class="f-group" style="margin-bottom:10px;">
+      <label class="f-label">新增分類名稱</label>
+      <input type="text" class="f-input" id="expCatNewName" maxlength="16" placeholder="例：演唱會、漫畫、書單、咖啡廳探店" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomExperienceCategory();}">
+    </div>
+    <div class="f-group" style="margin-bottom:10px;">
+      <label class="f-label">預設實體載體</label>
+      <div class="exp-carrier-grid" id="expCatCarrierGrid">
+        <button type="button" class="exp-carrier-opt active" data-ec="ticket" onclick="setExpCatMgrCarrier('ticket')">🎟️ 復古票根</button>
+        <button type="button" class="exp-carrier-opt" data-ec="gamebox" onclick="setExpCatMgrCarrier('gamebox')">💿 實體收藏盒</button>
+        <button type="button" class="exp-carrier-opt" data-ec="postcard" onclick="setExpCatMgrCarrier('postcard')">📮 紀念明信片</button>
+        <button type="button" class="exp-carrier-opt" data-ec="book" onclick="setExpCatMgrCarrier('book')">📖 精裝書封</button>
+      </div>
+    </div>
+    <button type="button" class="submit-pill-btn" style="height:42px;font-size:13px;margin-bottom:12px;flex-shrink:0;" onclick="addCustomExperienceCategory()">＋ 建立分類並同步</button>
+    <label class="f-label" style="margin-bottom:6px;flex-shrink:0;">現有分類</label>
+    <div id="expCatMgrList" style="overflow-y:auto;scrollbar-width:none;min-height:60px;"></div>
+  </div>
+</div>
+
 <!-- 手動地圖插針選點彈窗 -->
 <div class="modal-overlay" id="mapPinPickerModal" style="z-index:2370;" onclick="if(event.target===this)closeMapPinPicker()">
   <div class="modal-panel compact" style="max-width:min(94vw, 372px);padding:16px;">
@@ -4412,7 +4509,15 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 4.7.0 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 4.8.0 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <ul class="cl-list">
+            <li>雙人足跡地圖全面升級為真實輪廓台灣 22 縣市向量圖（含澎湖、金門、馬祖）並重調為 Holst 奶油北歐整體色調，同步精簡頂部列（暫隱藏日本／海外切換鈕）</li>
+            <li>徹底修復 Google Maps 短連結解析與地圖連動：補抓網頁靜態圖編碼座標與地址反查備援、去除郵遞區號雜訊，並支援輸入純地名按「📍 解析」直接定錨地圖</li>
+            <li>雙人體驗誌補齊第 4 款實體載體「📖 精裝書封／💿 黑膠唱片套」，並於主頁分類列與新增彈窗加入顯眼的「＋ 新增分類」管理介面</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.7.0</span><span class="cl-date">2026/12/20</span></div>
           <ul class="cl-list">
             <li>正式實裝「雙人足跡地圖」兩層 2D / 3D 奶油立體建築視角（MapLibre GL JS × OpenFreeMap，零 API 費用），支援台灣 22 縣市／日本／海外即時點亮、自由跨縣市滑動與圓形相片大頭針（日記 ＆ 體驗誌共用）</li>
             <li>新增首頁「雙人足跡地圖」可排序與調高區塊，並將日曆頁右上角重複的新增「＋」按鈕升級為專屬足跡地圖入口</li>
@@ -4733,7 +4838,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.7.0';
+const APP_WEB_VERSION = '4.8.0';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -5438,6 +5543,10 @@ window.addEventListener('popstate', function() {
   }
   if (document.getElementById('mapPinPickerModal') && document.getElementById('mapPinPickerModal').classList.contains('open')) {
     closeMapPinPicker();
+    return;
+  }
+  if (document.getElementById('expCatManagerModal') && document.getElementById('expCatManagerModal').classList.contains('open')) {
+    closeExpCatManagerModal();
     return;
   }
   if (document.getElementById('gmapShareChoiceModal') && document.getElementById('gmapShareChoiceModal').classList.contains('open')) {
@@ -8248,7 +8357,38 @@ function renderExpGalleryCardHtml(it) {
     `;
   }
 
-  // 3. 紀念明信片（正面純淨照片 ＋ 角落復古郵戳）
+  // 3. 精裝書封 ／ 黑膠唱片套（書籍、漫畫、專輯、Podcast）
+  if (it.carrier === 'book') {
+    if (it.bookStyle === 'vinyl') {
+      return `
+        <div class="ks-vinyl-wrap" onclick="openExpDetailModal('${escJsAttr(it.id)}')">
+          <div class="ks-vinyl-disc"><div class="ks-vinyl-label"></div></div>
+          <div class="ks-vinyl-sleeve">
+            <div class="ks-vinyl-cover">
+              ${cover ? `<img src="${escHtml(cover)}" loading="lazy" decoding="async" alt="">` : `<span style="font-size:32px;opacity:0.8;">💿</span>`}
+            </div>
+            <div class="ks-vinyl-foot">
+              <div class="ks-pc-title">${escHtml(title)}</div>
+              <div style="font-size:9.5px;font-weight:700;color:var(--brushed-pewter);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.author || it.cat || 'VINYL')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="ks-book" onclick="openExpDetailModal('${escJsAttr(it.id)}')">
+        <div class="ks-book-art">
+          ${cover ? `<img src="${escHtml(cover)}" loading="lazy" decoding="async" alt="">` : `<div style="padding:10px;text-align:center;color:#FAF9F0;"><div style="font-size:26px;margin-bottom:6px;">📖</div><div style="font-size:9px;letter-spacing:1.2px;opacity:0.78;">${escHtml(it.cat || 'EDITION')}</div></div>`}
+        </div>
+        <div class="ks-book-meta">
+          <div class="ks-book-title">${escHtml(title)}</div>
+          <div class="ks-book-author">${escHtml(it.author || it.date || it.cat || '')}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 4. 紀念明信片（正面純淨照片 ＋ 角落復古郵戳）
   const pmDate = String(it.date || '').length >= 10 ? String(it.date).slice(5, 10) : (it.date || 'WISH');
   const pmCity = String(it.city || 'TW').replace(/[市縣]/g, '').slice(0, 4);
   return `
@@ -8279,6 +8419,7 @@ function renderExperienceJournalTabHtml(topSegHtml) {
   const doneMovies = (experiences || []).filter(x => (x.status || 'done') === 'done' && x.carrier === 'ticket').length;
   const doneGames  = (experiences || []).filter(x => (x.status || 'done') === 'done' && x.carrier === 'gamebox').length;
   const doneActs   = (experiences || []).filter(x => (x.status || 'done') === 'done' && x.carrier === 'postcard').length;
+  const doneBooks  = (experiences || []).filter(x => (x.status || 'done') === 'done' && x.carrier === 'book').length;
 
   let listHtml = '';
   if (sorted.length === 0) {
@@ -8295,7 +8436,7 @@ function renderExperienceJournalTabHtml(topSegHtml) {
     listHtml = `
       <div class="exp-tl-list">
         ${sorted.map(it => {
-          const ico = it.carrier === 'gamebox' ? '🎮' : (it.carrier === 'ticket' ? '🎬' : '📮');
+          const ico = it.carrier === 'gamebox' ? '🎮' : (it.carrier === 'ticket' ? '🎬' : (it.carrier === 'book' ? (it.bookStyle === 'vinyl' ? '💿' : '📖') : '📮'));
           const sTxt = Number(it.sScore) > 0 ? Number(it.sScore).toFixed(1) : '—';
           const bTxt = Number(it.bScore) > 0 ? Number(it.bScore).toFixed(1) : '—';
           return `
@@ -8321,7 +8462,7 @@ function renderExperienceJournalTabHtml(topSegHtml) {
     listHtml = `
       <div class="exp-tl-list">
         ${ranked.map((it, i) => {
-          const ico = it.carrier === 'gamebox' ? '🎮' : (it.carrier === 'ticket' ? '🎬' : '📮');
+          const ico = it.carrier === 'gamebox' ? '🎮' : (it.carrier === 'ticket' ? '🎬' : (it.carrier === 'book' ? (it.bookStyle === 'vinyl' ? '💿' : '📖') : '📮'));
           const cnt = (Number(it.sScore) > 0 ? 1 : 0) + (Number(it.bScore) > 0 ? 1 : 0);
           const avg = cnt > 0 ? (((Number(it.sScore) || 0) + (Number(it.bScore) || 0)) / cnt).toFixed(2) : '—';
           return `
@@ -8355,9 +8496,10 @@ function renderExperienceJournalTabHtml(topSegHtml) {
     </div>
 
     <div class="exp-stats-row tab-num">
-      <div class="exp-stat-tile"><div class="exp-stat-num">${doneMovies}</div><div class="exp-stat-lbl">電影票根</div></div>
-      <div class="exp-stat-tile"><div class="exp-stat-num">${doneGames}</div><div class="exp-stat-lbl">遊戲實體盒</div></div>
+      <div class="exp-stat-tile"><div class="exp-stat-num">${doneMovies}</div><div class="exp-stat-lbl">復古票根</div></div>
+      <div class="exp-stat-tile"><div class="exp-stat-num">${doneGames}</div><div class="exp-stat-lbl">實體收藏盒</div></div>
       <div class="exp-stat-tile"><div class="exp-stat-num">${doneActs}</div><div class="exp-stat-lbl">紀念明信片</div></div>
+      <div class="exp-stat-tile"><div class="exp-stat-num">${doneBooks}</div><div class="exp-stat-lbl">精裝書封</div></div>
     </div>
 
     <div class="exp-ctrl-bar">
@@ -8379,6 +8521,7 @@ function renderExperienceJournalTabHtml(topSegHtml) {
     <div class="exp-cat-row">
       <button type="button" class="exp-cat-chip ${expCatFilter === 'ALL' ? 'active' : ''}" onclick="setExpCatFilter('ALL')">全部</button>
       ${allCats.map(c => `<button type="button" class="exp-cat-chip ${expCatFilter === c ? 'active' : ''}" onclick="setExpCatFilter('${escJsAttr(c)}')">${escHtml(c)}</button>`).join('')}
+      <button type="button" class="exp-cat-add-chip" onclick="openExpCatManagerModal(false)">＋ 新增分類</button>
     </div>
 
     ${listHtml}
@@ -8545,6 +8688,60 @@ function openExpDetailModal(id) {
     return;
   }
 
+  if (it.carrier === 'book') {
+    const isVinyl = it.bookStyle === 'vinyl';
+    const topVisual = isVinyl
+      ? `<div style="padding:18px 20px 14px;background:linear-gradient(155deg,#1D2C3F,#2D4156);display:flex;align-items:center;justify-content:center;">
+           <div style="width:200px;position:relative;padding-right:42px;">
+             <div class="ks-vinyl-disc" style="width:146px;top:6px;"><div class="ks-vinyl-label"></div></div>
+             <div style="position:relative;z-index:2;width:158px;height:158px;border-radius:10px;overflow:hidden;background:linear-gradient(145deg,#354E63,#8D5A52);box-shadow:0 16px 32px rgba(0,0,0,0.42);display:flex;align-items:center;justify-content:center;">
+               ${cover ? `<img src="${escHtml(cover)}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="">` : `<span style="font-size:46px;">💿</span>`}
+             </div>
+           </div>
+         </div>`
+      : `<div style="padding:18px 20px 14px;background:linear-gradient(155deg,#1D2C3F,#2E4252);display:flex;align-items:center;justify-content:center;">
+           <div style="width:142px;aspect-ratio:0.72;border-radius:4px 12px 12px 4px;overflow:hidden;position:relative;padding:9px 9px 10px 16px;background:linear-gradient(155deg,#273A4F,#132030);box-shadow:0 18px 34px rgba(0,0,0,0.44), 4px 4px 0 #ECE6D4;display:flex;flex-direction:column;">
+             <div style="position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(255,255,255,0.2),rgba(0,0,0,0.35),rgba(255,255,255,0.18));"></div>
+             <div style="flex:1;border-radius:5px;overflow:hidden;background:linear-gradient(145deg,#4A647A,#778D7A);display:flex;align-items:center;justify-content:center;">
+               ${cover ? `<img src="${escHtml(cover)}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="">` : `<span style="font-size:40px;">📖</span>`}
+             </div>
+           </div>
+         </div>`;
+    shell.innerHTML = `
+      <div class="exp-detail-bar">
+        ${wishBtn}
+        <button type="button" class="exp-bar-pill" onclick="closeExpDetailModal();openExpEditModal('${escJsAttr(it.id)}')">編輯</button>
+        <button type="button" class="exp-bar-pill" onclick="closeExpDetailModal()">✕</button>
+      </div>
+      <div style="width:100%;border-radius:22px;background:var(--cloud-cream-pure);color:var(--plum-noir-dark);overflow:hidden;box-shadow:0 26px 54px rgba(0,0,0,0.42);">
+        ${topVisual}
+        <div style="padding:15px 16px 17px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--brushed-pewter);">${isVinyl ? 'VINYL ARCHIVE' : 'HARDCOVER EDITION'} · ${escHtml(it.cat)}</span>
+            <span class="ks-stamp" style="font-size:10px;padding:2px 9px;">${escHtml(getExpChemistryStamp(it))}</span>
+          </div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:19.5px;font-weight:900;">${escHtml(it.title)}</div>
+          <div class="tab-num" style="font-size:11.5px;font-weight:700;color:var(--brushed-pewter);margin-top:3px;">${it.author ? escHtml(it.author) + ' · ' : ''}${escHtml(it.date || '—')}</div>
+          <div class="gb-dual-row tab-num" style="margin-top:12px;">
+            <div class="gb-score-card">
+              <div style="font-size:9.5px;font-weight:800;color:var(--brushed-pewter);">${escHtml(sName)}</div>
+              <div style="font-size:15px;font-weight:900;margin-top:2px;"><span style="color:#C98B3B;">★</span> ${sScoreTxt}</div>
+              ${it.sNote ? `<div style="font-size:10.5px;color:var(--brushed-pewter);margin-top:4px;line-height:1.45;">${escHtml(it.sNote)}</div>` : ''}
+            </div>
+            <div class="gb-score-card">
+              <div style="font-size:9.5px;font-weight:800;color:var(--brushed-pewter);">${escHtml(bName)}</div>
+              <div style="font-size:15px;font-weight:900;margin-top:2px;"><span style="color:#C98B3B;">★</span> ${bScoreTxt}</div>
+              ${it.bNote ? `<div style="font-size:10.5px;color:var(--brushed-pewter);margin-top:4px;line-height:1.45;">${escHtml(it.bNote)}</div>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('expDetailModal').classList.add('open');
+    pushBackHistory('expDetailModal');
+    return;
+  }
+
   // 電影票根詳情
   shell.innerHTML = `
     <div class="exp-detail-bar">
@@ -8617,6 +8814,114 @@ function markExpDone(id) {
   showAutoPopup('✨', '已移至已完成紀念', it.title, 1400);
 }
 
+// ===== 體驗誌自訂分類與預設載體對照管理 =====
+let expCatCarriers = JSON.parse(localStorage.getItem('my_exp_cat_carriers_v1') || '{}');
+let expCatMgrSelectedCarrier = 'ticket';
+let expCatMgrReturnToEdit = false;
+
+function getDefaultCarrierForExpCat(catName) {
+  const c = String(catName || '').trim();
+  if (expCatCarriers && expCatCarriers[c]) return expCatCarriers[c];
+  if (c === '電影影集' || /電影|影集|演唱會|展覽|舞台劇|球賽/.test(c)) return 'ticket';
+  if (c === '遊戲' || /遊戲|桌遊|動漫/.test(c)) return 'gamebox';
+  if (/書|漫畫|專輯|音樂|Podcast|黑膠/i.test(c)) return 'book';
+  return 'postcard';
+}
+
+function openExpCatManagerModal(fromEditModal) {
+  expCatMgrReturnToEdit = !!fromEditModal;
+  expCatMgrSelectedCarrier = (fromEditModal && expDraft && expDraft.carrier) ? expDraft.carrier : 'ticket';
+  const inp = document.getElementById('expCatNewName');
+  if (inp) inp.value = '';
+  setExpCatMgrCarrier(expCatMgrSelectedCarrier);
+  renderExpCatManagerList();
+  document.getElementById('expCatManagerModal').classList.add('open');
+  pushBackHistory('expCatManagerModal');
+}
+
+function closeExpCatManagerModal() {
+  const m = document.getElementById('expCatManagerModal');
+  if (m) m.classList.remove('open');
+}
+
+function setExpCatMgrCarrier(c) {
+  expCatMgrSelectedCarrier = ['ticket', 'gamebox', 'postcard', 'book'].includes(c) ? c : 'ticket';
+  document.querySelectorAll('#expCatCarrierGrid .exp-carrier-opt').forEach(b => {
+    b.classList.toggle('active', b.dataset.ec === expCatMgrSelectedCarrier);
+  });
+}
+
+function renderExpCatManagerList() {
+  const box = document.getElementById('expCatMgrList');
+  if (!box) return;
+  const allCats = getAllExperienceCategories();
+  const carrierLbl = { ticket: '🎟️ 票根', gamebox: '💿 收藏盒', postcard: '📮 明信片', book: '📖 書封黑膠' };
+  box.innerHTML = allCats.map(c => {
+    const isDef = DEFAULT_EXPERIENCE_CATEGORIES.includes(c);
+    const car = getDefaultCarrierForExpCat(c);
+    return `
+      <div class="exp-cat-mgr-row">
+        <div style="min-width:0;display:flex;align-items:center;gap:7px;">
+          <strong style="font-size:13px;color:var(--plum-noir-dark);">${escHtml(c)}</strong>
+          <span style="font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--cloud-cream-pure);color:var(--brushed-pewter);border:1px solid rgba(13,27,42,0.08);">${carrierLbl[car] || '📮 明信片'}</span>
+        </div>
+        ${isDef
+          ? `<span style="font-size:10px;font-weight:800;color:var(--brushed-pewter);opacity:0.65;">預設</span>`
+          : `<button type="button" style="border:none;background:rgba(184,82,72,0.12);color:var(--unread-terra-deep);border-radius:99px;padding:3px 9px;font-size:10.5px;font-weight:800;cursor:pointer;" onclick="removeCustomExperienceCategory('${escJsAttr(c)}')">刪除</button>`}
+      </div>`;
+  }).join('');
+}
+
+function addCustomExperienceCategory() {
+  const inp = document.getElementById('expCatNewName');
+  const name = (inp ? inp.value : '').trim().slice(0, 16);
+  if (!name) { showAutoPopup('⚠️', '請輸入分類名稱', '', 1200); return; }
+  if (!experienceCategories.includes(name)) experienceCategories.push(name);
+  expCatCarriers[name] = expCatMgrSelectedCarrier;
+  try { localStorage.setItem('my_exp_cat_carriers_v1', JSON.stringify(expCatCarriers)); } catch (e) {}
+  saveLocal();
+  nativeHaptic('confirm');
+  if (inp) inp.value = '';
+  if (gasUrl) {
+    fetchCloudJsonWithRetry(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'saveExperienceCategories', customCategories: experienceCategories })
+    }).catch(() => {});
+  }
+  if (expCatMgrReturnToEdit && expDraft) {
+    syncExpDraftFromInputs();
+    expDraft.cat = name;
+    expDraft.carrier = expCatMgrSelectedCarrier;
+    closeExpCatManagerModal();
+    renderExpEditModalBody();
+  } else {
+    expCatFilter = name;
+    renderExpCatManagerList();
+    renderScreen();
+  }
+  showAutoPopup('✅', '已新增分類', name, 1300);
+}
+
+function removeCustomExperienceCategory(catName) {
+  if (DEFAULT_EXPERIENCE_CATEGORIES.includes(catName)) return;
+  experienceCategories = experienceCategories.filter(c => c !== catName);
+  delete expCatCarriers[catName];
+  try { localStorage.setItem('my_exp_cat_carriers_v1', JSON.stringify(expCatCarriers)); } catch (e) {}
+  if (expCatFilter === catName) expCatFilter = 'ALL';
+  saveLocal();
+  nativeHaptic('tick');
+  renderExpCatManagerList();
+  renderScreen();
+  if (gasUrl) {
+    fetchCloudJsonWithRetry(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'saveExperienceCategories', customCategories: experienceCategories, replace: true })
+    }).catch(() => {});
+  }
+}
+
 // ===== 新增／編輯體驗誌彈窗 =====
 let expDraft = null;
 let expTempCoverDataUrl = '';
@@ -8627,14 +8932,14 @@ function openExpEditModal(editId, prefill) {
   expTempCoverDataUrl = '';
 
   if (existing) {
-    expDraft = { ...existing };
+    expDraft = { author: '', bookStyle: 'hardcover', ...existing };
   } else {
-    const defCarrier = pf.carrier || (expCatFilter === '電影影集' ? 'ticket' : (expCatFilter === '遊戲' ? 'gamebox' : 'postcard'));
-    const defCat = pf.cat || (expCatFilter !== 'ALL' ? expCatFilter : (defCarrier === 'ticket' ? '電影影集' : (defCarrier === 'gamebox' ? '遊戲' : '一起做的事')));
+    const defCat = pf.cat || (expCatFilter !== 'ALL' ? expCatFilter : (pf.carrier === 'ticket' ? '電影影集' : (pf.carrier === 'gamebox' ? '遊戲' : (pf.carrier === 'book' ? '書影專輯' : '一起做的事'))));
+    const defCarrier = pf.carrier || getDefaultCarrierForExpCat(defCat);
     expDraft = {
       id: '', status: expStatusFilter || 'done', cat: defCat, carrier: defCarrier,
       title: pf.title || '', date: getLocalTodayStr(), cover: '',
-      platform: 'ps5', gameStatus: '破關', hours: '', venue: '',
+      platform: 'ps5', gameStatus: '破關', hours: '', venue: '', author: '', bookStyle: 'hardcover',
       location: pf.location || '', city: pf.city || '', lat: pf.lat ?? null, lng: pf.lng ?? null, mapUrl: pf.mapUrl || '',
       sScore: 5.0, bScore: 5.0, sNote: '', bNote: ''
     };
@@ -8663,6 +8968,7 @@ function syncExpDraftFromInputs() {
   if (g('exp_hours')) expDraft.hours = g('exp_hours').value;
   if (g('exp_game_status')) expDraft.gameStatus = g('exp_game_status').value;
   if (g('exp_venue')) expDraft.venue = g('exp_venue').value;
+  if (g('exp_author')) expDraft.author = g('exp_author').value;
   if (g('exp_location')) expDraft.location = g('exp_location').value;
   if (g('exp_city')) expDraft.city = g('exp_city').value;
   if (g('exp_s_score')) expDraft.sScore = parseFloat(g('exp_s_score').value) || 0;
@@ -8674,12 +8980,20 @@ function syncExpDraftFromInputs() {
 function setExpDraftCarrier(c) {
   syncExpDraftFromInputs();
   expDraft.carrier = c;
-  if (!expDraft.id && DEFAULT_EXPERIENCE_CATEGORIES.includes(expDraft.cat)) {
-    expDraft.cat = (c === 'ticket' ? '電影影集' : (c === 'gamebox' ? '遊戲' : '一起做的事'));
+  if (!expDraft.id && (DEFAULT_EXPERIENCE_CATEGORIES.includes(expDraft.cat) || expDraft.cat === '書影專輯')) {
+    expDraft.cat = (c === 'ticket' ? '電影影集' : (c === 'gamebox' ? '遊戲' : (c === 'book' ? '書影專輯' : '一起做的事')));
   }
   nativeHaptic('tick');
   renderExpEditModalBody();
 }
+function setExpDraftCat(catName) {
+  syncExpDraftFromInputs();
+  expDraft.cat = catName;
+  if (!expDraft.id) expDraft.carrier = getDefaultCarrierForExpCat(catName);
+  nativeHaptic('tick');
+  renderExpEditModalBody();
+}
+function setExpDraftBookStyle(st) { syncExpDraftFromInputs(); expDraft.bookStyle = (st === 'vinyl') ? 'vinyl' : 'hardcover'; nativeHaptic('tick'); renderExpEditModalBody(); }
 function setExpDraftStatus(st) { syncExpDraftFromInputs(); expDraft.status = st; nativeHaptic('tick'); renderExpEditModalBody(); }
 function setExpDraftPlatform(p) { syncExpDraftFromInputs(); expDraft.platform = p; nativeHaptic('tick'); renderExpEditModalBody(); }
 
@@ -8696,20 +9010,31 @@ async function handleExpCoverFilePick(e) {
 async function resolveExpMapLinkFromInput() {
   syncExpDraftFromInputs();
   const raw = String(expDraft.location || '').trim();
-  if (!raw || !/https?:\/\//i.test(raw)) {
-    showAutoPopup('📍', '請先貼上 Google Maps 連結', '', 1300);
+  const fallbackTitle = String(expDraft.title || '').trim();
+  if (!raw && !fallbackTitle) {
+    showAutoPopup('📍', '請先輸入地名或貼上地圖連結', '', 1300);
     return;
   }
-  const res = await callGasResolveMapUrl(raw);
+  showAutoPopup('📍', '解析地點與座標中...', '', 0);
+  const res = await callGasResolveMapUrl(raw || fallbackTitle, fallbackTitle);
   if (res && res.status === 'success') {
     if (res.placeName) expDraft.location = res.placeName;
-    if (res.city) expDraft.city = res.city;
-    if (res.lat !== null && res.lng !== null) { expDraft.lat = res.lat; expDraft.lng = res.lng; }
-    expDraft.mapUrl = res.resolvedUrl || raw;
+    if (res.city && TW_CITY_OPTIONS.includes(res.city)) expDraft.city = res.city;
+    const hasCoord = res.lat !== null && res.lat !== undefined && res.lng !== null && res.lng !== undefined && Number.isFinite(Number(res.lat)) && Number.isFinite(Number(res.lng));
+    if (hasCoord) {
+      expDraft.lat = Number(res.lat);
+      expDraft.lng = Number(res.lng);
+    }
+    if (res.resolvedUrl) expDraft.mapUrl = res.resolvedUrl;
+    else if (/^https?:\/\//i.test(raw)) expDraft.mapUrl = raw;
     renderExpEditModalBody();
-    showAutoPopup('📍', '已解析地點與座標', `${expDraft.location || ''}${expDraft.city ? ' · ' + expDraft.city : ''}`, 1400);
+    if (hasCoord) {
+      showAutoPopup('✅', '已定錨並連動地圖', `${expDraft.location || ''}${expDraft.city ? ' · ' + expDraft.city : ''}`, 1500);
+    } else {
+      showAutoPopup('⚠️', '已帶入地名，未抓到座標', '請點右側「🗺️ 選點」手動定錨', 2000);
+    }
   } else {
-    showAutoPopup('⚠️', '連結解析失敗', (res && res.message) || '請確認為有效 Google Maps 連結', 1500);
+    showAutoPopup('⚠️', '解析失敗', (res && res.message) || '可改點右側「🗺️ 選點」手動定錨', 1700);
   }
 }
 
@@ -8733,18 +9058,26 @@ function renderExpEditModalBody() {
     <div class="f-group">
       <label class="f-label">實體載體</label>
       <div class="exp-carrier-grid">
-        <button type="button" class="exp-carrier-opt ${expDraft.carrier === 'ticket' ? 'active' : ''}" onclick="setExpDraftCarrier('ticket')">🎟️ 電影票根</button>
-        <button type="button" class="exp-carrier-opt ${expDraft.carrier === 'gamebox' ? 'active' : ''}" onclick="setExpDraftCarrier('gamebox')">💿 實體遊戲盒</button>
+        <button type="button" class="exp-carrier-opt ${expDraft.carrier === 'ticket' ? 'active' : ''}" onclick="setExpDraftCarrier('ticket')">🎟️ 復古票根</button>
+        <button type="button" class="exp-carrier-opt ${expDraft.carrier === 'gamebox' ? 'active' : ''}" onclick="setExpDraftCarrier('gamebox')">💿 實體收藏盒</button>
         <button type="button" class="exp-carrier-opt ${expDraft.carrier === 'postcard' ? 'active' : ''}" onclick="setExpDraftCarrier('postcard')">📮 紀念明信片</button>
+        <button type="button" class="exp-carrier-opt ${expDraft.carrier === 'book' ? 'active' : ''}" onclick="setExpDraftCarrier('book')">📖 精裝書封</button>
       </div>
     </div>
 
     <div class="f-group">
-      <label class="f-label">名稱與分類</label>
-      <input type="text" class="f-input" id="exp_title" value="${escHtml(expDraft.title)}" placeholder="作品或體驗名稱" style="margin-bottom:7px;">
+      <label class="f-label">作品／體驗名稱</label>
+      <input type="text" class="f-input" id="exp_title" value="${escHtml(expDraft.title)}" placeholder="輸入名稱">
+    </div>
+
+    <div class="f-group">
+      <label class="f-label" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>分類</span>
+        <button type="button" style="border:none;background:rgba(13,27,42,0.09);color:var(--plum-noir-dark);border-radius:99px;padding:3px 10px;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;" onclick="openExpCatManagerModal(true)">＋ 新增／管理分類</button>
+      </label>
       <input type="text" class="f-input" id="exp_cat" value="${escHtml(expDraft.cat)}" placeholder="輸入或選取分類">
       <div class="chip-row" style="margin-top:6px;">
-        ${allCats.map(c => `<span class="mini-chip" onclick="document.getElementById('exp_cat').value='${escJsAttr(c)}'">${escHtml(c)}</span>`).join('')}
+        ${allCats.map(c => `<span class="mini-chip" style="${expDraft.cat === c ? 'background:var(--plum-noir-dark);color:var(--cloud-cream-pure);' : ''}" onclick="setExpDraftCat('${escJsAttr(c)}')">${escHtml(c)}</span>`).join('')}
       </div>
     </div>
 
@@ -8779,8 +9112,19 @@ function renderExpEditModalBody() {
 
     ${expDraft.carrier === 'ticket' ? `
       <div class="f-group">
-        <label class="f-label">影廳／觀影平台</label>
-        <input type="text" class="f-input" id="exp_venue" value="${escHtml(expDraft.venue)}" placeholder="例：信義威秀 / Netflix">
+        <label class="f-label">場館／影廳／平台</label>
+        <input type="text" class="f-input" id="exp_venue" value="${escHtml(expDraft.venue)}" placeholder="例：信義威秀 / 小巨蛋 / Netflix">
+      </div>
+    ` : ''}
+
+    ${expDraft.carrier === 'book' ? `
+      <div class="f-group">
+        <label class="f-label">裝幀樣式與作者／歌手</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
+          <button type="button" class="exp-carrier-opt ${expDraft.bookStyle !== 'vinyl' ? 'active' : ''}" onclick="setExpDraftBookStyle('hardcover')">📖 精裝書封</button>
+          <button type="button" class="exp-carrier-opt ${expDraft.bookStyle === 'vinyl' ? 'active' : ''}" onclick="setExpDraftBookStyle('vinyl')">💿 黑膠唱片套</button>
+        </div>
+        <input type="text" class="f-input" id="exp_author" value="${escHtml(expDraft.author || '')}" placeholder="例：作者、漫畫家或歌手">
       </div>
     ` : ''}
 
@@ -8861,7 +9205,7 @@ function confirmSaveExperience() {
   syncExpDraftFromInputs();
   const title = String(expDraft.title || '').trim();
   if (!title) { showAutoPopup('⚠️', '請輸入名稱', '', 1200); return; }
-  const cat = String(expDraft.cat || '').trim() || (expDraft.carrier === 'ticket' ? '電影影集' : (expDraft.carrier === 'gamebox' ? '遊戲' : '一起做的事'));
+  const cat = String(expDraft.cat || '').trim() || (expDraft.carrier === 'ticket' ? '電影影集' : (expDraft.carrier === 'gamebox' ? '遊戲' : (expDraft.carrier === 'book' ? '書影專輯' : '一起做的事')));
   if (!experienceCategories.includes(cat)) experienceCategories.push(cat);
 
   const id = expDraft.id || ('exp_' + Date.now());
@@ -8908,18 +9252,107 @@ function askDeleteCurrentExp() {
   });
 }
 
-// ===== Google Maps 短連結解析共用函式（呼叫 GAS resolveMapUrl） =====
-async function callGasResolveMapUrl(rawInput) {
-  if (!gasUrl) return { status: 'error', message: '尚未設定 GAS 雲端網址' };
-  try {
-    return await fetchCloudJsonWithRetry(gasUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'resolveMapUrl', url: rawInput })
-    }, 15000, 1);
-  } catch (e) {
-    return { status: 'error', message: e.message || '連線失敗' };
+// ===== Google Maps 短連結 ＋ 純地名座標解析共用函式（GAS 優先 ＋ 前端 Nominatim 備援） =====
+async function clientNominatimGeocode(rawText, extraHint) {
+  const cands = [];
+  const pushC = (s) => {
+    const t = String(s || '').replace(/\s+/g, ' ').trim();
+    if (t && t.length >= 2 && !/^https?:\/\//i.test(t) && !cands.includes(t)) cands.push(t);
+  };
+  const base = String(rawText || '').trim();
+  const noZip = base.replace(/^\d{3,6}\s*/, '').trim();
+  const afterNum = noZip.match(/\d+\s*號\s*(.+)$/);
+  const upToNum = noZip.match(/^(.+?\d+\s*號)/);
+  if (afterNum && afterNum[1] && afterNum[1].trim().length >= 2) pushC(afterNum[1].trim());
+  if (extraHint) pushC(extraHint);
+  pushC(noZip);
+  if (upToNum && upToNum[1]) pushC(upToNum[1].replace(/[^\s,，]+?[里村]/g, '').trim());
+  pushC(noZip.replace(/[^\s,，]+?[里村]/g, '').trim());
+
+  for (let i = 0; i < cands.length; i++) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 7000);
+      const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&accept-language=zh-TW&q=' + encodeURIComponent(cands[i]);
+      const resp = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!resp.ok) continue;
+      const arr = await resp.json();
+      if (Array.isArray(arr) && arr.length > 0 && arr[0].lat && arr[0].lon) {
+        const lat = Number(parseFloat(arr[0].lat).toFixed(6));
+        const lng = Number(parseFloat(arr[0].lon).toFixed(6));
+        if (Number.isFinite(lat) && Number.isFinite(lng)) {
+          const geo = (typeof detectFootprintGeo === 'function') ? detectFootprintGeo('', cands[i], arr[0].display_name || '', lat, lng) : null;
+          const city = geo ? (geo.region === 'tw' ? geo.county : (geo.region === 'jp' ? '日本' : '海外')) : '';
+          return { lat, lng, city, displayName: String(arr[0].name || '').trim() };
+        }
+      }
+    } catch (e) {}
   }
+  return null;
+}
+
+async function callGasResolveMapUrl(rawInput, extraHint) {
+  const cleanIn = String(rawInput || '').trim();
+  if (!cleanIn) return { status: 'error', message: '請先輸入地名或貼上地圖連結' };
+  const isUrl = /https?:\/\//i.test(cleanIn);
+  let res = null;
+
+  if (gasUrl) {
+    try {
+      res = await fetchCloudJsonWithRetry(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'resolveMapUrl', url: cleanIn })
+      }, 15000, 1);
+    } catch (e) {
+      res = null;
+    }
+  }
+
+  // 若 GAS 成功但未抓到經緯度（例如舊版 GAS 或 Google 手機純地址短網址），自動補跑前端 Nominatim 座標查詢
+  if (res && res.status === 'success') {
+    const hasCoord = res.lat !== null && res.lat !== undefined && res.lng !== null && res.lng !== undefined && Number.isFinite(Number(res.lat)) && Number.isFinite(Number(res.lng));
+    if (!hasCoord) {
+      const fb = await clientNominatimGeocode(res.placeName || (!isUrl ? cleanIn : ''), extraHint);
+      if (fb) {
+        res.lat = fb.lat;
+        res.lng = fb.lng;
+        if (!res.city && fb.city) res.city = fb.city;
+      }
+    }
+    if (res.placeName && /^\d{3,6}/.test(res.placeName)) {
+      const mTail = res.placeName.match(/\d+\s*號\s*(.+)$/);
+      if (mTail && mTail[1] && mTail[1].trim().length >= 2) {
+        res.placeName = mTail[1].trim();
+      } else {
+        res.placeName = res.placeName.replace(/^\d{3,6}\s*/, '').trim();
+      }
+    }
+    if (!res.city && res.lat !== null && res.lng !== null && typeof detectFootprintGeo === 'function') {
+      const g = detectFootprintGeo('', res.placeName || '', '', res.lat, res.lng);
+      if (g) res.city = g.region === 'tw' ? g.county : (g.region === 'jp' ? '日本' : '海外');
+    }
+    return res;
+  }
+
+  // 若輸入的是純地名／地址且 GAS 尚未部署新版或離線，直接走前端 Nominatim 查詢
+  if (!isUrl) {
+    const fb = await clientNominatimGeocode(cleanIn, extraHint);
+    if (fb) {
+      return {
+        status: 'success',
+        placeName: cleanIn.replace(/^\d{3,6}\s*/, '').trim() || fb.displayName || cleanIn,
+        city: fb.city || '',
+        lat: fb.lat,
+        lng: fb.lng,
+        resolvedUrl: ''
+      };
+    }
+    return { status: 'error', message: '查無此地名座標，可改點「🗺️ 選點」手動定錨' };
+  }
+
+  return res || { status: 'error', message: '解析失敗，請確認網路或改用「🗺️ 選點」' };
 }
 
 // ====== 雙人時間段／跨日行事曆與毛玻璃分類引擎 ======
@@ -10355,26 +10788,34 @@ function updateDiaryGeoBadgeUI() {
 async function resolveDiaryMapLink() {
   const locEl = document.getElementById('d_location');
   const cityEl = document.getElementById('d_city');
+  const titleEl = document.getElementById('d_title');
   const raw = locEl ? locEl.value.trim() : '';
-  if (!raw || !/https?:\/\//i.test(raw)) {
-    showAutoPopup('📍', '請先貼上 Google Maps 連結', '', 1300);
+  const hintTitle = titleEl ? titleEl.value.trim() : '';
+  if (!raw && !hintTitle) {
+    showAutoPopup('📍', '請先輸入地名或貼上地圖連結', '', 1300);
     return;
   }
-  showAutoPopup('📍', '解析地圖連結中...', '', 0);
-  const res = await callGasResolveMapUrl(raw);
+  showAutoPopup('📍', '解析地點與座標中...', '', 0);
+  const res = await callGasResolveMapUrl(raw || hintTitle, hintTitle);
   if (res && res.status === 'success') {
     if (res.placeName && locEl) locEl.value = res.placeName;
-    if (res.city && cityEl) cityEl.value = res.city;
-    if (res.lat !== null && res.lng !== null) {
-      tempDiaryLat = res.lat;
-      tempDiaryLng = res.lng;
+    if (res.city && cityEl && TW_CITY_OPTIONS.includes(res.city)) cityEl.value = res.city;
+    const hasCoord = res.lat !== null && res.lat !== undefined && res.lng !== null && res.lng !== undefined && Number.isFinite(Number(res.lat)) && Number.isFinite(Number(res.lng));
+    if (hasCoord) {
+      tempDiaryLat = Number(res.lat);
+      tempDiaryLng = Number(res.lng);
     }
-    tempDiaryMapUrl = res.resolvedUrl || raw;
+    if (res.resolvedUrl) tempDiaryMapUrl = res.resolvedUrl;
+    else if (/^https?:\/\//i.test(raw)) tempDiaryMapUrl = raw;
     updateDiaryGeoBadgeUI();
     autoBackupTypingDiary();
-    showAutoPopup('✅', '已定錨地點座標', `${res.placeName || ''}${res.city ? ' · ' + res.city : ''}`, 1400);
+    if (hasCoord) {
+      showAutoPopup('✅', '已定錨並連動地圖', `${res.placeName || ''}${res.city ? ' · ' + res.city : ''}`, 1500);
+    } else {
+      showAutoPopup('⚠️', '已帶入地名，未抓到座標', '請點右側「🗺️ 選點」手動定錨', 2000);
+    }
   } else {
-    showAutoPopup('⚠️', '連結解析失敗', (res && res.message) || '請確認為有效 Google Maps 連結', 1500);
+    showAutoPopup('⚠️', '解析失敗', (res && res.message) || '可改點右側「🗺️ 選點」手動定錨', 1700);
   }
 }
 
@@ -17106,28 +17547,28 @@ function pinNativeWidget(kind) {
 // 🗺️ v4.7.0 雙人足跡地圖引擎（兩層點亮 ＋ MapLibre 2D/3D 立體建築 ＋ 手動選點）
 // =========================================================
 const FP_TW_COUNTIES = [
-  { name: '新北市', short: '新北', lat: 25.012, lng: 121.465, zoom: 11.4, bx: 196, by: 62, path: 'M162,28 L192,22 L212,32 L218,48 L206,66 L182,66 L160,52 Z' },
-  { name: '基隆市', short: '基隆', lat: 25.128, lng: 121.742, zoom: 13.0, bx: 214, by: 24, path: 'M192,22 L208,24 L214,34 L199,37 L190,30 Z' },
-  { name: '台北市', short: '台北', lat: 25.037, lng: 121.560, zoom: 13.8, bx: 185, by: 41, path: 'M176,34 L192,32 L196,48 L180,50 L174,42 Z' },
-  { name: '桃園市', short: '桃園', lat: 24.960, lng: 121.225, zoom: 11.6, bx: 154, by: 66, path: 'M138,44 L160,52 L182,66 L168,86 L138,76 Z' },
-  { name: '宜蘭縣', short: '宜蘭', lat: 24.757, lng: 121.753, zoom: 11.4, bx: 194, by: 94, path: 'M182,66 L206,66 L218,86 L206,120 L176,112 L168,86 Z' },
-  { name: '新竹縣', short: '新竹縣', lat: 24.770, lng: 121.110, zoom: 11.6, bx: 150, by: 99, path: 'M126,76 L138,76 L168,86 L176,112 L144,116 L120,102 Z' },
-  { name: '新竹市', short: '新竹市', lat: 24.806, lng: 120.969, zoom: 13.0, bx: 118, by: 88, path: 'M114,82 L128,80 L132,96 L116,98 Z' },
-  { name: '苗栗縣', short: '苗栗', lat: 24.560, lng: 120.821, zoom: 11.5, bx: 126, by: 124, path: 'M106,102 L120,102 L144,116 L154,138 L108,142 L94,124 Z' },
-  { name: '台中市', short: '台中', lat: 24.151, lng: 120.664, zoom: 12.2, bx: 126, by: 154, path: 'M94,124 L108,142 L154,138 L174,142 L164,168 L94,170 L82,150 Z' },
-  { name: '花蓮縣', short: '花蓮', lat: 23.987, lng: 121.601, zoom: 10.6, bx: 184, by: 184, path: 'M176,112 L206,120 L194,196 L176,246 L156,238 L164,168 L174,142 Z' },
-  { name: '彰化縣', short: '彰化', lat: 24.051, lng: 120.516, zoom: 12.0, bx: 88, by: 184, path: 'M82,150 L94,170 L110,170 L106,204 L74,198 L72,174 Z' },
-  { name: '南投縣', short: '南投', lat: 23.915, lng: 120.971, zoom: 11.0, bx: 136, by: 204, path: 'M110,170 L164,168 L156,238 L124,234 L106,204 Z' },
-  { name: '雲林縣', short: '雲林', lat: 23.709, lng: 120.431, zoom: 11.8, bx: 88, by: 215, path: 'M74,198 L106,204 L118,228 L66,228 L64,212 Z' },
-  { name: '嘉義縣', short: '嘉義縣', lat: 23.458, lng: 120.574, zoom: 11.2, bx: 118, by: 248, path: 'M66,228 L118,228 L124,234 L144,242 L134,264 L64,256 Z' },
-  { name: '嘉義市', short: '嘉義市', lat: 23.480, lng: 120.449, zoom: 13.0, bx: 94, by: 244, path: 'M86,238 L102,238 L102,250 L86,250 Z' },
-  { name: '台南市', short: '台南', lat: 22.991, lng: 120.205, zoom: 12.2, bx: 94, by: 278, path: 'M64,256 L134,264 L122,296 L74,296 L60,276 Z' },
-  { name: '高雄市', short: '高雄', lat: 22.627, lng: 120.301, zoom: 12.0, bx: 110, by: 310, path: 'M74,296 L122,296 L144,242 L156,238 L142,306 L104,334 L82,318 Z' },
-  { name: '台東縣', short: '台東', lat: 22.758, lng: 121.144, zoom: 10.6, bx: 152, by: 294, path: 'M156,238 L176,246 L154,328 L134,344 L124,316 L142,306 Z' },
-  { name: '屏東縣', short: '屏東', lat: 22.551, lng: 120.548, zoom: 10.8, bx: 122, by: 354, path: 'M104,334 L124,316 L134,344 L132,374 L118,376 L108,354 Z' },
-  { name: '澎湖縣', short: '澎湖', lat: 23.571, lng: 119.579, zoom: 11.4, bx: 36, by: 242, path: 'M27,237 L38,234 L42,244 L31,249 Z M40,250 L46,249 L45,256 L39,255 Z' },
-  { name: '金門縣', short: '金門', lat: 24.449, lng: 118.376, zoom: 11.8, bx: 36, by: 136, path: 'M24,132 L42,128 L46,139 L28,143 Z' },
-  { name: '連江縣', short: '馬祖', lat: 26.150, lng: 119.928, zoom: 12.0, bx: 39, by: 71, path: 'M32,68 L45,65 L47,74 L33,76 Z' }
+  { name: '新北市', short: '新北', lat: 25.012, lng: 121.465, zoom: 11.4, bx: 344, by: 88, path: 'M317.6,25.6Q321.3,23.3 326.5,24.3Q331.7,25.3 337.7,32.3Q343.8,39.2 349.6,42.2Q355.5,45.2 353.7,46.6Q351.9,47.9 346.5,48.0Q341.1,48.1 339.2,49.2Q337.4,50.4 337.4,53.5Q337.4,56.6 340.4,59.6Q343.3,62.7 347.3,62.9Q351.2,63.2 357.0,55.9Q362.8,48.5 370.0,51.1Q377.2,53.8 378.5,58.0Q379.8,62.2 383.4,65.1Q387.0,68.0 383.4,71.8Q379.8,75.5 376.9,74.3Q374.0,73.0 369.9,74.4Q365.8,75.8 364.0,79.5Q362.2,83.2 358.2,87.2Q354.2,91.2 344.5,96.5Q334.8,101.8 330.3,108.3Q325.8,114.8 319.8,118.1Q313.8,121.5 311.1,118.1Q308.4,114.6 307.0,108.5Q305.7,102.3 299.7,99.3Q293.8,96.2 292.1,93.4Q290.3,90.7 290.8,85.0Q291.3,79.3 295.3,77.8Q299.2,76.2 301.1,73.2Q302.9,70.1 300.3,66.2Q297.8,62.2 292.1,58.2Q286.5,54.2 292.9,50.7Q299.2,47.2 303.2,43.2Q307.2,39.2 310.5,33.5Q313.8,27.8 317.6,25.6Z' },
+  { name: '桃園市', short: '桃園', lat: 24.96, lng: 121.225, zoom: 11.6, bx: 286, by: 94, path: 'M273.0,59.1Q284.3,54.4 290.8,58.1Q297.2,61.8 300.1,65.9Q302.9,70.1 301.1,73.2Q299.2,76.2 295.3,77.8Q291.3,79.3 290.7,83.7Q290.0,88.0 291.9,92.1Q293.8,96.2 299.7,99.3Q305.7,102.3 307.0,108.5Q308.4,114.6 311.0,118.5Q313.6,122.3 312.4,127.3Q311.2,132.2 307.1,134.6Q302.9,136.9 299.6,134.3Q296.3,131.7 292.5,121.5Q288.8,111.2 282.3,107.2Q275.8,103.2 272.0,98.5Q268.2,93.8 262.3,91.7Q256.3,89.7 252.8,86.3Q249.2,83.0 255.5,73.4Q261.8,63.8 273.0,59.1Z' },
+  { name: '宜蘭縣', short: '宜蘭', lat: 24.757, lng: 121.753, zoom: 11.4, bx: 338, by: 134, path: 'M369.1,74.6Q372.3,73.3 375.4,74.5Q378.5,75.8 373.9,82.0Q369.3,88.3 367.2,96.2Q365.0,104.0 368.4,120.4Q371.9,136.9 363.1,157.1Q354.2,177.2 352.7,178.4Q351.2,179.5 345.2,176.8Q339.1,174.1 331.6,176.5Q324.1,178.9 309.9,173.1Q295.8,167.2 294.1,163.3Q292.4,159.4 296.5,153.5Q300.7,147.7 301.6,142.6Q302.5,137.5 307.1,134.6Q311.7,131.7 313.1,126.6Q314.5,121.5 320.1,118.1Q325.8,114.8 330.3,108.3Q334.8,101.8 344.5,96.5Q354.2,91.2 358.2,87.2Q362.2,83.2 364.0,79.5Q365.8,75.8 369.1,74.6Z' },
+  { name: '新竹縣', short: '新竹縣', lat: 24.77, lng: 121.11, zoom: 11.6, bx: 272, by: 126, path: 'M245.2,91.6Q248.4,84.4 258.0,88.9Q267.6,93.4 271.7,98.3Q275.8,103.2 282.7,107.8Q289.7,112.3 292.0,120.0Q294.3,127.7 298.2,133.3Q302.0,139.0 301.3,143.3Q300.7,147.7 296.1,154.1Q291.5,160.5 288.4,161.0Q285.2,161.5 279.5,155.9Q273.7,150.3 266.7,149.8Q259.8,149.2 257.7,142.8Q255.6,136.4 251.2,132.3Q246.8,128.2 243.6,123.0Q240.5,117.8 242.0,114.6Q243.5,111.5 247.1,112.0Q250.8,112.5 251.8,111.2Q252.9,109.9 251.8,106.6Q250.8,103.2 246.4,101.1Q242.1,98.9 245.2,91.6Z' },
+  { name: '苗栗縣', short: '苗栗', lat: 24.56, lng: 120.821, zoom: 11.5, bx: 240, by: 158, path: 'M220.6,126.6Q232.3,117.4 237.8,119.1Q243.2,120.8 245.0,124.5Q246.8,128.2 251.2,132.3Q255.6,136.4 257.7,142.8Q259.8,149.2 267.7,150.3Q275.7,151.3 279.7,156.2Q283.8,161.0 279.3,166.9Q274.8,172.8 270.7,175.2Q266.7,177.7 263.3,178.8Q260.0,180.0 250.0,179.0Q240.1,178.1 235.9,181.9Q231.6,185.6 226.4,186.3Q221.1,186.9 215.7,184.3Q210.3,181.7 201.7,174.4Q193.1,167.1 200.9,151.4Q208.8,135.8 220.6,126.6Z' },
+  { name: '台中市', short: '台中', lat: 24.151, lng: 120.664, zoom: 12.2, bx: 244, by: 194, path: 'M279.2,167.4Q284.2,161.5 287.9,161.4Q291.6,161.4 294.0,164.5Q296.4,167.6 302.2,169.8Q308.0,172.0 308.3,173.3Q308.6,174.7 304.2,181.7Q299.8,188.8 295.7,192.2Q291.7,195.6 287.3,194.3Q283.0,193.0 278.2,194.2Q273.3,195.3 267.5,199.5Q261.6,203.6 255.5,205.0Q249.4,206.4 244.5,210.5Q239.7,214.7 231.5,213.5Q223.4,212.4 221.0,218.5Q218.7,224.7 215.7,227.2Q212.7,229.7 207.1,228.6Q201.5,227.5 196.4,221.1Q191.3,214.7 189.0,209.0Q186.7,203.3 183.1,200.5Q179.6,197.7 186.8,183.4Q194.1,169.1 203.7,176.4Q213.3,183.7 220.2,185.3Q227.0,187.0 233.5,182.5Q240.1,178.1 250.0,179.0Q260.0,180.0 263.3,178.8Q266.7,177.7 270.4,175.4Q274.2,173.2 279.2,167.4Z' },
+  { name: '彰化縣', short: '彰化', lat: 24.051, lng: 120.516, zoom: 12.0, bx: 179, by: 238, path: 'M168.4,213.4Q178.4,198.4 182.3,200.6Q186.2,202.8 188.8,208.7Q191.3,214.7 196.0,220.5Q200.7,226.3 198.9,236.6Q197.1,246.9 201.0,253.9Q204.9,260.9 202.3,263.8Q199.7,266.6 183.3,261.4Q166.9,256.1 158.4,257.1Q150.0,258.0 147.6,256.9Q145.1,255.9 151.7,242.1Q158.3,228.3 168.4,213.4Z' },
+  { name: '南投縣', short: '南投', lat: 23.915, lng: 120.971, zoom: 11.0, bx: 244, by: 250, path: 'M275.7,195.2Q281.3,193.3 285.9,194.8Q290.5,196.2 289.3,200.6Q288.1,204.9 290.3,209.3Q292.5,213.8 287.3,221.9Q282.1,230.1 282.5,236.5Q282.9,242.9 280.5,252.5Q278.0,262.0 279.5,268.0Q281.0,274.0 279.8,281.3Q278.7,288.7 275.7,292.7Q272.8,296.8 264.8,302.8Q256.8,308.8 254.2,312.2Q251.5,315.5 244.0,314.1Q236.4,312.6 230.6,308.9Q224.8,305.2 223.0,298.0Q221.2,290.8 210.8,288.2Q200.4,285.6 198.9,284.1Q197.4,282.6 198.4,275.0Q199.4,267.4 202.1,264.1Q204.9,260.9 201.0,253.9Q197.1,246.9 198.7,238.6Q200.3,230.3 201.2,229.2Q202.1,228.1 206.1,229.1Q210.0,230.0 212.6,229.1Q215.2,228.2 219.3,220.3Q223.4,212.4 231.5,213.5Q239.7,214.7 244.5,210.5Q249.4,206.4 255.5,205.0Q261.6,203.6 265.8,200.3Q270.0,197.0 275.7,195.2Z' },
+  { name: '花蓮縣', short: '花蓮', lat: 23.987, lng: 121.601, zoom: 10.6, bx: 300, by: 276, path: 'M305.3,180.8Q309.4,174.4 317.1,176.6Q324.9,178.9 332.4,176.5Q339.9,174.1 346.3,177.6Q352.8,181.0 347.6,190.2Q342.3,199.3 342.1,203.1Q341.9,206.9 339.5,212.5Q337.1,218.1 338.0,225.5Q338.9,232.9 332.5,256.0Q326.1,279.1 324.4,296.9Q322.7,314.7 321.6,316.1Q320.6,317.6 315.9,317.4Q311.1,317.1 309.4,318.4Q307.8,319.8 306.2,328.2Q304.7,336.7 301.4,341.9Q298.1,347.1 297.4,354.4Q296.7,361.7 294.7,364.7Q292.7,367.7 288.9,368.3Q285.1,368.9 282.7,366.8Q280.4,364.6 278.2,359.8Q276.0,355.0 268.4,353.1Q260.8,351.2 257.9,345.6Q255.1,339.9 255.4,337.1Q255.6,334.4 252.2,332.3Q248.8,330.2 248.5,328.2Q248.1,326.1 249.9,324.4Q251.6,322.6 252.7,317.2Q253.8,311.8 263.0,304.5Q272.2,297.2 275.4,292.9Q278.7,288.7 279.8,281.3Q281.0,274.0 279.5,268.0Q278.0,262.0 280.5,252.5Q282.9,242.9 282.5,236.5Q282.1,230.1 287.3,221.9Q292.5,213.8 290.3,207.4Q288.1,201.1 294.7,194.2Q301.2,187.2 305.3,180.8Z' },
+  { name: '雲林縣', short: '雲林', lat: 23.709, lng: 120.431, zoom: 11.8, bx: 170, by: 280, path: 'M152.4,256.9Q160.3,256.3 163.6,256.2Q166.9,256.1 173.1,258.9Q179.3,261.7 188.0,263.5Q196.7,265.3 197.8,267.2Q199.0,269.0 198.2,275.8Q197.4,282.6 198.9,284.1Q200.4,285.6 205.2,286.3Q210.0,287.0 211.1,288.6Q212.2,290.2 209.4,293.5Q206.7,296.7 203.8,297.3Q201.0,298.0 192.2,295.8Q183.4,293.6 180.5,291.0Q177.7,288.3 173.4,287.2Q169.1,286.1 159.2,291.2Q149.3,296.3 145.0,300.0Q140.6,303.6 136.5,304.1Q132.4,304.6 130.2,296.4Q128.1,288.1 132.2,277.7Q136.3,267.3 140.4,262.4Q144.4,257.4 152.4,256.9Z' },
+  { name: '嘉義縣', short: '嘉義縣', lat: 23.458, lng: 120.574, zoom: 11.2, bx: 196, by: 326, path: 'M158.8,291.3Q168.3,286.3 171.0,286.3Q173.7,286.3 178.5,290.0Q183.4,293.6 192.2,295.8Q201.0,298.0 203.8,297.3Q206.7,296.7 210.0,293.0Q213.4,289.4 216.0,289.4Q218.7,289.3 220.6,290.9Q222.6,292.4 223.7,298.8Q224.8,305.2 230.2,309.4Q235.6,313.7 227.1,322.7Q218.7,331.7 214.7,334.2Q210.7,336.7 205.0,338.0Q199.4,339.4 197.2,344.6Q194.9,349.9 188.3,349.0Q181.8,348.2 180.4,345.6Q179.1,342.9 180.1,337.5Q181.0,332.0 179.8,329.2Q178.6,326.4 169.7,323.3Q160.9,320.1 155.8,321.9Q150.8,323.8 144.7,330.7Q138.7,337.7 135.0,337.6Q131.4,337.6 129.4,335.9Q127.5,334.2 131.2,331.1Q134.9,327.9 132.5,321.9Q130.1,315.9 130.7,311.1Q131.4,306.4 136.0,305.0Q140.6,303.6 145.0,300.0Q149.3,296.3 158.8,291.3Z' },
+  { name: '台南市', short: '台南', lat: 22.991, lng: 120.205, zoom: 12.2, bx: 158, by: 358, path: 'M154.6,322.1Q158.3,320.3 164.1,321.2Q169.9,322.1 174.2,324.3Q178.6,326.4 179.8,329.2Q181.0,332.0 180.7,339.3Q180.4,346.6 188.0,348.5Q195.6,350.4 196.1,352.0Q196.7,353.7 193.9,357.9Q191.2,362.2 183.0,370.5Q174.8,378.8 172.2,384.2Q169.6,389.6 166.1,393.6Q162.7,397.7 158.8,399.3Q155.0,401.0 148.4,399.1Q141.9,397.1 138.5,397.5Q135.1,397.9 126.6,385.9Q118.1,373.9 120.5,366.9Q122.9,359.9 123.0,352.0Q123.1,344.1 125.2,339.7Q127.3,335.4 132.0,337.0Q136.7,338.7 143.7,331.2Q150.8,323.8 154.6,322.1Z' },
+  { name: '高雄市', short: '高雄', lat: 22.627, lng: 120.301, zoom: 12.0, bx: 200, by: 392, path: 'M227.5,322.5Q236.4,313.4 244.3,315.6Q252.2,317.8 250.2,323.3Q248.1,328.9 252.0,332.4Q256.0,336.0 255.3,337.8Q254.5,339.5 249.0,341.0Q243.4,342.4 240.9,344.9Q238.4,347.4 235.7,355.2Q233.1,363.1 233.0,369.0Q232.9,374.9 229.0,383.0Q225.1,391.1 227.9,398.4Q230.6,405.6 229.3,406.7Q228.0,407.8 222.1,407.3Q216.1,406.9 207.1,404.5Q198.0,402.0 193.3,405.3Q188.6,408.6 181.7,409.7Q174.8,410.8 173.4,413.4Q172.0,416.0 172.0,433.5Q171.9,450.9 169.9,458.4Q167.9,465.9 166.6,466.3Q165.3,466.7 159.1,461.4Q152.8,456.2 149.1,449.9Q145.3,443.7 144.6,433.9Q143.9,424.1 139.1,411.7Q134.4,399.3 137.7,398.2Q141.0,397.0 148.5,399.0Q156.0,401.0 159.6,399.1Q163.2,397.2 169.0,388.0Q174.8,378.8 184.7,368.2Q194.7,357.7 197.0,348.5Q199.4,339.4 205.0,338.0Q210.7,336.7 214.7,334.2Q218.7,331.7 227.5,322.5Z' },
+  { name: '台東縣', short: '台東', lat: 22.758, lng: 121.144, zoom: 10.6, bx: 260, by: 404, path: 'M308.2,320.7Q310.4,317.4 314.0,317.4Q317.7,317.3 319.3,319.1Q320.9,320.9 314.1,337.6Q307.3,354.3 306.5,361.0Q305.6,367.6 302.5,372.5Q299.3,377.3 297.0,384.5Q294.6,391.6 288.5,401.0Q282.3,410.3 281.0,416.0Q279.7,421.7 275.4,425.9Q271.2,430.2 264.5,434.5Q257.8,438.8 250.1,451.6Q242.3,464.3 239.7,472.2Q237.1,480.1 237.5,491.0Q237.9,501.9 237.2,503.2Q236.5,504.5 233.9,505.1Q231.3,505.7 226.1,501.4Q220.8,497.2 220.2,492.8Q219.7,488.3 216.5,484.5Q213.4,480.7 216.0,476.0Q218.5,471.2 215.8,462.1Q213.0,453.0 215.2,444.2Q217.3,435.3 224.5,431.5Q231.7,427.7 233.8,425.3Q235.9,422.9 235.8,419.1Q235.6,415.4 232.5,412.0Q229.4,408.7 230.1,406.4Q230.9,404.1 227.9,398.1Q225.0,392.0 229.0,383.5Q232.9,374.9 233.0,369.0Q233.1,363.1 235.7,355.2Q238.4,347.4 240.9,344.9Q243.4,342.4 249.0,341.4Q254.6,340.4 258.2,346.3Q261.8,352.2 267.7,352.8Q273.6,353.4 278.7,360.8Q283.8,368.2 287.2,368.4Q290.7,368.7 293.7,365.2Q296.7,361.7 297.5,354.0Q298.3,346.3 301.5,341.5Q304.7,336.7 305.4,330.4Q306.1,324.1 308.2,320.7Z' },
+  { name: '屏東縣', short: '屏東', lat: 22.551, lng: 120.548, zoom: 10.8, bx: 212, by: 472, path: 'M192.5,405.5Q196.3,402.3 206.2,404.6Q216.1,406.9 220.9,406.6Q225.6,406.4 230.8,411.2Q235.9,416.1 235.3,420.4Q234.8,424.8 226.0,430.0Q217.3,435.3 215.2,444.2Q213.0,453.0 215.8,462.1Q218.5,471.2 215.9,475.6Q213.2,480.0 216.4,484.2Q219.7,488.3 220.0,492.5Q220.4,496.6 224.9,500.6Q229.3,504.7 233.0,505.0Q236.6,505.4 237.8,506.7Q238.9,508.1 238.9,519.0Q238.9,529.9 236.8,540.3Q234.7,550.7 232.3,553.3Q229.9,555.9 219.8,552.1Q209.8,548.2 208.4,542.6Q207.0,537.0 208.0,525.0Q208.9,513.1 205.3,503.7Q201.7,494.3 194.5,485.5Q187.2,476.8 177.7,471.3Q168.1,465.9 170.6,454.4Q173.0,443.0 172.7,428.7Q172.3,414.3 174.2,412.2Q176.0,410.0 182.3,409.3Q188.6,408.6 192.5,405.5Z' },
+  { name: '澎湖縣', short: '澎湖', lat: 23.571, lng: 119.579, zoom: 11.4, bx: 52, by: 290, path: 'M46.9,279.5Q47.4,278.4 50.0,278.9Q52.7,279.3 54.0,282.5Q55.4,285.6 56.8,287.2Q58.2,288.8 61.9,290.1Q65.5,291.5 65.7,293.2Q65.9,294.9 65.1,296.1Q64.2,297.2 63.2,297.6Q62.1,297.9 60.2,297.1Q58.3,296.4 55.1,299.6Q51.9,302.9 48.8,301.6Q45.8,300.2 45.4,298.7Q45.1,297.1 46.1,295.1Q47.1,293.1 49.5,291.0Q51.9,288.9 49.1,284.8Q46.4,280.7 46.9,279.5Z M37.4,283.4Q38.3,282.4 40.1,283.2Q41.9,284.1 41.9,288.0Q41.9,291.9 40.6,293.6Q39.2,295.2 37.6,296.0Q36.0,296.8 35.2,296.2Q34.4,295.6 34.2,294.4Q34.1,293.1 35.2,288.7Q36.4,284.4 37.4,283.4Z' },
+  { name: '台北市', short: '台北', lat: 25.037, lng: 121.56, zoom: 13.8, bx: 321, by: 61, path: 'M317.1,44.6Q319.3,43.3 321.1,43.2Q322.9,43.1 324.3,44.2Q325.7,45.3 327.0,50.0Q328.4,54.6 330.6,58.4Q332.9,62.1 332.8,63.9Q332.6,65.6 331.3,67.8Q330.0,70.0 330.8,73.8Q331.6,77.7 329.8,79.3Q327.9,80.9 325.8,80.6Q323.8,80.2 321.2,76.8Q318.6,73.4 315.7,72.8Q312.8,72.2 312.6,70.8Q312.4,69.4 314.0,66.8Q315.6,64.3 311.9,60.6Q308.1,56.9 308.9,53.8Q309.8,50.8 312.3,48.3Q314.8,45.8 317.1,44.6Z' },
+  { name: '基隆市', short: '基隆', lat: 25.128, lng: 121.742, zoom: 13.0, bx: 352, by: 46, path: 'M354.1,46.6Q356.3,45.4 358.0,45.9Q359.7,46.3 360.6,47.5Q361.5,48.8 359.4,51.0Q357.3,53.3 355.8,56.8Q354.2,60.2 352.4,61.9Q350.6,63.6 348.4,63.8Q346.1,63.9 344.7,63.3Q343.3,62.7 340.4,59.6Q337.4,56.6 337.2,53.9Q337.1,51.1 337.7,50.2Q338.3,49.3 339.7,48.7Q341.1,48.1 346.5,48.0Q351.9,47.9 354.1,46.6Z' },
+  { name: '新竹市', short: '新竹市', lat: 24.806, lng: 120.969, zoom: 13.0, bx: 238, by: 108, path: 'M237.5,108.3Q242.5,100.5 246.1,101.4Q249.8,102.2 251.2,104.3Q252.7,106.3 252.6,108.5Q252.6,110.6 251.7,111.6Q250.8,112.5 247.1,112.0Q243.5,111.5 241.6,114.6Q239.8,117.8 238.0,118.2Q236.3,118.7 234.4,117.4Q232.5,116.2 237.5,108.3Z' },
+  { name: '嘉義市', short: '嘉義市', lat: 23.48, lng: 120.449, zoom: 13.0, bx: 173, by: 309, path: 'M168.3,305.3Q170.3,303.3 174.0,303.8Q177.7,304.3 179.3,306.2Q181.0,308.0 181.1,309.6Q181.2,311.2 178.6,313.1Q176.0,315.0 171.7,313.8Q167.4,312.6 166.7,311.8Q166.1,310.9 166.2,309.1Q166.3,307.3 168.3,305.3Z' },
+  { name: '金門縣', short: '金門', lat: 24.449, lng: 118.376, zoom: 11.8, bx: 62, by: 189, path: 'M46.0,185.0 Q54.0,179.0 62.5,182.5 Q69.5,185.5 76.0,181.0 Q83.5,177.5 87.0,183.5 Q89.0,190.5 81.5,194.5 Q73.0,198.0 64.0,193.5 Q55.5,198.5 47.0,195.5 Q41.5,191.5 46.0,185.0 Z M34.0,190.5 Q38.5,187.5 41.0,191.5 Q40.5,196.5 35.5,197.0 Q31.5,194.5 34.0,190.5 Z' },
+  { name: '連江縣', short: '馬祖', lat: 26.15, lng: 119.928, zoom: 12.0, bx: 75, by: 95, path: 'M66.0,96.0 Q73.0,92.5 80.5,95.5 Q83.5,99.5 78.5,103.5 Q71.5,105.0 65.5,102.0 Q62.5,98.5 66.0,96.0 Z M78.0,83.5 Q84.0,80.5 88.5,84.0 Q89.5,88.0 84.5,90.0 Q78.5,89.5 78.0,83.5 Z' }
 ];
 
 const FP_JP_REGIONS = [
@@ -17338,12 +17779,22 @@ function buildDynamicTaiwanSvg(entries, interactive) {
     if (e.type === 'exp') expCounts[e.county] = (expCounts[e.county] || 0) + 1;
   });
 
+  const strokeW = interactive ? '2.2' : '2.8';
   const pathsHtml = FP_TW_COUNTIES.map(c => {
     const cnt = counts[c.name] || 0;
     const litCls = cnt > 0 ? ((cnt >= 3 || (expCounts[c.name] || 0) > 0) ? ' lit-terra' : ' lit-sage') : '';
     const clickAttr = interactive ? `onclick="clickFootprintCounty('${escJsAttr(c.name)}')"` : '';
-    return `<path class="fp-county${litCls}" ${clickAttr} d="${c.path}"/>`;
+    return `<path class="fp-county${litCls}" stroke-width="${strokeW}" ${clickAttr} d="${c.path}"/>`;
   }).join('');
+
+  const islandFramesHtml = interactive ? `
+    <g pointer-events="none">
+      <rect x="24" y="70" width="78" height="46" rx="12" fill="none" stroke="rgba(13,27,42,0.12)" stroke-width="1.3" stroke-dasharray="4 4"/>
+      <text x="63" y="130" text-anchor="middle" fill="#415A77" font-size="11.5" font-weight="800" opacity="0.62">連江</text>
+      <rect x="24" y="164" width="78" height="48" rx="12" fill="none" stroke="rgba(13,27,42,0.12)" stroke-width="1.3" stroke-dasharray="4 4"/>
+      <text x="63" y="226" text-anchor="middle" fill="#415A77" font-size="11.5" font-weight="800" opacity="0.62">金門</text>
+    </g>
+  ` : '';
 
   let badgesHtml = '';
   if (interactive) {
@@ -17356,82 +17807,41 @@ function buildDynamicTaiwanSvg(entries, interactive) {
       const cnt = counts[c.name];
       const isTop = idx === 0 && cnt === maxCnt;
       const lbl = `${c.short} ${cnt}`;
-      const w = Math.max(46, lbl.length * 10 + 16);
-      const x = Math.max(4, Math.min(256 - w, c.bx - w / 2));
-      const y = Math.max(4, Math.min(364, c.by - 11));
+      const w = Math.max(66, lbl.length * 13.5 + 22);
+      const h = 28;
+      const x = Math.max(18, Math.min(396 - w, c.bx - w / 2));
+      const y = Math.max(18, Math.min(554 - h, c.by - h / 2));
       const bg = isTop ? '#0D1B2A' : '#FAF9F0';
       const fg = isTop ? '#FAF9F0' : '#0D1B2A';
       const stroke = isTop ? 'none' : '#0D1B2A';
       return `
         <g class="fp-pin-badge" onclick="clickFootprintCounty('${escJsAttr(c.name)}')">
-          <rect x="${x}" y="${y}" width="${w}" height="21" rx="10.5" fill="${bg}" ${stroke !== 'none' ? `stroke="${stroke}" stroke-width="1.2"` : ''}/>
-          <text x="${x + w / 2}" y="${y + 14.2}" text-anchor="middle" fill="${fg}" font-size="10" font-weight="800">${escHtml(lbl)}</text>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="14" fill="${bg}" ${stroke !== 'none' ? `stroke="${stroke}" stroke-width="1.6"` : ''}/>
+          <text x="${(x + w / 2).toFixed(1)}" y="${(y + 18.8).toFixed(1)}" text-anchor="middle" fill="${fg}" font-size="13" font-weight="800">${escHtml(lbl)}</text>
         </g>`;
     }).join('');
   }
 
-  return `<svg class="fp-svg" viewBox="0 0 260 390" xmlns="http://www.w3.org/2000/svg">${pathsHtml}${badgesHtml}</svg>`;
-}
-
-function buildDynamicJapanSvg(entries, interactive) {
-  const counts = {};
-  entries.filter(e => e.region === 'jp').forEach(e => {
-    counts[e.county] = (counts[e.county] || 0) + 1;
-  });
-  const pathsHtml = FP_JP_REGIONS.map(c => {
-    const cnt = counts[c.name] || 0;
-    const litCls = cnt > 0 ? ' lit-terra' : '';
-    const clickAttr = interactive ? `onclick="clickFootprintCounty('${escJsAttr(c.name)}')"` : '';
-    return `<path class="fp-county${litCls}" ${clickAttr} d="${c.path}"/>`;
-  }).join('');
-
-  let badgesHtml = '';
-  if (interactive) {
-    badgesHtml = FP_JP_REGIONS.filter(c => (counts[c.name] || 0) > 0).map((c, idx) => {
-      const lbl = `${c.short} ${counts[c.name]}`;
-      const w = Math.max(50, lbl.length * 10 + 16);
-      const x = Math.max(4, Math.min(276 - w, c.bx - w / 2));
-      const y = Math.max(4, Math.min(336, c.by - 11));
-      const bg = idx === 0 ? '#0D1B2A' : '#FAF9F0';
-      const fg = idx === 0 ? '#FAF9F0' : '#0D1B2A';
-      return `
-        <g class="fp-pin-badge" onclick="clickFootprintCounty('${escJsAttr(c.name)}')">
-          <rect x="${x}" y="${y}" width="${w}" height="21" rx="10.5" fill="${bg}" ${idx > 0 ? 'stroke="#0D1B2A" stroke-width="1.2"' : ''}/>
-          <text x="${x + w / 2}" y="${y + 14.2}" text-anchor="middle" fill="${fg}" font-size="10" font-weight="800">${escHtml(lbl)}</text>
-        </g>`;
-    }).join('');
-  }
-
-  return `<svg class="fp-svg" viewBox="0 0 280 364" xmlns="http://www.w3.org/2000/svg">${pathsHtml}${badgesHtml}</svg>`;
+  return `<svg class="fp-svg" viewBox="14 14 388 552" xmlns="http://www.w3.org/2000/svg">${islandFramesHtml}${pathsHtml}${badgesHtml}</svg>`;
 }
 
 function renderHomeFootprintCardHtml() {
   const entries = collectFootprintEntries();
   const twEntries = entries.filter(e => e.region === 'tw');
-  const jpEntries = entries.filter(e => e.region === 'jp');
-  const worldEntries = entries.filter(e => e.region === 'world');
   const twCountyMap = {};
   twEntries.forEach(e => { twCountyMap[e.county] = (twCountyMap[e.county] || 0) + 1; });
   const litTwCount = Object.keys(twCountyMap).length;
   const pct = Math.min(100, Math.round((litTwCount / 22) * 100));
 
-  const allCountyMap = {};
-  entries.forEach(e => { allCountyMap[e.county] = (allCountyMap[e.county] || 0) + 1; });
-  const topChips = Object.entries(allCountyMap)
+  const topChips = Object.entries(twCountyMap)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4)
     .map(([name, cnt]) => {
-      const shortName = name.replace(/[市縣都府]/g, '');
+      const shortName = name.replace(/[市縣]/g, '');
       return `<span class="hmc-chip">${escHtml(shortName)} ${cnt}</span>`;
     }).join('');
 
-  const subParts = [];
-  if (twEntries.length > 0) subParts.push(`台灣 ${twEntries.length}`);
-  if (jpEntries.length > 0) subParts.push(`日本 ${jpEntries.length}`);
-  if (worldEntries.length > 0) subParts.push(`海外 ${worldEntries.length}`);
-  const subTxt = entries.length > 0
-    ? `共 ${entries.length} 筆足跡${subParts.length > 0 ? ' · ' + subParts.join(' · ') : ''}`
-    : '尚無足跡紀錄';
+  const subTxt = twEntries.length > 0 ? `共 ${twEntries.length} 筆台灣足跡` : '尚無足跡紀錄';
 
   return `
     <div class="home-map-card" onclick="openFootprintMap()">
@@ -17527,15 +17937,6 @@ function closeFootprintMap() {
   hideFootprintPinPreview();
 }
 
-function setFootprintRegion(r) {
-  fpMapRegion = ['tw', 'jp', 'world'].includes(r) ? r : 'tw';
-  nativeHaptic('tick');
-  document.getElementById('fpRegTwBtn').classList.toggle('active', fpMapRegion === 'tw');
-  document.getElementById('fpRegJpBtn').classList.toggle('active', fpMapRegion === 'jp');
-  document.getElementById('fpRegWorldBtn').classList.toggle('active', fpMapRegion === 'world');
-  renderFootprintLayer1();
-}
-
 function renderFootprintLayer1() {
   const entries = collectFootprintEntries();
   const card = document.getElementById('fpM1CanvasCard');
@@ -17543,71 +17944,33 @@ function renderFootprintLayer1() {
   const listEl = document.getElementById('fpM1CountyCards');
   if (!card || !prog || !listEl) return;
 
-  if (fpMapRegion === 'tw') {
-    const twList = entries.filter(e => e.region === 'tw');
-    const byCounty = {};
-    twList.forEach(e => {
-      if (!byCounty[e.county]) byCounty[e.county] = { total: 0, pinned: 0, hasExp: false };
-      byCounty[e.county].total += 1;
-      if (e.hasCoord) byCounty[e.county].pinned += 1;
-      if (e.type === 'exp') byCounty[e.county].hasExp = true;
-    });
-    const litCounties = Object.entries(byCounty).sort((a, b) => b[1].total - a[1].total);
-    prog.innerHTML = `<span class="fp-prog-dot"></span>已點亮 ${litCounties.length} / 22 縣市 · ${twList.length} 筆回憶`;
-    card.innerHTML = buildDynamicTaiwanSvg(entries, true);
+  const twList = entries.filter(e => e.region === 'tw');
+  const byCounty = {};
+  twList.forEach(e => {
+    if (!byCounty[e.county]) byCounty[e.county] = { total: 0, pinned: 0, hasExp: false };
+    byCounty[e.county].total += 1;
+    if (e.hasCoord) byCounty[e.county].pinned += 1;
+    if (e.type === 'exp') byCounty[e.county].hasExp = true;
+  });
+  const litCounties = Object.entries(byCounty).sort((a, b) => b[1].total - a[1].total);
+  prog.innerHTML = `<span class="fp-prog-dot"></span>已點亮 ${litCounties.length} / 22 縣市 · ${twList.length} 筆回憶`;
+  card.innerHTML = buildDynamicTaiwanSvg(entries, true);
 
-    if (litCounties.length === 0) {
-      listEl.innerHTML = `<div style="width:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--brushed-pewter);">尚未點亮縣市</div>`;
-    } else {
-      listEl.innerHTML = litCounties.map(([cName, info]) => {
-        const dotCol = (info.total >= 3 || info.hasExp) ? '#C07368' : '#7E9682';
-        return `
-          <div class="fp-county-card tab-num" onclick="clickFootprintCounty('${escJsAttr(cName)}')">
-            <span class="fp-county-dot" style="background:${dotCol};"></span>
-            <div>
-              <div style="font-size:12.5px;font-weight:900;color:var(--plum-noir-dark);">${escHtml(cName)}</div>
-              <div style="font-size:10px;font-weight:700;color:var(--brushed-pewter);">${info.total} 筆回憶</div>
-            </div>
-          </div>`;
-      }).join('');
-    }
-    return;
-  }
-
-  if (fpMapRegion === 'jp') {
-    const jpList = entries.filter(e => e.region === 'jp');
-    const byJp = {};
-    jpList.forEach(e => { byJp[e.county] = (byJp[e.county] || 0) + 1; });
-    const litJp = Object.entries(byJp).sort((a, b) => b[1] - a[1]);
-    prog.innerHTML = `<span class="fp-prog-dot" style="background:var(--unread-terra);"></span>日本已點亮 ${litJp.length} 區 · ${jpList.length} 筆回憶`;
-    card.innerHTML = buildDynamicJapanSvg(entries, true);
-    listEl.innerHTML = litJp.length === 0
-      ? `<div style="width:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--brushed-pewter);">尚無日本足跡</div>`
-      : litJp.map(([cName, cnt]) => `
+  if (litCounties.length === 0) {
+    listEl.innerHTML = `<div style="width:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--brushed-pewter);">尚未點亮縣市</div>`;
+  } else {
+    listEl.innerHTML = litCounties.map(([cName, info]) => {
+      const dotCol = (info.total >= 3 || info.hasExp) ? '#C07368' : '#7E9682';
+      return `
         <div class="fp-county-card tab-num" onclick="clickFootprintCounty('${escJsAttr(cName)}')">
-          <span class="fp-county-dot" style="background:#C07368;"></span>
+          <span class="fp-county-dot" style="background:${dotCol};"></span>
           <div>
             <div style="font-size:12.5px;font-weight:900;color:var(--plum-noir-dark);">${escHtml(cName)}</div>
-            <div style="font-size:10px;font-weight:700;color:var(--brushed-pewter);">${cnt} 筆回憶</div>
+            <div style="font-size:10px;font-weight:700;color:var(--brushed-pewter);">${info.total} 筆回憶</div>
           </div>
-        </div>`).join('');
-    return;
+        </div>`;
+    }).join('');
   }
-
-  // 海外
-  const worldList = entries.filter(e => e.region === 'world');
-  const byW = {};
-  worldList.forEach(e => { byW[e.county] = (byW[e.county] || 0) + 1; });
-  const litW = Object.entries(byW).sort((a, b) => b[1] - a[1]);
-  prog.innerHTML = `<span class="fp-prog-dot" style="background:var(--brushed-pewter);"></span>海外已點亮 ${litW.length} 區 · ${worldList.length} 筆回憶`;
-  card.innerHTML = litW.length === 0
-    ? `<div style="text-align:center;color:var(--brushed-pewter);"><div style="font-size:34px;margin-bottom:8px;">✈️</div><div style="font-size:13px;font-weight:900;color:var(--plum-noir-dark);">尚無海外足跡</div></div>`
-    : `<div class="fp-overseas-grid">${litW.map(([cName, cnt]) => `
-        <div class="fp-overseas-row tab-num" onclick="clickFootprintCounty('${escJsAttr(cName)}')">
-          <strong style="font-size:14px;color:var(--plum-noir-dark);">${escHtml(cName)}</strong>
-          <span style="font-size:11.5px;font-weight:800;color:var(--brushed-pewter);">${cnt} 筆回憶 ›</span>
-        </div>`).join('')}</div>`;
-  listEl.innerHTML = '';
 }
 
 function getFootprintCountyCenter(name) {
@@ -17621,13 +17984,7 @@ function getFootprintCountyCenter(name) {
 }
 
 function openFootprintRegionFullMap() {
-  if (fpMapRegion === 'jp') {
-    openFootprintLayer2(36.2, 138.2, 4.9, '全日本', false, '');
-  } else if (fpMapRegion === 'world') {
-    openFootprintLayer2(26.0, 124.0, 3.2, '世界足跡', false, '');
-  } else {
-    openFootprintLayer2(23.75, 120.95, 7.1, '全台灣', false, '');
-  }
+  openFootprintLayer2(23.75, 120.95, 7.1, '全台灣', false, '');
 }
 
 function clickFootprintCounty(countyName) {
