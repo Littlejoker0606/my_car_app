@@ -4509,7 +4509,13 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 4.8.0 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 4.8.1 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <ul class="cl-list">
+            <li>修復從首頁／足跡地圖「待釘選」或大頭針點開日記後按「編輯日記」會誤跳成「新增雙人日記」的問題</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.8.0</span><span class="cl-date">2026/12/20</span></div>
           <ul class="cl-list">
             <li>雙人足跡地圖全面升級為真實輪廓台灣 22 縣市向量圖（含澎湖、金門、馬祖）並重調為 Holst 奶油北歐整體色調，同步精簡頂部列（暫隱藏日本／海外切換鈕）</li>
             <li>徹底修復 Google Maps 短連結解析與地圖連動：補抓網頁靜態圖編碼座標與地址反查備援、去除郵遞區號雜訊，並支援輸入純地名按「📍 解析」直接定錨地圖</li>
@@ -4838,7 +4844,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.8.0';
+const APP_WEB_VERSION = '4.8.1';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -6995,12 +7001,6 @@ function switchTab(tab, fromPopState = false, fromScrub = false) {
   if (tab === 'add' && activeTab !== 'add' && activeTab !== 'detail') {
     editingId = null;
     tempPhotoBase64 = '';
-  }
-  if (tab === 'diary' && activeTab !== 'diary' && activeTab !== 'calendar') {
-    editingDiaryId = null;
-    editingDraftId = null;
-    tempDiaryPhotos = [];
-    tempDiaryBoards = [];
   }
 
   if (tab === 'calendar' && activeTab !== 'calendar') {
@@ -10757,7 +10757,10 @@ function openEditDiary(id) {
   editingDraftId = null;
   pendingDiaryPrefill = null;
   const d = diaries.find(x => String(x.id) === String(id));
-  if (d) markDiaryAsRead(d, false);
+  if (d) {
+    markDiaryAsRead(d, false);
+    if (d.date) selectedCalDate = d.date;
+  }
   tempDiaryPhotos = d ? getDiaryPhotos(d).slice() : [];
   tempDiaryBoards = d ? getDiaryBoards(d).map(b => ({
     boardId: b.boardId, bg: b.bg, photoIdx: b.photoIdx,
