@@ -2661,6 +2661,344 @@
   .cal-legend-dot-min {
     width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0;
   }
+
+  /* =========================================================
+     ✨ Web 4.6.0 雙人實體紀念體驗誌（電影票根 / 3D開盒遊戲片 / 翻面明信片）＋ 日記標題與地點
+     ========================================================= */
+  .all-sub-seg {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: rgba(13,27,42,0.075); border: 1px solid rgba(13,27,42,0.06);
+  }
+  .all-sub-seg button {
+    border: none; background: transparent; color: var(--brushed-pewter);
+    font-family: inherit; font-size: 12.5px; font-weight: 900;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .all-sub-seg button.active {
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    box-shadow: 0 4px 12px rgba(13,27,42,0.18);
+  }
+
+  .exp-stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+  }
+  .exp-stat-tile {
+    background: var(--cloud-cream-pure); border: 1px solid rgba(13,27,42,0.07);
+    border-radius: 16px; padding: 9px 8px; text-align: center;
+    box-shadow: 0 5px 14px rgba(13,27,42,0.04);
+  }
+  .exp-stat-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 700; line-height: 1; color: var(--plum-noir-dark); }
+  .exp-stat-lbl { font-size: 10px; font-weight: 800; color: var(--brushed-pewter); margin-top: 3px; }
+
+  .exp-ctrl-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+  }
+  .exp-status-seg {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: var(--cloud-cream-pure); border: 1px solid rgba(13,27,42,0.09);
+  }
+  .exp-status-seg button {
+    border: none; background: transparent; color: var(--brushed-pewter);
+    font-family: inherit; font-size: 11px; font-weight: 800;
+    padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all 0.18s ease;
+  }
+  .exp-status-seg button.active { background: var(--muted-jade); color: var(--cloud-cream-pure); }
+
+  .exp-view-seg {
+    display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(13,27,42,0.065);
+  }
+  .exp-view-seg button {
+    width: 31px; height: 27px; border-radius: 999px; border: none; background: transparent;
+    color: var(--brushed-pewter); display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.18s ease;
+  }
+  .exp-view-seg button.active { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); }
+  .exp-view-seg svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .exp-cat-row {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; margin-bottom: 4px;
+  }
+  .exp-cat-row::-webkit-scrollbar { display: none; }
+  .exp-cat-chip {
+    flex-shrink: 0; border: 1px solid rgba(13,27,42,0.10);
+    background: var(--cloud-cream-pure); color: var(--brushed-pewter);
+    font-family: inherit; font-size: 11.5px; font-weight: 800;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease;
+  }
+  .exp-cat-chip.active { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: var(--plum-noir-dark); }
+
+  .exp-gallery-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; align-items: start; padding-bottom: 16px;
+  }
+
+  /* 1. 復古電影票根 (Gallery Card) */
+  .ks-ticket {
+    background: var(--cloud-cream-pure); border-radius: 16px;
+    border: 1px solid rgba(13,27,42,0.10); box-shadow: 0 10px 24px rgba(13,27,42,0.09);
+    overflow: hidden; position: relative; cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ks-ticket:active { transform: scale(0.96); }
+  .ks-ticket-top { padding: 10px 10px 8px; }
+  .ks-ticket-kicker {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    font-size: 8px; font-weight: 800; letter-spacing: 0.9px; color: var(--brushed-pewter); margin-bottom: 7px;
+  }
+  .ks-stamp {
+    padding: 1.5px 6px; border-radius: 99px; border: 1px solid rgba(184,82,72,0.52);
+    color: var(--unread-terra-deep); font-size: 8.5px; font-weight: 900; white-space: nowrap;
+  }
+  .ks-ticket-poster {
+    width: 100%; aspect-ratio: 4 / 3.4; border-radius: 8px; overflow: hidden;
+    background: linear-gradient(145deg, #273A4F, #4A647A);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 12px rgba(13,27,42,0.12);
+  }
+  .ks-ticket-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ks-ticket-title {
+    margin-top: 8px; font-family: 'Noto Serif TC', serif; font-size: 13.5px; font-weight: 900; line-height: 1.28;
+    color: var(--plum-noir-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ks-ticket-meta { font-size: 9.5px; font-weight: 700; color: var(--brushed-pewter); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ks-ticket-perf { position: relative; height: 14px; display: flex; align-items: center; }
+  .ks-ticket-perf::before, .ks-ticket-perf::after {
+    content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--cloud-cream); border: 1px solid rgba(13,27,42,0.10);
+  }
+  .ks-ticket-perf::before { left: -8px; }
+  .ks-ticket-perf::after { right: -8px; }
+  .ks-ticket-dash { width: 100%; margin: 0 10px; border-top: 1.2px dashed rgba(13,27,42,0.18); }
+  .ks-ticket-stub { padding: 3px 10px 9px; }
+  .ks-dual-mini { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 800; color: var(--plum-noir-dark); }
+  .ks-dual-mini .star { color: #C98B3B; }
+  .ks-barcode {
+    margin-top: 6px; height: 10px; border-radius: 2px; opacity: 0.72;
+    background: repeating-linear-gradient(90deg, #0D1B2A 0 2px, transparent 2px 4px, #0D1B2A 4px 5px, transparent 5px 8px, #0D1B2A 8px 11px, transparent 11px 13px);
+  }
+
+  /* 2. 純粹實體遊戲盒（架上僅呈現 100% 純淨封面） */
+  .ks-game-case {
+    width: 100%; aspect-ratio: 0.72; border-radius: 11px; padding: 4px 4px 5px 6px;
+    position: relative; overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+    box-shadow: 0 14px 28px rgba(13,27,42,0.20), inset 2px 0 3px rgba(255,255,255,0.45);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ks-game-case:active { transform: scale(0.96); }
+  .ks-game-case::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.38), rgba(0,0,0,0.20)); z-index: 4; pointer-events: none;
+  }
+  .ks-game-case::after {
+    content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    background: linear-gradient(124deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.05) 24%, rgba(255,255,255,0) 44%);
+  }
+  .ks-game-case.ps5 { background: linear-gradient(145deg, rgba(28,108,214,0.94), rgba(14,62,144,0.98)); }
+  .ks-game-case.switch {
+    background: linear-gradient(145deg, rgba(252,251,246,0.92), rgba(212,216,222,0.84));
+    border: 1px solid rgba(255,255,255,0.94);
+    box-shadow: 0 13px 26px rgba(13,27,42,0.15), inset 2px 0 3px rgba(255,255,255,0.92);
+  }
+  .ks-game-case.pc { background: linear-gradient(145deg, #273A4F, #0D1B2A); }
+  .ks-game-case.mobile { background: linear-gradient(145deg, #6A8370, #425747); }
+  .ks-ps5-top {
+    height: 22px; background: #FAF9F4; border-radius: 5px 5px 0 0;
+    display: flex; align-items: center; padding: 0 8px; flex-shrink: 0;
+    font-size: 10px; font-weight: 900; letter-spacing: 1.5px; color: #0D1B2A;
+  }
+  .ks-pc-top {
+    height: 20px; background: rgba(13,27,42,0.92); border-radius: 5px 5px 0 0;
+    display: flex; align-items: center; padding: 0 8px; flex-shrink: 0;
+    font-size: 9px; font-weight: 800; letter-spacing: 1.3px; color: #FAF9F0;
+  }
+  .ks-game-cover {
+    flex: 1; overflow: hidden; position: relative; border-radius: 0 0 5px 5px;
+    background: linear-gradient(155deg, #2C3E50, #516A7D);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  }
+  .ks-game-case.switch .ks-game-cover { border-radius: 5px; }
+  .ks-game-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ks-game-cover-fallback {
+    width: 100%; height: 100%; padding: 14px 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(160deg, #354E63 0%, #5F7763 58%, #B99B70 100%);
+    color: #FAF9F0;
+  }
+  .ks-nsw-badge {
+    position: absolute; top: 0; left: 0; width: 28px; height: 28px;
+    background: #C4473D; color: #FFF; font-size: 6.5px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; border-radius: 0 0 4px 0; letter-spacing: 0.4px; z-index: 3;
+  }
+
+  /* 3. 紀念明信片（正面純美照＋復古郵戳） */
+  .ks-postcard {
+    background: #FBF9F2; border-radius: 16px; padding: 8px;
+    border: 1px solid rgba(13,27,42,0.10); box-shadow: 0 10px 24px rgba(13,27,42,0.09);
+    cursor: pointer; position: relative; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ks-postcard:active { transform: scale(0.96); }
+  .ks-pc-inner { border: 1px solid rgba(13,27,42,0.10); border-radius: 10px; padding: 6px; }
+  .ks-pc-photo {
+    width: 100%; aspect-ratio: 4 / 3.8; border-radius: 6px; overflow: hidden; position: relative;
+    background: linear-gradient(145deg, #D5CCB6, #A89C84);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ks-pc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ks-postmark {
+    position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border-radius: 50%;
+    border: 1.3px solid rgba(13,27,42,0.62); background: rgba(250,249,240,0.78);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transform: rotate(-10deg); font-size: 6.5px; font-weight: 900; color: var(--plum-noir-dark); line-height: 1.15;
+  }
+  .ks-pc-cap { margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .ks-pc-title { font-family: 'Noto Serif TC', serif; font-size: 12.5px; font-weight: 900; color: var(--plum-noir-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Timeline & Ranked Lists */
+  .exp-tl-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 16px; }
+  .exp-tl-row {
+    background: var(--cloud-cream-pure); border-radius: 18px; padding: 10px 12px;
+    border: 1px solid rgba(13,27,42,0.08); display: flex; align-items: center; gap: 11px;
+    cursor: pointer; box-shadow: 0 6px 16px rgba(13,27,42,0.05);
+  }
+  .exp-tl-thumb {
+    width: 48px; height: 60px; border-radius: 9px; overflow: hidden; flex-shrink: 0;
+    background: linear-gradient(145deg, #354E63, #778D7A);
+    display: flex; align-items: center; justify-content: center; color: #FAF9F0; font-size: 18px;
+  }
+  .exp-tl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .exp-tl-rank { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700; width: 28px; text-align: center; color: #C98B3B; flex-shrink: 0; }
+
+  /* 3D 實體遊戲盒開盒 ＆ 3D 明信片翻面詳情視窗 */
+  .exp-detail-shell {
+    width: min(92vw, 356px); display: flex; flex-direction: column; align-items: center;
+  }
+  .exp-detail-bar {
+    width: 100%; display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px;
+  }
+  .exp-bar-pill {
+    height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(250,249,240,0.92); color: var(--plum-noir-dark);
+    font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .gb-3d-stage { width: 100%; min-height: 468px; position: relative; perspective: 1350px; }
+  .gb-3d-inner-tray {
+    width: 100%; min-height: 468px; border-radius: 16px; padding: 10px;
+    display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 26px 54px rgba(0,0,0,0.45), inset 0 1px 2px rgba(255,255,255,0.4);
+  }
+  .gb-3d-inner-tray.ps5 { background: linear-gradient(155deg, rgba(28,96,192,0.95), rgba(14,50,112,0.98)); }
+  .gb-3d-inner-tray.switch { background: linear-gradient(155deg, #E8E6DE, #D2D5DC); }
+  .gb-3d-inner-tray.pc { background: linear-gradient(155deg, #273A4F, #0D1B2A); }
+  .gb-3d-inner-tray.mobile { background: linear-gradient(155deg, #6A8370, #425747); }
+  .gb-media-tray {
+    height: 152px; border-radius: 10px; position: relative;
+    background: rgba(8,22,48,0.34); border: 1px solid rgba(255,255,255,0.16);
+    display: flex; align-items: center; justify-content: center; gap: 15px; padding: 10px;
+  }
+  .gb-3d-inner-tray.switch .gb-media-tray { background: rgba(13,27,42,0.08); border-color: rgba(13,27,42,0.12); }
+  .gb-disc {
+    width: 122px; height: 122px; border-radius: 50%; flex-shrink: 0;
+    background: conic-gradient(from 25deg, #D7E4EC, #F3DFD6, #DDE9DC, #CAD9EC, #F1E8CE, #D5D2EB, #D7E4EC);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(255,255,255,0.55);
+    display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  }
+  .gb-disc-art {
+    position: absolute; inset: 8px; border-radius: 50%; overflow: hidden;
+    background: linear-gradient(150deg, rgba(24,52,78,0.84), rgba(119,141,122,0.74), rgba(212,175,112,0.82));
+    -webkit-mask-image: radial-gradient(circle, transparent 27%, #000 28%);
+    mask-image: radial-gradient(circle, transparent 27%, #000 28%);
+  }
+  .gb-disc-art img { width: 100%; height: 100%; object-fit: cover; opacity: 0.78; }
+  .gb-disc-hub {
+    width: 34px; height: 34px; border-radius: 50%; z-index: 3;
+    background: rgba(240,245,252,0.92); border: 2.5px solid rgba(18,62,134,0.55);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gb-disc-hub::after { content: ""; width: 13px; height: 13px; border-radius: 50%; background: #14438F; }
+  .gb-cartridge {
+    width: 74px; height: 100px; border-radius: 8px 8px 5px 5px;
+    background: linear-gradient(160deg, #3B4048, #23272E);
+    padding: 7px 6px 13px; box-shadow: 0 10px 20px rgba(0,0,0,0.28); display: flex; flex-direction: column; flex-shrink: 0;
+  }
+  .gb-cart-sticker { flex: 1; border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,0.24); background: #5F7763; }
+  .gb-cart-sticker img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gb-manual {
+    flex: 1; border-radius: 11px; background: var(--cloud-cream-pure); color: var(--plum-noir-dark);
+    padding: 13px 14px; box-shadow: 0 8px 22px rgba(0,0,0,0.24);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .gb-dual-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+  .gb-score-card {
+    background: var(--cloud-cream); border-radius: 11px; padding: 8px 9px; border: 1px solid rgba(13,27,42,0.07);
+  }
+  .gb-3d-lid {
+    position: absolute; inset: 0; border-radius: 16px; overflow: hidden;
+    transform-origin: left center; transform: rotateY(0deg);
+    transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease;
+    backface-visibility: hidden; pointer-events: none; z-index: 8;
+  }
+  .gb-3d-stage.swung-open .gb-3d-lid { transform: rotateY(-135deg); opacity: 0; }
+
+  .pc-3d-stage { width: 100%; height: 452px; perspective: 1300px; cursor: pointer; }
+  .pc-3d-card {
+    width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pc-3d-card.flipped { transform: rotateY(180deg); }
+  .pc-face {
+    position: absolute; inset: 0; border-radius: 24px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: #FBF9F2; color: var(--plum-noir-dark);
+    padding: 13px; box-shadow: 0 26px 52px rgba(0,0,0,0.40); display: flex; flex-direction: column;
+  }
+  .pc-face.back { transform: rotateY(180deg); }
+  .pc-face-frame { flex: 1; border: 1px solid rgba(13,27,42,0.12); border-radius: 15px; padding: 14px; display: flex; flex-direction: column; min-height: 0; }
+  .pc-back-split {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: 1.38fr 1fr; gap: 11px;
+    margin-top: 10px; padding-top: 11px; border-top: 1px solid rgba(13,27,42,0.12);
+  }
+  .pc-back-left {
+    border-right: 1px solid rgba(13,27,42,0.12); padding-right: 10px;
+    display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; scrollbar-width: none;
+  }
+  .pc-stamp-box {
+    width: 82px; margin-left: auto; padding: 8px 6px; text-align: center;
+    background: rgba(184,82,72,0.10); border: 1.5px dashed rgba(184,82,72,0.45); border-radius: 6px;
+  }
+  .pc-addr-line {
+    height: 22px; border-bottom: 1px solid rgba(13,27,42,0.15);
+    font-size: 10px; font-weight: 700; color: var(--brushed-pewter);
+    display: flex; align-items: flex-end; padding-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .exp-carrier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .exp-carrier-opt {
+    border-radius: 12px; border: 1.5px solid rgba(13,27,42,0.12); background: var(--cloud-cream);
+    padding: 8px 5px; text-align: center; cursor: pointer; font-family: inherit;
+    font-size: 11px; font-weight: 800; color: var(--plum-noir-dark);
+  }
+  .exp-carrier-opt.active { border-color: var(--plum-noir-dark); background: #FFFFFF; box-shadow: 0 5px 12px rgba(13,27,42,0.10); }
+
+  /* 寫日記頁：獨立地點與地圖連結解析列 ＋ 底部安全距離 */
+  .diary-loc-row { display: flex; gap: 6px; align-items: center; }
+  .diary-map-parse-btn {
+    height: 42px; padding: 0 11px; border-radius: 14px; border: none; flex-shrink: 0;
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .diary-geo-pill {
+    margin-top: 7px; padding: 7px 11px; border-radius: 12px;
+    background: rgba(119,141,122,0.18); color: #2D4736;
+    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .gmap-choice-btn {
+    width: 100%; padding: 13px 15px; border-radius: 16px; border: 1px solid rgba(13,27,42,0.10);
+    background: var(--cloud-cream); color: var(--plum-noir-dark); text-align: left; cursor: pointer;
+    font-family: inherit; display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; font-weight: 900; margin-bottom: 8px;
+  }
+  .gmap-choice-btn.primary { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: var(--plum-noir-dark); }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -3287,6 +3625,49 @@
   <div class="diary-modal-card" id="postDetailModalContent"></div>
 </div>
 
+<!-- 雙人體驗誌 3D 實體紀念物詳情彈窗（開盒遊戲片 / 翻面明信片 / 電影票根） -->
+<div class="modal-overlay" id="expDetailModal" style="z-index:2340;" onclick="if(event.target===this)closeExpDetailModal()">
+  <div class="exp-detail-shell" id="expDetailModalShell"></div>
+</div>
+
+<!-- 新增／編輯雙人體驗誌彈窗 -->
+<div class="modal-overlay" id="expEditModal" style="z-index:2350;" onclick="if(event.target===this)closeExpEditModal()">
+  <div class="modal-panel compact" style="max-height:88dvh;display:flex;flex-direction:column;">
+    <div class="event-modal-head" style="flex-shrink:0;">
+      <h3 id="expModalTitle" style="margin:0;font-size:15.5px;font-weight:900;">新增體驗紀念</h3>
+      <button type="button" class="event-modal-close" onclick="closeExpEditModal()">✕</button>
+    </div>
+    <div id="expEditModalBody" style="overflow-y:auto;scrollbar-width:none;padding-bottom:6px;"></div>
+    <div style="display:flex;gap:8px;flex-shrink:0;padding-top:8px;border-top:1px solid rgba(13,27,42,0.07);">
+      <button type="button" id="expDeleteBtn" style="display:none;align-items:center;justify-content:center;line-height:1;height:42px;padding:0 16px;border-radius:99px;border:1px solid rgba(184,82,72,0.28);background:rgba(184,82,72,0.10);color:var(--unread-terra-deep);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;flex-shrink:0;" onclick="askDeleteCurrentExp()">刪除</button>
+      <button type="button" id="expSaveBtn" class="submit-pill-btn" style="flex:1;height:42px;font-size:13px;margin-bottom:0;" onclick="confirmSaveExperience()">收進體驗誌</button>
+    </div>
+  </div>
+</div>
+
+<!-- Google Maps 分享進入 App 三選一快捷視窗 -->
+<div class="modal-overlay" id="gmapShareChoiceModal" style="z-index:2360;" onclick="if(event.target===this)closeGmapShareChoiceModal()">
+  <div class="modal-panel compact">
+    <div class="event-modal-head">
+      <h3 style="margin:0;font-size:15.5px;font-weight:900;">📍 Google Maps 地點</h3>
+      <button type="button" class="event-modal-close" onclick="closeGmapShareChoiceModal()">✕</button>
+    </div>
+    <div id="gmapSharePreviewBox" style="background:var(--cloud-cream);border-radius:16px;padding:12px 14px;border:1px solid rgba(13,27,42,0.08);margin-bottom:12px;">
+      <div id="gmapShareNameText" style="font-size:14px;font-weight:900;color:var(--plum-noir-dark);">解析地點中...</div>
+      <div id="gmapShareSubText" class="tab-num" style="font-size:11px;font-weight:700;color:var(--brushed-pewter);margin-top:3px;">正在展開地圖連結</div>
+    </div>
+    <button type="button" class="gmap-choice-btn primary" onclick="routeGmapShareTo('diary')">
+      <span>📖 寫成今天的日記</span><span>›</span>
+    </button>
+    <button type="button" class="gmap-choice-btn" onclick="routeGmapShareTo('exp')">
+      <span>📮 記成「一起做的事」明信片</span><span>›</span>
+    </button>
+    <button type="button" class="gmap-choice-btn" style="margin-bottom:0;" onclick="routeGmapShareTo('post')">
+      <span>🔖 存進貼文收藏夾</span><span>›</span>
+    </button>
+  </div>
+</div>
+
 <!-- 全螢幕 S Pen 雙人留言黑板工作室 -->
 <div class="cb-studio-overlay" id="chalkboardStudioModal">
   <div class="cb-studio-top">
@@ -3631,7 +4012,15 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 4.5.0 · 最新</span><span class="cl-date">2026/12/16</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 4.6.0 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <ul class="cl-list">
+            <li>「所有收藏」頂部新增「藏品預購 ｜ 體驗誌」切換，打造雙人實體紀念空間：復古電影票根、純封面 3D 開盒實體遊戲片（PS5 / Switch / PC）與 3D 翻面紀念明信片，支援雙人並排評分、默契印章、願望清單與自訂分類</li>
+            <li>寫日記頁正式拆分獨立「標題」與「地點（含縣市選單與 Google Maps 連結自動解析座標）」兩欄，並加寬底部按鈕安全留白</li>
+            <li>支援從 Google Maps 直接「分享」進 App 跳出三選一快捷分流（寫日記 / 記成一起做的事明信片 / 存貼文）</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.5.0</span><span class="cl-date">2026/12/16</span></div>
           <ul class="cl-list">
             <li>貼文收藏全面改用 A1/B1/C1 真 DOM 景深動畫架構，徹底移除覆蓋層假影，根治收回比例突變與底部資料夾列切換陰影閃爍</li>
             <li>升級 4 款奶油北歐雜誌卡片版型（保留 Kinfolk、Casa BRUTUS，新增 Cereal 藝廊明信片與 &amp;Premium 印刷格線誌，移除 POPEYE）</li>
@@ -3885,6 +4274,30 @@ let events = JSON.parse(localStorage.getItem('my_couple_events_v1') || '[]');
 let eventCategories = JSON.parse(localStorage.getItem('my_event_categories_v1') || 'null') || DEFAULT_EVENT_CATEGORIES.slice();
 let milestones = JSON.parse(localStorage.getItem('my_couple_milestones_v1') || 'null') || { startDate: '', countdowns: [] };
 let myUserIdentity = localStorage.getItem('my_diary_identity_v1') || '帥氣實實';
+const DEFAULT_EXPERIENCE_CATEGORIES = ['電影影集', '遊戲', '一起做的事'];
+let experiences = JSON.parse(localStorage.getItem('my_couple_experiences_v1') || '[]');
+let experienceCategories = JSON.parse(localStorage.getItem('my_experience_categories_v1') || 'null') || DEFAULT_EXPERIENCE_CATEGORIES.slice();
+let allTabSubMode = 'items';     // 'items' | 'exp'
+let expStatusFilter = 'done';    // 'done' | 'wish'
+let expCatFilter = 'ALL';
+let expViewMode = 'gallery';     // 'gallery' | 'timeline' | 'rank'
+let tempDiaryLat = null;
+let tempDiaryLng = null;
+let tempDiaryMapUrl = '';
+const TW_CITY_OPTIONS = [
+  '', '台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市',
+  '基隆市', '新竹市', '新竹縣', '苗栗縣', '彰化縣', '南投縣',
+  '雲林縣', '嘉義市', '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣',
+  '台東縣', '澎湖縣', '金門縣', '連江縣', '日本', '海外'
+];
+function getDiaryDisplayTitle(d) {
+  if (!d) return '美好回憶';
+  const t = String(d.title || '').trim();
+  if (t) return t;
+  const loc = String(d.location || '').trim();
+  if (loc && loc !== '（未填地點草稿）') return loc;
+  return '美好回憶';
+}
 
 const DEFAULT_SHARED_POST_FOLDERS = [
   { id: 'f_food', name: '美食口袋', icon: '🍜', tone: 'jade' },
@@ -3912,7 +4325,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.5.0';
+const APP_WEB_VERSION = '4.6.0';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -4603,6 +5016,18 @@ window.addEventListener('popstate', function() {
     closeProfileModal();
     return;
   }
+  if (document.getElementById('gmapShareChoiceModal') && document.getElementById('gmapShareChoiceModal').classList.contains('open')) {
+    closeGmapShareChoiceModal();
+    return;
+  }
+  if (document.getElementById('expEditModal') && document.getElementById('expEditModal').classList.contains('open')) {
+    closeExpEditModal();
+    return;
+  }
+  if (document.getElementById('expDetailModal') && document.getElementById('expDetailModal').classList.contains('open')) {
+    closeExpDetailModal();
+    return;
+  }
   if (document.getElementById('postFolderModal').classList.contains('open')) {
     closePostFolderModal();
     return;
@@ -5070,12 +5495,16 @@ function jumpToCalendarDate(dateStr, targetSubTab) {
 
 function autoBackupTypingDiary() {
   const dateEl = document.getElementById('d_date');
+  const titleEl = document.getElementById('d_title');
   const locEl = document.getElementById('d_location');
+  const cityEl = document.getElementById('d_city');
   const contEl = document.getElementById('d_content');
   if (!dateEl || !locEl || !contEl) return;
+  const title = titleEl ? titleEl.value.trim() : '';
   const loc = locEl.value.trim();
+  const city = cityEl ? cityEl.value.trim() : '';
   const cont = contEl.value.trim();
-  if (!loc && !cont && tempDiaryPhotos.length === 0) return;
+  if (!title && !loc && !cont && tempDiaryPhotos.length === 0) return;
   try {
     const backup = {
       draftId: editingDraftId || '',
@@ -5083,7 +5512,12 @@ function autoBackupTypingDiary() {
       date: dateEl.value.trim() || selectedCalDate,
       timePoint: document.getElementById('d_time') ? document.getElementById('d_time').value.trim() : '',
       withWho: document.getElementById('d_who') ? document.getElementById('d_who').value.trim() : '',
+      title: title,
       location: loc,
+      city: city,
+      lat: tempDiaryLat,
+      lng: tempDiaryLng,
+      mapUrl: tempDiaryMapUrl,
       content: cont,
       savedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
@@ -5095,12 +5529,14 @@ function saveDiaryAsDraft() {
   const dateVal = (document.getElementById('d_date').value || '').trim() || selectedCalDate;
   const timeVal = (document.getElementById('d_time').value || '').trim() || '19:00';
   const whoVal = (document.getElementById('d_who').value || '').trim() || '實實 & 寶寶';
+  const titleVal = (document.getElementById('d_title')?.value || '').trim();
   const locVal = (document.getElementById('d_location').value || '').trim();
+  const cityVal = (document.getElementById('d_city')?.value || '').trim();
   const contentVal = (document.getElementById('d_content').value || '').trim();
   const photosCopy = tempDiaryPhotos.slice();
 
-  if (!locVal && !contentVal && photosCopy.length === 0) {
-    showAutoPopup('⚠️', '草稿內容為空', '請至少輸入地點、內容或選取照片再暫存', 1600);
+  if (!titleVal && !locVal && !contentVal && photosCopy.length === 0) {
+    showAutoPopup('⚠️', '草稿內容為空', '請至少輸入標題、地點、內容或選取照片再暫存', 1600);
     return;
   }
 
@@ -5111,7 +5547,12 @@ function saveDiaryAsDraft() {
     date: dateVal,
     timePoint: timeVal,
     withWho: whoVal,
-    location: locVal || '（未填地點草稿）',
+    title: titleVal,
+    location: locVal || (titleVal ? '' : '（未填地點草稿）'),
+    city: cityVal,
+    lat: tempDiaryLat,
+    lng: tempDiaryLng,
+    mapUrl: tempDiaryMapUrl,
     content: contentVal,
     photos: photosCopy,
     photo: photosCopy[0] || '',
@@ -5134,6 +5575,9 @@ function saveDiaryAsDraft() {
   editingDiaryId = null;
   tempDiaryPhotos = [];
   tempDiaryBoards = [];
+  tempDiaryLat = null;
+  tempDiaryLng = null;
+  tempDiaryMapUrl = '';
   selectedCalDate = dateVal;
   const parts = dateVal.split('/');
   if (parts.length >= 2) {
@@ -5152,13 +5596,16 @@ function openDraftForContinue(draftId) {
   selectedCalDate = dr.date || selectedCalDate;
   tempDiaryPhotos = Array.isArray(dr.photos) ? dr.photos.slice() : [];
   tempDiaryBoards = Array.isArray(dr.boards) ? JSON.parse(JSON.stringify(dr.boards)) : [];
+  tempDiaryLat = (dr.lat !== undefined && dr.lat !== null && dr.lat !== '') ? Number(dr.lat) : null;
+  tempDiaryLng = (dr.lng !== undefined && dr.lng !== null && dr.lng !== '') ? Number(dr.lng) : null;
+  tempDiaryMapUrl = dr.mapUrl || '';
   switchTab('diary');
 }
 
 function askDeleteDiaryDraft(draftId, evt) {
   if (evt) evt.stopPropagation();
   const dr = diaryDrafts.find(x => String(x.draftId) === String(draftId));
-  const label = dr ? `${dr.date} · ${dr.location}` : '此篇本機草稿';
+  const label = dr ? `${dr.date} · ${getDiaryDisplayTitle(dr)}` : '此篇本機草稿';
   openConfirmModal('確定刪除本機草稿？', `即將移除「${label}」，刪除後將無法復原。`, () => {
     diaryDrafts = diaryDrafts.filter(x => String(x.draftId) !== String(draftId));
     if (editingDraftId === draftId) {
@@ -5181,8 +5628,14 @@ function restoreAutoSavedTyping() {
     if (document.getElementById('d_date')) document.getElementById('d_date').value = b.date || selectedCalDate;
     if (b.timePoint) initDiaryTimeWheelsFromValue(b.timePoint);
     if (document.getElementById('d_who')) document.getElementById('d_who').value = b.withWho || '';
+    if (document.getElementById('d_title')) document.getElementById('d_title').value = b.title || '';
     if (document.getElementById('d_location')) document.getElementById('d_location').value = b.location || '';
+    if (document.getElementById('d_city')) document.getElementById('d_city').value = b.city || '';
     if (document.getElementById('d_content')) document.getElementById('d_content').value = b.content || '';
+    tempDiaryLat = (b.lat !== undefined && b.lat !== null && b.lat !== '') ? Number(b.lat) : null;
+    tempDiaryLng = (b.lng !== undefined && b.lng !== null && b.lng !== '') ? Number(b.lng) : null;
+    tempDiaryMapUrl = b.mapUrl || '';
+    updateDiaryGeoBadgeUI();
     localStorage.removeItem('my_diary_autosave_v1');
     showAutoPopup('✅', '已恢復上次輸入內容', '', 1200);
   } catch (e) {}
@@ -5643,6 +6096,8 @@ function saveLocal() {
     localStorage.setItem('my_local_private_post_folders_v1', JSON.stringify(privatePostFolders));
     localStorage.setItem('my_cloud_brands', JSON.stringify(cloudBrands));
     localStorage.setItem('my_doll_brands', JSON.stringify(dollBrands));
+    localStorage.setItem('my_couple_experiences_v1', JSON.stringify(experiences));
+    localStorage.setItem('my_experience_categories_v1', JSON.stringify(experienceCategories));
   } catch (e) {}
   updateDockUnreadBadge();
   if (typeof syncDiaryWidgetToNative === 'function') syncDiaryWidgetToNative();
@@ -6257,7 +6712,7 @@ function buildHomeMemSheetInnerHtml(entry) {
       <span class="mem-stack-pill">${escHtml(formatWithWhoDisplay(d.withWho))}${(likes.length || notes.length) ? ` · ♥${likes.length}` : ''}</span>
     </div>
     <div class="mem-stack-bottom">
-      <div class="mem-stack-loc">${escHtml(d.location || '美好回憶')}</div>
+      <div class="mem-stack-loc">${escHtml(getDiaryDisplayTitle(d))}</div>
       ${d.content ? `<div class="mem-stack-sub">${escHtml(d.content)}</div>` : ''}
     </div>
   `;
@@ -7189,7 +7644,24 @@ function handleAllSearch(v) {
   if (listEl) listEl.innerHTML = renderAllItemsListHtml(filtered);
 }
 
+function setAllTabSubMode(m) {
+  allTabSubMode = (m === 'exp') ? 'exp' : 'items';
+  nativeHaptic('light');
+  renderScreen();
+}
+
 function renderAllTab() {
+  const topSegHtml = `
+    <div class="all-sub-seg">
+      <button type="button" class="${allTabSubMode === 'items' ? 'active' : ''}" onclick="setAllTabSubMode('items')">藏品預購</button>
+      <button type="button" class="${allTabSubMode === 'exp' ? 'active' : ''}" onclick="setAllTabSubMode('exp')">體驗誌</button>
+    </div>
+  `;
+
+  if (allTabSubMode === 'exp') {
+    return renderExperienceJournalTabHtml(topSegHtml);
+  }
+
   const countAll = items.length;
   const countShi = items.filter(x => x.buyer === '帥氣實實').length;
   const countBao = items.filter(x => x.buyer === '可愛寶寶').length;
@@ -7208,8 +7680,8 @@ function renderAllTab() {
   return `
     <div class="header-row" style="margin-bottom:10px;">
       <div>
-        <h1 class="greet-title">所有收藏品</h1>
-        <p class="greet-sub tab-num" id="allSubTotalText">共 ${filtered.length} 件 · 合計 $${subTotal.toLocaleString()}</p>
+        ${topSegHtml}
+        <p class="greet-sub tab-num" id="allSubTotalText" style="margin-top:5px;">共 ${filtered.length} 件 · 合計 $${subTotal.toLocaleString()}</p>
       </div>
       <div class="header-icons">
         <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
@@ -7241,6 +7713,765 @@ function renderAllTab() {
       ${renderAllItemsListHtml(filtered)}
     </div>
   `;
+}
+
+// =========================================================
+// 🎟️ 💿 📮 v4.6.0 雙人實體紀念體驗誌引擎（電影票根 / 3D開盒遊戲片 / 翻面明信片）
+// =========================================================
+function getAllExperienceCategories() {
+  const seen = {};
+  const out = [];
+  const pushOne = (c) => {
+    const s = String(c || '').trim();
+    if (!s || seen[s]) return;
+    seen[s] = true;
+    out.push(s);
+  };
+  DEFAULT_EXPERIENCE_CATEGORIES.forEach(pushOne);
+  (experienceCategories || []).forEach(pushOne);
+  (experiences || []).forEach(x => { if (x && x.cat) pushOne(x.cat); });
+  return out;
+}
+
+function getExpChemistryStamp(it) {
+  if (!it || it.status === 'wish') return '願望清單';
+  const s = Number(it.sScore) || 0;
+  const b = Number(it.bScore) || 0;
+  if (s <= 0 && b <= 0) return '雙人收藏';
+  if (s > 0 && b > 0) {
+    const avg = (s + b) / 2;
+    const diff = Math.abs(s - b);
+    if (avg >= 4.7 && diff <= 0.5) return '一致神作';
+    if (diff >= 1.5) return '口味大戰';
+  }
+  return '默契好評';
+}
+
+function setExpStatusFilter(st) { expStatusFilter = (st === 'wish') ? 'wish' : 'done'; nativeHaptic('tick'); renderScreen(); }
+function setExpCatFilter(c) { expCatFilter = c || 'ALL'; nativeHaptic('tick'); renderScreen(); }
+function setExpViewMode(v) { expViewMode = ['gallery', 'timeline', 'rank'].includes(v) ? v : 'gallery'; nativeHaptic('tick'); renderScreen(); }
+
+function renderExpGalleryCardHtml(it) {
+  const cover = String(it.cover || '').trim();
+  const title = it.title || '未命名紀念';
+
+  // 1. 純粹實體遊戲盒封面（PS5 / Switch / PC / 手遊，架上絕無多餘日期與評分遮擋）
+  if (it.carrier === 'gamebox') {
+    const plat = ['ps5', 'switch', 'pc', 'mobile'].includes(it.platform) ? it.platform : 'ps5';
+    const topStrip = plat === 'ps5'
+      ? `<div class="ks-ps5-top">PS5</div>`
+      : (plat === 'pc' ? `<div class="ks-pc-top">STEAM · PC</div>` : (plat === 'mobile' ? `<div class="ks-pc-top" style="background:rgba(46,66,51,0.92);">MOBILE</div>` : ''));
+    const nswCorner = plat === 'switch' ? `<div class="ks-nsw-badge">NSW</div>` : '';
+    const coverInner = cover
+      ? `<img src="${escHtml(cover)}" loading="lazy" decoding="async" alt="">`
+      : `<div class="ks-game-cover-fallback"><div style="font-size:28px;margin-bottom:8px;">🎮</div><div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:900;line-height:1.35;">${escHtml(title)}</div></div>`;
+    return `
+      <div class="ks-game-case ${plat}" onclick="openExpDetailModal('${escJsAttr(it.id)}')">
+        ${topStrip}
+        <div class="ks-game-cover">${coverInner}${nswCorner}</div>
+      </div>
+    `;
+  }
+
+  // 2. 復古電影票根
+  if (it.carrier === 'ticket') {
+    const sTxt = Number(it.sScore) > 0 ? Number(it.sScore).toFixed(1) : '—';
+    const bTxt = Number(it.bScore) > 0 ? Number(it.bScore).toFixed(1) : '—';
+    return `
+      <div class="ks-ticket" onclick="openExpDetailModal('${escJsAttr(it.id)}')">
+        <div class="ks-ticket-top">
+          <div class="ks-ticket-kicker">
+            <span>${escHtml(it.cat || 'CINEMA')}</span>
+            <span class="ks-stamp">${escHtml(getExpChemistryStamp(it))}</span>
+          </div>
+          <div class="ks-ticket-poster">
+            ${cover ? `<img src="${escHtml(cover)}" loading="lazy" decoding="async" alt="">` : `<span style="font-size:32px;opacity:0.75;">🎬</span>`}
+          </div>
+          <div class="ks-ticket-title">${escHtml(title)}</div>
+          <div class="ks-ticket-meta tab-num">${escHtml(it.date || (it.status === 'wish' ? '願望清單' : ''))}${it.venue ? ' · ' + escHtml(it.venue) : ''}</div>
+        </div>
+        <div class="ks-ticket-perf"><div class="ks-ticket-dash"></div></div>
+        <div class="ks-ticket-stub">
+          <div class="ks-dual-mini tab-num">
+            <span>實 <span class="star">★</span>${sTxt}</span>
+            <span>寶 <span class="star">★</span>${bTxt}</span>
+          </div>
+          <div class="ks-barcode"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 3. 紀念明信片（正面純淨照片 ＋ 角落復古郵戳）
+  const pmDate = String(it.date || '').length >= 10 ? String(it.date).slice(5, 10) : (it.date || 'WISH');
+  const pmCity = String(it.city || 'TW').replace(/[市縣]/g, '').slice(0, 4);
+  return `
+    <div class="ks-postcard" onclick="openExpDetailModal('${escJsAttr(it.id)}')">
+      <div class="ks-pc-inner">
+        <div class="ks-pc-photo">
+          ${cover ? `<img src="${escHtml(cover)}" loading="lazy" decoding="async" alt="">` : `<span style="font-size:32px;opacity:0.6;">📮</span>`}
+          <div class="ks-postmark tab-num">
+            <span>${escHtml(pmDate)}</span>
+            <span>${escHtml(pmCity)}</span>
+          </div>
+        </div>
+        <div class="ks-pc-cap">
+          <div class="ks-pc-title">${escHtml(title)}</div>
+          ${it.location ? `<span style="font-size:9.5px;flex-shrink:0;">📍</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderExperienceJournalTabHtml(topSegHtml) {
+  const allCats = getAllExperienceCategories();
+  const byStatus = (experiences || []).filter(x => (x.status || 'done') === expStatusFilter);
+  const filtered = (expCatFilter === 'ALL') ? byStatus : byStatus.filter(x => String(x.cat) === String(expCatFilter));
+  const sorted = filtered.slice().sort((a, b) => String(b.date || b.updatedAt || b.id || '').localeCompare(String(a.date || a.updatedAt || a.id || '')));
+
+  const doneMovies = (experiences || []).filter(x => (x.status || 'done') === 'done' && x.carrier === 'ticket').length;
+  const doneGames  = (experiences || []).filter(x => (x.status || 'done') === 'done' && x.carrier === 'gamebox').length;
+  const doneActs   = (experiences || []).filter(x => (x.status || 'done') === 'done' && x.carrier === 'postcard').length;
+
+  let listHtml = '';
+  if (sorted.length === 0) {
+    listHtml = `
+      <div style="text-align:center;padding:42px 18px;border-radius:24px;background:var(--cloud-cream-pure);border:1px solid rgba(13,27,42,0.08);box-shadow:0 8px 22px rgba(13,27,42,0.05);">
+        <div style="font-size:32px;margin-bottom:8px;">${expStatusFilter === 'wish' ? '✨' : '🎟️'}</div>
+        <div style="font-size:14px;font-weight:900;color:var(--plum-noir-dark);margin-bottom:12px;">${expStatusFilter === 'wish' ? '尚無願望清單' : '尚無體驗紀念'}</div>
+        <button type="button" class="mag-link-pill mag-v1-cta" style="padding:9px 18px;font-size:12px;" onclick="openExpEditModal()">＋ 新增第一筆紀念</button>
+      </div>
+    `;
+  } else if (expViewMode === 'gallery') {
+    listHtml = `<div class="exp-gallery-grid">${sorted.map(renderExpGalleryCardHtml).join('')}</div>`;
+  } else if (expViewMode === 'timeline') {
+    listHtml = `
+      <div class="exp-tl-list">
+        ${sorted.map(it => {
+          const ico = it.carrier === 'gamebox' ? '🎮' : (it.carrier === 'ticket' ? '🎬' : '📮');
+          const sTxt = Number(it.sScore) > 0 ? Number(it.sScore).toFixed(1) : '—';
+          const bTxt = Number(it.bScore) > 0 ? Number(it.bScore).toFixed(1) : '—';
+          return `
+            <div class="exp-tl-row" onclick="openExpDetailModal('${escJsAttr(it.id)}')">
+              <div class="exp-tl-thumb">${it.cover ? `<img src="${escHtml(it.cover)}" loading="lazy" decoding="async" alt="">` : ico}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);">${escHtml(it.cat)}${it.date ? ' · <span class="tab-num">' + escHtml(it.date) + '</span>' : ''}</div>
+                <div style="font-family:'Noto Serif TC',serif;font-size:14.5px;font-weight:900;color:var(--plum-noir-dark);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.title || '未命名')}</div>
+                <div class="tab-num" style="font-size:11px;font-weight:700;color:var(--brushed-pewter);margin-top:3px;">${it.status === 'wish' ? '願望清單' : `實實 ★${sTxt} · 寶寶 ★${bTxt}`}</div>
+              </div>
+              <span class="ks-stamp">${escHtml(getExpChemistryStamp(it))}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else {
+    const ranked = sorted.slice().sort((a, b) => {
+      const avgA = ((Number(a.sScore) || 0) + (Number(a.bScore) || 0)) / ((Number(a.sScore) > 0 ? 1 : 0) + (Number(a.bScore) > 0 ? 1 : 0) || 1);
+      const avgB = ((Number(b.sScore) || 0) + (Number(b.bScore) || 0)) / ((Number(b.sScore) > 0 ? 1 : 0) + (Number(b.bScore) > 0 ? 1 : 0) || 1);
+      return avgB - avgA;
+    });
+    listHtml = `
+      <div class="exp-tl-list">
+        ${ranked.map((it, i) => {
+          const ico = it.carrier === 'gamebox' ? '🎮' : (it.carrier === 'ticket' ? '🎬' : '📮');
+          const cnt = (Number(it.sScore) > 0 ? 1 : 0) + (Number(it.bScore) > 0 ? 1 : 0);
+          const avg = cnt > 0 ? (((Number(it.sScore) || 0) + (Number(it.bScore) || 0)) / cnt).toFixed(2) : '—';
+          return `
+            <div class="exp-tl-row" onclick="openExpDetailModal('${escJsAttr(it.id)}')">
+              <div class="exp-tl-rank tab-num">${String(i + 1).padStart(2, '0')}</div>
+              <div class="exp-tl-thumb">${it.cover ? `<img src="${escHtml(it.cover)}" loading="lazy" decoding="async" alt="">` : ico}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-family:'Noto Serif TC',serif;font-size:14.5px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.title || '未命名')}</div>
+                <div class="tab-num" style="font-size:11px;font-weight:800;color:var(--brushed-pewter);margin-top:3px;">雙人平均 ★ ${avg} · ${escHtml(it.cat)}</div>
+              </div>
+              <span class="ks-stamp">${escHtml(getExpChemistryStamp(it))}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="header-row" style="margin-bottom:10px;">
+      <div>
+        ${topSegHtml}
+        <p class="greet-sub tab-num" style="margin-top:5px;">共 ${(experiences || []).length} 筆雙人紀念</p>
+      </div>
+      <div class="header-icons">
+        <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
+        <div class="bell-btn" onclick="openCloudModal()">${UI_SVG.cloud}</div>
+        <div class="bell-btn" style="background:var(--plum-noir-dark);color:var(--cloud-cream-pure);" onclick="openExpEditModal()">${UI_SVG.plus}</div>
+      </div>
+    </div>
+
+    <div class="exp-stats-row tab-num">
+      <div class="exp-stat-tile"><div class="exp-stat-num">${doneMovies}</div><div class="exp-stat-lbl">電影票根</div></div>
+      <div class="exp-stat-tile"><div class="exp-stat-num">${doneGames}</div><div class="exp-stat-lbl">遊戲實體盒</div></div>
+      <div class="exp-stat-tile"><div class="exp-stat-num">${doneActs}</div><div class="exp-stat-lbl">紀念明信片</div></div>
+    </div>
+
+    <div class="exp-ctrl-bar">
+      <div class="exp-status-seg">
+        <button type="button" class="${expStatusFilter === 'done' ? 'active' : ''}" onclick="setExpStatusFilter('done')">已完成</button>
+        <button type="button" class="${expStatusFilter === 'wish' ? 'active' : ''}" onclick="setExpStatusFilter('wish')">願望清單</button>
+      </div>
+      <div class="exp-view-seg">
+        <button type="button" class="${expViewMode === 'gallery' ? 'active' : ''}" aria-label="紀念牆" onclick="setExpViewMode('gallery')">${UI_SVG.grid}</button>
+        <button type="button" class="${expViewMode === 'timeline' ? 'active' : ''}" aria-label="時光軸" onclick="setExpViewMode('timeline')">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg>
+        </button>
+        <button type="button" class="${expViewMode === 'rank' ? 'active' : ''}" aria-label="高分殿堂" onclick="setExpViewMode('rank')">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="exp-cat-row">
+      <button type="button" class="exp-cat-chip ${expCatFilter === 'ALL' ? 'active' : ''}" onclick="setExpCatFilter('ALL')">全部</button>
+      ${allCats.map(c => `<button type="button" class="exp-cat-chip ${expCatFilter === c ? 'active' : ''}" onclick="setExpCatFilter('${escJsAttr(c)}')">${escHtml(c)}</button>`).join('')}
+    </div>
+
+    ${listHtml}
+  `;
+}
+
+// ===== 雙人體驗誌 3D 詳情彈窗（遊戲開盒 / 明信片翻面 / 電影票根） =====
+let currentViewingExpId = null;
+
+function openExpDetailModal(id) {
+  const it = (experiences || []).find(x => String(x.id) === String(id));
+  if (!it) return;
+  currentViewingExpId = String(it.id);
+  nativeHaptic('light');
+
+  const shell = document.getElementById('expDetailModalShell');
+  const sName = coupleProfiles.a.name || '帥氣實實';
+  const bName = coupleProfiles.b.name || '可愛寶寶';
+  const sScoreTxt = Number(it.sScore) > 0 ? Number(it.sScore).toFixed(1) : '—';
+  const bScoreTxt = Number(it.bScore) > 0 ? Number(it.bScore).toFixed(1) : '—';
+  const cover = String(it.cover || '').trim();
+  const wishBtn = (it.status === 'wish')
+    ? `<button type="button" class="exp-bar-pill" style="background:var(--muted-jade);color:#FAF9F0;border-color:transparent;" onclick="markExpDone('${escJsAttr(it.id)}')">✓ 標記完成</button>`
+    : '';
+
+  if (it.carrier === 'gamebox') {
+    const plat = ['ps5', 'switch', 'pc', 'mobile'].includes(it.platform) ? it.platform : 'ps5';
+    const platLabel = plat === 'ps5' ? 'PS5' : (plat === 'switch' ? 'Switch' : (plat === 'pc' ? 'PC / Steam' : '手遊'));
+    const topStrip = plat === 'ps5'
+      ? `<div class="ks-ps5-top" style="height:28px;font-size:12px;">PS5</div>`
+      : (plat === 'pc' ? `<div class="ks-pc-top" style="height:26px;font-size:10.5px;">STEAM · PC</div>` : '');
+    const mediaHtml = plat === 'switch'
+      ? `<div class="gb-cartridge"><div class="gb-cart-sticker">${cover ? `<img src="${escHtml(cover)}" alt="">` : ''}</div></div>
+         <div style="color:var(--plum-noir-dark);font-size:11px;font-weight:800;line-height:1.55;min-width:0;">
+           <div style="font-size:9px;letter-spacing:1px;color:var(--brushed-pewter);">SWITCH GAME CARD</div>
+           <div style="font-size:14px;font-weight:900;margin-top:2px;word-break:break-word;">${escHtml(it.title)}</div>
+           <div style="margin-top:4px;color:var(--muted-jade);">${escHtml(it.gameStatus || (it.status === 'wish' ? '想玩' : '破關'))}</div>
+         </div>`
+      : `<div class="gb-disc"><div class="gb-disc-art">${cover ? `<img src="${escHtml(cover)}" alt="">` : ''}</div><div class="gb-disc-hub"></div></div>
+         <div style="color:#FAF9F0;font-size:11px;font-weight:800;line-height:1.55;min-width:0;">
+           <div style="font-size:9px;letter-spacing:1.2px;opacity:0.75;">${escHtml(platLabel)} DISC</div>
+           <div style="font-size:14px;font-weight:900;margin-top:2px;word-break:break-word;">${escHtml(it.title)}</div>
+           <div style="margin-top:4px;opacity:0.88;">${escHtml(it.gameStatus || (it.status === 'wish' ? '想玩' : '破關'))}</div>
+         </div>`;
+
+    shell.innerHTML = `
+      <div class="exp-detail-bar">
+        ${wishBtn}
+        <button type="button" class="exp-bar-pill" onclick="closeExpDetailModal();openExpEditModal('${escJsAttr(it.id)}')">編輯</button>
+        <button type="button" class="exp-bar-pill" onclick="closeExpGameBox()">合上盒子 ✕</button>
+      </div>
+      <div class="gb-3d-stage" id="expGb3dStage">
+        <div class="gb-3d-inner-tray ${plat}">
+          <div class="gb-media-tray">${mediaHtml}</div>
+          <div class="gb-manual">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid rgba(13,27,42,0.12);">
+                <span style="font-size:9px;font-weight:800;letter-spacing:1.2px;color:var(--brushed-pewter);">COUPLE MANUAL</span>
+                <span style="padding:2px 9px;border-radius:99px;background:var(--muted-jade-soft);color:#355244;font-size:10px;font-weight:900;">${escHtml(it.gameStatus || (it.status === 'wish' ? '願望清單' : '破關'))}</span>
+              </div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:18.5px;font-weight:900;margin-top:8px;">${escHtml(it.title)}</div>
+              <div class="tab-num" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;padding:8px 0;border-top:1px solid rgba(13,27,42,0.09);border-bottom:1px solid rgba(13,27,42,0.09);">
+                <div><div style="font-size:9px;font-weight:800;color:var(--brushed-pewter);">遊玩日期</div><div style="font-size:11.5px;font-weight:900;margin-top:2px;">${escHtml(it.date || '—')}</div></div>
+                <div><div style="font-size:9px;font-weight:800;color:var(--brushed-pewter);">平台／時數</div><div style="font-size:11.5px;font-weight:900;margin-top:2px;">${escHtml(platLabel)}${it.hours ? ' · ' + escHtml(it.hours) : ''}</div></div>
+              </div>
+              <div class="gb-dual-row tab-num">
+                <div class="gb-score-card">
+                  <div style="font-size:9.5px;font-weight:800;color:var(--brushed-pewter);">${escHtml(sName)}</div>
+                  <div style="font-size:14px;font-weight:900;margin-top:2px;"><span style="color:#C98B3B;">★</span> ${sScoreTxt}</div>
+                  ${it.sNote ? `<div style="font-size:10.5px;color:var(--brushed-pewter);margin-top:3px;line-height:1.42;">${escHtml(it.sNote)}</div>` : ''}
+                </div>
+                <div class="gb-score-card">
+                  <div style="font-size:9.5px;font-weight:800;color:var(--brushed-pewter);">${escHtml(bName)}</div>
+                  <div style="font-size:14px;font-weight:900;margin-top:2px;"><span style="color:#C98B3B;">★</span> ${bScoreTxt}</div>
+                  ${it.bNote ? `<div style="font-size:10.5px;color:var(--brushed-pewter);margin-top:3px;line-height:1.42;">${escHtml(it.bNote)}</div>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gb-3d-lid ks-game-case ${plat}" style="aspect-ratio:auto;padding:6px 6px 7px 8px;">
+          ${topStrip}
+          <div class="ks-game-cover">
+            ${cover ? `<img src="${escHtml(cover)}" alt="">` : `<div class="ks-game-cover-fallback"><div style="font-size:36px;">🎮</div><div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;margin-top:8px;">${escHtml(it.title)}</div></div>`}
+            ${plat === 'switch' ? '<div class="ks-nsw-badge">NSW</div>' : ''}
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('expDetailModal').classList.add('open');
+    pushBackHistory('expDetailModal');
+    setTimeout(() => {
+      const st = document.getElementById('expGb3dStage');
+      if (st) st.classList.add('swung-open');
+    }, 100);
+    return;
+  }
+
+  if (it.carrier === 'postcard') {
+    const pmCity = String(it.city || 'TW').replace(/[市縣]/g, '').slice(0, 6);
+    shell.innerHTML = `
+      <div class="exp-detail-bar">
+        ${wishBtn}
+        <button type="button" class="exp-bar-pill" onclick="toggleExpPostcardFlip()">翻面 ↻</button>
+        <button type="button" class="exp-bar-pill" onclick="closeExpDetailModal();openExpEditModal('${escJsAttr(it.id)}')">編輯</button>
+        <button type="button" class="exp-bar-pill" onclick="closeExpDetailModal()">✕</button>
+      </div>
+      <div class="pc-3d-stage" onclick="toggleExpPostcardFlip()">
+        <div class="pc-3d-card" id="expPc3dCard">
+          <div class="pc-face front">
+            <div class="pc-face-frame">
+              <div style="flex:1;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(145deg,#D5CCB6,#A89C84);display:flex;align-items:center;justify-content:center;">
+                ${cover ? `<img src="${escHtml(cover)}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="">` : `<span style="font-size:48px;opacity:0.65;">📮</span>`}
+                <div class="ks-postmark tab-num" style="width:58px;height:58px;font-size:8px;top:10px;right:10px;">
+                  <span>${escHtml(it.date || 'WISH')}</span>
+                  <span>${escHtml(pmCity)}</span>
+                </div>
+              </div>
+              <div style="margin-top:11px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+                <div style="font-family:'Noto Serif TC',serif;font-size:17.5px;font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(it.title)}</div>
+                <span style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);flex-shrink:0;">${escHtml(it.location || it.city || '')}</span>
+              </div>
+            </div>
+          </div>
+          <div class="pc-face back">
+            <div class="pc-face-frame">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:9.5px;font-weight:800;letter-spacing:1.3px;color:var(--brushed-pewter);">POST CARD · ${escHtml(it.cat)}</span>
+                <span class="ks-stamp">${escHtml(getExpChemistryStamp(it))}</span>
+              </div>
+              <div class="pc-back-split">
+                <div class="pc-back-left">
+                  <div>
+                    <div style="font-family:'Noto Serif TC',serif;font-size:16.5px;font-weight:900;">${escHtml(it.title)}</div>
+                    ${it.sNote ? `<div style="margin-top:10px;font-size:11px;font-weight:700;line-height:1.52;"><span style="color:var(--brushed-pewter);font-size:9.5px;">${escHtml(sName)}：</span><br>${escHtml(it.sNote)}</div>` : ''}
+                    ${it.bNote ? `<div style="margin-top:9px;font-size:11px;font-weight:700;line-height:1.52;"><span style="color:var(--unread-terra-deep);font-size:9.5px;">${escHtml(bName)}：</span><br>${escHtml(it.bNote)}</div>` : ''}
+                  </div>
+                  ${it.location ? `<div style="margin-top:10px;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;background:var(--plum-noir-dark);color:var(--cloud-cream-pure);font-size:10.5px;font-weight:800;align-self:flex-start;">📍 ${escHtml(it.location)}</div>` : ''}
+                </div>
+                <div style="display:flex;flex-direction:column;justify-content:space-between;">
+                  <div class="pc-stamp-box tab-num">
+                    <div style="font-size:8.5px;font-weight:800;color:var(--unread-terra-deep);">雙人評分</div>
+                    <div style="font-size:11.5px;font-weight:900;margin-top:4px;">實 ★ ${sScoreTxt}</div>
+                    <div style="font-size:11.5px;font-weight:900;margin-top:2px;">寶 ★ ${bScoreTxt}</div>
+                  </div>
+                  <div>
+                    <div class="pc-addr-line tab-num">${escHtml(it.date || '—')}</div>
+                    <div class="pc-addr-line">${escHtml(it.city || 'TAIWAN')}</div>
+                    <div class="pc-addr-line">${escHtml(sName)} × ${escHtml(bName)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('expDetailModal').classList.add('open');
+    pushBackHistory('expDetailModal');
+    setTimeout(() => {
+      const c = document.getElementById('expPc3dCard');
+      if (c) c.classList.add('flipped');
+    }, 170);
+    return;
+  }
+
+  // 電影票根詳情
+  shell.innerHTML = `
+    <div class="exp-detail-bar">
+      ${wishBtn}
+      <button type="button" class="exp-bar-pill" onclick="closeExpDetailModal();openExpEditModal('${escJsAttr(it.id)}')">編輯</button>
+      <button type="button" class="exp-bar-pill" onclick="closeExpDetailModal()">✕</button>
+    </div>
+    <div style="width:100%;border-radius:22px;background:var(--cloud-cream-pure);color:var(--plum-noir-dark);overflow:hidden;box-shadow:0 26px 54px rgba(0,0,0,0.42);">
+      <div style="padding:14px 16px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+          <span style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--brushed-pewter);">CINEMA ARCHIVE · ${escHtml(it.cat)}</span>
+          <span class="ks-stamp" style="font-size:10px;padding:2px 9px;">${escHtml(getExpChemistryStamp(it))}</span>
+        </div>
+        <div style="height:168px;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#273A4F,#4A647A);display:flex;align-items:center;justify-content:center;">
+          ${cover ? `<img src="${escHtml(cover)}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="">` : `<span style="font-size:44px;">🎬</span>`}
+        </div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:19.5px;font-weight:900;margin-top:11px;">${escHtml(it.title)}</div>
+        <div class="tab-num" style="font-size:11.5px;font-weight:700;color:var(--brushed-pewter);margin-top:3px;">${escHtml(it.date || '—')}${it.venue ? ' · ' + escHtml(it.venue) : ''}</div>
+      </div>
+      <div class="ks-ticket-perf" style="height:18px;"><div class="ks-ticket-dash"></div></div>
+      <div style="padding:8px 16px 16px;">
+        <div class="gb-dual-row tab-num">
+          <div class="gb-score-card">
+            <div style="font-size:9.5px;font-weight:800;color:var(--brushed-pewter);">${escHtml(sName)}</div>
+            <div style="font-size:15px;font-weight:900;margin-top:2px;"><span style="color:#C98B3B;">★</span> ${sScoreTxt}</div>
+            ${it.sNote ? `<div style="font-size:10.5px;color:var(--brushed-pewter);margin-top:4px;line-height:1.45;">${escHtml(it.sNote)}</div>` : ''}
+          </div>
+          <div class="gb-score-card">
+            <div style="font-size:9.5px;font-weight:800;color:var(--brushed-pewter);">${escHtml(bName)}</div>
+            <div style="font-size:15px;font-weight:900;margin-top:2px;"><span style="color:#C98B3B;">★</span> ${bScoreTxt}</div>
+            ${it.bNote ? `<div style="font-size:10.5px;color:var(--brushed-pewter);margin-top:4px;line-height:1.45;">${escHtml(it.bNote)}</div>` : ''}
+          </div>
+        </div>
+        <div class="ks-barcode" style="height:15px;margin-top:12px;"></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('expDetailModal').classList.add('open');
+  pushBackHistory('expDetailModal');
+}
+
+function toggleExpPostcardFlip() {
+  const c = document.getElementById('expPc3dCard');
+  if (c) { nativeHaptic('tick'); c.classList.toggle('flipped'); }
+}
+function closeExpGameBox() {
+  const st = document.getElementById('expGb3dStage');
+  if (st) {
+    nativeHaptic('tick');
+    st.classList.remove('swung-open');
+    setTimeout(closeExpDetailModal, 300);
+  } else closeExpDetailModal();
+}
+function closeExpDetailModal() {
+  const m = document.getElementById('expDetailModal');
+  if (m) m.classList.remove('open');
+}
+
+function markExpDone(id) {
+  const it = (experiences || []).find(x => String(x.id) === String(id));
+  if (!it) return;
+  it.status = 'done';
+  if (!it.date) it.date = getLocalTodayStr();
+  saveLocal();
+  closeExpDetailModal();
+  expStatusFilter = 'done';
+  nativeHaptic('confirm');
+  renderScreen();
+  syncExperienceToCloud(it, '');
+  showAutoPopup('✨', '已移至已完成紀念', it.title, 1400);
+}
+
+// ===== 新增／編輯體驗誌彈窗 =====
+let expDraft = null;
+let expTempCoverDataUrl = '';
+
+function openExpEditModal(editId, prefill) {
+  const existing = editId ? (experiences || []).find(x => String(x.id) === String(editId)) : null;
+  const pf = prefill || {};
+  expTempCoverDataUrl = '';
+
+  if (existing) {
+    expDraft = { ...existing };
+  } else {
+    const defCarrier = pf.carrier || (expCatFilter === '電影影集' ? 'ticket' : (expCatFilter === '遊戲' ? 'gamebox' : 'postcard'));
+    const defCat = pf.cat || (expCatFilter !== 'ALL' ? expCatFilter : (defCarrier === 'ticket' ? '電影影集' : (defCarrier === 'gamebox' ? '遊戲' : '一起做的事')));
+    expDraft = {
+      id: '', status: expStatusFilter || 'done', cat: defCat, carrier: defCarrier,
+      title: pf.title || '', date: getLocalTodayStr(), cover: '',
+      platform: 'ps5', gameStatus: '破關', hours: '', venue: '',
+      location: pf.location || '', city: pf.city || '', lat: pf.lat ?? null, lng: pf.lng ?? null, mapUrl: pf.mapUrl || '',
+      sScore: 5.0, bScore: 5.0, sNote: '', bNote: ''
+    };
+  }
+
+  document.getElementById('expModalTitle').textContent = existing ? '編輯體驗紀念' : '新增體驗紀念';
+  document.getElementById('expSaveBtn').textContent = existing ? '儲存變更' : '收進體驗誌';
+  document.getElementById('expDeleteBtn').style.display = existing ? 'inline-flex' : 'none';
+  renderExpEditModalBody();
+  document.getElementById('expEditModal').classList.add('open');
+  pushBackHistory('expEditModal');
+}
+
+function closeExpEditModal() {
+  const m = document.getElementById('expEditModal');
+  if (m) m.classList.remove('open');
+}
+
+function syncExpDraftFromInputs() {
+  if (!expDraft) return;
+  const g = (id) => document.getElementById(id);
+  if (g('exp_title')) expDraft.title = g('exp_title').value;
+  if (g('exp_cat')) expDraft.cat = g('exp_cat').value;
+  if (g('exp_date')) expDraft.date = g('exp_date').value;
+  if (g('exp_cover_url')) expDraft.cover = g('exp_cover_url').value.trim();
+  if (g('exp_hours')) expDraft.hours = g('exp_hours').value;
+  if (g('exp_game_status')) expDraft.gameStatus = g('exp_game_status').value;
+  if (g('exp_venue')) expDraft.venue = g('exp_venue').value;
+  if (g('exp_location')) expDraft.location = g('exp_location').value;
+  if (g('exp_city')) expDraft.city = g('exp_city').value;
+  if (g('exp_s_score')) expDraft.sScore = parseFloat(g('exp_s_score').value) || 0;
+  if (g('exp_b_score')) expDraft.bScore = parseFloat(g('exp_b_score').value) || 0;
+  if (g('exp_s_note')) expDraft.sNote = g('exp_s_note').value;
+  if (g('exp_b_note')) expDraft.bNote = g('exp_b_note').value;
+}
+
+function setExpDraftCarrier(c) {
+  syncExpDraftFromInputs();
+  expDraft.carrier = c;
+  if (!expDraft.id && DEFAULT_EXPERIENCE_CATEGORIES.includes(expDraft.cat)) {
+    expDraft.cat = (c === 'ticket' ? '電影影集' : (c === 'gamebox' ? '遊戲' : '一起做的事'));
+  }
+  nativeHaptic('tick');
+  renderExpEditModalBody();
+}
+function setExpDraftStatus(st) { syncExpDraftFromInputs(); expDraft.status = st; nativeHaptic('tick'); renderExpEditModalBody(); }
+function setExpDraftPlatform(p) { syncExpDraftFromInputs(); expDraft.platform = p; nativeHaptic('tick'); renderExpEditModalBody(); }
+
+async function handleExpCoverFilePick(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const b64 = await compressSingleImageFile(file);
+  expTempCoverDataUrl = b64;
+  const pv = document.getElementById('expCoverPreview');
+  if (pv) pv.innerHTML = `<img src="${b64}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+  e.target.value = '';
+}
+
+async function resolveExpMapLinkFromInput() {
+  syncExpDraftFromInputs();
+  const raw = String(expDraft.location || '').trim();
+  if (!raw || !/https?:\/\//i.test(raw)) {
+    showAutoPopup('📍', '請先貼上 Google Maps 連結', '', 1300);
+    return;
+  }
+  const res = await callGasResolveMapUrl(raw);
+  if (res && res.status === 'success') {
+    if (res.placeName) expDraft.location = res.placeName;
+    if (res.city) expDraft.city = res.city;
+    if (res.lat !== null && res.lng !== null) { expDraft.lat = res.lat; expDraft.lng = res.lng; }
+    expDraft.mapUrl = res.resolvedUrl || raw;
+    renderExpEditModalBody();
+    showAutoPopup('📍', '已解析地點與座標', `${expDraft.location || ''}${expDraft.city ? ' · ' + expDraft.city : ''}`, 1400);
+  } else {
+    showAutoPopup('⚠️', '連結解析失敗', (res && res.message) || '請確認為有效 Google Maps 連結', 1500);
+  }
+}
+
+function renderExpEditModalBody() {
+  const body = document.getElementById('expEditModalBody');
+  if (!body || !expDraft) return;
+  const allCats = getAllExperienceCategories();
+  const sName = coupleProfiles.a.name || '帥氣實實';
+  const bName = coupleProfiles.b.name || '可愛寶寶';
+  const previewSrc = expTempCoverDataUrl || expDraft.cover || '';
+  const scoreOpts = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
+
+  body.innerHTML = `
+    <div class="f-group">
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="ev-leave-pill ${expDraft.status === 'done' ? 'active' : ''}" style="flex:1;padding:7px;" onclick="setExpDraftStatus('done')">已完成</button>
+        <button type="button" class="ev-leave-pill ${expDraft.status === 'wish' ? 'active' : ''}" style="flex:1;padding:7px;" onclick="setExpDraftStatus('wish')">願望清單</button>
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">實體載體</label>
+      <div class="exp-carrier-grid">
+        <button type="button" class="exp-carrier-opt ${expDraft.carrier === 'ticket' ? 'active' : ''}" onclick="setExpDraftCarrier('ticket')">🎟️ 電影票根</button>
+        <button type="button" class="exp-carrier-opt ${expDraft.carrier === 'gamebox' ? 'active' : ''}" onclick="setExpDraftCarrier('gamebox')">💿 實體遊戲盒</button>
+        <button type="button" class="exp-carrier-opt ${expDraft.carrier === 'postcard' ? 'active' : ''}" onclick="setExpDraftCarrier('postcard')">📮 紀念明信片</button>
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">名稱與分類</label>
+      <input type="text" class="f-input" id="exp_title" value="${escHtml(expDraft.title)}" placeholder="作品或體驗名稱" style="margin-bottom:7px;">
+      <input type="text" class="f-input" id="exp_cat" value="${escHtml(expDraft.cat)}" placeholder="輸入或選取分類">
+      <div class="chip-row" style="margin-top:6px;">
+        ${allCats.map(c => `<span class="mini-chip" onclick="document.getElementById('exp_cat').value='${escJsAttr(c)}'">${escHtml(c)}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="f-group">
+      <label class="f-label">封面圖片</label>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <label style="width:62px;height:78px;border-radius:12px;overflow:hidden;background:var(--cloud-cream);border:1.5px dashed rgba(13,27,42,0.22);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;" id="expCoverPreview">
+          <input type="file" accept="image/*" style="display:none;" onchange="handleExpCoverFilePick(event)">
+          ${previewSrc ? `<img src="${escHtml(previewSrc)}" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:20px;color:var(--brushed-pewter);">＋</span>`}
+        </label>
+        <div style="flex:1;min-width:0;">
+          <input type="text" class="f-input" id="exp_cover_url" value="${escHtml(expDraft.cover)}" placeholder="貼上封面圖片網址或點左側上傳" style="font-size:12px;">
+          <input type="text" class="f-input" id="exp_date" value="${escHtml(expDraft.date)}" placeholder="日期 例：2026/12/20" style="margin-top:7px;font-size:12px;">
+        </div>
+      </div>
+    </div>
+
+    ${expDraft.carrier === 'gamebox' ? `
+      <div class="f-group">
+        <label class="f-label">遊戲平台與進度</label>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;">
+          ${[['ps5','PS5'],['switch','Switch'],['pc','PC'],['mobile','手遊']].map(([k, lbl]) => `
+            <button type="button" class="exp-carrier-opt ${expDraft.platform === k ? 'active' : ''}" style="padding:6px 4px;" onclick="setExpDraftPlatform('${k}')">${lbl}</button>
+          `).join('')}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" class="f-input" id="exp_game_status" value="${escHtml(expDraft.gameStatus)}" placeholder="狀態 例：破關 / 攻略中" style="font-size:12px;">
+          <input type="text" class="f-input" id="exp_hours" value="${escHtml(expDraft.hours)}" placeholder="時數 例：42 小時" style="font-size:12px;">
+        </div>
+      </div>
+    ` : ''}
+
+    ${expDraft.carrier === 'ticket' ? `
+      <div class="f-group">
+        <label class="f-label">影廳／觀影平台</label>
+        <input type="text" class="f-input" id="exp_venue" value="${escHtml(expDraft.venue)}" placeholder="例：信義威秀 / Netflix">
+      </div>
+    ` : ''}
+
+    ${expDraft.carrier === 'postcard' ? `
+      <div class="f-group">
+        <label class="f-label" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>地點與縣市</span>
+          <select id="exp_city" style="border:none;background:rgba(13,27,42,0.08);border-radius:99px;padding:3px 9px;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--plum-noir-dark);">
+            ${TW_CITY_OPTIONS.map(c => `<option value="${escHtml(c)}" ${expDraft.city === c ? 'selected' : ''}>${c || '選擇縣市'}</option>`).join('')}
+          </select>
+        </label>
+        <div class="diary-loc-row">
+          <input type="text" class="f-input" id="exp_location" value="${escHtml(expDraft.location)}" placeholder="地名或貼上 Google Maps 連結" style="flex:1;">
+          <button type="button" class="diary-map-parse-btn" onclick="resolveExpMapLinkFromInput()">📍 解析</button>
+        </div>
+        ${(expDraft.lat !== null && expDraft.lng !== null) ? `
+          <div class="diary-geo-pill tab-num">
+            <span>✓ 已定錨（${Number(expDraft.lat).toFixed(4)}, ${Number(expDraft.lng).toFixed(4)}）</span>
+            <button type="button" style="border:none;background:transparent;color:#2D4736;font-weight:900;cursor:pointer;" onclick="expDraft.lat=null;expDraft.lng=null;renderExpEditModalBody()">✕</button>
+          </div>
+        ` : ''}
+      </div>
+    ` : ''}
+
+    <div class="f-group" style="margin-bottom:6px;">
+      <label class="f-label">雙人評分與短評</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:7px;">
+        <div>
+          <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);margin-bottom:4px;">${escHtml(sName)}</div>
+          <select class="f-input tab-num" id="exp_s_score" style="padding:7px 9px;font-size:12.5px;">
+            ${scoreOpts.map(v => `<option value="${v}" ${Number(expDraft.sScore) === v ? 'selected' : ''}>${v === 0 ? '未評分' : '★ ' + v.toFixed(1)}</option>`).join('')}
+          </select>
+          <input type="text" class="f-input" id="exp_s_note" value="${escHtml(expDraft.sNote)}" placeholder="一句短評" style="margin-top:6px;font-size:12px;">
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);margin-bottom:4px;">${escHtml(bName)}</div>
+          <select class="f-input tab-num" id="exp_b_score" style="padding:7px 9px;font-size:12.5px;">
+            ${scoreOpts.map(v => `<option value="${v}" ${Number(expDraft.bScore) === v ? 'selected' : ''}>${v === 0 ? '未評分' : '★ ' + v.toFixed(1)}</option>`).join('')}
+          </select>
+          <input type="text" class="f-input" id="exp_b_note" value="${escHtml(expDraft.bNote)}" placeholder="一句短評" style="margin-top:6px;font-size:12px;">
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function syncExperienceToCloud(expObj, imageBase64) {
+  if (!gasUrl) return;
+  const cleanExp = { ...expObj };
+  if (String(cleanExp.cover || '').startsWith('data:image')) cleanExp.cover = '';
+  enqueueBgCloudJob({
+    kind: 'experience',
+    entityId: String(expObj.id),
+    label: `體驗誌：${expObj.title}`,
+    doneText: `體驗誌已同步：${expObj.title}`,
+    timeoutMs: 28000,
+    payload: {
+      action: 'saveExperience',
+      experience: cleanExp,
+      imageBase64: imageBase64 || '',
+      customCategories: experienceCategories
+    },
+    onSuccess: (data, pendingIds) => {
+      if (Array.isArray(data.experiences)) {
+        experiences = mergeServerListPreservingPending(data.experiences, experiences, pendingIds, true);
+      }
+      if (Array.isArray(data.experienceCategories) && data.experienceCategories.length > 0) {
+        experienceCategories = data.experienceCategories;
+      }
+      saveLocal();
+      safeBgRenderScreen('all');
+    }
+  });
+}
+
+function confirmSaveExperience() {
+  syncExpDraftFromInputs();
+  const title = String(expDraft.title || '').trim();
+  if (!title) { showAutoPopup('⚠️', '請輸入名稱', '', 1200); return; }
+  const cat = String(expDraft.cat || '').trim() || (expDraft.carrier === 'ticket' ? '電影影集' : (expDraft.carrier === 'gamebox' ? '遊戲' : '一起做的事'));
+  if (!experienceCategories.includes(cat)) experienceCategories.push(cat);
+
+  const id = expDraft.id || ('exp_' + Date.now());
+  const uploadB64 = expTempCoverDataUrl || (String(expDraft.cover || '').startsWith('data:image') ? expDraft.cover : '');
+  const savedItem = {
+    ...expDraft,
+    id,
+    title,
+    cat,
+    cover: expTempCoverDataUrl || expDraft.cover || '',
+    updatedAt: getLocalTodayStr()
+  };
+
+  const idx = experiences.findIndex(x => String(x.id) === String(id));
+  if (idx > -1) experiences[idx] = savedItem;
+  else experiences.unshift(savedItem);
+
+  saveLocal();
+  closeExpEditModal();
+  nativeHaptic('confirm');
+  expStatusFilter = savedItem.status;
+  renderScreen();
+  syncExperienceToCloud(savedItem, uploadB64);
+  if (!gasUrl) showBgSyncPill('done', `已收藏：${title}`, 1400);
+}
+
+function askDeleteCurrentExp() {
+  if (!expDraft || !expDraft.id) return;
+  const delId = String(expDraft.id);
+  const delTitle = expDraft.title || '此筆紀念';
+  closeExpEditModal();
+  openConfirmModal(`確定刪除「${delTitle}」？`, '將從本機與雲端體驗誌永久移除。', () => {
+    experiences = experiences.filter(x => String(x.id) !== delId);
+    saveLocal();
+    renderScreen();
+    showAutoPopup('🗑️', '已刪除體驗紀念', delTitle, 1300);
+    if (gasUrl) {
+      fetchCloudJsonWithRetry(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'deleteExperience', id: delId })
+      }).catch(() => {});
+    }
+  });
+}
+
+// ===== Google Maps 短連結解析共用函式（呼叫 GAS resolveMapUrl） =====
+async function callGasResolveMapUrl(rawInput) {
+  if (!gasUrl) return { status: 'error', message: '尚未設定 GAS 雲端網址' };
+  try {
+    return await fetchCloudJsonWithRetry(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'resolveMapUrl', url: rawInput })
+    }, 15000, 1);
+  } catch (e) {
+    return { status: 'error', message: e.message || '連線失敗' };
+  }
 }
 
 // ====== 雙人時間段／跨日行事曆與毛玻璃分類引擎 ======
@@ -8036,7 +9267,7 @@ function renderCalendarTab() {
         <div class="banff-body" onclick="openDiaryViewModal('${escHtml(d.id)}')">
           <div class="banff-title-row">
             <h3 class="banff-title">
-              <span>${escHtml(d.location || '美好回憶')}</span>
+              <span>${escHtml(getDiaryDisplayTitle(d))}</span>
               ${!isRead
                 ? `<span class="diary-read-badge unread">● 未讀</span>`
                 : `<span class="diary-read-badge read">✓ 已讀</span>`
@@ -8294,14 +9525,14 @@ function openDiaryViewModal(id, skipPushHistory = false) {
     <div class="diary-modal-body">
       <div class="banff-title-row">
         <h2 class="banff-title" style="font-size:20px;">
-          <span>${escHtml(d.location || '美好回憶')}</span>
+          <span>${escHtml(getDiaryDisplayTitle(d))}</span>
           <span class="diary-read-badge read">已讀</span>
         </h2>
         <span class="banff-outlined-badge">${escHtml(formatWithWhoDisplay(d.withWho))}</span>
       </div>
-      <div class="banff-meta tab-num" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;">
-        <span>${escHtml(d.date)} · ${escHtml(d.timePoint || '全天')}</span>
-        <span style="color:var(--unread-terra);cursor:pointer;font-weight:800;" onclick="markDiaryAsUnread('${escHtml(d.id)}')">標回未讀</span>
+      <div class="banff-meta tab-num" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(d.date)} · ${escHtml(d.timePoint || '全天')}${d.title && d.location ? ' · 📍 ' + escHtml(d.location) : ''}</span>
+        <span style="color:var(--unread-terra);cursor:pointer;font-weight:800;flex-shrink:0;" onclick="markDiaryAsUnread('${escHtml(d.id)}')">標回未讀</span>
       </div>
 
       <div class="diary-modal-fulltext">${escHtml(d.content || '（無文字內容）')}</div>
@@ -8541,7 +9772,7 @@ function renderVaultBody() {
     const matched = sortedDiaries.filter(d => {
       if (!q) return true;
       const notesTxt = getDiaryNotes(d).map(n => n.text).join(' ');
-      const hay = `${d.date || ''} ${d.location || ''} ${d.withWho || ''} ${d.content || ''} ${notesTxt}`.toLowerCase();
+      const hay = `${d.date || ''} ${d.title || ''} ${d.location || ''} ${d.city || ''} ${d.withWho || ''} ${d.content || ''} ${notesTxt}`.toLowerCase();
       return hay.includes(q);
     });
     if (matched.length === 0) {
@@ -8559,7 +9790,7 @@ function renderVaultBody() {
           </div>
           <div style="flex:1;min-width:0;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <span style="font-size:13px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📍 ${escHtml(d.location || '美好回憶')}</span>
+              <span style="font-size:13px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.title ? escHtml(d.title) : '📍 ' + escHtml(d.location || '美好回憶')}</span>
               <span style="font-size:10px;font-weight:800;color:var(--brushed-pewter);flex-shrink:0;">${escHtml(d.date || '')}</span>
             </div>
             <div style="font-size:11px;color:rgba(13,27,42,0.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${escHtml(d.content || '（無文字內容）')}</div>
@@ -8626,17 +9857,24 @@ function selectCalendarDate(dateStr) {
   nativeHaptic('tick');
   renderScreen();
 }
-function openNewDiaryForDate(dateStr) {
-  selectedCalDate = dateStr;
+let pendingDiaryPrefill = null;
+
+function openNewDiaryForDate(dateStr, prefill) {
+  selectedCalDate = dateStr || getLocalTodayStr();
   editingDiaryId = null;
   editingDraftId = null;
   tempDiaryPhotos = [];
   tempDiaryBoards = [];
+  pendingDiaryPrefill = prefill || null;
+  tempDiaryLat = (prefill && prefill.lat !== undefined && prefill.lat !== null) ? Number(prefill.lat) : null;
+  tempDiaryLng = (prefill && prefill.lng !== undefined && prefill.lng !== null) ? Number(prefill.lng) : null;
+  tempDiaryMapUrl = (prefill && prefill.mapUrl) ? String(prefill.mapUrl) : '';
   switchTab('diary');
 }
 function openEditDiary(id) {
   editingDiaryId = id;
   editingDraftId = null;
+  pendingDiaryPrefill = null;
   const d = diaries.find(x => String(x.id) === String(id));
   if (d) markDiaryAsRead(d, false);
   tempDiaryPhotos = d ? getDiaryPhotos(d).slice() : [];
@@ -8644,14 +9882,63 @@ function openEditDiary(id) {
     boardId: b.boardId, bg: b.bg, photoIdx: b.photoIdx,
     author: b.author, time: b.time, rev: b.rev, strokes: b.strokes
   })) : [];
+  tempDiaryLat = (d && d.lat !== undefined && d.lat !== null && d.lat !== '') ? Number(d.lat) : null;
+  tempDiaryLng = (d && d.lng !== undefined && d.lng !== null && d.lng !== '') ? Number(d.lng) : null;
+  tempDiaryMapUrl = (d && d.mapUrl) ? String(d.mapUrl) : '';
   switchTab('diary');
+}
+
+function updateDiaryGeoBadgeUI() {
+  const box = document.getElementById('diaryGeoBadgeWrap');
+  if (!box) return;
+  if (tempDiaryLat !== null && tempDiaryLng !== null) {
+    const cityVal = document.getElementById('d_city') ? document.getElementById('d_city').value : '';
+    box.innerHTML = `
+      <div class="diary-geo-pill tab-num">
+        <span>✓ 已定錨${cityVal ? ' · ' + escHtml(cityVal) : ''}（${Number(tempDiaryLat).toFixed(4)}, ${Number(tempDiaryLng).toFixed(4)}）</span>
+        <button type="button" style="border:none;background:transparent;color:#2D4736;font-weight:900;cursor:pointer;" onclick="tempDiaryLat=null;tempDiaryLng=null;tempDiaryMapUrl='';updateDiaryGeoBadgeUI();autoBackupTypingDiary();">✕</button>
+      </div>
+    `;
+  } else {
+    box.innerHTML = '';
+  }
+}
+
+async function resolveDiaryMapLink() {
+  const locEl = document.getElementById('d_location');
+  const cityEl = document.getElementById('d_city');
+  const raw = locEl ? locEl.value.trim() : '';
+  if (!raw || !/https?:\/\//i.test(raw)) {
+    showAutoPopup('📍', '請先貼上 Google Maps 連結', '', 1300);
+    return;
+  }
+  showAutoPopup('📍', '解析地圖連結中...', '', 0);
+  const res = await callGasResolveMapUrl(raw);
+  if (res && res.status === 'success') {
+    if (res.placeName && locEl) locEl.value = res.placeName;
+    if (res.city && cityEl) cityEl.value = res.city;
+    if (res.lat !== null && res.lng !== null) {
+      tempDiaryLat = res.lat;
+      tempDiaryLng = res.lng;
+    }
+    tempDiaryMapUrl = res.resolvedUrl || raw;
+    updateDiaryGeoBadgeUI();
+    autoBackupTypingDiary();
+    showAutoPopup('✅', '已定錨地點座標', `${res.placeName || ''}${res.city ? ' · ' + res.city : ''}`, 1400);
+  } else {
+    showAutoPopup('⚠️', '連結解析失敗', (res && res.message) || '請確認為有效 Google Maps 連結', 1500);
+  }
 }
 
 function renderDiaryTab() {
   const dr = editingDraftId ? diaryDrafts.find(x => String(x.draftId) === String(editingDraftId)) : null;
   const d = dr || (editingDiaryId ? diaries.find(x => String(x.id) === String(editingDiaryId)) : null);
+  const pf = (!d && pendingDiaryPrefill) ? pendingDiaryPrefill : null;
   const defaultDate = d ? d.date : selectedCalDate;
   const defaultTime = d && d.timePoint ? d.timePoint : '19:00';
+  const defaultTitle = d ? (d.title || '') : (pf ? (pf.title || '') : '');
+  const defaultLoc = d && d.location !== '（未填地點草稿）' ? (d.location || '') : (pf ? (pf.location || '') : '');
+  const defaultCity = d ? (d.city || '') : (pf ? (pf.city || '') : '');
 
   const hoursHtml = Array.from({ length: 24 }, (_, h) => {
     const s = String(h).padStart(2, '0');
@@ -8786,7 +10073,30 @@ function renderDiaryTab() {
           <span class="mini-chip" onclick="document.getElementById('d_who').value='與朋友們';autoBackupTypingDiary();">與朋友們</span>
         </div>
       </div>
-      <div class="f-group" style="margin-bottom:0;"><label class="f-label">地點</label><input type="text" class="f-input" id="d_location" placeholder="例如：實實心裡 / 桃園楊梅 / 台北約會" value="${escHtml(d && d.location !== '（未填地點草稿）' ? d.location : '')}" oninput="autoBackupTypingDiary()"></div>
+      <div class="f-group">
+        <label class="f-label">標題</label>
+        <input type="text" class="f-input" id="d_title" placeholder="例如：週年慶焦糖布丁約會" value="${escHtml(defaultTitle)}" oninput="autoBackupTypingDiary()">
+      </div>
+      <div class="f-group" style="margin-bottom:0;">
+        <label class="f-label" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>地點</span>
+          <select id="d_city" style="border:none;background:rgba(13,27,42,0.08);border-radius:99px;padding:3px 9px;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--plum-noir-dark);" onchange="updateDiaryGeoBadgeUI();autoBackupTypingDiary();">
+            ${TW_CITY_OPTIONS.map(c => `<option value="${escHtml(c)}" ${defaultCity === c ? 'selected' : ''}>${c || '選擇縣市'}</option>`).join('')}
+          </select>
+        </label>
+        <div class="diary-loc-row">
+          <input type="text" class="f-input" id="d_location" placeholder="輸入地名或貼上 Google Maps 連結" value="${escHtml(defaultLoc)}" style="flex:1;" oninput="autoBackupTypingDiary()">
+          <button type="button" class="diary-map-parse-btn" onclick="resolveDiaryMapLink()">📍 解析</button>
+        </div>
+        <div id="diaryGeoBadgeWrap">
+          ${(tempDiaryLat !== null && tempDiaryLng !== null) ? `
+            <div class="diary-geo-pill tab-num">
+              <span>✓ 已定錨${defaultCity ? ' · ' + escHtml(defaultCity) : ''}（${Number(tempDiaryLat).toFixed(4)}, ${Number(tempDiaryLng).toFixed(4)}）</span>
+              <button type="button" style="border:none;background:transparent;color:#2D4736;font-weight:900;cursor:pointer;" onclick="tempDiaryLat=null;tempDiaryLng=null;tempDiaryMapUrl='';updateDiaryGeoBadgeUI();autoBackupTypingDiary();">✕</button>
+            </div>
+          ` : ''}
+        </div>
+      </div>
     </div>
     <div class="form-card dark-part">
       <div class="f-group"><label class="f-label">今日內容</label><textarea class="f-textarea" id="d_content" placeholder="寫下今天發生的事情與心情..." oninput="autoBackupTypingDiary()">${escHtml(d ? d.content : '')}</textarea></div>
@@ -8813,12 +10123,13 @@ function renderDiaryTab() {
       <span>${dr ? '更新草稿' : '暫存為草稿'}</span>
     </button>
 
-    <button type="button" class="submit-pill-btn" onclick="saveDiaryEntry()">
+    <button type="button" class="submit-pill-btn" style="margin-bottom:26px;" onclick="saveDiaryEntry()">
       <span>${editingDiaryId ? '儲存修改並同步雲端' : '發佈日記並同步雲端'}</span>
     </button>
 
-    ${dr ? `<div style="text-align:center;margin-bottom:20px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}')">刪除此篇草稿</span></div>` : ''}
-    ${editingDiaryId && !dr ? `<div style="text-align:center;margin-bottom:20px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askRemoveDiaryEntry('${escHtml(editingDiaryId)}')">刪除此篇日記</span></div>` : ''}
+    ${dr ? `<div style="text-align:center;margin-bottom:36px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askDeleteDiaryDraft('${escHtml(dr.draftId)}')">刪除此篇草稿</span></div>` : ''}
+    ${editingDiaryId && !dr ? `<div style="text-align:center;margin-bottom:36px;"><span style="font-size:12px;color:var(--unread-terra);font-weight:800;cursor:pointer;" onclick="askRemoveDiaryEntry('${escHtml(editingDiaryId)}')">刪除此篇日記</span></div>` : ''}
+    <div style="height:28px;"></div>
   `;
 }
 
@@ -8890,11 +10201,19 @@ async function saveDiaryEntry() {
 
   const regularNotes = oldDiary ? getDiaryNotes(oldDiary) : [];
   const boardNotes = (tempDiaryBoards || []).map(b => buildChalkboardNoteObj(b));
+  const titleVal = (document.getElementById('d_title')?.value || '').trim();
+  const locVal = (document.getElementById('d_location').value || '').trim();
+  const cityVal = (document.getElementById('d_city')?.value || '').trim();
   const newDiary = {
     id, date: dateVal,
     timePoint: document.getElementById('d_time').value.trim() || '19:00',
     withWho: document.getElementById('d_who').value.trim() || '實實 & 寶寶',
-    location: document.getElementById('d_location').value.trim() || '美好回憶',
+    title: titleVal,
+    location: locVal || (titleVal ? '' : '美好回憶'),
+    city: cityVal,
+    lat: tempDiaryLat,
+    lng: tempDiaryLng,
+    mapUrl: tempDiaryMapUrl,
     content: document.getElementById('d_content').value.trim(),
     photos: photosCopy,
     photo: photosCopy[0] || '',
@@ -8914,7 +10233,9 @@ async function saveDiaryEntry() {
   if (idx > -1) diaries[idx] = newDiary; else diaries.push(newDiary);
   saveLocal();
   nativeHaptic('confirm');
-  editingDiaryId = null; editingDraftId = null; tempDiaryPhotos = []; tempDiaryBoards = []; selectedCalDate = dateVal;
+  editingDiaryId = null; editingDraftId = null; pendingDiaryPrefill = null;
+  tempDiaryPhotos = []; tempDiaryBoards = []; tempDiaryLat = null; tempDiaryLng = null; tempDiaryMapUrl = '';
+  selectedCalDate = dateVal;
   calDaySubTab = 'diary';
   const parts = dateVal.split('/');
   if (parts.length >= 2) { calYear = Number(parts[0]) || calYear; calMonth = Number(parts[1]) || calMonth; }
@@ -8923,7 +10244,7 @@ async function saveDiaryEntry() {
   if (gasUrl) {
     const cleanDiary = { ...newDiary, photos: [], photo: '' };
     const savedId = id;
-    const savedLabel = `${newDiary.date} · ${newDiary.location}`;
+    const savedLabel = `${newDiary.date} · ${getDiaryDisplayTitle(newDiary)}`;
     enqueueBgCloudJob({
       kind: 'diary',
       entityId: savedId,
@@ -13929,17 +15250,102 @@ function askDeletePost(postId, isPrivate) {
   );
 }
 
-// ====== v4.0 原生 ACTION_SEND 跨 App 分享接收 ＆ 桌面長按快捷選單 ======
-function handleIncomingNativeShare(rawJson) {
+// ====== v4.6 原生 ACTION_SEND 跨 App 分享接收（支援 Google Maps 三選一分流 ＋ 貼文收藏） ======
+let pendingGmapShareData = null;
+
+function closeGmapShareChoiceModal() {
+  const m = document.getElementById('gmapShareChoiceModal');
+  if (m) m.classList.remove('open');
+}
+
+function routeGmapShareTo(dest) {
+  const d = pendingGmapShareData || {};
+  closeGmapShareChoiceModal();
+  if (dest === 'diary') {
+    openNewDiaryForDate(getLocalTodayStr(), {
+      location: d.placeName || d.title || '',
+      city: d.city || '',
+      lat: d.lat ?? null,
+      lng: d.lng ?? null,
+      mapUrl: d.resolvedUrl || d.url || ''
+    });
+    return;
+  }
+  if (dest === 'exp') {
+    allTabSubMode = 'exp';
+    switchTab('all', true);
+    setTimeout(() => {
+      openExpEditModal(null, {
+        carrier: 'postcard',
+        cat: '一起做的事',
+        location: d.placeName || d.title || '',
+        city: d.city || '',
+        lat: d.lat ?? null,
+        lng: d.lng ?? null,
+        mapUrl: d.resolvedUrl || d.url || ''
+      });
+    }, 80);
+    return;
+  }
+  if (activeTab !== 'posts') switchTab('posts', true);
+  openPostSaveModal({
+    url: d.url || '',
+    platform: 'Maps',
+    title: d.placeName || d.title || '',
+    summary: d.summary || ''
+  });
+}
+
+async function handleIncomingNativeShare(rawJson) {
   if (!rawJson) return;
   try {
     const info = (typeof rawJson === 'string') ? JSON.parse(rawJson) : rawJson;
     if (!info || (!info.url && !info.text && !info.rawText)) return;
-    if (activeTab !== 'posts') switchTab('posts', true);
     const cleanedTitle = String(info.subject || '').trim() || String(info.text || '').split('\n')[0].trim().slice(0, 60);
+    const plat = info.platform || detectPostPlatform(info.url || info.text || '');
+
+    // Google Maps 地點連結 → 彈出三選一快捷分流（寫日記 / 記成體驗明信片 / 存貼文）
+    if (plat === 'Maps' && (info.url || /https?:\/\/[^\s]+/i.test(info.text || ''))) {
+      const shareRaw = info.url || info.text || info.rawText || '';
+      pendingGmapShareData = {
+        url: info.url || shareRaw,
+        title: cleanedTitle,
+        placeName: cleanedTitle,
+        city: '',
+        lat: null,
+        lng: null,
+        resolvedUrl: '',
+        summary: info.text || ''
+      };
+      const nameEl = document.getElementById('gmapShareNameText');
+      const subEl = document.getElementById('gmapShareSubText');
+      if (nameEl) nameEl.textContent = cleanedTitle || 'Google Maps 地點';
+      if (subEl) subEl.textContent = gasUrl ? '正在解析縣市與座標...' : '可直接帶入地點名稱';
+      document.getElementById('gmapShareChoiceModal').classList.add('open');
+      pushBackHistory('gmapShareChoiceModal');
+
+      if (gasUrl) {
+        const res = await callGasResolveMapUrl(shareRaw);
+        if (res && res.status === 'success' && pendingGmapShareData) {
+          if (res.placeName) pendingGmapShareData.placeName = res.placeName;
+          if (res.city) pendingGmapShareData.city = res.city;
+          pendingGmapShareData.lat = res.lat;
+          pendingGmapShareData.lng = res.lng;
+          pendingGmapShareData.resolvedUrl = res.resolvedUrl || pendingGmapShareData.url;
+          if (nameEl) nameEl.textContent = pendingGmapShareData.placeName || 'Google Maps 地點';
+          if (subEl) {
+            const coordTxt = (res.lat !== null && res.lng !== null) ? `（${Number(res.lat).toFixed(4)}, ${Number(res.lng).toFixed(4)}）` : '';
+            subEl.textContent = `${res.city || '已定位'}${coordTxt}`;
+          }
+        }
+      }
+      return;
+    }
+
+    if (activeTab !== 'posts') switchTab('posts', true);
     openPostSaveModal({
       url: info.url || '',
-      platform: info.platform || detectPostPlatform(info.url || ''),
+      platform: plat,
       title: cleanedTitle,
       summary: info.text || ''
     });
@@ -14468,6 +15874,8 @@ async function saveCollectible() {
           if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
           if (Array.isArray(data.posts)) sharedPosts = mergeServerListPreservingPending(data.posts, sharedPosts, getPendingBgEntityIds('post'), true);
           if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+          if (Array.isArray(data.experiences)) experiences = mergeServerListPreservingPending(data.experiences, experiences, getPendingBgEntityIds('experience'), true);
+          if (Array.isArray(data.experienceCategories) && data.experienceCategories.length > 0) experienceCategories = data.experienceCategories;
           const latestSaved = items[items.length - 1];
           if (latestSaved && viewingDetailId === savedItemId && !items.some(x => String(x.id) === String(savedItemId))) {
             viewingDetailId = latestSaved.id;
@@ -14515,6 +15923,8 @@ async function triggerDirectSync() {
       if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
       if (Array.isArray(data.posts)) sharedPosts = data.posts;
       if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+      if (Array.isArray(data.experiences)) experiences = data.experiences;
+      if (Array.isArray(data.experienceCategories) && data.experienceCategories.length > 0) experienceCategories = data.experienceCategories;
       if (data.sharedMemo && typeof applyCloudSharedMemo === 'function') applyCloudSharedMemo(data.sharedMemo);
       saveLocal(); renderScreen();
       nativeHaptic('confirm');
@@ -14531,7 +15941,7 @@ async function triggerDirectSync() {
 async function silentStartupSync() {
   if (!gasUrl || isBgCloudSyncBusy()) return;
   try {
-    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles) + '|' + JSON.stringify(sharedPosts) + '|' + JSON.stringify(sharedPostFolders);
+    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles) + '|' + JSON.stringify(sharedPosts) + '|' + JSON.stringify(sharedPostFolders) + '|' + JSON.stringify(experiences);
     const data = await fetchCloudJsonWithRetry(gasUrl + '?t=' + Date.now(), {}, 20000, 1);
     if (isBgCloudSyncBusy()) return;
     if (data.status === 'success' && Array.isArray(data.items)) {
@@ -14543,12 +15953,14 @@ async function silentStartupSync() {
       if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
       if (Array.isArray(data.posts)) sharedPosts = data.posts;
       if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+      if (Array.isArray(data.experiences)) experiences = data.experiences;
+      if (Array.isArray(data.experienceCategories) && data.experienceCategories.length > 0) experienceCategories = data.experienceCategories;
       if (data.sharedMemo && typeof applyCloudSharedMemo === 'function') applyCloudSharedMemo(data.sharedMemo);
       items = nextItems;
       diaries = nextDiaries;
       events = nextEvents;
       saveLocal();
-      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles) + '|' + JSON.stringify(sharedPosts) + '|' + JSON.stringify(sharedPostFolders);
+      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles) + '|' + JSON.stringify(sharedPosts) + '|' + JSON.stringify(sharedPostFolders) + '|' + JSON.stringify(experiences);
       if (prevSnapshot !== nextSnapshot && activeTab !== 'diary' && activeTab !== 'add') {
         renderScreen();
       }
