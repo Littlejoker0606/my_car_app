@@ -4509,7 +4509,14 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 4.8.4 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 4.8.5 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <ul class="cl-list">
+            <li>全面升級留言黑板整篇總量壓縮與動態筆跡精簡演算法，嚴格控管試算表單格 50,000 字元上限，徹底根治單日連續繪製 7 張以上黑板時出現「同步失敗」的問題</li>
+            <li>新增「🖍️ 每日留言黑板」自動補齊與張數對齊機制，並支援底圖接力繪製，立即恢復先前因超限未計入的孤兒黑板與當日總數</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.8.4</span><span class="cl-date">2026/12/20</span></div>
           <ul class="cl-list">
             <li>Google Maps 分享連結與地名解析全面升級三層精準引擎：直接抓取桌面版 Google Maps 原生紅針座標、串接 GAS 內建官方 Maps Geocoder（精準對位台灣百貨與專櫃餐廳），並新增 22 縣市經緯度邊界與地名相關性防呆門禁，徹底杜絕跨縣市或 5 公里亂偏</li>
           </ul>
@@ -4862,7 +4869,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.8.4';
+const APP_WEB_VERSION = '4.8.5';
 let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
 if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
@@ -5851,23 +5858,39 @@ function initDiaryTimeWheelsFromValue(timeStr) {
 }
 
 const CHALKBOARD_NOTE_PREFIX = '__CHALKBOARD__';
+const MAX_DIARY_INTER_CELL_CHARS = 43500;
 let tempDiaryBoards = [];
 let homeBoardIdx = 0;
 
-function encodeCompactBoardStrokes(strokes, downsampleStep = 1) {
+function encodeCompactBoardStrokes(strokes, downsampleStep = 1, minDist = 0) {
   if (!Array.isArray(strokes)) return [];
   const step = Math.max(1, downsampleStep);
+  const minDistSq = minDist > 0 ? (minDist * minDist) : 0;
   return strokes.filter(s => s && Array.isArray(s.pts) && s.pts.length > 0).map(s => {
     const mode = s.eraser ? 2 : (s.style === 'marker' ? 1 : 0);
     const flat = [];
     const pts = s.pts;
+    let lastX = -99999, lastY = -99999;
+    let lastPushedIdx = -1;
     for (let i = 0; i < pts.length; i += step) {
       const pt = pts[i];
-      flat.push(Math.round(pt.x), Math.round(pt.y), Math.max(1, Math.min(9, Math.round((pt.p || 0.55) * 9))));
+      const rx = Math.round(pt.x);
+      const ry = Math.round(pt.y);
+      if (i > 0 && minDistSq > 0) {
+        const dx = rx - lastX;
+        const dy = ry - lastY;
+        if ((dx * dx + dy * dy) < minDistSq) continue;
+      }
+      flat.push(rx, ry, Math.max(1, Math.min(9, Math.round((pt.p || 0.55) * 9))));
+      lastX = rx; lastY = ry; lastPushedIdx = i;
     }
-    if (step > 1 && pts.length > 1 && ((pts.length - 1) % step !== 0)) {
+    if (pts.length > 1 && lastPushedIdx !== pts.length - 1) {
       const last = pts[pts.length - 1];
-      flat.push(Math.round(last.x), Math.round(last.y), Math.max(1, Math.min(9, Math.round((last.p || 0.55) * 9))));
+      const rx = Math.round(last.x);
+      const ry = Math.round(last.y);
+      if (rx !== lastX || ry !== lastY) {
+        flat.push(rx, ry, Math.max(1, Math.min(9, Math.round((last.p || 0.55) * 9))));
+      }
     }
     return [s.eraser ? '' : String(s.color || '#FAF9F0'), Math.round(Number(s.size) || 11), mode, flat];
   });
@@ -5892,8 +5915,19 @@ function decodeCompactBoardStrokes(compactArr) {
   });
 }
 
-function buildChalkboardNoteObj(boardMeta) {
-  let encoded = encodeCompactBoardStrokes(boardMeta.strokes || [], 1);
+function buildChalkboardNoteObj(boardMeta, opts) {
+  const cfg = opts || {};
+  const initStep = Number(cfg.step) || 1;
+  const initDist = Number(cfg.minDist) >= 0 ? Number(cfg.minDist) : 7;
+  const maxSingle = Number(cfg.maxSingle) || 10000;
+  const maxStrokes = Number(cfg.maxStrokes) || 0;
+  const srcStrokes = cfg.stripStrokes
+    ? []
+    : (maxStrokes > 0 && Array.isArray(boardMeta.strokes) && boardMeta.strokes.length > maxStrokes
+      ? boardMeta.strokes.slice(-maxStrokes)
+      : (boardMeta.strokes || []));
+
+  let encoded = encodeCompactBoardStrokes(srcStrokes, initStep, initDist);
   let payload = {
     id: String(boardMeta.boardId),
     bg: boardMeta.bg || 'classic',
@@ -5902,18 +5936,19 @@ function buildChalkboardNoteObj(boardMeta) {
     s: encoded
   };
   let jsonStr = JSON.stringify(payload);
-  // 控制單張黑板向量資料體積，確保同篇日記多張黑板也絕不超過試算表儲存格上限
-  if (jsonStr.length > 16000) {
-    payload.s = encodeCompactBoardStrokes(boardMeta.strokes || [], 2);
-    jsonStr = JSON.stringify(payload);
-  }
-  if (jsonStr.length > 22000) {
-    payload.s = encodeCompactBoardStrokes(boardMeta.strokes || [], 3);
-    jsonStr = JSON.stringify(payload);
-  }
-  if (jsonStr.length > 26000) {
-    payload.s = encodeCompactBoardStrokes((boardMeta.strokes || []).slice(-60), 4);
-    jsonStr = JSON.stringify(payload);
+  if (!cfg.stripStrokes) {
+    if (jsonStr.length > maxSingle) {
+      payload.s = encodeCompactBoardStrokes(srcStrokes, Math.max(initStep, 2), Math.max(initDist, 14));
+      jsonStr = JSON.stringify(payload);
+    }
+    if (jsonStr.length > Math.round(maxSingle * 1.25)) {
+      payload.s = encodeCompactBoardStrokes(srcStrokes, Math.max(initStep, 3), Math.max(initDist, 22));
+      jsonStr = JSON.stringify(payload);
+    }
+    if (jsonStr.length > Math.round(maxSingle * 1.5)) {
+      payload.s = encodeCompactBoardStrokes(srcStrokes.slice(-55), 4, Math.max(initDist, 32));
+      jsonStr = JSON.stringify(payload);
+    }
   }
   return {
     id: 'cb_' + String(boardMeta.boardId),
@@ -5921,6 +5956,66 @@ function buildChalkboardNoteObj(boardMeta) {
     time: String(boardMeta.time || ''),
     text: CHALKBOARD_NOTE_PREFIX + jsonStr
   };
+}
+
+function estimateDiaryInterJsonLength(likes, notes) {
+  try {
+    const cleanLikes = Array.isArray(likes) ? likes.map(x => String(x || '').trim()).filter(Boolean) : [];
+    const cleanNotes = Array.isArray(notes) ? notes.filter(n => n && n.text).map(n => ({
+      id: String(n.id || ''),
+      author: String(n.author || '帥氣實實').trim(),
+      text: String(n.text || '').trim(),
+      time: String(n.time || '').trim()
+    })) : [];
+    return JSON.stringify({ likes: cleanLikes, notes: cleanNotes }).length;
+  } catch (e) {
+    return 999999;
+  }
+}
+
+// 整篇日記第9欄總量預算控管：嚴格低於 Google 試算表 50,000 字元上限，確保同日繪製 10~30+ 張黑板也絕不同步失敗
+function packDiaryChalkboardNotes(regularNotes, boardsList, likes, keepBoardId) {
+  const reg = Array.isArray(regularNotes) ? regularNotes : [];
+  const boards = Array.isArray(boardsList) ? boardsList : [];
+  if (boards.length === 0) return reg.slice();
+
+  const tiers = [
+    { step: 1, minDist: 7,  maxSingle: 9000, maxStrokes: 0 },
+    { step: 1, minDist: 12, maxSingle: 5500, maxStrokes: 0 },
+    { step: 2, minDist: 18, maxSingle: 3600, maxStrokes: 0 },
+    { step: 2, minDist: 26, maxSingle: 2200, maxStrokes: 75 },
+    { step: 3, minDist: 36, maxSingle: 1400, maxStrokes: 45 }
+  ];
+
+  let packedBoards = [];
+  for (let t = 0; t < tiers.length; t++) {
+    packedBoards = boards.map(b => buildChalkboardNoteObj(b, tiers[t]));
+    const combined = reg.concat(packedBoards);
+    if (estimateDiaryInterJsonLength(likes, combined) <= MAX_DIARY_INTER_CELL_CHARS) {
+      return combined;
+    }
+  }
+
+  // 極端多張保護：由最早期的舊黑板依序轉為超輕量中繼紀錄（保留雲端硬碟高清原圖與完整張數，不刪任何一張）
+  const stripOrder = [];
+  for (let i = 0; i < boards.length; i++) {
+    if (keepBoardId && String(boards[i].boardId) === String(keepBoardId)) continue;
+    stripOrder.push(i);
+  }
+  if (keepBoardId) {
+    const keepIdx = boards.findIndex(b => String(b.boardId) === String(keepBoardId));
+    if (keepIdx > -1) stripOrder.push(keepIdx);
+  }
+
+  for (let k = 0; k < stripOrder.length; k++) {
+    const idx = stripOrder[k];
+    packedBoards[idx] = buildChalkboardNoteObj(boards[idx], { stripStrokes: true });
+    const combined = reg.concat(packedBoards);
+    if (estimateDiaryInterJsonLength(likes, combined) <= MAX_DIARY_INTER_CELL_CHARS) {
+      return combined;
+    }
+  }
+  return reg.concat(packedBoards);
 }
 
 function getDiaryLikes(d) {
@@ -5939,16 +6034,23 @@ function getDiaryBoards(d) {
   if (!d) return [];
   const photos = getDiaryPhotos(d);
   const out = [];
+  const seenBoardIds = new Set();
+  const claimedPhotoIdxs = new Set();
   getRawDiaryNotes(d).forEach(n => {
     const t = String(n.text || '');
     if (!t.startsWith(CHALKBOARD_NOTE_PREFIX)) return;
     try {
       const meta = JSON.parse(t.slice(CHALKBOARD_NOTE_PREFIX.length));
       if (!meta || !meta.id) return;
+      const bid = String(meta.id);
+      if (seenBoardIds.has(bid)) return;
+      seenBoardIds.add(bid);
       const pIdx = typeof meta.photoIdx === 'number' ? meta.photoIdx : -1;
+      if (pIdx >= 0 && pIdx < photos.length) claimedPhotoIdxs.add(pIdx);
       const imgUrl = (pIdx >= 0 && photos[pIdx]) ? photos[pIdx] : '';
+      const strokes = decodeCompactBoardStrokes(meta.s || []);
       out.push({
-        boardId: String(meta.id),
+        boardId: bid,
         diaryId: String(d.id),
         date: normEvDate(d.date || ''),
         bg: meta.bg || 'classic',
@@ -5957,11 +6059,64 @@ function getDiaryBoards(d) {
         author: String(n.author || '帥氣實實'),
         time: String(n.time || ''),
         rev: Number(meta.rev || 1),
-        strokes: decodeCompactBoardStrokes(meta.s || [])
+        strokes: strokes,
+        imgOnly: strokes.length === 0
       });
     } catch (e) {}
   });
+
+  // 專屬「🖍️ 每日留言黑板」自動補齊尚未對應向量紀錄的圖片（確保 photos 與黑板張數 100% 同步不遺失）
+  if (String(d.location || '').trim() === '🖍️ 每日留言黑板' && photos.length > 0) {
+    let fallbackAuthor = '';
+    const rawContent = String(d.content || '');
+    const mAuth = rawContent.match(/最新由\s*([^\s（(]+(?:\s+[^\s（(]+)?)\s*更新/);
+    if (mAuth && mAuth[1]) {
+      const cleaned = mAuth[1].replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, '').trim();
+      if (cleaned) fallbackAuthor = cleaned;
+    }
+    if (!fallbackAuthor && out.length > 0) {
+      fallbackAuthor = String(out[out.length - 1].author || '').replace(/\s*接力繪製$/, '').trim();
+    }
+    if (!fallbackAuthor) fallbackAuthor = '實實 & 寶寶';
+
+    for (let i = 0; i < photos.length; i++) {
+      if (claimedPhotoIdxs.has(i)) continue;
+      out.push({
+        boardId: 'b_img_' + String(d.id) + '_' + i,
+        diaryId: String(d.id),
+        date: normEvDate(d.date || ''),
+        bg: 'classic',
+        photoIdx: i,
+        imgUrl: photos[i],
+        author: fallbackAuthor,
+        time: String(d.timePoint || ''),
+        rev: 1,
+        strokes: [],
+        imgOnly: true
+      });
+    }
+    out.sort((a, b) => {
+      const pa = (typeof a.photoIdx === 'number' && a.photoIdx >= 0) ? a.photoIdx : 9999;
+      const pb = (typeof b.photoIdx === 'number' && b.photoIdx >= 0) ? b.photoIdx : 9999;
+      return pa - pb;
+    });
+  }
   return out;
+}
+
+function getDiaryDisplayContent(d) {
+  if (!d) return '';
+  const raw = String(d.content || '').trim();
+  if (String(d.location || '').trim() === '🖍️ 每日留言黑板') {
+    const cnt = getDiaryBoards(d).length;
+    if (cnt > 1 && /^今日共繪製\s*\d+\s*塊留言黑板/.test(raw)) {
+      return raw.replace(/^今日共繪製\s*\d+\s*塊留言黑板/, `今日共繪製 ${cnt} 塊留言黑板`);
+    }
+    if (cnt > 1 && raw.includes('畫了一塊留言黑板')) {
+      return `今日共繪製 ${cnt} 塊留言黑板 💞`;
+    }
+  }
+  return raw;
 }
 
 function getBoardsForDate(dateStr) {
@@ -7282,7 +7437,7 @@ function buildHomeMemSheetInnerHtml(entry) {
     </div>
     <div class="mem-stack-bottom">
       <div class="mem-stack-loc">${escHtml(getDiaryDisplayTitle(d))}</div>
-      ${d.content ? `<div class="mem-stack-sub">${escHtml(d.content)}</div>` : ''}
+      ${getDiaryDisplayContent(d) ? `<div class="mem-stack-sub">${escHtml(getDiaryDisplayContent(d))}</div>` : ''}
     </div>
   `;
 }
@@ -10324,7 +10479,7 @@ function renderCalendarTab() {
             <span class="banff-outlined-badge">${escHtml(formatWithWhoDisplay(d.withWho))}</span>
           </div>
           <div class="banff-meta">${escHtml(d.date)} · ${escHtml(d.timePoint || '美好時刻')} ${photos.length > 1 ? `· 📷 ${photos.length} 張照片` : ''}</div>
-          <p class="banff-desc">${escHtml(d.content || '（尚未填寫詳細內容）')}</p>
+          <p class="banff-desc">${escHtml(getDiaryDisplayContent(d) || '（尚未填寫詳細內容）')}</p>
         </div>
         <div class="diary-inter-bar">
           <button type="button" class="diary-heart-btn ${likedByMe ? 'liked' : 'unliked'}" onclick="toggleDiaryLike('${escJsAttr(d.id)}', event)">
@@ -10583,7 +10738,7 @@ function openDiaryViewModal(id, skipPushHistory = false) {
         <span style="color:var(--unread-terra);cursor:pointer;font-weight:800;flex-shrink:0;" onclick="markDiaryAsUnread('${escHtml(d.id)}')">標回未讀</span>
       </div>
 
-      <div class="diary-modal-fulltext">${escHtml(d.content || '（無文字內容）')}</div>
+      <div class="diary-modal-fulltext">${escHtml(getDiaryDisplayContent(d) || '（無文字內容）')}</div>
 
       ${modalBoardsHtml}
 
@@ -10841,7 +10996,7 @@ function renderVaultBody() {
               <span style="font-size:13px;font-weight:900;color:var(--plum-noir-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.title ? escHtml(d.title) : '📍 ' + escHtml(d.location || '美好回憶')}</span>
               <span style="font-size:10px;font-weight:800;color:var(--brushed-pewter);flex-shrink:0;">${escHtml(d.date || '')}</span>
             </div>
-            <div style="font-size:11px;color:rgba(13,27,42,0.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${escHtml(d.content || '（無文字內容）')}</div>
+            <div style="font-size:11px;color:rgba(13,27,42,0.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${escHtml(getDiaryDisplayContent(d) || '（無文字內容）')}</div>
             <div style="font-size:10px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">
               👥 ${escHtml(d.withWho || '實實 & 寶寶')}${photos.length > 0 ? ` · 📷 ${photos.length}張` : ''}${(likes.length || notes.length) ? ` · ❤️${likes.length} 💬${notes.length}` : ''}
             </div>
@@ -11267,7 +11422,8 @@ async function saveDiaryEntry() {
   const photosCopy = tempDiaryPhotos.slice();
 
   const regularNotes = oldDiary ? getDiaryNotes(oldDiary) : [];
-  const boardNotes = (tempDiaryBoards || []).map(b => buildChalkboardNoteObj(b));
+  const curLikes = oldDiary ? getDiaryLikes(oldDiary) : [];
+  const packedNotes = packDiaryChalkboardNotes(regularNotes, tempDiaryBoards || [], curLikes, null);
   const titleVal = (document.getElementById('d_title')?.value || '').trim();
   const locVal = (document.getElementById('d_location').value || '').trim();
   const cityVal = (document.getElementById('d_city')?.value || '').trim();
@@ -11284,8 +11440,8 @@ async function saveDiaryEntry() {
     content: document.getElementById('d_content').value.trim(),
     photos: photosCopy,
     photo: photosCopy[0] || '',
-    likes: oldDiary ? getDiaryLikes(oldDiary) : [],
-    notes: regularNotes.concat(boardNotes)
+    likes: curLikes,
+    notes: packedNotes
   };
 
   if (editingDraftId) {
@@ -13350,6 +13506,7 @@ let cbTargetDiaryId = null;
 let cbTargetBoardId = null;
 
 let cbCurrentBg = 'classic';
+let cbBaseImage = null;
 let cbBaseStrokes = [];
 let cbSessionStrokes = [];
 let cbRedoStack = [];
@@ -13449,7 +13606,11 @@ function cbRedrawAll() {
   const cv = document.getElementById('cbCanvas');
   if (!cv) return;
   const ctx = cv.getContext('2d');
-  cbDrawBg(ctx, cbCurrentBg);
+  if (cbBaseImage) {
+    ctx.drawImage(cbBaseImage, 0, 0, 1080, 1080);
+  } else {
+    cbDrawBg(ctx, cbCurrentBg);
+  }
   cbInkCtx.clearRect(0, 0, 1080, 1080);
   cbBaseStrokes.forEach(s => cbRenderStroke(cbInkCtx, s));
   cbSessionStrokes.forEach(s => cbRenderStroke(cbInkCtx, s));
@@ -13457,7 +13618,7 @@ function cbRedrawAll() {
   ctx.drawImage(cbInkCanvas, 0, 0);
 }
 
-function cbExportBoardDataUrl(bgKey, strokes) {
+function cbExportBoardDataUrl(bgKey, strokes, baseImg) {
   const tmp = document.createElement('canvas');
   tmp.width = 1000; tmp.height = 1000;
   const tCtx = tmp.getContext('2d');
@@ -13466,11 +13627,61 @@ function cbExportBoardDataUrl(bgKey, strokes) {
   const tInkCtx = tInk.getContext('2d');
   tCtx.save();
   tCtx.scale(1000 / 1080, 1000 / 1080);
-  cbDrawBg(tCtx, bgKey);
+  if (baseImg) {
+    tCtx.drawImage(baseImg, 0, 0, 1080, 1080);
+  } else {
+    cbDrawBg(tCtx, bgKey);
+  }
   (strokes || []).forEach(s => cbRenderStroke(tInkCtx, s));
   tCtx.drawImage(tInk, 0, 0);
   tCtx.restore();
   return tmp.toDataURL('image/jpeg', 0.86);
+}
+
+function cbLoadCorsBaseImage(rawUrl) {
+  return new Promise(resolve => {
+    const src = String(rawUrl || '').trim();
+    if (!src) { resolve(null); return; }
+    const candidates = [];
+    if (src.startsWith('data:image')) {
+      candidates.push(src);
+    } else {
+      const m = src.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) candidates.push('https://lh3.googleusercontent.com/d/' + m[1] + '=w1000');
+      candidates.push(src);
+    }
+    let idx = 0;
+    function tryNext() {
+      if (idx >= candidates.length) { resolve(null); return; }
+      const url = candidates[idx++];
+      let done = false;
+      const img = new Image();
+      if (!url.startsWith('data:image')) img.crossOrigin = 'anonymous';
+      const timer = setTimeout(() => { if (!done) { done = true; tryNext(); } }, 3500);
+      img.onload = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try {
+          const probe = document.createElement('canvas');
+          probe.width = 2; probe.height = 2;
+          probe.getContext('2d').drawImage(img, 0, 0, 2, 2);
+          probe.toDataURL('image/png');
+          resolve(img);
+        } catch (e) {
+          tryNext();
+        }
+      };
+      img.onerror = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        tryNext();
+      };
+      img.src = url;
+    }
+    tryNext();
+  });
 }
 
 function cbApplyTransform() {
@@ -13699,7 +13910,7 @@ function cbToggleSpenOnly() {
 }
 function cbUndo() {
   if (cbSessionStrokes.length === 0) {
-    if (cbBaseStrokes.length > 0) showAutoPopup('💡', '已退回本次起點', '為保護對方筆跡，復原不會誤刪原本的畫', 1300);
+    if (cbBaseStrokes.length > 0 || cbBaseImage) showAutoPopup('💡', '已退回本次起點', '為保護對方筆跡，復原不會誤刪原本的畫', 1300);
     return;
   }
   nativeHaptic('tick');
@@ -13717,9 +13928,9 @@ function cbClearBoard() {
     cbSessionStrokes = []; cbRedoStack = [];
     cbRedrawAll();
     showAutoPopup('🗑️', '已清空本次新筆畫', '', 900);
-  } else if (cbBaseStrokes.length > 0) {
+  } else if (cbBaseStrokes.length > 0 || cbBaseImage) {
     openConfirmModal('確定清空整張黑板？', '將清除原本已繪製的筆跡重新開始。', () => {
-      cbBaseStrokes = []; cbSessionStrokes = []; cbRedoStack = [];
+      cbBaseStrokes = []; cbBaseImage = null; cbSessionStrokes = []; cbRedoStack = [];
       cbRedrawAll();
     });
   }
@@ -13732,6 +13943,7 @@ function openChalkboardStudioInternal(opts) {
   cbTargetDiaryId = opts.diaryId || null;
   cbTargetBoardId = opts.boardId || null;
   cbCurrentBg = opts.bg || 'classic';
+  cbBaseImage = opts.baseImage || null;
   cbBaseStrokes = Array.isArray(opts.baseStrokes) ? JSON.parse(JSON.stringify(opts.baseStrokes)) : [];
   cbSessionStrokes = [];
   cbRedoStack = [];
@@ -13776,7 +13988,7 @@ function openChalkboardNew(dateStr) {
   });
 }
 
-function openChalkboardContinue(diaryId, boardId) {
+async function openChalkboardContinue(diaryId, boardId) {
   const d = diaries.find(x => String(x.id) === String(diaryId));
   if (!d) { openChalkboardNew(getLocalTodayStr()); return; }
   markDiaryAsRead(d, false);
@@ -13784,29 +13996,50 @@ function openChalkboardContinue(diaryId, boardId) {
   const idx = boards.findIndex(b => String(b.boardId) === String(boardId));
   const b = idx > -1 ? boards[idx] : boards[0];
   if (!b) { openChalkboardNew(d.date); return; }
+
+  let baseImg = null;
+  if ((!b.strokes || b.strokes.length === 0) && b.imgUrl) {
+    baseImg = await cbLoadCorsBaseImage(b.imgUrl);
+    if (!baseImg) {
+      // 若網路或雲端圖片無法安全合成底圖，絕不以空白畫布覆蓋原畫，直接開啟大圖檢視
+      openFullLightbox([b.imgUrl], 0);
+      return;
+    }
+  }
   openChalkboardStudioInternal({
     launchMode: 'direct',
     date: d.date,
     diaryId: d.id,
     boardId: b.boardId,
     bg: b.bg || 'classic',
+    baseImage: baseImg,
     baseStrokes: b.strokes || [],
     hudText: `✏️ 接力回畫中 · 第 ${Math.max(1, idx + 1)} 張`
   });
 }
 
-function openChalkboardForDiaryForm(existingBoardId) {
+async function openChalkboardForDiaryForm(existingBoardId) {
   const dateInp = document.getElementById('d_date');
   const dt = normEvDate((dateInp && dateInp.value) ? dateInp.value : selectedCalDate);
   if (existingBoardId) {
     const b = (tempDiaryBoards || []).find(x => String(x.boardId) === String(existingBoardId));
     if (b) {
+      let baseImg = null;
+      const bImgSrc = (typeof b.photoIdx === 'number' && tempDiaryPhotos[b.photoIdx]) ? tempDiaryPhotos[b.photoIdx] : '';
+      if ((!b.strokes || b.strokes.length === 0) && bImgSrc) {
+        baseImg = await cbLoadCorsBaseImage(bImgSrc);
+        if (!baseImg) {
+          openFullLightbox([bImgSrc], 0);
+          return;
+        }
+      }
       openChalkboardStudioInternal({
         launchMode: 'diaryForm',
         date: dt,
         diaryId: editingDiaryId || null,
         boardId: b.boardId,
         bg: b.bg || 'classic',
+        baseImage: baseImg,
         baseStrokes: b.strokes || [],
         hudText: '✏️ 繼續編輯此張黑板'
       });
@@ -13833,7 +14066,8 @@ async function saveChalkboardDrawing() {
   const now = new Date();
   const timeStamp = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  const dataUrl = cbExportBoardDataUrl(cbCurrentBg, mergedStrokes);
+  const dataUrl = cbExportBoardDataUrl(cbCurrentBg, mergedStrokes, cbBaseImage);
+  const savedStrokesForBoard = cbBaseImage ? [] : mergedStrokes;
 
   // 模式 A：從「寫日記」表單內開啟，直接附掛到目前編輯中的日記照片與黑板清單
   if (cbLaunchMode === 'diaryForm') {
@@ -13849,7 +14083,7 @@ async function saveChalkboardDrawing() {
         author: myUserIdentity,
         time: timeStamp,
         rev: Number(tempDiaryBoards[existIdx].rev || 1) + 1,
-        strokes: mergedStrokes
+        strokes: savedStrokesForBoard
       };
     } else {
       tempDiaryPhotos.push(dataUrl);
@@ -13860,7 +14094,7 @@ async function saveChalkboardDrawing() {
         author: myUserIdentity,
         time: timeStamp,
         rev: 1,
-        strokes: mergedStrokes
+        strokes: savedStrokesForBoard
       });
     }
     closeChalkboardStudio();
@@ -13904,7 +14138,7 @@ async function saveChalkboardDrawing() {
         author: myUserIdentity + ' 接力繪製',
         time: timeStamp,
         rev: Number(existingBoards[bIdx].rev || 1) + 1,
-        strokes: mergedStrokes
+        strokes: savedStrokesForBoard
       };
     } else {
       photosCopy.push(dataUrl);
@@ -13915,7 +14149,7 @@ async function saveChalkboardDrawing() {
         author: myUserIdentity,
         time: timeStamp,
         rev: 1,
-        strokes: mergedStrokes
+        strokes: savedStrokesForBoard
       });
     }
 
@@ -13923,6 +14157,7 @@ async function saveChalkboardDrawing() {
     const nextContent = isDedicatedBoardDiary
       ? `今日共繪製 ${existingBoards.length} 塊留言黑板（最新由 ${getProfileFull(myUserIdentity)} 更新於 ${hhmm}）💞`
       : targetDiary.content;
+    const curLikes = getDiaryLikes(targetDiary);
 
     updatedDiary = {
       ...targetDiary,
@@ -13930,8 +14165,8 @@ async function saveChalkboardDrawing() {
       content: nextContent,
       photos: photosCopy,
       photo: photosCopy[0] || '',
-      likes: getDiaryLikes(targetDiary),
-      notes: regularNotes.concat(existingBoards.map(b => buildChalkboardNoteObj(b)))
+      likes: curLikes,
+      notes: packDiaryChalkboardNotes(regularNotes, existingBoards, curLikes, boardId)
     };
     const dIdx = diaries.findIndex(x => String(x.id) === String(targetDiary.id));
     if (dIdx > -1) diaries[dIdx] = updatedDiary;
@@ -13939,9 +14174,9 @@ async function saveChalkboardDrawing() {
     const newId = 'diary_' + Date.now();
     const boardId = 'b_' + Date.now();
     photosCopy = [dataUrl];
-    const boardNote = buildChalkboardNoteObj({
-      boardId, bg: cbCurrentBg, photoIdx: 0, author: myUserIdentity, time: timeStamp, rev: 1, strokes: mergedStrokes
-    });
+    const packedNotes = packDiaryChalkboardNotes([], [{
+      boardId, bg: cbCurrentBg, photoIdx: 0, author: myUserIdentity, time: timeStamp, rev: 1, strokes: savedStrokesForBoard
+    }], [], boardId);
     updatedDiary = {
       id: newId,
       date: targetDate,
@@ -13952,7 +14187,7 @@ async function saveChalkboardDrawing() {
       photos: photosCopy,
       photo: photosCopy[0],
       likes: [],
-      notes: [boardNote]
+      notes: packedNotes
     };
     diaries.push(updatedDiary);
   }
