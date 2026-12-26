@@ -27,7 +27,7 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 4. 自動生成 v4.5 全能旗艦 Android 原生專案（水族館本機無縫影音 + 原生陀螺儀 + X軸複合震動 + 預測返回 + 桌面小工具）
+      - name: 4. 自動生成 v4.6 全能旗艦 Android 原生專案（水族館本機無縫影音 + 60Hz原生陀螺儀 + X軸全套複合震動 + 120Hz真預測側滑返回 + 桌面小工具）
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/drawable
@@ -100,8 +100,8 @@ jobs:
                   applicationId "com.collection.vault"
                   minSdk 26
                   targetSdk 34
-                  versionCode 9
-                  versionName "4.5"
+                  versionCode 10
+                  versionName "4.6"
               }
               androidResources {
                   noCompress += ["mp4"]
@@ -3484,7 +3484,7 @@ jobs:
 
               inner class VaultNativeBridge {
                   @JavascriptInterface
-                  fun getAppVersion(): String = "4.5"
+                  fun getAppVersion(): String = "4.6"
 
                   @JavascriptInterface
                   fun setGyroEnabled(enabled: Boolean) {
@@ -3914,13 +3914,13 @@ jobs:
             echo "ℹ️ 首次建立固定簽章金鑰完成，已匯出供您存進 GitHub Secrets！"
           fi
 
-      - name: 6. 雲端編譯打包固定簽章 APK (v4.4)
+      - name: 6. 雲端編譯打包固定簽章 APK (v4.6)
         run: gradle assembleRelease
 
       - name: 7. 輸出 APK 安裝檔供下載
         uses: actions/upload-artifact@v4
         with:
-          name: 實實與寶寶收藏庫-v4.4-APK
+          name: 實實與寶寶收藏庫-v4.6-APK
           path: app/build/outputs/apk/release/app-release.apk
 
       - name: 8. 首次匯出固定簽章金鑰（請複製存進 GitHub Secrets 後刪除此暫存檔）
