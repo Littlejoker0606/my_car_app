@@ -27,7 +27,7 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 4. 自動生成 v4.4 全能 Android 原生專案（桌面小工具：備忘錄與自訂照片日記入口 + 即時同步 + 固定簽章）
+      - name: 4. 自動生成 v4.5 全能旗艦 Android 原生專案（水族館本機無縫影音 + 原生陀螺儀 + X軸複合震動 + 預測返回 + 桌面小工具）
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/drawable
@@ -41,6 +41,12 @@ jobs:
           cp index.html app/src/main/assets/index.html || true
           cp DSC00224.jpg app/src/main/assets/DSC00224.jpg || true
           cp budget_bg.jpg app/src/main/assets/budget_bg.jpg || true
+          cp aquarium_day.jpg app/src/main/assets/aquarium_day.jpg || true
+          cp aquarium_sunset.jpg app/src/main/assets/aquarium_sunset.jpg || true
+          cp aquarium_night.jpg app/src/main/assets/aquarium_night.jpg || true
+          cp aquarium_day.mp4 app/src/main/assets/aquarium_day.mp4 || true
+          cp aquarium_sunset.mp4 app/src/main/assets/aquarium_sunset.mp4 || true
+          cp aquarium_night.mp4 app/src/main/assets/aquarium_night.mp4 || true
 
           cat << 'EOF' > settings.gradle
           pluginManagement {
@@ -94,8 +100,11 @@ jobs:
                   applicationId "com.collection.vault"
                   minSdk 26
                   targetSdk 34
-                  versionCode 8
-                  versionName "4.4"
+                  versionCode 9
+                  versionName "4.5"
+              }
+              androidResources {
+                  noCompress += ["mp4"]
               }
               buildTypes {
                   debug {
@@ -1428,6 +1437,7 @@ jobs:
               <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
               <application
                   android:allowBackup="true"
+                  android:enableOnBackInvokedCallback="true"
                   android:icon="@mipmap/ic_launcher"
                   android:roundIcon="@mipmap/ic_launcher_round"
                   android:label="@string/app_name"
@@ -2751,6 +2761,10 @@ jobs:
           import android.graphics.Bitmap
           import android.graphics.BitmapFactory
           import android.graphics.Color
+          import android.hardware.Sensor
+          import android.hardware.SensorEvent
+          import android.hardware.SensorEventListener
+          import android.hardware.SensorManager
           import android.net.Uri
           import android.os.Build
           import android.os.Bundle
@@ -2769,6 +2783,7 @@ jobs:
           import android.webkit.WebChromeClient
           import android.webkit.WebResourceError
           import android.webkit.WebResourceRequest
+          import android.webkit.WebResourceResponse
           import android.webkit.WebSettings
           import android.webkit.WebView
           import android.webkit.WebViewClient
@@ -2786,17 +2801,32 @@ jobs:
           import java.io.ByteArrayOutputStream
           import java.io.File
           import java.io.FileOutputStream
+          import java.io.FilterInputStream
+          import java.io.InputStream
           import java.net.HttpURLConnection
           import java.net.URL
           import java.net.URLEncoder
           import java.util.regex.Pattern
 
-          class MainActivity : ComponentActivity() {
+          class MainActivity : ComponentActivity(), SensorEventListener {
               private lateinit var webView: WebView
               private var filePathCallback: ValueCallback<Array<Uri>>? = null
               private var isWebPageLoaded = false
               private var pendingShareJson: String? = null
               private var pendingShortcutAction: String? = null
+              private var sensorManager: SensorManager? = null
+              private var tiltSensor: Sensor? = null
+              private var gyroRequested = false
+              private var gyroRegistered = false
+              private var lastGyroEmitMs = 0L
+              private var gyroBasePitch = Float.NaN
+              private var gyroBaseRoll = Float.NaN
+              private val rotMatrix = FloatArray(9)
+              private val orientVals = FloatArray(3)
+              private val bundledMediaAssets = setOf(
+                  "aquarium_day.mp4", "aquarium_sunset.mp4", "aquarium_night.mp4",
+                  "aquarium_day.jpg", "aquarium_sunset.jpg", "aquarium_night.jpg"
+              )
 
               private val notifPermLauncher = registerForActivityResult(
                   ActivityResultContracts.RequestPermission()
@@ -2850,10 +2880,22 @@ jobs:
                       mediaPlaybackRequiresUserGesture = false
                   }
 
-                  // 註冊 v4.0 原生橋樑：window.VaultNative
+                  // 註冊 v4.5 原生橋樑：window.VaultNative + 陀螺儀感測器初始化
+                  sensorManager = getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+                  tiltSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR)
+                      ?: sensorManager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+                      ?: sensorManager?.getDefaultSensor(Sensor.TYPE_GRAVITY)
                   webView.addJavascriptInterface(VaultNativeBridge(), "VaultNative")
 
                   webView.webViewClient = object : WebViewClient() {
+                      override fun shouldInterceptRequest(
+                          view: WebView?,
+                          request: WebResourceRequest?
+                      ): WebResourceResponse? {
+                          val seg = request?.url?.lastPathSegment ?: return null
+                          if (!bundledMediaAssets.contains(seg)) return null
+                          return serveBundledAssetWithRange(seg, request.requestHeaders?.get("Range") ?: request.requestHeaders?.get("range"))
+                      }
                       override fun onPageFinished(view: WebView?, url: String?) {
                           isWebPageLoaded = true
                           view?.evaluateJavascript("document.body.classList.add('fullscreen-mode');", null)
@@ -2950,7 +2992,132 @@ jobs:
                   })
               }
 
+              private fun serveBundledAssetWithRange(fileName: String, rangeHeader: String?): WebResourceResponse? {
+                  val mime = if (fileName.endsWith(".mp4")) "video/mp4" else "image/jpeg"
+                  val headers = HashMap<String, String>()
+                  headers["Access-Control-Allow-Origin"] = "*"
+                  headers["Accept-Ranges"] = "bytes"
+                  headers["Cache-Control"] = "public, max-age=31536000"
+                  return try {
+                      if (fileName.endsWith(".mp4")) {
+                          val afd = assets.openFd(fileName)
+                          val totalLen = afd.length
+                          if (!rangeHeader.isNullOrBlank() && rangeHeader.startsWith("bytes=")) {
+                              val spec = rangeHeader.removePrefix("bytes=").split(",")[0].trim()
+                              val parts = spec.split("-")
+                              val start = parts.getOrNull(0)?.toLongOrNull() ?: 0L
+                              val endRaw = parts.getOrNull(1)?.toLongOrNull()
+                              val end = (endRaw ?: (totalLen - 1L)).coerceAtMost(totalLen - 1L)
+                              val safeStart = start.coerceIn(0L, (totalLen - 1L).coerceAtLeast(0L))
+                              val contentLen = (end - safeStart + 1L).coerceAtLeast(1L)
+                              val rawStream = afd.createInputStream()
+                              var toSkip = safeStart
+                              while (toSkip > 0L) {
+                                  val skipped = rawStream.skip(toSkip)
+                                  if (skipped <= 0L) break
+                                  toSkip -= skipped
+                              }
+                              val bounded = object : FilterInputStream(rawStream) {
+                                  private var remaining = contentLen
+                                  override fun read(): Int {
+                                      if (remaining <= 0L) return -1
+                                      val b = super.read()
+                                      if (b != -1) remaining--
+                                      return b
+                                  }
+                                  override fun read(b: ByteArray, off: Int, len: Int): Int {
+                                      if (remaining <= 0L) return -1
+                                      val n = super.read(b, off, minOf(len.toLong(), remaining).toInt())
+                                      if (n > 0) remaining -= n.toLong()
+                                      return n
+                                  }
+                              }
+                              headers["Content-Range"] = "bytes $safeStart-$end/$totalLen"
+                              headers["Content-Length"] = contentLen.toString()
+                              WebResourceResponse(mime, null, 206, "Partial Content", headers, bounded)
+                          } else {
+                              headers["Content-Length"] = totalLen.toString()
+                              WebResourceResponse(mime, null, 200, "OK", headers, afd.createInputStream())
+                          }
+                      } else {
+                          val stream: InputStream = assets.open(fileName)
+                          WebResourceResponse(mime, null, 200, "OK", headers, stream)
+                      }
+                  } catch (_: Exception) {
+                      null
+                  }
+              }
+
+              private fun syncGyroRegistration() {
+                  val sm = sensorManager ?: return
+                  val sensor = tiltSensor ?: return
+                  if (gyroRequested && !gyroRegistered) {
+                      gyroBasePitch = Float.NaN
+                      gyroBaseRoll = Float.NaN
+                      gyroRegistered = sm.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME)
+                  } else if (!gyroRequested && gyroRegistered) {
+                      sm.unregisterListener(this)
+                      gyroRegistered = false
+                  }
+              }
+
+              override fun onResume() {
+                  super.onResume()
+                  if (gyroRequested) syncGyroRegistration()
+              }
+
+              override fun onPause() {
+                  if (gyroRegistered) {
+                      sensorManager?.unregisterListener(this)
+                      gyroRegistered = false
+                  }
+                  super.onPause()
+              }
+
+              override fun onSensorChanged(event: SensorEvent?) {
+                  if (event == null || !isWebPageLoaded) return
+                  val now = System.currentTimeMillis()
+                  if (now - lastGyroEmitMs < 33L) return
+                  lastGyroEmitMs = now
+
+                  var pitchDeg = 0f
+                  var rollDeg = 0f
+                  if (event.sensor.type == Sensor.TYPE_GAME_ROTATION_VECTOR || event.sensor.type == Sensor.TYPE_ROTATION_VECTOR) {
+                      SensorManager.getRotationMatrixFromVector(rotMatrix, event.values)
+                      SensorManager.getOrientation(rotMatrix, orientVals)
+                      pitchDeg = Math.toDegrees(orientVals[1].toDouble()).toFloat()
+                      rollDeg = Math.toDegrees(orientVals[2].toDouble()).toFloat()
+                  } else if (event.sensor.type == Sensor.TYPE_GRAVITY && event.values.size >= 3) {
+                      rollDeg = (-event.values[0] * 4.5f)
+                      pitchDeg = (event.values[1] * 4.5f)
+                  }
+
+                  if (gyroBasePitch.isNaN()) {
+                      gyroBasePitch = pitchDeg
+                      gyroBaseRoll = rollDeg
+                  } else {
+                      // 緩慢追蹤手持舒適傾角，防止換姿勢時畫面卡在角落
+                      gyroBasePitch += (pitchDeg - gyroBasePitch) * 0.025f
+                      gyroBaseRoll += (rollDeg - gyroBaseRoll) * 0.025f
+                  }
+                  val nx = ((rollDeg - gyroBaseRoll) / 22f).coerceIn(-1f, 1f)
+                  val ny = ((pitchDeg - gyroBasePitch) / 22f).coerceIn(-1f, 1f)
+                  val sx = String.format(java.util.Locale.US, "%.3f", nx)
+                  val sy = String.format(java.util.Locale.US, "%.3f", ny)
+                  runOnUiThread {
+                      try {
+                          webView.evaluateJavascript("if(window.__onNativeGyro){window.__onNativeGyro($sx,$sy);}", null)
+                      } catch (_: Exception) {}
+                  }
+              }
+
+              override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+
               override fun onDestroy() {
+                  if (gyroRegistered) {
+                      sensorManager?.unregisterListener(this)
+                      gyroRegistered = false
+                  }
                   SyncUploadBus.listener.set(null)
                   WidgetStore.memoChangedListener.set(null)
                   super.onDestroy()
@@ -3026,9 +3193,19 @@ jobs:
                   return when {
                       u.contains("instagram.com") || u.contains("instagr.am") -> "IG"
                       u.contains("threads.net") || u.contains("threads.com") -> "Threads"
+                      u.contains("facebook.com") || u.contains("fb.watch") || u.contains("fb.com") || u.contains("fb.me") -> "Facebook"
                       u.contains("youtube.com") || u.contains("youtu.be") -> "YouTube"
                       u.contains("shopee.") || u.contains("shp.ee") -> "蝦皮"
                       u.contains("maps.app.goo.gl") || u.contains("google.com/maps") || u.contains("maps.google.") -> "Maps"
+                      u.contains("tiktok.com") -> "TikTok"
+                      u.contains("x.com") || u.contains("twitter.com") || u.contains("t.co/") -> "X"
+                      u.contains("xiaohongshu.com") || u.contains("xhslink.com") -> "小紅書"
+                      u.contains("dcard.tw") -> "Dcard"
+                      u.contains("ptt.cc") -> "PTT"
+                      u.contains("line.me") -> "LINE"
+                      u.contains("reddit.com") || u.contains("redd.it") -> "Reddit"
+                      u.contains("pinterest.com") || u.contains("pin.it") -> "Pinterest"
+                      u.contains("bilibili.com") || u.contains("b23.tv") -> "Bilibili"
                       else -> "其他"
                   }
               }
@@ -3165,14 +3342,68 @@ jobs:
                   val vibrator = getDeviceVibrator()
                   if (vibrator != null && vibrator.hasVibrator()) {
                       try {
+                          // v4.5 Android 11+ 三星 X 軸線性馬達進階複合震動（長按浮起／翻牌／接住入庫／阻尼）
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+                              type in listOf("float_lift", "card_flip", "folder_catch", "rubber_band")
+                          ) {
+                              val scale = if (isSoft) 0.52f else 0.92f
+                              val comp = VibrationEffect.startComposition()
+                              val ok = when (type) {
+                                  "float_lift" -> if (vibrator.areAllPrimitivesSupported(
+                                      VibrationEffect.Composition.PRIMITIVE_LOW_TICK,
+                                      VibrationEffect.Composition.PRIMITIVE_CLICK
+                                  )) {
+                                      comp.addPrimitive(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, scale * 0.7f, 0)
+                                          .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, scale, 22)
+                                      true
+                                  } else false
+                                  "card_flip" -> if (vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_TICK)) {
+                                      comp.addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, scale * 0.65f, 0)
+                                          .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, scale * 0.9f, 36)
+                                      true
+                                  } else false
+                                  "folder_catch" -> if (vibrator.areAllPrimitivesSupported(
+                                      VibrationEffect.Composition.PRIMITIVE_THUD,
+                                      VibrationEffect.Composition.PRIMITIVE_TICK
+                                  )) {
+                                      comp.addPrimitive(VibrationEffect.Composition.PRIMITIVE_THUD, scale, 0)
+                                          .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, scale * 0.6f, 44)
+                                      true
+                                  } else false
+                                  "rubber_band" -> if (vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_LOW_TICK)) {
+                                      comp.addPrimitive(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, scale * 0.55f, 0)
+                                      true
+                                  } else false
+                                  else -> false
+                              }
+                              if (ok) {
+                                  val eff = comp.compose()
+                                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                      val attrs = VibrationAttributes.Builder().setUsage(VibrationAttributes.USAGE_MEDIA).build()
+                                      vibrator.vibrate(eff, attrs)
+                                  } else {
+                                      vibrator.vibrate(eff)
+                                  }
+                                  return
+                              }
+                          }
                           val hasAmp = vibrator.hasAmplitudeControl()
                           val effect: VibrationEffect = when (type) {
-                              "tick" -> {
+                              "tick", "rubber_band" -> {
                                   val ms = if (isSoft) 10L else 14L
                                   val amp = if (!hasAmp) VibrationEffect.DEFAULT_AMPLITUDE else (if (isSoft) 95 else 195)
                                   VibrationEffect.createOneShot(ms, amp)
                               }
-                              "confirm", "success" -> {
+                              "float_lift", "card_flip" -> {
+                                  val timings = if (isSoft) longArrayOf(0, 10, 32, 16) else longArrayOf(0, 14, 30, 22)
+                                  if (hasAmp) {
+                                      val amps = if (isSoft) intArrayOf(0, 95, 0, 155) else intArrayOf(0, 165, 0, 235)
+                                      VibrationEffect.createWaveform(timings, amps, -1)
+                                  } else {
+                                      VibrationEffect.createWaveform(timings, -1)
+                                  }
+                              }
+                              "confirm", "success", "folder_catch" -> {
                                   val timings = if (isSoft) longArrayOf(0, 14, 48, 22) else longArrayOf(0, 18, 45, 28)
                                   if (hasAmp) {
                                       val amps = if (isSoft) intArrayOf(0, 115, 0, 165) else intArrayOf(0, 190, 0, 255)
@@ -3224,7 +3455,15 @@ jobs:
 
               inner class VaultNativeBridge {
                   @JavascriptInterface
-                  fun getAppVersion(): String = "4.4"
+                  fun getAppVersion(): String = "4.5"
+
+                  @JavascriptInterface
+                  fun setGyroEnabled(enabled: Boolean) {
+                      runOnUiThread {
+                          gyroRequested = enabled
+                          syncGyroRegistration()
+                      }
+                  }
 
                   // #18 v4.4 桌面小工具原生橋樑（備忘錄同步、照片日記設定、自選封面、直接釘選至桌面）
                   @JavascriptInterface
@@ -3500,6 +3739,7 @@ jobs:
                               var title = ""
                               var desc = ""
                               var imageUrl = ""
+                              var siteName = ""
 
                               if (platform == "YouTube") {
                                   val vid = extractYoutubeId(url)
@@ -3543,6 +3783,10 @@ jobs:
                                           imageUrl = extractMetaContent(html, "og:image")
                                               .ifBlank { extractMetaContent(html, "twitter:image") }
                                       }
+                                      if (siteName.isBlank()) {
+                                          siteName = extractMetaContent(html, "og:site_name")
+                                              .ifBlank { extractMetaContent(html, "application-name") }
+                                      }
                                       if (imageUrl.isNotBlank() && title.isNotBlank()) break
                                   }
                               }
@@ -3553,7 +3797,9 @@ jobs:
 
                               res.put("ok", true)
                               res.put("url", url)
+                              res.put("finalUrl", url)
                               res.put("platform", platform)
+                              res.put("siteName", siteName)
                               res.put("title", title)
                               res.put("description", desc)
                               res.put("imageUrl", imageUrl)
@@ -3582,7 +3828,7 @@ jobs:
                               if (!clean.startsWith("http://") && !clean.startsWith("https://")) return@runOnUiThread
                               val uri = Uri.parse(clean)
                               val platform = detectPlatform(clean)
-                              val preferNativeApp = platform in listOf("IG", "Threads", "YouTube", "蝦皮", "Maps")
+                              val preferNativeApp = platform in listOf("IG", "Threads", "Facebook", "YouTube", "蝦皮", "Maps", "TikTok", "X", "小紅書", "Dcard")
                               if (preferNativeApp) {
                                   try {
                                       val viewIntent = Intent(Intent.ACTION_VIEW, uri).apply {
