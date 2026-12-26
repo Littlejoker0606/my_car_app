@@ -4794,7 +4794,15 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 5.0.2 · 最新</span><span class="cl-date">2026/12/26</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 5.1.0 · 最新</span><span class="cl-date">2026/12/26</span></div>
+          <ul class="cl-list">
+            <li>階段三原生硬體全面解放（搭配 APK v4.5）：實裝 Android 14+ 120Hz 真預測側滑返回（Predictive Back）— 3D 貼文資料夾與翻面卡片、所有彈窗與地圖側滑時緊貼大拇指即時縮放／翻回預覽、拉回即彈回取消，首頁無內層時交還系統呈現原生回桌面縮放動畫</li>
+            <li>原生硬體陀螺儀同步連動 3D 貼文舞台（即時 3D 傾斜視差 ＋ 動態鏡面反光掃光），並補齊三星 X 軸線性馬達全套複合觸覺（滾輪齒輪、開盒／蓋章沉穩落印、側滑臨界點微震）</li>
+            <li>導入前端 120Hz 彈簧物理引擎：底部毛玻璃膠囊支援滑速感應液滴伸縮變形、所有彈窗支援頂部下拉 1:1 跟手收合與超調回彈</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 5.0.2</span><span class="cl-date">2026/12/26</span></div>
           <ul class="cl-list">
             <li>大幅升級全 3D 貼文引擎文字與照片清晰度至旗艦 QHD+ 視網膜等級：開啟 WebGL 2.0、解除畫布 DPR 上限（支援至 3.5× 原生解析度）、主卡與背面升級 2×（1024×1280）超清離屏繪製、資料夾 2× 繪製，並導入三線性 Mipmap、8× 非等向過濾與 `highp` 著色精度</li>
             <li>3D 雜誌卡 Google Drive 封面縮圖同步升級為 `=w1000` 高清節點，並微調紙面高光讓深藍標題字體像原生 HTML 一樣銳利紮實</li>
@@ -5177,7 +5185,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 / v4.5 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '5.0.2';
+const APP_WEB_VERSION = '5.1.0';
 let posts3DEngineEnabled = localStorage.getItem('vault_posts_3d_engine_v1') !== '0';
 function togglePosts3DEngine() {
   posts3DEngineEnabled = !posts3DEngineEnabled;
@@ -6048,138 +6056,211 @@ const UI_SVG = {
   map: `<svg class="ui-svg" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`
 };
 
-// ====== 三星手機「側滑返回手勢」原生級體驗連動（免重裝 APK！） ======
+// ====== 三星手機「原生 120Hz 預測側滑返回 (Predictive Back) ＋ 舊版側滑相容」統一引擎 ======
 try { history.replaceState({ appLayer: 'home' }, ''); } catch (e) {}
 
-function pushBackHistory(layerName) {
-  try { history.pushState({ appLayer: layerName }, ''); } catch (e) {}
+function hasNativePredictiveBackBridge() {
+  return hasVaultNative() && typeof window.VaultNative.setCanHandleBack === 'function';
 }
 
-window.addEventListener('popstate', function() {
+function pushBackHistory(layerName) {
+  if (!hasNativePredictiveBackBridge()) {
+    try { history.pushState({ appLayer: layerName }, ''); } catch (e) {}
+  }
+  syncNativeBackCapability();
+}
+
+const BACK_MODAL_PRIORITY_IDS = [
+  'confirmModal', 'chalkboardStudioModal', 'changelogModal', 'widgetStudioModal',
+  'profileModal', 'mapPinPickerModal', 'expCatManagerModal', 'gmapShareChoiceModal',
+  'expEditModal', 'expDetailModal', 'postFolderModal',
+  '__PS3D_SLOT__',
+  'postSaveModal', 'postDetailModal', 'stockManualPriceModal', 'stockTxModal',
+  'ledgerCreateModal', 'budgetCatModal', 'budgetBackupModal', 'budgetMoreNotesModal',
+  'budgetEntrySheet', 'milestoneModal', 'eventModal', 'diaryViewModal',
+  'memoryVaultModal', 'cloudModal'
+];
+
+function findModalVisualPanel(overlay) {
+  if (!overlay) return null;
+  return overlay.querySelector('.modal-panel, .cb-studio-panel, .diary-modal-card, .changelog-card, .bd-entry-card, .exp-detail-shell')
+    || overlay.firstElementChild
+    || overlay;
+}
+
+function getTopPredictiveBackTarget() {
+  const lb = document.getElementById('fullPhotoLightbox');
+  if (lb && lb.classList.contains('open')) return { kind: 'overlay', id: 'fullPhotoLightbox', el: lb, panel: lb };
+
+  for (let i = 0; i < BACK_MODAL_PRIORITY_IDS.length; i++) {
+    const id = BACK_MODAL_PRIORITY_IDS[i];
+    if (id === '__PS3D_SLOT__') {
+      if (typeof PS3D !== 'undefined' && PS3D.canHandleBack && PS3D.canHandleBack()) {
+        return { kind: 'ps3d', id: 'ps3d' };
+      }
+      continue;
+    }
+    const el = document.getElementById(id);
+    if (el && el.classList.contains('open')) {
+      return { kind: 'modal', id, el, panel: findModalVisualPanel(el) };
+    }
+  }
+  if ((typeof bdLedgerPickerOpen !== 'undefined' && bdLedgerPickerOpen) || (typeof bdMonthPickerOpen !== 'undefined' && bdMonthPickerOpen)) {
+    return { kind: 'screen', id: 'bdPicker', el: document.getElementById('screenContent') };
+  }
+  const fpOv = document.getElementById('footprintMapOverlay');
+  if (fpOv && fpOv.classList.contains('open')) return { kind: 'overlay', id: 'footprintMapOverlay', el: fpOv, panel: fpOv };
+  if (activeTab === 'posts' && postOpenFolderId) {
+    const pl = document.getElementById('psOpenLayer');
+    if (pl) return { kind: 'overlay', id: 'psOpenLayer', el: pl, panel: pl };
+  }
+  if (activeTab !== 'home') {
+    return { kind: 'screen', id: 'tab:' + activeTab, el: document.getElementById('screenContent') };
+  }
+  return null;
+}
+
+let _lastNativeCanHandleBack = null;
+let _syncBackQueued = false;
+function syncNativeBackCapability() {
+  if (!hasNativePredictiveBackBridge()) return;
+  if (_syncBackQueued) return;
+  _syncBackQueued = true;
+  queueMicrotask(() => {
+    _syncBackQueued = false;
+    const can = Boolean(getTopPredictiveBackTarget());
+    if (can !== _lastNativeCanHandleBack) {
+      _lastNativeCanHandleBack = can;
+      try { window.VaultNative.setCanHandleBack(can); } catch (e) {}
+    }
+  });
+}
+
+function executeTopBackAction() {
   // 依序關閉最上層覆蓋視窗，再退回上一頁
   if (document.getElementById('fullPhotoLightbox').classList.contains('open')) {
     document.getElementById('fullPhotoLightbox').classList.remove('open');
-    return;
+    return true;
   }
   if (document.getElementById('confirmModal').classList.contains('open')) {
     pendingConfirmAction = null;
     document.getElementById('confirmModal').classList.remove('open');
-    return;
+    return true;
   }
   if (document.getElementById('chalkboardStudioModal').classList.contains('open')) {
     closeChalkboardStudio();
-    return;
+    return true;
   }
   if (document.getElementById('changelogModal') && document.getElementById('changelogModal').classList.contains('open')) {
     closeChangelogModal();
-    return;
+    return true;
   }
   if (document.getElementById('widgetStudioModal') && document.getElementById('widgetStudioModal').classList.contains('open')) {
     closeWidgetStudioModal();
-    return;
+    return true;
   }
   if (document.getElementById('profileModal').classList.contains('open')) {
     closeProfileModal();
-    return;
+    return true;
   }
   if (document.getElementById('mapPinPickerModal') && document.getElementById('mapPinPickerModal').classList.contains('open')) {
     closeMapPinPicker();
-    return;
+    return true;
   }
   if (document.getElementById('expCatManagerModal') && document.getElementById('expCatManagerModal').classList.contains('open')) {
     closeExpCatManagerModal();
-    return;
+    return true;
   }
   if (document.getElementById('gmapShareChoiceModal') && document.getElementById('gmapShareChoiceModal').classList.contains('open')) {
     closeGmapShareChoiceModal();
-    return;
+    return true;
   }
   if (document.getElementById('expEditModal') && document.getElementById('expEditModal').classList.contains('open')) {
     closeExpEditModal();
-    return;
+    return true;
   }
   if (document.getElementById('expDetailModal') && document.getElementById('expDetailModal').classList.contains('open')) {
     closeExpDetailModal();
-    return;
+    return true;
   }
   if (document.getElementById('postFolderModal').classList.contains('open')) {
     closePostFolderModal();
-    return;
+    return true;
   }
   if (typeof PS3D !== 'undefined' && PS3D.handleBack()) {
-    return;
+    return true;
   }
   if (document.getElementById('postSaveModal').classList.contains('open')) {
     closePostSaveModal();
-    return;
+    return true;
   }
   if (document.getElementById('postDetailModal').classList.contains('open')) {
     closePostDetailModal();
-    return;
+    return true;
   }
   if (document.getElementById('stockManualPriceModal').classList.contains('open')) {
     closeStockManualPriceModal();
-    return;
+    return true;
   }
   if (document.getElementById('stockTxModal').classList.contains('open')) {
     closeStockTxModal();
-    return;
+    return true;
   }
   if (document.getElementById('ledgerCreateModal').classList.contains('open')) {
     closeLedgerCreateModal();
-    return;
+    return true;
   }
   if (document.getElementById('budgetCatModal').classList.contains('open')) {
     closeBudgetCatModal();
-    return;
+    return true;
   }
   if (document.getElementById('budgetBackupModal').classList.contains('open')) {
     closeBudgetBackupModal();
-    return;
+    return true;
   }
   if (document.getElementById('budgetMoreNotesModal').classList.contains('open')) {
     closeBudgetMoreNotes();
-    return;
+    return true;
   }
   if (document.getElementById('budgetEntrySheet').classList.contains('open')) {
     closeBudgetEntry();
-    return;
+    return true;
   }
   if (typeof bdLedgerPickerOpen !== 'undefined' && bdLedgerPickerOpen) {
     bdLedgerPickerOpen = false;
     renderScreen();
-    return;
+    return true;
   }
   if (typeof bdMonthPickerOpen !== 'undefined' && bdMonthPickerOpen) {
     bdMonthPickerOpen = false;
     renderScreen();
-    return;
+    return true;
   }
   if (document.getElementById('milestoneModal').classList.contains('open')) {
     closeMilestoneModal();
-    return;
+    return true;
   }
   if (document.getElementById('eventModal').classList.contains('open')) {
     closeEventModal();
-    return;
+    return true;
   }
   if (document.getElementById('diaryViewModal').classList.contains('open')) {
     document.getElementById('diaryViewModal').classList.remove('open');
-    return;
+    return true;
   }
   if (document.getElementById('memoryVaultModal').classList.contains('open')) {
     closeMemoryVault();
-    return;
+    return true;
   }
   if (document.getElementById('cloudModal').classList.contains('open')) {
     document.getElementById('cloudModal').classList.remove('open');
-    return;
+    return true;
   }
   if (document.getElementById('footprintMapOverlay') && document.getElementById('footprintMapOverlay').classList.contains('open')) {
     const uSheet = document.getElementById('fpUnpinnedSheet');
     if (uSheet && uSheet.classList.contains('show')) {
       closeFpUnpinnedSheet();
-      return;
+      return true;
     }
     const l2 = document.getElementById('fpMapLayer2');
     if (l2 && l2.classList.contains('active')) {
@@ -6187,25 +6268,165 @@ window.addEventListener('popstate', function() {
     } else {
       closeFootprintMap();
     }
-    return;
+    return true;
   }
   if (activeTab === 'detail') {
     switchTab(previousTab || 'all', true);
-    return;
+    return true;
   }
   if (activeTab === 'diary') {
     switchTab('calendar', true);
-    return;
+    return true;
   }
   if (activeTab === 'posts' && postOpenFolderId) {
     exitPostFolder();
-    return;
+    return true;
   }
   if (activeTab !== 'home') {
     switchTab('home', true);
+    return true;
+  }
+  return false;
+}
+
+window.addEventListener('popstate', function() {
+  executeTopBackAction();
+  syncNativeBackCapability();
+});
+
+let _pbActiveTarget = null;
+let _pbCrossedDetent = false;
+let _pbResetTimer = null;
+
+function clearPredictiveBackInlineStyles(t) {
+  if (!t) return;
+  if (t.panel) {
+    t.panel.style.transition = '';
+    t.panel.style.transform = '';
+    t.panel.style.opacity = '';
+    t.panel.style.borderRadius = '';
+    t.panel.style.willChange = '';
+  }
+  if (t.el && t.el !== t.panel) {
+    t.el.style.transition = '';
+    t.el.style.opacity = '';
+    t.el.style.transform = '';
+    t.el.style.borderRadius = '';
+  }
+}
+
+window.__onNativePredictiveBack = function(phase, progress, edge) {
+  const p = Math.max(0, Math.min(1, Number(progress) || 0));
+  if (phase === 'start') {
+    if (_pbResetTimer) { clearTimeout(_pbResetTimer); _pbResetTimer = null; }
+    if (_pbActiveTarget) clearPredictiveBackInlineStyles(_pbActiveTarget);
+    _pbActiveTarget = getTopPredictiveBackTarget();
+    _pbCrossedDetent = false;
+    if (_pbActiveTarget && _pbActiveTarget.kind === 'ps3d' && typeof PS3D !== 'undefined' && PS3D.onPredictiveBack) {
+      PS3D.onPredictiveBack('start', 0, edge);
+    } else if (_pbActiveTarget) {
+      if (_pbActiveTarget.panel) {
+        _pbActiveTarget.panel.style.transition = 'none';
+        _pbActiveTarget.panel.style.willChange = 'transform, opacity';
+      }
+      if (_pbActiveTarget.el && _pbActiveTarget.el !== _pbActiveTarget.panel) {
+        _pbActiveTarget.el.style.transition = 'none';
+      }
+    }
     return;
   }
-});
+
+  if (phase === 'progress') {
+    if (!_pbActiveTarget) _pbActiveTarget = getTopPredictiveBackTarget();
+    if (!_pbActiveTarget) return;
+    if (p >= 0.28 && !_pbCrossedDetent) {
+      _pbCrossedDetent = true;
+      nativeHaptic('back_edge');
+    } else if (p < 0.18 && _pbCrossedDetent) {
+      _pbCrossedDetent = false;
+    }
+    if (_pbActiveTarget.kind === 'ps3d') {
+      if (typeof PS3D !== 'undefined' && PS3D.onPredictiveBack) PS3D.onPredictiveBack('progress', p, edge);
+      return;
+    }
+    const ease = Math.pow(p, 0.85);
+    const dir = (Number(edge) === 1) ? -1 : 1;
+    if (_pbActiveTarget.kind === 'modal' && _pbActiveTarget.panel) {
+      const tx = (dir * ease * 38).toFixed(2);
+      const ty = (ease * 16).toFixed(2);
+      const sc = (1 - ease * 0.088).toFixed(4);
+      _pbActiveTarget.panel.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sc})`;
+      _pbActiveTarget.panel.style.opacity = (1 - ease * 0.26).toFixed(3);
+      if (_pbActiveTarget.el && _pbActiveTarget.el !== _pbActiveTarget.panel) {
+        _pbActiveTarget.el.style.opacity = (1 - ease * 0.42).toFixed(3);
+      }
+    } else if (_pbActiveTarget.kind === 'overlay' && _pbActiveTarget.panel) {
+      const tx = (dir * ease * 42).toFixed(2);
+      const sc = (1 - ease * 0.075).toFixed(4);
+      _pbActiveTarget.panel.style.transform = `translate3d(${tx}px, 0, 0) scale(${sc})`;
+      _pbActiveTarget.panel.style.borderRadius = `${(ease * 28).toFixed(1)}px`;
+      _pbActiveTarget.panel.style.opacity = (1 - ease * 0.22).toFixed(3);
+    } else if (_pbActiveTarget.kind === 'screen' && _pbActiveTarget.el) {
+      const tx = (dir * ease * 26).toFixed(2);
+      const sc = (1 - ease * 0.045).toFixed(4);
+      _pbActiveTarget.el.style.transition = 'none';
+      _pbActiveTarget.el.style.transform = `translate3d(${tx}px, 0, 0) scale(${sc})`;
+      _pbActiveTarget.el.style.borderRadius = `${(ease * 24).toFixed(1)}px`;
+    }
+    return;
+  }
+
+  if (phase === 'cancel') {
+    const t = _pbActiveTarget;
+    _pbActiveTarget = null;
+    _pbCrossedDetent = false;
+    if (!t) return;
+    if (t.kind === 'ps3d') {
+      if (typeof PS3D !== 'undefined' && PS3D.onPredictiveBack) PS3D.onPredictiveBack('cancel', 0, 0);
+      return;
+    }
+    const spring = 'transform 280ms cubic-bezier(0.22, 1.35, 0.36, 1), opacity 200ms ease, border-radius 240ms ease';
+    if (t.panel) {
+      t.panel.style.transition = spring;
+      t.panel.style.transform = '';
+      t.panel.style.opacity = '';
+      t.panel.style.borderRadius = '';
+    }
+    if (t.el && t.el !== t.panel) {
+      t.el.style.transition = 'opacity 200ms ease, transform 280ms cubic-bezier(0.22, 1.35, 0.36, 1), border-radius 240ms ease';
+      t.el.style.opacity = '';
+      t.el.style.transform = '';
+      t.el.style.borderRadius = '';
+    }
+    _pbResetTimer = setTimeout(() => { clearPredictiveBackInlineStyles(t); _pbResetTimer = null; }, 300);
+    return;
+  }
+
+  if (phase === 'commit') {
+    const t = _pbActiveTarget;
+    _pbActiveTarget = null;
+    _pbCrossedDetent = false;
+    if (t && t.kind === 'ps3d') {
+      if (typeof PS3D !== 'undefined' && PS3D.onPredictiveBack) PS3D.onPredictiveBack('commit', 1, 0);
+      syncNativeBackCapability();
+      return;
+    }
+    if (t) clearPredictiveBackInlineStyles(t);
+    const handled = executeTopBackAction();
+    if (handled) nativeHaptic('tick');
+    syncNativeBackCapability();
+  }
+};
+
+function initPredictiveBackObserver() {
+  if (typeof MutationObserver === 'undefined') return;
+  const obs = new MutationObserver(() => syncNativeBackCapability());
+  const watchSelectors = '.modal-overlay, #fullPhotoLightbox, #footprintMapOverlay, #psOpenLayer';
+  document.querySelectorAll(watchSelectors).forEach(el => {
+    obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+  syncNativeBackCapability();
+}
 
 // ====== 二次確認刪除防誤觸彈窗 ======
 function openConfirmModal(title, desc, onConfirmFn) {
@@ -7229,6 +7450,7 @@ function drainNativeBgUploadResults() {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     if (typeof pauseHomeAquariumEngine === 'function') pauseHomeAquariumEngine();
+    if (typeof syncNativeGyroState === 'function') syncNativeGyroState();
   } else {
     drainNativeBgUploadResults();
     if (typeof pullNativeWidgetMemoChanges === 'function') pullNativeWidgetMemoChanges();
@@ -7238,6 +7460,7 @@ document.addEventListener('visibilitychange', () => {
     if (activeTab === 'posts' && typeof PS3D !== 'undefined' && PS3D.isActive()) {
       PS3D.setVisible(true);
     }
+    if (typeof syncNativeGyroState === 'function') syncNativeGyroState();
   }
 });
 
@@ -7354,22 +7577,42 @@ function saveLocal() {
   if (typeof syncDiaryWidgetToNative === 'function') syncDiaryWidgetToNative();
 }
 
+let _dockLastX = null;
+let _dockBounceTimer = null;
 function positionDockLiquidSlider(instant = false) {
   const dock = document.getElementById('pillExpandDock');
   const slider = document.getElementById('dockLiquidSlider');
   if (!dock || !slider) return;
   const activeBtn = dock.querySelector('.pill-tab-btn.active');
   if (!activeBtn) return;
-  if (instant) slider.style.transition = 'none';
-  else slider.style.transition = '';
   const dRect = dock.getBoundingClientRect();
   const bRect = activeBtn.getBoundingClientRect();
   if (bRect.width <= 0) return;
-  slider.style.width = bRect.width + 'px';
-  slider.style.transform = `translate3d(${bRect.left - dRect.left}px, 0, 0)`;
+  const nextX = bRect.left - dRect.left;
+  if (_dockBounceTimer) { clearTimeout(_dockBounceTimer); _dockBounceTimer = null; }
   if (instant) {
+    slider.style.transition = 'none';
+    slider.style.width = bRect.width + 'px';
+    slider.style.transform = `translate3d(${nextX}px, 0, 0)`;
     void slider.offsetWidth;
     slider.style.transition = '';
+    _dockLastX = nextX;
+    return;
+  }
+  const travel = (_dockLastX === null) ? 0 : Math.abs(nextX - _dockLastX);
+  _dockLastX = nextX;
+  slider.style.transition = '';
+  slider.style.width = bRect.width + 'px';
+  if (travel > 24) {
+    const sx = (1 + Math.min(0.11, travel * 0.00055)).toFixed(3);
+    const sy = (1 / Math.sqrt(Number(sx))).toFixed(3);
+    slider.style.transform = `translate3d(${nextX}px, 0, 0) scale(${sx}, ${sy})`;
+    _dockBounceTimer = setTimeout(() => {
+      slider.style.transform = `translate3d(${nextX}px, 0, 0) scale(1, 1)`;
+      _dockBounceTimer = null;
+    }, 115);
+  } else {
+    slider.style.transform = `translate3d(${nextX}px, 0, 0) scale(1, 1)`;
   }
 }
 
@@ -7382,6 +7625,8 @@ function initDockScrubEngine() {
   let pointerDown = false;
   let isScrubbing = false;
   let startX = 0;
+  let prevX = 0;
+  let scrubVx = 0;
   let lastScrubTab = activeTab;
   let suppressClickUntil = 0;
 
@@ -7404,8 +7649,11 @@ function initDockScrubEngine() {
     const pad = 8;
     const rawX = clientX - dRect.left - pillW / 2;
     const clampedX = Math.max(pad, Math.min(dRect.width - pillW - pad, rawX));
+    // 120Hz 面積守恆液滴拉伸變形（滑越快橫向拉長、縱向微縮，放手超調回彈）
+    const stretchX = 1.04 + Math.min(0.18, Math.abs(scrubVx) * 0.009);
+    const squashY = 1.04 / Math.sqrt(stretchX / 1.04);
     slider.style.width = pillW + 'px';
-    slider.style.transform = `translate3d(${clampedX}px, 0, 0) scale(1.045)`;
+    slider.style.transform = `translate3d(${clampedX.toFixed(2)}px, 0, 0) scale(${stretchX.toFixed(3)}, ${squashY.toFixed(3)})`;
   }
 
   dock.addEventListener('pointerdown', (e) => {
@@ -7414,12 +7662,17 @@ function initDockScrubEngine() {
     pointerDown = true;
     isScrubbing = false;
     startX = e.clientX;
+    prevX = e.clientX;
+    scrubVx = 0;
     lastScrubTab = activeTab;
     try { dock.setPointerCapture(e.pointerId); } catch (_) {}
   });
 
   dock.addEventListener('pointermove', (e) => {
     if (!pointerDown) return;
+    const stepX = e.clientX - prevX;
+    prevX = e.clientX;
+    scrubVx = scrubVx * 0.62 + stepX * 0.38;
     if (!isScrubbing && Math.abs(e.clientX - startX) > 7) {
       isScrubbing = true;
       dock.classList.add('is-scrubbing');
@@ -7431,7 +7684,7 @@ function initDockScrubEngine() {
     const targetTab = targetBtn.getAttribute('data-tab');
     if (targetTab && targetTab !== lastScrubTab) {
       lastScrubTab = targetTab;
-      nativeHaptic('tick');
+      nativeHaptic('wheel');
       switchTab(targetTab, false, true);
     }
     followFinger(e.clientX, targetBtn);
@@ -7440,6 +7693,7 @@ function initDockScrubEngine() {
   function finishScrub(e) {
     if (!pointerDown) return;
     pointerDown = false;
+    scrubVx = 0;
     try { dock.releasePointerCapture(e.pointerId); } catch (_) {}
     if (isScrubbing) {
       isScrubbing = false;
@@ -7459,6 +7713,122 @@ function initDockScrubEngine() {
       e.stopPropagation();
     }
   }, true);
+}
+
+// ====== 120Hz 彈窗下拉手勢關閉＋彈簧回彈引擎（自動避開輸入框、滑桿、黑板畫布與內層捲動） ======
+function initModalPullToDismiss() {
+  if (document.body.dataset.modalPullBound === '1') return;
+  document.body.dataset.modalPullBound = '1';
+
+  let activeOv = null, activePanel = null;
+  let startY = 0, startX = 0, lastY = 0, lastT = 0, velY = 0;
+  let dragging = false, crossedDetent = false;
+
+  function isScrollableAtTop(target, panel) {
+    let cur = target;
+    while (cur && cur !== document.body) {
+      const style = window.getComputedStyle(cur);
+      const oy = style.overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && cur.scrollHeight > cur.clientHeight + 2) {
+        if (cur.scrollTop > 2) return false;
+      }
+      if (cur === panel) break;
+      cur = cur.parentElement;
+    }
+    return true;
+  }
+
+  document.addEventListener('touchstart', (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    const ov = e.target && e.target.closest ? e.target.closest('.modal-overlay.open') : null;
+    if (!ov || ov.id === 'chalkboardStudioModal') return;
+    if (e.target.closest('input, textarea, select, canvas, .fp-picker-map-box, .cb-canvas-wrap, [data-no-pull]')) return;
+    const panel = findModalVisualPanel(ov);
+    if (!panel || !panel.contains(e.target)) return;
+    if (!isScrollableAtTop(e.target, panel)) return;
+
+    activeOv = ov;
+    activePanel = panel;
+    startY = e.touches[0].clientY;
+    startX = e.touches[0].clientX;
+    lastY = startY;
+    lastT = performance.now();
+    velY = 0;
+    dragging = false;
+    crossedDetent = false;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!activePanel || !e.touches || e.touches.length !== 1) return;
+    const y = e.touches[0].clientY;
+    const x = e.touches[0].clientX;
+    const dy = y - startY;
+    const dx = x - startX;
+    if (!dragging) {
+      if (dy < 10) {
+        if (dy < -8 || Math.abs(dx) > 14) { activeOv = null; activePanel = null; }
+        return;
+      }
+      if (dy < Math.abs(dx) * 1.35) { activeOv = null; activePanel = null; return; }
+      dragging = true;
+      activePanel.style.transition = 'none';
+      activePanel.style.willChange = 'transform, opacity';
+      activeOv.style.transition = 'none';
+    }
+    const now = performance.now();
+    const dt = Math.max(4, now - lastT);
+    velY = velY * 0.55 + ((y - lastY) / dt) * 0.45;
+    lastY = y;
+    lastT = now;
+
+    const clampedDy = Math.max(0, dy);
+    const p = Math.min(1, clampedDy / 220);
+    const sc = (1 - p * 0.045).toFixed(4);
+    activePanel.style.transform = `translate3d(0, ${clampedDy.toFixed(1)}px, 0) scale(${sc})`;
+    activeOv.style.opacity = (1 - p * 0.48).toFixed(3);
+    if (clampedDy >= 96 && !crossedDetent) {
+      crossedDetent = true;
+      nativeHaptic('rubber_band');
+    } else if (clampedDy < 72 && crossedDetent) {
+      crossedDetent = false;
+    }
+  }, { passive: true });
+
+  function finishPull() {
+    if (!activePanel) return;
+    const ov = activeOv, panel = activePanel;
+    const wasDragging = dragging;
+    const dy = Math.max(0, lastY - startY);
+    const vy = velY;
+    activeOv = null; activePanel = null; dragging = false; crossedDetent = false;
+    if (!wasDragging) return;
+
+    if (dy >= 96 || (vy > 0.52 && dy > 36)) {
+      panel.style.transition = 'transform 190ms cubic-bezier(0.32, 0, 0.67, 0), opacity 160ms ease';
+      panel.style.transform = 'translate3d(0, 120px, 0) scale(0.94)';
+      panel.style.opacity = '0';
+      ov.style.transition = 'opacity 160ms ease';
+      ov.style.opacity = '0';
+      nativeHaptic('tick');
+      setTimeout(() => {
+        panel.style.transition = ''; panel.style.transform = ''; panel.style.opacity = ''; panel.style.willChange = '';
+        ov.style.transition = ''; ov.style.opacity = '';
+        executeTopBackAction();
+        syncNativeBackCapability();
+      }, 170);
+    } else {
+      panel.style.transition = 'transform 320ms cubic-bezier(0.22, 1.38, 0.36, 1)';
+      panel.style.transform = '';
+      ov.style.transition = 'opacity 220ms ease';
+      ov.style.opacity = '';
+      setTimeout(() => {
+        panel.style.transition = ''; panel.style.willChange = '';
+        ov.style.transition = '';
+      }, 330);
+    }
+  }
+  document.addEventListener('touchend', finishPull, { passive: true });
+  document.addEventListener('touchcancel', finishPull, { passive: true });
 }
 
 // ====== 🎄 v4.2.7 北歐微聖誕裝飾與雙人專屬彩蛋引擎 ======
@@ -7777,6 +8147,8 @@ function switchTab(tab, fromPopState = false, fromScrub = false) {
   if (prevTab !== tab) scrollBox.classList.add('tab-anim-enter');
   renderScreen();
   scrollBox.scrollTop = 0;
+  syncNativeBackCapability();
+  if (typeof syncNativeGyroState === 'function') syncNativeGyroState();
   if (prevTab !== tab) {
     setTimeout(() => scrollBox.classList.remove('tab-anim-enter'), 260);
   }
@@ -9248,7 +9620,7 @@ function openExpDetailModal(id) {
   const it = (experiences || []).find(x => String(x.id) === String(id));
   if (!it) return;
   currentViewingExpId = String(it.id);
-  nativeHaptic('light');
+  nativeHaptic(it.carrier === 'gamebox' ? 'thud' : 'stamp');
 
   const shell = document.getElementById('expDetailModalShell');
   const sName = coupleProfiles.a.name || '帥氣實實';
@@ -17527,18 +17899,33 @@ let _homeAquaNativeGyroX = 0;
 let _homeAquaNativeGyroY = 0;
 let _homeAquaNativeGyroActive = false;
 
+let _lastNativeGyroEnabled = null;
 window.__onNativeGyro = function(nx, ny) {
-  _homeAquaNativeGyroX = Math.max(-1, Math.min(1, Number(nx) || 0));
-  _homeAquaNativeGyroY = Math.max(-1, Math.min(1, Number(ny) || 0));
+  const cx = Math.max(-1, Math.min(1, Number(nx) || 0));
+  const cy = Math.max(-1, Math.min(1, Number(ny) || 0));
+  _homeAquaNativeGyroX = cx;
+  _homeAquaNativeGyroY = cy;
   _homeAquaNativeGyroActive = true;
+  if (typeof PS3D !== 'undefined' && PS3D.isActive && PS3D.isActive() && PS3D.setGyroTilt) {
+    PS3D.setGyroTilt(cx, cy);
+  }
 };
 
 function setNativeGyroBridge(enabled) {
+  const want = !!enabled;
+  if (want === _lastNativeGyroEnabled) return;
+  _lastNativeGyroEnabled = want;
   try {
     if (hasVaultNative() && typeof window.VaultNative.setGyroEnabled === 'function') {
-      window.VaultNative.setGyroEnabled(!!enabled);
+      window.VaultNative.setGyroEnabled(want);
     }
   } catch (e) {}
+}
+
+function syncNativeGyroState() {
+  const needAqua = !document.hidden && activeTab === 'home' && homeHeroStyle === 'aquarium';
+  const needPosts3D = !document.hidden && activeTab === 'posts' && typeof PS3D !== 'undefined' && PS3D.isActive && PS3D.isActive();
+  setNativeGyroBridge(needAqua || needPosts3D);
 }
 
 function pauseHomeAquariumEngine() {
@@ -17550,7 +17937,7 @@ function pauseHomeAquariumEngine() {
   if (vid && !vid.paused) {
     try { vid.pause(); } catch (e) {}
   }
-  setNativeGyroBridge(false);
+  syncNativeGyroState();
 }
 
 function resumeHomeAquariumEngine() {
@@ -17596,7 +17983,7 @@ function mountHomeAquariumEngine() {
     }
   }
 
-  setNativeGyroBridge(true);
+  syncNativeGyroState();
 
   const AQUA_MOODS = {
     day: {
@@ -18461,6 +18848,9 @@ const PS3D = (() => {
   let folderScroll = 0, folderScrollVel = 0;
   let gridScroll = 0, gridScrollVel = 0, gridTiltSmoothed = 0;
   let deskTiltX = 0, deskTiltY = 0, targetTiltX = 0, targetTiltY = 0;
+  let gyroTiltX = 0, gyroTiltY = 0, targetGyroX = 0, targetGyroY = 0;
+  let curLightX = -0.32, curLightY = 0.55, curLightZ = 0.85;
+  let pbMode = '', pbProg = 0, pbEdge = 0;
 
   let relay = null;
   const flyingOutCards = [];
@@ -19134,6 +19524,7 @@ const PS3D = (() => {
       uniform sampler2D uTex; uniform sampler2D uBackTex;
       uniform int uMode; uniform int uHasBack;
       uniform float uAlpha; uniform float uRadius; uniform vec2 uAspect; uniform float uGlow;
+      uniform vec3 uLightDir;
       varying vec2 vUV; varying vec3 vNormal; varying vec3 vWorldPos; varying float vFace;
       float sdRoundBox(vec2 p, vec2 b, float r) {
         vec2 q = abs(p) - b + vec2(r);
@@ -19148,7 +19539,7 @@ const PS3D = (() => {
           return;
         }
         vec3 N = normalize(vNormal);
-        vec3 L = normalize(vec3(-0.32, 0.55, 0.85));
+        vec3 L = normalize(uLightDir);
         vec3 V = normalize(vec3(0.0, 0.0, 6.2) - vWorldPos);
         vec3 H = normalize(L + V);
         float diff = max(dot(N, L), 0.0) * 0.16 + 0.87;
@@ -19212,7 +19603,8 @@ const PS3D = (() => {
       uProj: gl.getUniformLocation(prog, 'uProj'), uModel: gl.getUniformLocation(prog, 'uModel'), uNormalMat: gl.getUniformLocation(prog, 'uNormalMat'),
       uBend: gl.getUniformLocation(prog, 'uBend'), uTex: gl.getUniformLocation(prog, 'uTex'), uBackTex: gl.getUniformLocation(prog, 'uBackTex'),
       uMode: gl.getUniformLocation(prog, 'uMode'), uHasBack: gl.getUniformLocation(prog, 'uHasBack'), uAlpha: gl.getUniformLocation(prog, 'uAlpha'),
-      uRadius: gl.getUniformLocation(prog, 'uRadius'), uAspect: gl.getUniformLocation(prog, 'uAspect'), uGlow: gl.getUniformLocation(prog, 'uGlow')
+      uRadius: gl.getUniformLocation(prog, 'uRadius'), uAspect: gl.getUniformLocation(prog, 'uAspect'), uGlow: gl.getUniformLocation(prog, 'uGlow'),
+      uLightDir: gl.getUniformLocation(prog, 'uLightDir')
     };
     bLoc = {
       aPos: gl.getAttribLocation(blurProg, 'aPos'), uSrc: gl.getUniformLocation(blurProg, 'uSrc'),
@@ -19327,6 +19719,7 @@ const PS3D = (() => {
     gl.uniform1f(loc.uRadius, radius);
     gl.uniform2f(loc.uAspect, w / h, 1.0);
     gl.uniform1f(loc.uGlow, glow);
+    if (loc.uLightDir) gl.uniform3f(loc.uLightDir, curLightX, curLightY, curLightZ);
     if (tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc.uTex, 0); }
     if (backTex) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, backTex); gl.uniform1i(loc.uBackTex, 1); }
     gl.drawArrays(gl.TRIANGLES, 0, frontOnly ? cardMesh.frontCount : cardMesh.totalCount);
@@ -19409,6 +19802,7 @@ const PS3D = (() => {
       btnGrid.classList.toggle('active', viewState === 'grid');
     }
     updateRightDots();
+    syncNativeBackCapability();
   }
 
   function updateRightDots() {
@@ -19448,12 +19842,14 @@ const PS3D = (() => {
     topDrawer.classList.toggle('open', topDrawerOpen);
     dropChev.classList.toggle('open', topDrawerOpen);
     nativeHaptic('tick');
+    syncNativeBackCapability();
   }
   function closeTopDrawer() {
     if (!topDrawerOpen) return;
     topDrawerOpen = false;
     topDrawer.classList.remove('open');
     dropChev.classList.remove('open');
+    syncNativeBackCapability();
   }
 
   function switchFolderSmoothly(dstKey, dirHint = 0) {
@@ -19541,10 +19937,12 @@ const PS3D = (() => {
     }).join('');
     moveSheet.classList.add('open');
     nativeHaptic('tick');
+    syncNativeBackCapability();
   }
   function closeMovePicker() {
     movePickerOpen = false;
     if (moveSheet) moveSheet.classList.remove('open');
+    syncNativeBackCapability();
   }
 
   async function confirmMoveToFolder(dstKey) {
@@ -19842,6 +20240,7 @@ const PS3D = (() => {
             targetCardFlipT = targetCardFlipT > 0.5 ? 0 : 1;
             nativeHaptic('card_flip');
             updateRightDots();
+            syncNativeBackCapability();
           }
           return;
         }
@@ -19915,17 +20314,25 @@ const PS3D = (() => {
     prevNow = now;
     const t = now * 0.001;
 
-    folderOpenT += (targetFolderOpenT - folderOpenT) * 0.14;
-    if (Math.abs(targetFolderOpenT - folderOpenT) < 0.001) folderOpenT = targetFolderOpenT;
+    if (pbMode === 'folder') {
+      folderOpenT = Math.max(0.18, 1.0 - pbProg * 0.68);
+    } else {
+      folderOpenT += (targetFolderOpenT - folderOpenT) * 0.14;
+      if (Math.abs(targetFolderOpenT - folderOpenT) < 0.001) folderOpenT = targetFolderOpenT;
+    }
     gridMorphT += (targetGridMorphT - gridMorphT) * 0.13;
     if (Math.abs(targetGridMorphT - gridMorphT) < 0.001) gridMorphT = targetGridMorphT;
-    cardFlipT += (targetCardFlipT - cardFlipT) * 0.14;
-    if (Math.abs(targetCardFlipT - cardFlipT) < 0.001) cardFlipT = targetCardFlipT;
+    if (pbMode === 'flip') {
+      cardFlipT = Math.max(0.05, 1.0 - pbProg * 0.88);
+    } else {
+      cardFlipT += (targetCardFlipT - cardFlipT) * 0.14;
+      if (Math.abs(targetCardFlipT - cardFlipT) < 0.001) cardFlipT = targetCardFlipT;
+    }
 
     const animBusy = (Math.abs(targetFolderOpenT - folderOpenT) > 0.01)
       || (Math.abs(targetGridMorphT - gridMorphT) > 0.01)
       || (Math.abs(targetCardFlipT - cardFlipT) > 0.01)
-      || Boolean(relay) || flyingOutCards.length > 0 || projectileCards.length > 0 || lpDragging;
+      || Boolean(relay) || Boolean(pbMode) || flyingOutCards.length > 0 || projectileCards.length > 0 || lpDragging;
     window.__isAnimating3D = animBusy;
 
     cardBackBar.classList.toggle('show', viewState === 'stack' && cardFlipT > 0.72 && targetCardFlipT > 0.5 && !movePickerOpen);
@@ -19960,8 +20367,15 @@ const PS3D = (() => {
       if (gridScroll > maxScroll) { gridScroll += (maxScroll - gridScroll) * 0.22; gridScrollVel = 0; }
     }
     gridTiltSmoothed += (Math.max(-0.15, Math.min(0.15, gridScrollVel * 0.42)) - gridTiltSmoothed) * 0.18;
+    gyroTiltX += (targetGyroX - gyroTiltX) * 0.09;
+    gyroTiltY += (targetGyroY - gyroTiltY) * 0.09;
     deskTiltX += (targetTiltX - deskTiltX) * 0.10;
     deskTiltY += (targetTiltY - deskTiltY) * 0.10;
+    const effTiltX = deskTiltX + gyroTiltX * 0.65;
+    const effTiltY = deskTiltY + gyroTiltY * 0.55;
+    curLightX = -0.32 + effTiltX * 0.56;
+    curLightY = 0.55 - effTiltY * 0.44;
+    curLightZ = 0.85;
 
     // Bidirectional cross-folder relay
     let relayScale = 1.0, relayPocketKey = openFolderKey;
@@ -20059,8 +20473,8 @@ const PS3D = (() => {
       const dragSwayRy = (isLevitated && lpDragging) ? Math.max(-0.35, Math.min(0.35, lpDragVx * 1.6)) : 0;
       const dragSwayRz = (isLevitated && lpDragging) ? Math.max(-0.18, Math.min(0.18, -lpDragVx * 0.7)) : 0;
       const idleBreath = Math.sin(t * 1.4 + i * 1.5) * 0.022 * (1 - openE);
-      const ry = (isLevitated && lpDragging) ? dragSwayRy : (deskTiltX * 0.20 * (1 - openE) + idleBreath);
-      const rx = -deskTiltY * 0.14 * (1 - openE) + 0.08 * openE + bounceNod;
+      const ry = (isLevitated && lpDragging) ? dragSwayRy : (effTiltX * 0.22 * (1 - openE) + idleBreath);
+      const rx = -effTiltY * 0.16 * (1 - openE) + 0.08 * openE + bounceNod;
       const rz = jiggleRz + dragSwayRz;
       const openArc = isActive ? (Math.sin(openE * Math.PI) * 0.72 + openE * 0.18) : 0;
       const hingeOpen = openArc + fa.press * 0.26 + fa.catchPocketOpen + (isLevitated && lpMenuOpen ? 0.24 : 0);
@@ -20165,8 +20579,9 @@ const PS3D = (() => {
         const isFront = (idx === activeCardIdx);
         const effRel = rel - stackSwipeOffset;
         const hShiftStack = (1 - gridE) * horizSwipeOffset;
-        let stX = hShiftStack * (halfW * 0.72) * (isFront ? 1.0 : 0.45);
-        let stY = stackCenterY, stZ = 0.35, stRx = edgeRubber * 0.25, stRy = deskTiltX * 0.14 + hShiftStack * 0.32, stRz = -hShiftStack * 0.06;
+        const pbShiftX = (pbMode === 'folder') ? ((pbEdge === 1 ? -1 : 1) * pbProg * (halfW * 0.26)) : 0;
+        let stX = hShiftStack * (halfW * 0.72) * (isFront ? 1.0 : 0.45) + pbShiftX;
+        let stY = stackCenterY, stZ = 0.35, stRx = edgeRubber * 0.25 - effTiltY * 0.09, stRy = effTiltX * 0.16 + hShiftStack * 0.32, stRz = -hShiftStack * 0.06;
         let stScale = 1.0, stAlpha = 1.0, stBend = 0;
 
         if (effRel < 0) {
@@ -20274,8 +20689,11 @@ const PS3D = (() => {
         if (rafId === null) { prevNow = performance.now(); rafId = requestAnimationFrame(renderFrame); }
       } else {
         window.__isAnimating3D = false;
+        pbMode = ''; pbProg = 0;
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
       }
+      if (typeof syncNativeGyroState === 'function') syncNativeGyroState();
+      syncNativeBackCapability();
     },
     syncData,
     closeFolder,
@@ -20292,7 +20710,7 @@ const PS3D = (() => {
       if (f) openPostSaveModal({ folderId: f.id, isPrivate: f.isPrivate });
       else openPostSaveModal();
     },
-    flipCardFront() { closeMovePicker(); targetCardFlipT = 0; nativeHaptic('card_flip'); updateRightDots(); },
+    flipCardFront() { closeMovePicker(); targetCardFlipT = 0; nativeHaptic('card_flip'); updateRightDots(); syncNativeBackCapability(); },
     openActiveExternal() {
       const list = postsMap.get(openFolderKey) || [];
       const p = list[activeCardIdx];
@@ -20345,12 +20763,72 @@ const PS3D = (() => {
       }
       if (visible) syncData();
     },
+    setGyroTilt(nx, ny) {
+      targetGyroX = Math.max(-1, Math.min(1, Number(nx) || 0));
+      targetGyroY = Math.max(-1, Math.min(1, Number(ny) || 0));
+    },
+    canHandleBack() {
+      if (!visible) return false;
+      return Boolean(movePickerOpen || topDrawerOpen || (viewState === 'stack' && targetCardFlipT > 0.5) || viewState !== 'folders');
+    },
+    onPredictiveBack(phase, progress, edge) {
+      if (!visible) return;
+      const p = Math.max(0, Math.min(1, Number(progress) || 0));
+      if (phase === 'start') {
+        pbProg = 0; pbEdge = Number(edge) || 0;
+        if (movePickerOpen) {
+          pbMode = 'move';
+          if (moveSheet) moveSheet.style.transition = 'none';
+        } else if (topDrawerOpen) {
+          pbMode = 'drawer';
+          if (topDrawer) topDrawer.style.transition = 'none';
+        } else if (viewState === 'stack' && targetCardFlipT > 0.5) {
+          pbMode = 'flip';
+        } else if (viewState !== 'folders') {
+          pbMode = 'folder';
+        } else {
+          pbMode = '';
+        }
+        return;
+      }
+      if (phase === 'progress') {
+        pbProg = p; pbEdge = Number(edge) || 0;
+        if (pbMode === 'move' && moveSheet) {
+          moveSheet.style.transform = `translateY(${(p * 110).toFixed(1)}%)`;
+          moveSheet.style.opacity = (1 - p * 0.45).toFixed(3);
+        } else if (pbMode === 'drawer' && topDrawer) {
+          topDrawer.style.transform = `translateY(${(-p * 32).toFixed(1)}px) scale(${(1 - p * 0.05).toFixed(3)})`;
+          topDrawer.style.opacity = (1 - p * 0.65).toFixed(3);
+        }
+        return;
+      }
+      if (phase === 'cancel') {
+        if (pbMode === 'move' && moveSheet) {
+          moveSheet.style.transition = ''; moveSheet.style.transform = ''; moveSheet.style.opacity = '';
+        } else if (pbMode === 'drawer' && topDrawer) {
+          topDrawer.style.transition = ''; topDrawer.style.transform = ''; topDrawer.style.opacity = '';
+        }
+        pbMode = ''; pbProg = 0;
+        return;
+      }
+      if (phase === 'commit') {
+        const mode = pbMode;
+        if (moveSheet) { moveSheet.style.transition = ''; moveSheet.style.transform = ''; moveSheet.style.opacity = ''; }
+        if (topDrawer) { topDrawer.style.transition = ''; topDrawer.style.transform = ''; topDrawer.style.opacity = ''; }
+        pbMode = ''; pbProg = 0;
+        if (mode === 'move' || movePickerOpen) { closeMovePicker(); nativeHaptic('tick'); }
+        else if (mode === 'drawer' || topDrawerOpen) { closeTopDrawer(); nativeHaptic('tick'); }
+        else if (mode === 'flip' || (viewState === 'stack' && targetCardFlipT > 0.5)) { targetCardFlipT = 0; nativeHaptic('card_flip'); updateRightDots(); }
+        else if (mode === 'folder' || viewState !== 'folders') { closeFolder(); }
+        syncNativeBackCapability();
+      }
+    },
     handleBack() {
       if (!visible) return false;
-      if (movePickerOpen) { closeMovePicker(); return true; }
-      if (topDrawerOpen) { closeTopDrawer(); return true; }
-      if (viewState === 'stack' && targetCardFlipT > 0.5) { targetCardFlipT = 0; updateRightDots(); return true; }
-      if (viewState !== 'folders') { closeFolder(); return true; }
+      if (movePickerOpen) { closeMovePicker(); syncNativeBackCapability(); return true; }
+      if (topDrawerOpen) { closeTopDrawer(); syncNativeBackCapability(); return true; }
+      if (viewState === 'stack' && targetCardFlipT > 0.5) { targetCardFlipT = 0; updateRightDots(); syncNativeBackCapability(); return true; }
+      if (viewState !== 'folders') { closeFolder(); syncNativeBackCapability(); return true; }
       return false;
     }
   };
@@ -22324,6 +22802,8 @@ syncEventLeaveLabels();
 syncDockSnowman();
 renderScreen();
 initDockScrubEngine();
+initModalPullToDismiss();
+initPredictiveBackObserver();
 initHomeHeroParallax();
 window.addEventListener('resize', () => positionDockLiquidSlider(true));
 setTimeout(() => positionDockLiquidSlider(true), 60);
