@@ -198,7 +198,33 @@
   .tp-quick-link.active { color: var(--frosted-blue); background: rgba(13, 27, 42, 0.28); font-weight: 900; }
 
   .home-hero-banner { margin: 0 -18px 8px; min-height: clamp(300px, 37dvh, 360px); background-color: #0D1B2A; background-image: var(--hero-bg-img); background-size: cover; background-position: center 22%; padding: calc(var(--sat) + 2px) 18px 6px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; isolation: isolate; }
-  .home-hero-banner.mode-pure { background-image: none; background-color: #0D1B2A; }
+  .home-hero-banner.mode-pure,
+  .home-hero-banner.mode-aquarium { background-image: none; background-color: #061826; }
+  .home-aqua-backdrop {
+    position: absolute; inset: -10px; z-index: 1; pointer-events: none;
+    transform: scale(1.07); will-change: transform;
+  }
+  .home-aqua-poster,
+  .home-aqua-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 44%; display: block;
+  }
+  .home-aqua-video { opacity: 0; transition: opacity 0.45s ease; }
+  .home-aqua-video.ready { opacity: 1; }
+  .home-aqua-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 2; display: block;
+  }
+  .home-aqua-glass-sheen {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(124deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 26%, transparent 48%, rgba(160,232,248,0.06) 82%, transparent 100%);
+    transition: opacity 0.3s ease;
+  }
+  .home-hero-banner.mode-aquarium .home-hero-fade {
+    background:
+      radial-gradient(circle at 12% 14%, rgba(6,24,38,0.22) 0%, transparent 45%),
+      linear-gradient(180deg, rgba(6,24,38,0.14) 0%, rgba(244,241,222,0.0) 34%, rgba(244,241,222,0.34) 64%, rgba(244,241,222,0.88) 84%, #F4F1DE 100%);
+  }
   .home-hero-webgl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
   .home-hero-fade {
     position: absolute; inset: 0; pointer-events: none; z-index: 3;
@@ -933,6 +959,17 @@
     opacity: 1; visibility: visible; pointer-events: auto;
     backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px);
   }
+  .modal-overlay.ps3d-webgl-blur {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    align-items: flex-end;
+    padding: 12px 14px calc(var(--sab) + 12px);
+  }
+  .modal-overlay.ps3d-webgl-blur > .modal-panel {
+    max-height: 66dvh !important;
+    background: linear-gradient(155deg, rgba(250, 249, 240, 0.94) 0%, rgba(244, 241, 222, 0.90) 100%);
+  }
   .modal-panel {
     background: linear-gradient(145deg, rgba(250, 249, 240, 0.74) 0%, rgba(244, 241, 222, 0.62) 100%);
     backdrop-filter: blur(28px) saturate(210%);
@@ -1577,9 +1614,38 @@
   }
   .post-plat-badge.ig { background: rgba(234, 217, 210, 0.92); color: #843830; }
   .post-plat-badge.threads { background: rgba(13, 27, 42, 0.86); color: #FAF9F0; }
+  .post-plat-badge.fb { background: rgba(54, 92, 148, 0.92); color: #FAF9F0; }
   .post-plat-badge.yt { background: rgba(184, 82, 72, 0.92); color: #FAF9F0; }
   .post-plat-badge.shopee { background: rgba(212, 165, 116, 0.94); color: #3D2314; }
   .post-plat-badge.maps { background: rgba(119, 141, 122, 0.92); color: #FAF9F0; }
+  .post-plat-badge.auto { background: rgba(74, 93, 110, 0.90); color: #FAF9F0; }
+
+  .ps-title-wrap { position: relative; display: flex; align-items: center; }
+  .ps-title-wrap .f-input { width: 100%; padding-right: 34px !important; }
+  .ps-title-clear-btn {
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 50%; border: none;
+    background: rgba(13, 27, 42, 0.13); color: var(--plum-noir-dark);
+    font-size: 11px; font-weight: 900; line-height: 1; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+  }
+  .ps-title-clear-btn.show { display: inline-flex; }
+  .ps-title-clear-btn:active { transform: translateY(-50%) scale(0.9); }
+
+  .exp-ticket-poster-frame {
+    position: relative; width: 100%; min-height: 168px; border-radius: 12px; overflow: hidden;
+    background: #141E2B; display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .exp-ticket-poster-bg {
+    position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px);
+    object-fit: cover; filter: blur(18px) saturate(1.15) brightness(0.58);
+    transform: scale(1.06); pointer-events: none;
+  }
+  .exp-ticket-poster-fg {
+    position: relative; z-index: 1; width: 100%; height: auto; max-height: 350px;
+    object-fit: contain; display: block;
+  }
 
   .ps-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 11px; }
   .ps-mode-seg {
@@ -1951,6 +2017,138 @@
     opacity: 0.24;
     pointer-events: none;
   }
+  /* =========================================================
+     ✨ 階段二：全 3D 零閃爍實體貼文引擎（常駐 WebGL 獨立舞台・永不重建）
+     ========================================================= */
+  .ps3d-stage-layer {
+    position: absolute; inset: 0; z-index: 62;
+    background: var(--cloud-cream);
+    overflow: hidden; display: none;
+    user-select: none; touch-action: none;
+  }
+  body.fullscreen-mode .ps3d-stage-layer {
+    position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
+  }
+  .ps3d-stage-layer.active { display: block; }
+  #ps3dCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none;
+  }
+  .ps3d-header {
+    position: absolute; top: 0; left: 0; right: 0;
+    padding: calc(var(--sat) + 10px) 16px 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    pointer-events: none; z-index: 12;
+    background: linear-gradient(180deg, rgba(244,241,222,0.96) 0%, rgba(244,241,222,0.72) 70%, rgba(244,241,222,0) 100%);
+  }
+  .ps3d-header button { pointer-events: auto; }
+  .ps3d-hdr-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ps3d-hdr-row.hidden { display: none; }
+  .ps3d-pill-btn {
+    height: 34px; padding: 0 12px; border-radius: 999px;
+    background: rgba(250, 249, 240, 0.92);
+    border: 1px solid rgba(13, 27, 42, 0.11);
+    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.08), inset 0 1px 0 rgba(255,255,255,0.88);
+    color: var(--plum-noir-dark); font-family: inherit; font-size: 12.5px; font-weight: 900;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer; max-width: 196px;
+    transition: transform 0.16s cubic-bezier(0.22,1,0.36,1);
+  }
+  .ps3d-pill-btn:active { transform: scale(0.94); }
+  .ps3d-circle-btn {
+    width: 34px; height: 34px; border-radius: 999px; flex-shrink: 0;
+    background: rgba(250, 249, 240, 0.92); border: 1px solid rgba(13, 27, 42, 0.11);
+    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.08);
+    color: var(--plum-noir-dark); display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.16s cubic-bezier(0.22,1,0.36,1);
+  }
+  .ps3d-circle-btn:active { transform: scale(0.92); }
+  .ps3d-circle-btn.dark {
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    border-color: rgba(255,255,255,0.16); box-shadow: 0 5px 14px rgba(13, 27, 42, 0.22);
+  }
+  .ps3d-drop-chev { transition: transform 0.22s cubic-bezier(0.22,1,0.36,1); flex-shrink: 0; }
+  .ps3d-drop-chev.open { transform: rotate(180deg); }
+  .ps3d-seg {
+    pointer-events: auto; display: inline-flex; align-items: center; padding: 2.5px; border-radius: 999px;
+    background: rgba(13, 27, 42, 0.08); border: 1px solid rgba(13, 27, 42, 0.07);
+  }
+  .ps3d-seg-btn {
+    height: 28px; padding: 0 10px; border-radius: 999px; border: none; background: transparent;
+    font-family: inherit; font-size: 11.5px; font-weight: 800; color: var(--brushed-pewter);
+    display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.22,1,0.36,1);
+  }
+  .ps3d-seg-btn.active {
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure);
+    box-shadow: 0 3px 8px rgba(13, 27, 42, 0.20);
+  }
+  .ps3d-top-drawer {
+    position: absolute; top: calc(var(--sat) + 56px); left: 14px; right: 14px;
+    max-height: 52dvh; overflow-y: auto; scrollbar-width: none;
+    padding: 9px; border-radius: 22px;
+    background: rgba(250, 249, 240, 0.96);
+    border: 1px solid rgba(13, 27, 42, 0.10);
+    box-shadow: 0 14px 32px rgba(13, 27, 42, 0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    z-index: 18; transform: translateY(-10px) scale(0.97); opacity: 0; pointer-events: none;
+    transition: transform 0.24s cubic-bezier(0.22,1,0.36,1), opacity 0.20s ease;
+  }
+  .ps3d-top-drawer.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+  .ps3d-drawer-chip {
+    height: 40px; padding: 0 10px; border-radius: 13px; border: 1px solid rgba(13, 27, 42, 0.06);
+    background: rgba(13, 27, 42, 0.05); color: var(--plum-noir-dark);
+    font-family: inherit; font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer;
+  }
+  .ps3d-drawer-chip:active { transform: scale(0.96); }
+  .ps3d-drawer-chip.active { background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: var(--plum-noir-dark); }
+  .ps3d-right-dots {
+    position: absolute; right: 10px; top: 47%; transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    z-index: 10; pointer-events: none; opacity: 0; transition: opacity 0.22s ease;
+  }
+  .ps3d-right-dots.show { opacity: 1; }
+  .ps3d-rdot { width: 5px; height: 5px; border-radius: 999px; background: rgba(13, 27, 42, 0.22); transition: all 0.22s cubic-bezier(0.22,1,0.36,1); }
+  .ps3d-rdot.active { height: 16px; background: var(--plum-noir-dark); }
+  .ps3d-card-back-bar {
+    position: absolute; left: 50%; bottom: calc(var(--sab) + 158px);
+    transform: translate(-50%, 10px);
+    display: flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 999px;
+    background: rgba(250, 249, 240, 0.96); border: 1px solid rgba(13, 27, 42, 0.12);
+    box-shadow: 0 10px 26px rgba(13, 27, 42, 0.18);
+    z-index: 15; opacity: 0; pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22,1,0.36,1);
+    max-width: calc(100% - 20px);
+  }
+  .ps3d-card-back-bar.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  .ps3d-act-btn {
+    height: 30px; padding: 0 10px; border-radius: 999px; border: none;
+    font-family: inherit; font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 3px; cursor: pointer; white-space: nowrap;
+  }
+  .ps3d-act-btn:active { transform: scale(0.93); }
+  .ps3d-move-sheet {
+    position: absolute; left: 12px; right: 12px; bottom: calc(var(--sab) + 92px);
+    max-height: 48dvh; display: flex; flex-direction: column;
+    padding: 12px 13px; border-radius: 22px;
+    background: rgba(250, 249, 240, 0.97); border: 1px solid rgba(13, 27, 42, 0.11);
+    box-shadow: 0 16px 38px rgba(13, 27, 42, 0.22);
+    z-index: 19; transform: translateY(130%); opacity: 0; pointer-events: none;
+    transition: transform 0.26s cubic-bezier(0.22,1,0.36,1), opacity 0.20s ease;
+  }
+  .ps3d-move-sheet.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .ps3d-move-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    overflow-y: auto; scrollbar-width: none; padding-top: 8px;
+  }
+  .ps3d-grid-pos-pill {
+    position: absolute; right: 14px; bottom: calc(var(--sab) + 92px);
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(13, 27, 42, 0.80); color: var(--cloud-cream-pure);
+    font-size: 11px; font-weight: 800; pointer-events: none; z-index: 11;
+    opacity: 0; transition: opacity 0.2s ease;
+  }
+  .ps3d-grid-pos-pill.show { opacity: 1; }
   .ps-open-layer {
     position: absolute; inset: 0; z-index: 60;
     background: var(--cloud-cream);
@@ -3453,6 +3651,74 @@
   <div class="screen-scroll home-mode" id="screenContent"></div>
   <div class="ps-open-layer" id="psOpenLayer"></div>
 
+  <!-- 常駐全 3D 零閃爍貼文舞台（獨立於 screenContent 之外，切分頁不銷毀 GPU Context） -->
+  <div class="ps3d-stage-layer" id="ps3dStageLayer">
+    <canvas id="ps3dCanvas"></canvas>
+    <div class="ps3d-header" id="ps3dHeader">
+      <div class="ps3d-hdr-row" id="ps3dHdrFolders">
+        <div style="min-width:0;">
+          <div style="font-size:20px;font-weight:900;color:var(--plum-noir-dark);letter-spacing:-0.3px;line-height:1.15;">貼文收藏夾</div>
+          <div class="tab-num" id="ps3dTotalSub" style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-top:2px;">共 0 篇</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button type="button" class="ps3d-circle-btn" aria-label="搜尋與篩選" onclick="PS3D.openSearchAllMode()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+          <div class="ps3d-seg">
+            <button type="button" class="ps3d-seg-btn active" onclick="setPostViewMode('folders')">資料夾</button>
+            <button type="button" class="ps3d-seg-btn" onclick="setPostViewMode('all')">全部</button>
+          </div>
+          <button type="button" class="ps3d-circle-btn dark" aria-label="新增貼文" onclick="openPostSaveModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ps3d-hdr-row hidden" id="ps3dHdrOpen">
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+          <button type="button" class="ps3d-circle-btn" aria-label="返回資料夾" onclick="PS3D.closeFolder()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="ps3d-pill-btn" id="ps3dFolderDropBtn" onclick="PS3D.toggleTopDrawer()">
+            <span id="ps3dOpenTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📁 資料夾</span>
+            <span id="ps3dOpenCount" class="tab-num" style="opacity:0.62;font-size:11px;flex-shrink:0;">(0)</span>
+            <svg id="ps3dDropChev" class="ps3d-drop-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <div class="ps3d-seg">
+            <button type="button" class="ps3d-seg-btn active" id="ps3dBtnStack" onclick="PS3D.switchToStack()">層疊</button>
+            <button type="button" class="ps3d-seg-btn" id="ps3dBtnGrid" onclick="PS3D.switchToGrid()">展開</button>
+          </div>
+          <button type="button" class="ps3d-circle-btn dark" aria-label="新增貼文至此資料夾" onclick="PS3D.openAddForCurrentFolder()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps3d-top-drawer" id="ps3dTopDrawer"></div>
+    <div class="ps3d-right-dots" id="ps3dRightDots"></div>
+
+    <div class="ps3d-card-back-bar" id="ps3dCardBackBar">
+      <button type="button" class="ps3d-act-btn" style="background:var(--plum-noir-dark);color:var(--cloud-cream-pure);" onclick="PS3D.flipCardFront()">翻回</button>
+      <button type="button" class="ps3d-act-btn" style="background:rgba(13,27,42,0.08);color:var(--plum-noir-dark);" onclick="PS3D.openActiveExternal()">原 App ↗</button>
+      <button type="button" class="ps3d-act-btn" style="background:rgba(13,27,42,0.08);color:var(--plum-noir-dark);" onclick="PS3D.editActivePost()">編輯</button>
+      <button type="button" class="ps3d-act-btn" style="background:#E1E7E2;color:#354F39;" onclick="PS3D.openMovePicker()">搬移</button>
+      <button type="button" class="ps3d-act-btn" style="background:#EAD9D2;color:#993D34;" onclick="PS3D.deleteActivePost()">刪除</button>
+    </div>
+
+    <div class="ps3d-move-sheet" id="ps3dMoveSheet">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid rgba(13,27,42,0.08);flex-shrink:0;">
+        <span style="font-size:13.5px;font-weight:900;color:var(--plum-noir-dark);">搬移至資料夾</span>
+        <button type="button" style="height:26px;padding:0 11px;border-radius:999px;border:none;background:rgba(13,27,42,0.09);color:var(--plum-noir-dark);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;" onclick="PS3D.closeMovePicker()">取消</button>
+      </div>
+      <div class="ps3d-move-grid" id="ps3dMoveGrid"></div>
+    </div>
+
+    <div class="ps3d-grid-pos-pill tab-num" id="ps3dGridPosPill"></div>
+  </div>
+
   <!-- 全螢幕兩層 2D/3D 雙人足跡地圖 -->
   <div class="fp-map-overlay" id="footprintMapOverlay">
     <div class="fp-layer1" id="fpMapLayer1">
@@ -3980,6 +4246,7 @@
             <select id="ps_platform" class="f-input" style="padding:4px 8px;font-size:11.5px;flex:1;">
               <option value="IG">IG</option>
               <option value="Threads">Threads</option>
+              <option value="Facebook">Facebook</option>
               <option value="YouTube">YouTube</option>
               <option value="蝦皮">蝦皮</option>
               <option value="Maps">Maps</option>
@@ -3992,7 +4259,10 @@
 
     <div class="f-group">
       <label class="f-label">標題 / 貼文重點</label>
-      <input type="text" class="f-input" id="ps_title" placeholder="輸入好搜尋的標題..." style="padding:9px 11px;font-size:12.5px;">
+      <div class="ps-title-wrap">
+        <input type="text" class="f-input" id="ps_title" placeholder="輸入好搜尋的標題..." style="padding:9px 11px;font-size:12.5px;" oninput="syncPostTitleClearBtn()">
+        <button type="button" class="ps-title-clear-btn" id="psTitleClearBtn" aria-label="清空標題" onclick="clearPostTitleInput()">✕</button>
+      </div>
     </div>
 
     <div class="f-group">
@@ -4457,13 +4727,28 @@
     <!-- 分頁 2：介面與系統設定（整合外觀、聖誕裝飾、震動、桌面小工具） -->
     <div id="vhPaneUi" class="vh-pane-scroll" style="display:none;">
       <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
-        <label class="f-label" style="margin-bottom:7px;">首頁長虹玻璃動態背景</label>
+        <label class="f-label" style="margin-bottom:7px;">首頁動態背景</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button type="button" id="vhHeroAquarium" class="ev-leave-pill" style="grid-column:1 / -1;padding:8px 6px;" onclick="setHomeHeroStyle('aquarium')">寫實海底水族窗</button>
           <button type="button" id="vhHeroFlutedPhoto" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_photo')">柔光長虹</button>
           <button type="button" id="vhHeroFlutedFrame" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_frame')">兩側光幕</button>
           <button type="button" id="vhHeroFlutedPure" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_pure')">純流體玻璃</button>
           <button type="button" id="vhHeroOriginal" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('original')">原版照片</button>
         </div>
+        <div id="vhAquaMoodRow" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(13,27,42,0.08);">
+          <div style="font-size:10.5px;font-weight:800;color:var(--brushed-pewter);margin-bottom:5px;">水族窗時段光影</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+            <button type="button" id="vhAquaAuto" class="ev-leave-pill" style="padding:6px 2px;font-size:10.5px;" onclick="setAquariumMoodPref('auto')">自動</button>
+            <button type="button" id="vhAquaDay" class="ev-leave-pill" style="padding:6px 2px;font-size:10.5px;" onclick="setAquariumMoodPref('day')">白晝</button>
+            <button type="button" id="vhAquaSunset" class="ev-leave-pill" style="padding:6px 2px;font-size:10.5px;" onclick="setAquariumMoodPref('sunset')">夕陽</button>
+            <button type="button" id="vhAquaNight" class="ev-leave-pill" style="padding:6px 2px;font-size:10.5px;" onclick="setAquariumMoodPref('night')">深夜</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:10px 11px;border:1px solid rgba(13,27,42,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="font-size:12px;font-weight:800;color:var(--plum-noir-dark);">貼文全 3D 實體引擎</span>
+        <button type="button" id="vhPosts3dToggleBtn" class="ev-leave-pill active" style="padding:5px 12px;" onclick="togglePosts3DEngine()">已開啟</button>
       </div>
 
       <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:10px 11px;border:1px solid rgba(13,27,42,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -4509,7 +4794,16 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 4.8.5 · 最新</span><span class="cl-date">2026/12/20</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 5.0.0 · 最新</span><span class="cl-date">2026/12/26</span></div>
+          <ul class="cl-list">
+            <li>階段一寫實海底水族館窗景：搭載 Blender Cycles 10 秒無縫循環珊瑚礁短片、0.5 倍慢速海洋生態、波光粼粼光束焦散與原生陀螺儀 4 層視差</li>
+            <li>階段二全 3D 零閃爍貼文引擎：常駐 WebGL 獨立舞台、6 項實體物理動畫、iOS 長按浮起拖曳排序與三段式高斯柔焦自訂選單、方案 A＋B 橫滑與頂部抽屜換夾</li>
+            <li>資料夾外觀與排序改採本機獨立覆寫（僅名稱與增刪雙機共享），貼文分享新增智慧抓標題、清空鈕與 Facebook＋動態自動偵測平台</li>
+            <li>升級十年千篇 IndexedDB 非同步地基、Delta 增量同步與黑板 50,000 字元雲端無損溢位，並修正體驗誌電影票根海報詳情零裁切顯示</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 4.8.5</span><span class="cl-date">2026/12/20</span></div>
           <ul class="cl-list">
             <li>全面升級留言黑板整篇總量壓縮與動態筆跡精簡演算法，嚴格控管試算表單格 50,000 字元上限，徹底根治單日連續繪製 7 張以上黑板時出現「同步失敗」的問題</li>
             <li>新增「🖍️ 每日留言黑板」自動補齊與張數對齊機制，並支援底圖接力繪製，立即恢復先前因超限未計入的孤兒黑板與當日總數</li>
@@ -4868,10 +5162,48 @@ let postLastTappedFolderRect = null;
 let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' | 'YouTube' | '蝦皮' | 'Maps' | '其他'
 let postSearchKeyword = '';
 
-// ====== v4.0 / v4.1 / v4.4 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '4.8.5';
-let homeHeroStyle = localStorage.getItem('my_home_hero_style_v1') || 'fluted_photo';
-if (!['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'fluted_photo';
+// ====== v4.0 / v4.1 / v4.4 / v4.5 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
+const APP_WEB_VERSION = '5.0.0';
+let posts3DEngineEnabled = localStorage.getItem('vault_posts_3d_engine_v1') !== '0';
+function togglePosts3DEngine() {
+  posts3DEngineEnabled = !posts3DEngineEnabled;
+  try { localStorage.setItem('vault_posts_3d_engine_v1', posts3DEngineEnabled ? '1' : '0'); } catch (e) {}
+  nativeHaptic('tick');
+  syncHapticLevelButtons();
+  if (activeTab === 'posts') renderScreen();
+}
+window.__isAnimating3D = false;
+let vaultSyncRev = Number(localStorage.getItem('my_vault_sync_rev_v1') || '0') || 0;
+let vaultLastFullSyncAt = Number(localStorage.getItem('my_vault_last_full_sync_v1') || '0') || 0;
+function updateVaultSyncRev(rev, isFull) {
+  const n = Number(rev) || 0;
+  if (n > vaultSyncRev) {
+    vaultSyncRev = n;
+    try { localStorage.setItem('my_vault_sync_rev_v1', String(vaultSyncRev)); } catch (e) {}
+  }
+  if (isFull) {
+    vaultLastFullSyncAt = Date.now();
+    try { localStorage.setItem('my_vault_last_full_sync_v1', String(vaultLastFullSyncAt)); } catch (e) {}
+  }
+}
+let homeHeroStyle = localStorage.getItem('my_home_hero_style_v2') || 'aquarium';
+if (!['aquarium', 'fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(homeHeroStyle)) homeHeroStyle = 'aquarium';
+let homeAquaMoodPref = localStorage.getItem('my_home_aqua_mood_v1') || 'auto'; // 'auto' | 'day' | 'sunset' | 'night'
+if (!['auto', 'day', 'sunset', 'night'].includes(homeAquaMoodPref)) homeAquaMoodPref = 'auto';
+function getActiveAquariumMood() {
+  if (homeAquaMoodPref !== 'auto') return homeAquaMoodPref;
+  const h = new Date().getHours();
+  if (h >= 6 && h < 16) return 'day';
+  if (h >= 16 && h < 19) return 'sunset';
+  return 'night';
+}
+function setAquariumMoodPref(m) {
+  homeAquaMoodPref = ['auto', 'day', 'sunset', 'night'].includes(m) ? m : 'auto';
+  try { localStorage.setItem('my_home_aqua_mood_v1', homeAquaMoodPref); } catch (e) {}
+  nativeHaptic('tick');
+  syncHapticLevelButtons();
+  if (activeTab === 'home' && homeHeroStyle === 'aquarium') renderScreen();
+}
 let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
 let hapticLevel = localStorage.getItem('my_haptic_level_v1') || 'crisp'; // 'off' | 'soft' | 'crisp'
 if (!['off', 'soft', 'crisp'].includes(hapticLevel)) hapticLevel = 'crisp';
@@ -4909,6 +5241,7 @@ function syncHapticLevelButtons() {
   const verEl = document.getElementById('vhNativeVerBadge');
   if (verEl) verEl.textContent = ver ? `原生 v${ver}` : '網頁模式';
   const hMap = {
+    aquarium:     'vhHeroAquarium',
     fluted_photo: 'vhHeroFlutedPhoto',
     fluted_frame: 'vhHeroFlutedFrame',
     fluted_pure:  'vhHeroFlutedPure',
@@ -4918,9 +5251,20 @@ function syncHapticLevelButtons() {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('active', homeHeroStyle === k);
   });
+  const aquaRow = document.getElementById('vhAquaMoodRow');
+  if (aquaRow) aquaRow.style.display = (homeHeroStyle === 'aquarium') ? 'block' : 'none';
+  [['vhAquaAuto', 'auto'], ['vhAquaDay', 'day'], ['vhAquaSunset', 'sunset'], ['vhAquaNight', 'night']].forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', homeAquaMoodPref === val);
+  });
   const showNotif = (hasVaultNative() && typeof window.VaultNative.openNotificationSettings === 'function') ? 'block' : 'none';
   const notifEl = document.getElementById('vhNativeNotifRow');
   if (notifEl) notifEl.style.display = showNotif;
+  const p3dEl = document.getElementById('vhPosts3dToggleBtn');
+  if (p3dEl) {
+    p3dEl.textContent = posts3DEngineEnabled ? '已開啟' : '經典版';
+    p3dEl.classList.toggle('active', posts3DEngineEnabled);
+  }
   const xmasEl = document.getElementById('vhXmasToggleBtn');
   if (xmasEl) {
     xmasEl.textContent = xmasDecorEnabled ? '已開啟' : '已關閉';
@@ -5224,8 +5568,8 @@ function openNativeSyncNotifSettings() {
   } catch (e) {}
 }
 function setHomeHeroStyle(st) {
-  homeHeroStyle = ['fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(st) ? st : 'fluted_photo';
-  try { localStorage.setItem('my_home_hero_style_v1', homeHeroStyle); } catch (e) {}
+  homeHeroStyle = ['aquarium', 'fluted_photo', 'fluted_frame', 'fluted_pure', 'original'].includes(st) ? st : 'aquarium';
+  try { localStorage.setItem('my_home_hero_style_v2', homeHeroStyle); } catch (e) {}
   nativeHaptic('tick');
   syncHapticLevelButtons();
   if (activeTab === 'home') renderScreen();
@@ -5284,7 +5628,24 @@ function saveCurrentLightboxPhoto() {
   nativeSaveImage(target, `實實與寶寶_${getLocalTodayStr().replace(/\//g, '-')}_${idx + 1}.jpg`);
 }
 
-// ====== IndexedDB 大容量私藏貼文縮圖本機倉庫（不佔用 localStorage 5MB 上限） ======
+// ====== IndexedDB 大容量私藏貼文縮圖（LRU 按需載入）＋ 十年千篇主資料庫（非同步零掉幀） ======
+const PRIVATE_THUMB_LRU_MAX = 40;
+const privateThumbLruKeys = [];
+const privateThumbInFlight = {};
+
+function touchPrivateThumbLru(postId, dataUrl) {
+  const k = String(postId || '');
+  if (!k) return;
+  if (dataUrl) privateThumbCache[k] = dataUrl;
+  const idx = privateThumbLruKeys.indexOf(k);
+  if (idx > -1) privateThumbLruKeys.splice(idx, 1);
+  privateThumbLruKeys.push(k);
+  while (privateThumbLruKeys.length > PRIVATE_THUMB_LRU_MAX) {
+    const oldest = privateThumbLruKeys.shift();
+    if (oldest && oldest !== k) delete privateThumbCache[oldest];
+  }
+}
+
 function openPrivateThumbsDb() {
   return new Promise((resolve) => {
     try {
@@ -5300,7 +5661,7 @@ function openPrivateThumbsDb() {
 }
 async function idbPutPrivateThumb(postId, dataUrl) {
   if (!postId || !dataUrl) return;
-  privateThumbCache[String(postId)] = dataUrl;
+  touchPrivateThumbLru(postId, dataUrl);
   const db = await openPrivateThumbsDb();
   if (!db) return;
   return new Promise(res => {
@@ -5313,17 +5674,60 @@ async function idbPutPrivateThumb(postId, dataUrl) {
   });
 }
 async function idbDeletePrivateThumb(postId) {
-  delete privateThumbCache[String(postId)];
+  const k = String(postId || '');
+  delete privateThumbCache[k];
+  const idx = privateThumbLruKeys.indexOf(k);
+  if (idx > -1) privateThumbLruKeys.splice(idx, 1);
   const db = await openPrivateThumbsDb();
   if (!db) return;
   return new Promise(res => {
     try {
       const tx = db.transaction('thumbs', 'readwrite');
-      tx.objectStore('thumbs').delete(String(postId));
+      tx.objectStore('thumbs').delete(k);
       tx.oncomplete = () => res(true);
       tx.onerror = () => res(false);
     } catch (e) { res(false); }
   });
+}
+async function idbEnsurePrivateThumb(postId) {
+  const k = String(postId || '');
+  if (!k) return '';
+  if (privateThumbCache[k]) {
+    touchPrivateThumbLru(k);
+    return privateThumbCache[k];
+  }
+  if (privateThumbInFlight[k]) return privateThumbInFlight[k];
+  const p = (async () => {
+    const db = await openPrivateThumbsDb();
+    if (!db) return '';
+    return new Promise(res => {
+      try {
+        const tx = db.transaction('thumbs', 'readonly');
+        const req = tx.objectStore('thumbs').get(k);
+        req.onsuccess = () => {
+          const val = req.result || '';
+          if (val) touchPrivateThumbLru(k, val);
+          res(val);
+        };
+        req.onerror = () => res('');
+      } catch (e) { res(''); }
+    });
+  })();
+  privateThumbInFlight[k] = p;
+  try { return await p; } finally { delete privateThumbInFlight[k]; }
+}
+async function idbPrewarmVisiblePrivateThumbs(limit = 12) {
+  const list = (privatePosts || []).slice(0, limit);
+  let loadedAny = false;
+  for (let i = 0; i < list.length; i++) {
+    const p = list[i];
+    if (!p || !p.id || p.thumb || privateThumbCache[String(p.id)]) continue;
+    const val = await idbEnsurePrivateThumb(p.id);
+    if (val) loadedAny = true;
+  }
+  if (loadedAny && activeTab === 'posts' && !window.__isAnimating3D) {
+    renderScreen();
+  }
 }
 async function idbLoadAllPrivateThumbs() {
   const db = await openPrivateThumbsDb();
@@ -5337,15 +5741,107 @@ async function idbLoadAllPrivateThumbs() {
       cur.onsuccess = function(e) {
         const c = e.target.result;
         if (c) { out[String(c.key)] = c.value; c.continue(); }
-        else {
-          Object.assign(privateThumbCache, out);
-          if (activeTab === 'posts') renderScreen();
-          res(out);
-        }
+        else { res(out); }
       };
       cur.onerror = () => res({});
     } catch (e) { res({}); }
   });
+}
+
+// 十年千篇主資料庫（非同步 IndexedDB，徹底突破 localStorage 5MB 上限與同步序列化卡頓）
+let _vaultAppDbPromise = null;
+let _vaultIdbPersistTimer = null;
+function openVaultAppDataDb() {
+  if (_vaultAppDbPromise) return _vaultAppDbPromise;
+  _vaultAppDbPromise = new Promise((resolve) => {
+    try {
+      const req = indexedDB.open('VaultMasterDataDB', 1);
+      req.onupgradeneeded = function(e) {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+      };
+      req.onsuccess = function(e) { resolve(e.target.result); };
+      req.onerror = function() { _vaultAppDbPromise = null; resolve(null); };
+    } catch (e) { _vaultAppDbPromise = null; resolve(null); }
+  });
+  return _vaultAppDbPromise;
+}
+function scheduleVaultIdbPersist() {
+  if (_vaultIdbPersistTimer) clearTimeout(_vaultIdbPersistTimer);
+  const runWrite = () => {
+    _vaultIdbPersistTimer = null;
+    if (window.__isAnimating3D) {
+      _vaultIdbPersistTimer = setTimeout(runWrite, 180);
+      return;
+    }
+    const payload = {
+      updatedAt: Date.now(),
+      items,
+      diaries,
+      events,
+      sharedPosts,
+      privatePosts,
+      experiences
+    };
+    openVaultAppDataDb().then(db => {
+      if (!db) return;
+      try {
+        const tx = db.transaction('kv', 'readwrite');
+        const st = tx.objectStore('kv');
+        st.put(payload.items, 'items');
+        st.put(payload.diaries, 'diaries');
+        st.put(payload.events, 'events');
+        st.put(payload.sharedPosts, 'sharedPosts');
+        st.put(payload.privatePosts, 'privatePosts');
+        st.put(payload.experiences, 'experiences');
+        st.put(payload.updatedAt, 'updatedAt');
+      } catch (e) {}
+    });
+    // 輕量備份回 localStorage（供下次 0ms 秒開）；超過 5MB 配額時自動略過，由 IndexedDB 完整承載不丟失
+    try {
+      localStorage.setItem('trantor_left_items', JSON.stringify(items));
+      localStorage.removeItem('trantor_left_items_v2');
+      localStorage.setItem('my_couple_diaries', JSON.stringify(diaries));
+      localStorage.setItem('my_couple_events_v1', JSON.stringify(events));
+      localStorage.setItem('my_shared_posts_v1', JSON.stringify(sharedPosts));
+      localStorage.setItem('my_local_private_posts_v1', JSON.stringify(privatePosts));
+      localStorage.setItem('my_couple_experiences_v1', JSON.stringify(experiences));
+    } catch (quotaErr) {}
+  };
+  if (typeof requestIdleCallback === 'function') {
+    _vaultIdbPersistTimer = setTimeout(() => requestIdleCallback(runWrite, { timeout: 350 }), 60);
+  } else {
+    _vaultIdbPersistTimer = setTimeout(runWrite, 80);
+  }
+}
+async function idbHydrateVaultOnBoot() {
+  const db = await openVaultAppDataDb();
+  if (!db) return;
+  try {
+    const keys = ['items', 'diaries', 'events', 'sharedPosts', 'privatePosts', 'experiences'];
+    const loaded = await new Promise(res => {
+      const out = {};
+      let done = 0;
+      const tx = db.transaction('kv', 'readonly');
+      const st = tx.objectStore('kv');
+      keys.forEach(k => {
+        const r = st.get(k);
+        r.onsuccess = () => { out[k] = r.result; if (++done === keys.length) res(out); };
+        r.onerror = () => { if (++done === keys.length) res(out); };
+      });
+    });
+    let hydrated = false;
+    if (Array.isArray(loaded.items) && loaded.items.length > items.length) { items = loaded.items; hydrated = true; }
+    if (Array.isArray(loaded.diaries) && loaded.diaries.length > diaries.length) { diaries = loaded.diaries; hydrated = true; }
+    if (Array.isArray(loaded.events) && loaded.events.length > events.length) { events = loaded.events; hydrated = true; }
+    if (Array.isArray(loaded.sharedPosts) && loaded.sharedPosts.length > sharedPosts.length) { sharedPosts = loaded.sharedPosts; hydrated = true; }
+    if (Array.isArray(loaded.privatePosts) && loaded.privatePosts.length > privatePosts.length) { privatePosts = loaded.privatePosts; hydrated = true; }
+    if (Array.isArray(loaded.experiences) && loaded.experiences.length > experiences.length) { experiences = loaded.experiences; hydrated = true; }
+    if (hydrated && !window.__isAnimating3D) {
+      updateDockUnreadBadge();
+      renderScreen();
+    }
+  } catch (e) {}
 }
 
 const COUPLE_PROFILE_CD_ID = '__COUPLE_PROFILES__';
@@ -5594,6 +6090,9 @@ window.addEventListener('popstate', function() {
   }
   if (document.getElementById('postFolderModal').classList.contains('open')) {
     closePostFolderModal();
+    return;
+  }
+  if (typeof PS3D !== 'undefined' && PS3D.handleBack()) {
     return;
   }
   if (document.getElementById('postSaveModal').classList.contains('open')) {
@@ -5859,6 +6358,10 @@ function initDiaryTimeWheelsFromValue(timeStr) {
 
 const CHALKBOARD_NOTE_PREFIX = '__CHALKBOARD__';
 const MAX_DIARY_INTER_CELL_CHARS = 43500;
+function getEffectiveMaxDiaryInterChars() {
+  // 偵測到 GAS v5.0+（支援雲端硬碟自動溢位無損儲存）時放寬至 160,000 字元，完整保留 20+ 張細緻筆畫；舊版 GAS 仍嚴守 43,500 防爆格
+  return (vaultSyncRev > 0) ? 160000 : MAX_DIARY_INTER_CELL_CHARS;
+}
 let tempDiaryBoards = [];
 let homeBoardIdx = 0;
 
@@ -5988,10 +6491,11 @@ function packDiaryChalkboardNotes(regularNotes, boardsList, likes, keepBoardId) 
   ];
 
   let packedBoards = [];
+  const maxAllowedChars = getEffectiveMaxDiaryInterChars();
   for (let t = 0; t < tiers.length; t++) {
     packedBoards = boards.map(b => buildChalkboardNoteObj(b, tiers[t]));
     const combined = reg.concat(packedBoards);
-    if (estimateDiaryInterJsonLength(likes, combined) <= MAX_DIARY_INTER_CELL_CHARS) {
+    if (estimateDiaryInterJsonLength(likes, combined) <= maxAllowedChars) {
       return combined;
     }
   }
@@ -6011,7 +6515,7 @@ function packDiaryChalkboardNotes(regularNotes, boardsList, likes, keepBoardId) 
     const idx = stripOrder[k];
     packedBoards[idx] = buildChalkboardNoteObj(boards[idx], { stripStrokes: true });
     const combined = reg.concat(packedBoards);
-    if (estimateDiaryInterJsonLength(likes, combined) <= MAX_DIARY_INTER_CELL_CHARS) {
+    if (estimateDiaryInterJsonLength(likes, combined) <= maxAllowedChars) {
       return combined;
     }
   }
@@ -6569,8 +7073,12 @@ function showBgSyncPill(state, text, autoHideMs = 0) {
 }
 
 function safeBgRenderScreen(targetTabHint) {
-  // 正在撰寫日記或新增收藏品表單時不重繪主畫面，避免中斷輸入
+  // 正在撰寫日記、新增收藏品或播放全 3D 貼文物理動畫時不中斷畫面，動畫結束後補繪
   if (activeTab === 'diary' || activeTab === 'add') return;
+  if (window.__isAnimating3D) {
+    setTimeout(() => safeBgRenderScreen(targetTabHint), 200);
+    return;
+  }
   const activeEl = document.activeElement;
   if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
     if (activeTab === 'posts' && activeEl.id === 'psGlobalSearchInput') {
@@ -6705,9 +7213,17 @@ function drainNativeBgUploadResults() {
 }
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
+  if (document.hidden) {
+    if (typeof pauseHomeAquariumEngine === 'function') pauseHomeAquariumEngine();
+  } else {
     drainNativeBgUploadResults();
     if (typeof pullNativeWidgetMemoChanges === 'function') pullNativeWidgetMemoChanges();
+    if (activeTab === 'home' && homeHeroStyle === 'aquarium' && typeof resumeHomeAquariumEngine === 'function') {
+      resumeHomeAquariumEngine();
+    }
+    if (activeTab === 'posts' && typeof PS3D !== 'undefined' && PS3D.isActive()) {
+      PS3D.setVisible(true);
+    }
   }
 });
 
@@ -6808,23 +7324,18 @@ function normalizeServerItems(rawItems) {
 }
 
 function saveLocal() {
+  // 輕量設定立即同步寫入；大型陣列改由非同步 IndexedDB 排程寫入，徹底消除 80~200ms 動畫掉幀
   try {
-    localStorage.setItem('trantor_left_items', JSON.stringify(items));
-    localStorage.removeItem('trantor_left_items_v2'); // 清除舊版重複備份，騰出空間給草稿箱
-    localStorage.setItem('my_couple_diaries', JSON.stringify(diaries));
-    localStorage.setItem('my_couple_events_v1', JSON.stringify(events));
     localStorage.setItem('my_event_categories_v1', JSON.stringify(eventCategories));
     localStorage.setItem('my_couple_milestones_v1', JSON.stringify(milestones));
     localStorage.setItem('my_couple_profiles_v1', JSON.stringify(coupleProfiles));
-    localStorage.setItem('my_shared_posts_v1', JSON.stringify(sharedPosts));
     localStorage.setItem('my_shared_post_folders_v1', JSON.stringify(sharedPostFolders));
-    localStorage.setItem('my_local_private_posts_v1', JSON.stringify(privatePosts));
     localStorage.setItem('my_local_private_post_folders_v1', JSON.stringify(privatePostFolders));
     localStorage.setItem('my_cloud_brands', JSON.stringify(cloudBrands));
     localStorage.setItem('my_doll_brands', JSON.stringify(dollBrands));
-    localStorage.setItem('my_couple_experiences_v1', JSON.stringify(experiences));
     localStorage.setItem('my_experience_categories_v1', JSON.stringify(experienceCategories));
   } catch (e) {}
+  scheduleVaultIdbPersist();
   updateDockUnreadBadge();
   if (typeof syncDiaryWidgetToNative === 'function') syncDiaryWidgetToNative();
 }
@@ -7154,9 +7665,15 @@ function initHomeHeroParallax() {
   const sc = document.getElementById('screenContent');
   if (!sc || sc.dataset.parallaxBound === '1') return;
   sc.dataset.parallaxBound = '1';
+  let lastDarkStatus = false;
   sc.addEventListener('scroll', () => {
     if (activeTab !== 'home') return;
     const y = sc.scrollTop;
+    const shouldDark = (y > 210);
+    if (shouldDark !== lastDarkStatus) {
+      lastDarkStatus = shouldDark;
+      syncNativeStatusBar(shouldDark);
+    }
     const webgl = document.getElementById('homeHeroWebglCanvas');
     if (webgl) {
       const shift = Math.min(115, Math.max(0, y * 0.34));
@@ -7781,12 +8298,21 @@ function renderHomeTab() {
     : items.filter(x => x.status === '拿到了').slice(-4).reverse();
   if (recentList.length === 0) recentList = items.slice(-4).reverse();
 
+  const isAquaHero = homeHeroStyle === 'aquarium';
   const isPureHero = homeHeroStyle === 'fluted_pure';
-  const showFluid = (homeHeroStyle !== 'original');
+  const showFluid = (!isAquaHero && homeHeroStyle !== 'original');
+  const aquaMood = isAquaHero ? getActiveAquariumMood() : 'day';
 
   return `
-    <div class="home-hero-banner ${isPureHero ? 'mode-pure' : ''}" id="homeHeroBanner">
-      ${showFluid ? `<canvas class="home-hero-webgl" id="homeHeroWebglCanvas"></canvas>` : ''}
+    <div class="home-hero-banner ${isAquaHero ? 'mode-aquarium' : (isPureHero ? 'mode-pure' : '')}" id="homeHeroBanner">
+      ${isAquaHero ? `
+        <div class="home-aqua-backdrop" id="homeAquaBackdrop">
+          <img class="home-aqua-poster" src="aquarium_${aquaMood}.jpg" alt="" decoding="async">
+          <video class="home-aqua-video" id="homeAquaVideo" autoplay loop muted playsinline preload="auto" poster="aquarium_${aquaMood}.jpg" src="aquarium_${aquaMood}.mp4"></video>
+        </div>
+        <canvas class="home-aqua-canvas" id="homeAquaCanvas"></canvas>
+        <div class="home-aqua-glass-sheen" id="homeAquaGlassSheen"></div>
+      ` : (showFluid ? `<canvas class="home-hero-webgl" id="homeHeroWebglCanvas"></canvas>` : '')}
       <div class="home-hero-fade"></div>
       ${renderXmasSnowHtml()}
       ${xmasDecorEnabled ? `<div class="xmas-sleigh-sky" id="xmasSleighSky"><button type="button" class="xmas-sleigh-btn" id="xmasSleighBtn" onclick="dropGiftFromSleigh(event)" title="點一下聖誕老人掉禮物 🎁">${XMAS_SLEIGH_SVG}</button></div>` : ''}
@@ -8915,21 +9441,23 @@ function openExpDetailModal(id) {
     return;
   }
 
-  // 電影票根詳情
+  // 電影票根詳情（自然比例 0 裁切完整海報 ＋ 柔焦環境光補邊 ＋ 長內容安全捲動）
   shell.innerHTML = `
     <div class="exp-detail-bar">
       ${wishBtn}
       <button type="button" class="exp-bar-pill" onclick="closeExpDetailModal();openExpEditModal('${escJsAttr(it.id)}')">編輯</button>
       <button type="button" class="exp-bar-pill" onclick="closeExpDetailModal()">✕</button>
     </div>
-    <div style="width:100%;border-radius:22px;background:var(--cloud-cream-pure);color:var(--plum-noir-dark);overflow:hidden;box-shadow:0 26px 54px rgba(0,0,0,0.42);">
+    <div style="width:100%;max-height:82dvh;overflow-y:auto;scrollbar-width:none;border-radius:22px;background:var(--cloud-cream-pure);color:var(--plum-noir-dark);box-shadow:0 26px 54px rgba(0,0,0,0.42);">
       <div style="padding:14px 16px 12px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
           <span style="font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--brushed-pewter);">CINEMA ARCHIVE · ${escHtml(it.cat)}</span>
           <span class="ks-stamp" style="font-size:10px;padding:2px 9px;">${escHtml(getExpChemistryStamp(it))}</span>
         </div>
-        <div style="height:168px;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#273A4F,#4A647A);display:flex;align-items:center;justify-content:center;">
-          ${cover ? `<img src="${escHtml(cover)}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="">` : `<span style="font-size:44px;">🎬</span>`}
+        <div class="exp-ticket-poster-frame">
+          ${cover
+            ? `<img class="exp-ticket-poster-bg" src="${escHtml(cover)}" alt="" aria-hidden="true"><img class="exp-ticket-poster-fg" src="${escHtml(cover)}" alt="">`
+            : `<span style="font-size:44px;padding:44px 0;">🎬</span>`}
         </div>
         <div style="font-family:'Noto Serif TC',serif;font-size:19.5px;font-weight:900;margin-top:11px;">${escHtml(it.title)}</div>
         <div class="tab-num" style="font-size:11.5px;font-weight:700;color:var(--brushed-pewter);margin-top:3px;">${escHtml(it.date || '—')}${it.venue ? ' · ' + escHtml(it.venue) : ''}</div>
@@ -14433,13 +14961,117 @@ function resolvePostFolderToneStyle(toneVal, isPrivate) {
   return isPrivate ? POST_FOLDER_TONE_STYLES.noir : POST_FOLDER_TONE_STYLES.sand;
 }
 
-function detectPostPlatform(urlStr) {
-  const u = String(urlStr || '').toLowerCase();
-  if (u.includes('instagram.com') || u.includes('instagr.am')) return 'IG';
-  if (u.includes('threads.net') || u.includes('threads.com')) return 'Threads';
-  if (u.includes('youtube.com') || u.includes('youtu.be')) return 'YouTube';
-  if (u.includes('shopee.tw') || u.includes('shp.ee') || u.includes('shopee.')) return '蝦皮';
-  if (u.includes('maps.google') || u.includes('goo.gl/maps') || u.includes('maps.app.goo.gl')) return 'Maps';
+const DEFAULT_POST_PLATFORMS = ['IG', 'Threads', 'Facebook', 'YouTube', '蝦皮', 'Maps', '其他'];
+const DYNAMIC_POST_PLATFORMS_KEY = 'vault_dynamic_post_platforms_v1';
+let dynamicPostPlatforms = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DYNAMIC_POST_PLATFORMS_KEY) || '[]');
+    return Array.isArray(raw) ? raw.map(x => String(x || '').trim()).filter(Boolean) : [];
+  } catch (e) { return []; }
+})();
+
+function saveDynamicPostPlatforms() {
+  try { localStorage.setItem(DYNAMIC_POST_PLATFORMS_KEY, JSON.stringify(dynamicPostPlatforms)); } catch (e) {}
+}
+
+function registerDynamicPostPlatform(name) {
+  const clean = String(name || '').trim().slice(0, 16);
+  if (!clean || clean === '其他') return clean || '其他';
+  if (DEFAULT_POST_PLATFORMS.includes(clean)) return clean;
+  if (!dynamicPostPlatforms.includes(clean)) {
+    dynamicPostPlatforms.push(clean);
+    saveDynamicPostPlatforms();
+  }
+  return clean;
+}
+
+function getAllPostPlatforms() {
+  const seen = new Set();
+  const baseNoOther = DEFAULT_POST_PLATFORMS.filter(p => p !== '其他');
+  const out = [];
+  const pushUnique = (p) => {
+    const s = String(p || '').trim();
+    if (!s || s === '其他' || seen.has(s)) return;
+    seen.add(s);
+    out.push(s);
+  };
+  baseNoOther.forEach(pushUnique);
+  (dynamicPostPlatforms || []).forEach(pushUnique);
+  (sharedPosts || []).forEach(p => { if (p && p.platform) pushUnique(p.platform); });
+  (privatePosts || []).forEach(p => { if (p && p.platform) pushUnique(p.platform); });
+  out.push('其他');
+  return out;
+}
+
+function syncPostPlatformSelectOptions(selectedVal) {
+  const sel = document.getElementById('ps_platform');
+  if (!sel) return;
+  const target = String(selectedVal || sel.value || 'IG').trim();
+  if (target && !DEFAULT_POST_PLATFORMS.includes(target)) {
+    registerDynamicPostPlatform(target);
+  }
+  const list = getAllPostPlatforms();
+  sel.innerHTML = list.map(p => `<option value="${escHtml(p)}">${escHtml(p)}</option>`).join('');
+  sel.value = list.includes(target) ? target : '其他';
+}
+
+const AUTO_DETECT_PLATFORM_DOMAINS = [
+  { match: ['instagram.com', 'instagr.am'], name: 'IG', auto: false },
+  { match: ['threads.net', 'threads.com'], name: 'Threads', auto: false },
+  { match: ['facebook.com', 'fb.watch', 'fb.com', 'fb.me'], name: 'Facebook', auto: false },
+  { match: ['youtube.com', 'youtu.be'], name: 'YouTube', auto: false },
+  { match: ['shopee.tw', 'shp.ee', 'shopee.'], name: '蝦皮', auto: false },
+  { match: ['maps.google', 'goo.gl/maps', 'maps.app.goo.gl'], name: 'Maps', auto: false },
+  { match: ['tiktok.com', 'vt.tiktok.com'], name: 'TikTok', auto: true },
+  { match: ['x.com', 'twitter.com', 't.co'], name: 'X', auto: true },
+  { match: ['xiaohongshu.com', 'xhslink.com'], name: '小紅書', auto: true },
+  { match: ['dcard.tw'], name: 'Dcard', auto: true },
+  { match: ['ptt.cc'], name: 'PTT', auto: true },
+  { match: ['line.me', 'today.line.me'], name: 'LINE', auto: true },
+  { match: ['plurk.com'], name: 'Plurk', auto: true },
+  { match: ['reddit.com', 'redd.it'], name: 'Reddit', auto: true },
+  { match: ['pinterest.com', 'pin.it'], name: 'Pinterest', auto: true },
+  { match: ['bilibili.com', 'b23.tv'], name: 'Bilibili', auto: true },
+  { match: ['momoshop.com.tw', 'momo.com.tw'], name: 'momo', auto: true },
+  { match: ['pchome.com.tw'], name: 'PChome', auto: true },
+  { match: ['klook.com'], name: 'Klook', auto: true },
+  { match: ['kkday.com'], name: 'KKday', auto: true },
+  { match: ['agoda.com'], name: 'Agoda', auto: true },
+  { match: ['booking.com'], name: 'Booking', auto: true },
+  { match: ['tabelog.com'], name: 'Tabelog', auto: true },
+  { match: ['pixnet.net'], name: '痞客邦', auto: true },
+  { match: ['gamer.com.tw'], name: '巴哈姆特', auto: true },
+  { match: ['steampowered.com'], name: 'Steam', auto: true },
+  { match: ['spotify.com'], name: 'Spotify', auto: true }
+];
+
+function detectPostPlatform(urlStr, siteNameHint, allowRegister = true) {
+  const raw = String(urlStr || '').trim();
+  const u = raw.toLowerCase();
+  for (let i = 0; i < AUTO_DETECT_PLATFORM_DOMAINS.length; i++) {
+    const rule = AUTO_DETECT_PLATFORM_DOMAINS[i];
+    if (rule.match.some(m => u.includes(m))) {
+      if (rule.auto && allowRegister) registerDynamicPostPlatform(rule.name);
+      return rule.name;
+    }
+  }
+  const siteHint = String(siteNameHint || '').trim().replace(/^www\./i, '').slice(0, 16);
+  if (siteHint && siteHint.length >= 2 && !/^(http|login|sign|error|home|index)/i.test(siteHint)) {
+    if (allowRegister) registerDynamicPostPlatform(siteHint);
+    return siteHint;
+  }
+  if (u.startsWith('http')) {
+    try {
+      const host = new URL(raw).hostname.toLowerCase().replace(/^(www\.|m\.|mobile\.|tw\.|en\.|share\.)/, '');
+      const segs = host.split('.').filter(Boolean);
+      const brand = segs.length >= 2 ? segs[0] : '';
+      if (brand && brand.length >= 2 && brand.length <= 14 && !/^\d+$/.test(brand) && !['goo', 'bit', 'tinyurl', 'reurl', 'l', 'link'].includes(brand)) {
+        const pretty = brand.charAt(0).toUpperCase() + brand.slice(1);
+        if (allowRegister) registerDynamicPostPlatform(pretty);
+        return pretty;
+      }
+    } catch (e) {}
+  }
   return '其他';
 }
 
@@ -14447,19 +15079,83 @@ function getPostPlatformBadgeClass(plat) {
   const p = String(plat || '');
   if (p === 'IG') return 'ig';
   if (p === 'Threads') return 'threads';
+  if (p === 'Facebook') return 'fb';
   if (p === 'YouTube') return 'yt';
   if (p === '蝦皮') return 'shopee';
   if (p === 'Maps') return 'maps';
+  if (p && p !== '其他') return 'auto';
   return '';
 }
 
 function getPostThumbSrc(post, isPrivate) {
   if (!post) return '';
   if (isPrivate) {
-    return privateThumbCache[String(post.id)] || post.thumb || '';
+    const k = String(post.id);
+    if (privateThumbCache[k]) {
+      touchPrivateThumbLru(k);
+      return privateThumbCache[k];
+    }
+    if (!post.thumb) {
+      idbEnsurePrivateThumb(k).then(val => {
+        if (val && activeTab === 'posts') {
+          if (typeof PS3D !== 'undefined' && PS3D.isActive()) {
+            PS3D.invalidatePhotoCache();
+          } else if (!window.__isAnimating3D) {
+            const imgs = document.querySelectorAll(`img[data-priv-thumb="${k}"]`);
+            imgs.forEach(img => { img.src = val; });
+          }
+        }
+      });
+    }
+    return post.thumb || '';
   }
   return post.thumb || '';
 }
+
+// ====== 單機獨立資料夾外觀與排序覆寫層（雲端共享名稱與增刪；顏色／圖示／版型／順序兩支手機各自獨立） ======
+const POST_FOLDER_LOCAL_PREFS_KEY = 'vault_post_folder_local_prefs_v1';
+let postFolderLocalPrefs = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(POST_FOLDER_LOCAL_PREFS_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      return {
+        overrides: (raw.overrides && typeof raw.overrides === 'object') ? raw.overrides : {},
+        sharedOrder: Array.isArray(raw.sharedOrder) ? raw.sharedOrder.map(String) : []
+      };
+    }
+  } catch (e) {}
+  return { overrides: {}, sharedOrder: [] };
+})();
+
+function savePostFolderLocalPrefs() {
+  try { localStorage.setItem(POST_FOLDER_LOCAL_PREFS_KEY, JSON.stringify(postFolderLocalPrefs)); } catch (e) {}
+}
+
+function applyLocalSharedFolderPrefs(cloudList) {
+  const src = Array.isArray(cloudList) ? cloudList : [];
+  const merged = src.map(f => {
+    const id = String(f.id);
+    const ov = postFolderLocalPrefs.overrides[id];
+    return {
+      ...f,
+      tone: (ov && ov.tone) ? ov.tone : (f.tone || 'sand'),
+      icon: (ov && ov.icon) ? ov.icon : (f.icon || '📁')
+    };
+  });
+  const order = Array.isArray(postFolderLocalPrefs.sharedOrder) ? postFolderLocalPrefs.sharedOrder : [];
+  if (order.length > 0) {
+    const rank = {};
+    order.forEach((id, idx) => { rank[String(id)] = idx; });
+    merged.sort((a, b) => {
+      const ra = Object.prototype.hasOwnProperty.call(rank, String(a.id)) ? rank[String(a.id)] : 9999;
+      const rb = Object.prototype.hasOwnProperty.call(rank, String(b.id)) ? rank[String(b.id)] : 9999;
+      return ra - rb;
+    });
+  }
+  return merged;
+}
+
+sharedPostFolders = applyLocalSharedFolderPrefs(sharedPostFolders);
 
 function getPostFolderMeta(folderId, isPrivate) {
   const list = isPrivate ? privatePostFolders : sharedPostFolders;
@@ -14618,27 +15314,15 @@ function movePostFolder(folderId, isPrivate, dir, ev) {
   arr[idx] = arr[next];
   arr[next] = tmp;
   nativeHaptic('tick');
+  if (!isPrivate) {
+    // 排序採本機獨立記憶，不覆蓋另一半手機的排序習慣
+    postFolderLocalPrefs.sharedOrder = sharedPostFolders.map(f => String(f.id));
+    savePostFolderLocalPrefs();
+  }
   saveLocal();
   const dyn = document.getElementById('psDynamicBody');
   if (dyn) dyn.innerHTML = renderPostsBodyHtml();
   else renderScreen();
-
-  if (!isPrivate && gasUrl) {
-    enqueueBgCloudJob({
-      kind: 'postFolders',
-      entityId: 'shared_post_folders_order',
-      label: '資料夾排序',
-      doneText: '資料夾排序已同步',
-      timeoutMs: 20000,
-      payload: { action: 'savePostFolders', postFolders: sharedPostFolders },
-      onSuccess: (data) => {
-        if (Array.isArray(data.postFolders) && data.postFolders.length > 0) {
-          sharedPostFolders = data.postFolders;
-          saveLocal();
-        }
-      }
-    });
-  }
 }
 
 let postFolderFlyOrigin = null;
@@ -15661,12 +16345,7 @@ function renderPostsTab() {
     { key: 'ALL', label: '全部' },
     { key: 'shared', label: '共享' },
     { key: 'private', label: '私藏' },
-    { key: 'IG', label: 'IG' },
-    { key: 'Threads', label: 'Threads' },
-    { key: 'YouTube', label: 'YouTube' },
-    { key: '蝦皮', label: '蝦皮' },
-    { key: 'Maps', label: 'Maps' },
-    { key: '其他', label: '其他' }
+    ...getAllPostPlatforms().map(p => ({ key: p, label: p }))
   ];
   const showManageBtns = postViewMode === 'folders' && ['ALL', 'shared', 'private'].includes(postFilterScope);
 
@@ -15832,8 +16511,9 @@ function openPostSaveModal(opts = {}) {
 
   document.getElementById('postSaveModalTitle').textContent = psEditingPostId ? '編輯貼文收藏' : '快速收藏貼文';
   document.getElementById('ps_url').value = initUrl;
-  document.getElementById('ps_platform').value = ['IG', 'Threads', 'YouTube', '蝦皮', 'Maps', '其他'].includes(initPlatform) ? initPlatform : '其他';
+  syncPostPlatformSelectOptions(initPlatform);
   document.getElementById('ps_title').value = initTitle;
+  syncPostTitleClearBtn();
   document.getElementById('ps_note').value = initNote;
   document.getElementById('ps_summary').value = initSummary;
   updatePostThumbPreviewUI();
@@ -15847,15 +16527,69 @@ function openPostSaveModal(opts = {}) {
   }
 }
 
+function syncPostTitleClearBtn() {
+  const input = document.getElementById('ps_title');
+  const btn = document.getElementById('psTitleClearBtn');
+  if (btn && input) btn.classList.toggle('show', Boolean(input.value && input.value.length > 0));
+}
+
+function clearPostTitleInput() {
+  const input = document.getElementById('ps_title');
+  if (!input) return;
+  input.value = '';
+  syncPostTitleClearBtn();
+  nativeHaptic('tick');
+  input.focus();
+}
+
+function isNoisySocialTitle(rawTitle) {
+  const t = String(rawTitle || '').trim();
+  if (!t) return true;
+  return /^Threads\s*上的/i.test(t)
+    || /\bon\s+Threads\b/i.test(t)
+    || /\(@[^)]+\)\s*[•·|]\s*(Threads|Instagram)/i.test(t)
+    || /\bon\s+Instagram\b/i.test(t)
+    || /^Instagram\s*上的/i.test(t)
+    || /^(Facebook|Instagram|Threads|TikTok|X)$/i.test(t)
+    || /Log\s*in\s*or\s*sign\s*up\s*to\s*view/i.test(t)
+    || /\bon\s+(Facebook|X|TikTok)\b/i.test(t)
+    || (/\s*[|｜-]\s*Facebook$/i.test(t) && t.replace(/\s*[|｜-]\s*Facebook$/i, '').trim().length <= 16)
+    || /^https?:\/\//i.test(t);
+}
+
+function extractSmartPostTitle(rawTitle, rawDesc, platform) {
+  const t = String(rawTitle || '').trim();
+  const d = String(rawDesc || '').trim();
+  const isUsernameTemplate = isNoisySocialTitle(t);
+
+  if (isUsernameTemplate && d) {
+    const lines = d.split(/[\r\n]+/).map(s => s.trim()).filter(Boolean);
+    for (let i = 0; i < lines.length; i++) {
+      let cand = lines[i]
+        .replace(/^["「『“]+|["」』”]+$/g, '')
+        .replace(/^\d+\s*(likes?|comments?|讚|則留言)[^a-zA-Z\u4e00-\u9fff]*/i, '')
+        .replace(/^@[A-Za-z0-9._]+\s*[:：-]?\s*/, '')
+        .replace(/https?:\/\/\S+/g, '')
+        .trim();
+      if (cand.length >= 2) {
+        return cand.length > 38 ? (cand.slice(0, 38).trim() + '…') : cand;
+      }
+    }
+    return '';
+  }
+  if (!t || isUsernameTemplate) return '';
+  return t.replace(/\s*[-|｜]\s*(YouTube|Facebook|Threads|Instagram|TikTok|X)\s*$/i, '').trim().slice(0, 140);
+}
+
 function closePostSaveModal() {
   const m = document.getElementById('postSaveModal');
   if (m) m.classList.remove('open');
 }
 
 function onPostUrlManualInput(val) {
-  const detected = detectPostPlatform(val);
-  const sel = document.getElementById('ps_platform');
-  if (sel && val && val.trim().startsWith('http')) sel.value = detected;
+  if (!val || !val.trim().startsWith('http')) return;
+  const detected = detectPostPlatform(val, '', true);
+  syncPostPlatformSelectOptions(detected);
 }
 
 function extractYoutubeThumbFallback(urlStr) {
@@ -15866,9 +16600,8 @@ function extractYoutubeThumbFallback(urlStr) {
 function triggerFetchPostPreview() {
   const rawUrl = (document.getElementById('ps_url').value || '').trim();
   if (!rawUrl) { setPostFetchStatus('⚠️ 請先貼上貼文網址', true); return; }
-  const plat = detectPostPlatform(rawUrl);
-  const sel = document.getElementById('ps_platform');
-  if (sel) sel.value = plat;
+  const plat = detectPostPlatform(rawUrl, '', true);
+  syncPostPlatformSelectOptions(plat);
 
   if (hasVaultNative() && window.VaultNative.fetchLinkPreview) {
     psFetchReqCounter += 1;
@@ -15907,6 +16640,11 @@ window.__onNativeLinkPreview = function(reqId, jsonStr) {
       if (!targetPost) return;
 
       let changed = false;
+      const detectedPlat = detectPostPlatform(targetPost.url || res.finalUrl || '', res.siteName || (res.platform && res.platform !== '其他' ? res.platform : ''), true);
+      if (detectedPlat && detectedPlat !== '其他' && (!targetPost.platform || targetPost.platform === '其他')) {
+        targetPost.platform = detectedPlat;
+        changed = true;
+      }
       const hasThumbNow = !!(bf.isPrivate ? (privateThumbCache[bf.postId] || targetPost.thumb) : targetPost.thumb);
       const gotDataUrl = (res.imageDataUrl && String(res.imageDataUrl).startsWith('data:image')) ? res.imageDataUrl : '';
       const gotImgUrl = (res.imageUrl && String(res.imageUrl).startsWith('http')) ? res.imageUrl : '';
@@ -15919,8 +16657,9 @@ window.__onNativeLinkPreview = function(reqId, jsonStr) {
         }
         changed = true;
       }
-      if (bf.usedDefaultTitle && res.title) {
-        targetPost.title = String(res.title).trim().slice(0, 140);
+      const smartTitle = extractSmartPostTitle(res.title, res.description, targetPost.platform);
+      if (bf.usedDefaultTitle && smartTitle) {
+        targetPost.title = smartTitle;
         changed = true;
       }
       if (!targetPost.summary && res.description) {
@@ -15944,10 +16683,11 @@ window.__onNativeLinkPreview = function(reqId, jsonStr) {
               imageBase64: gotDataUrl ? await shrinkDataUrlForUpload(gotDataUrl, 480, 0.72) : null
             }),
             onSuccess: (data, pendingIds) => {
+              if (data.syncRev) updateVaultSyncRev(data.syncRev, false);
               if (Array.isArray(data.posts)) {
                 sharedPosts = mergeServerListPreservingPending(data.posts, sharedPosts, pendingIds, true);
               }
-              if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+              if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = applyLocalSharedFolderPrefs(data.postFolders);
               saveLocal();
               safeBgRenderScreen('posts');
             }
@@ -15959,12 +16699,16 @@ window.__onNativeLinkPreview = function(reqId, jsonStr) {
 
     if (psPendingFetchReqId && String(reqId) !== String(psPendingFetchReqId)) return;
     psPendingFetchReqId = '';
-    if (res.platform) {
-      const sel = document.getElementById('ps_platform');
-      if (sel && ['IG', 'Threads', 'YouTube', '蝦皮', 'Maps', '其他'].includes(res.platform)) sel.value = res.platform;
-    }
+    const curUrl = (document.getElementById('ps_url')?.value || '').trim();
+    const resolvedPlat = detectPostPlatform(res.finalUrl || curUrl, res.siteName || (res.platform && res.platform !== '其他' ? res.platform : ''), true);
+    if (resolvedPlat) syncPostPlatformSelectOptions(resolvedPlat);
+
     const titleEl = document.getElementById('ps_title');
-    if (titleEl && !titleEl.value.trim() && res.title) titleEl.value = String(res.title).trim().slice(0, 140);
+    const smartTitle = extractSmartPostTitle(res.title, res.description, resolvedPlat);
+    if (titleEl && smartTitle && (!titleEl.value.trim() || isNoisySocialTitle(titleEl.value))) {
+      titleEl.value = smartTitle;
+      syncPostTitleClearBtn();
+    }
     const sumEl = document.getElementById('ps_summary');
     if (sumEl && !sumEl.value.trim() && res.description) sumEl.value = String(res.description).trim().slice(0, 420);
 
@@ -16081,6 +16825,7 @@ async function confirmSavePost() {
     nativeHaptic('confirm');
     closePostSaveModal();
     renderScreen();
+    if (!psEditingPostId && typeof PS3D !== 'undefined') PS3D.triggerFlyIn(basePost, psTargetFolderId, true);
     showBgSyncPill('done', `🔒 已存入私藏：${finalTitle}`, 1600);
     return;
   }
@@ -16096,6 +16841,7 @@ async function confirmSavePost() {
   nativeHaptic('confirm');
   closePostSaveModal();
   renderScreen();
+  if (!psEditingPostId && typeof PS3D !== 'undefined') PS3D.triggerFlyIn(basePost, psTargetFolderId, false);
 
   if (gasUrl) {
     const payloadPost = { ...basePost, thumb: rawThumbHttpUrl };
@@ -16111,11 +16857,12 @@ async function confirmSavePost() {
         imageBase64: rawThumbDataUrl ? await shrinkDataUrlForUpload(rawThumbDataUrl, 480, 0.72) : null
       }),
       onSuccess: (data, pendingIds) => {
+        if (data.syncRev) updateVaultSyncRev(data.syncRev, false);
         if (Array.isArray(data.posts)) {
           sharedPosts = mergeServerListPreservingPending(data.posts, sharedPosts, pendingIds, true);
         }
         if (Array.isArray(data.postFolders) && data.postFolders.length > 0) {
-          sharedPostFolders = data.postFolders;
+          sharedPostFolders = applyLocalSharedFolderPrefs(data.postFolders);
         }
         saveLocal();
         safeBgRenderScreen('posts');
@@ -16206,6 +16953,9 @@ function updatePostFolderModalPreview() {
   if (nameEl) nameEl.textContent = nameVal;
   if (metaEl) metaEl.textContent = `${isPriv ? '私藏' : '共享'} · ${toneObj.name} · ${styleMeta.name}`;
   if (toneLbl) toneLbl.textContent = POST_FOLDER_TONE_STYLES[pfNewTone] ? toneObj.name : String(pfNewTone || '').toUpperCase();
+  if (pfEditingFolderId && typeof PS3D !== 'undefined' && PS3D.isActive()) {
+    PS3D.previewEditingFolder(pfEditingFolderId, pfEditingIsPrivate, { name: nameVal, icon: iconVal, tone: pfNewTone, style: pfNewStyle });
+  }
 }
 
 function openPostFolderModal(defaultScope) {
@@ -16271,7 +17021,11 @@ function openEditPostFolderModal(folderId, isPrivate) {
 
 function closePostFolderModal() {
   const m = document.getElementById('postFolderModal');
-  if (m) m.classList.remove('open');
+  if (m) {
+    m.classList.remove('open');
+    m.classList.remove('ps3d-webgl-blur');
+  }
+  if (typeof PS3D !== 'undefined') PS3D.onFolderModalClosed(pfEditingFolderId, pfEditingIsPrivate, false);
 }
 
 function setNewFolderScope(sc) {
@@ -16345,33 +17099,42 @@ async function confirmSavePostFolder() {
   const icon = (document.getElementById('pf_folder_icon').value || '').trim() || (isPriv ? '🔒' : '📁');
   if (!name) { showAutoPopup('⚠️', '請輸入資料夾名稱', '', 1200); return; }
 
-  // 編輯既有資料夾
+  // 編輯既有資料夾（顏色、圖示、雜誌版型均為本機獨立記憶；共享資料夾僅在名稱變更時同步雲端）
   if (pfEditingFolderId) {
     const arr = isPriv ? privatePostFolders : sharedPostFolders;
     const target = arr.find(f => String(f.id) === String(pfEditingFolderId));
     if (target) {
+      const nameChanged = String(target.name || '') !== name;
       target.name = name;
       target.icon = icon;
       target.tone = pfNewTone;
       const fKey = (isPriv ? 'priv:' : 'pub:') + String(target.id);
+      const styleChanged = postFolderStylesMap[fKey] !== pfNewStyle;
       postFolderStylesMap[fKey] = pfNewStyle;
       savePostFolderStylesMap();
+      if (!isPriv) {
+        postFolderLocalPrefs.overrides[String(target.id)] = { tone: pfNewTone, icon: icon };
+        savePostFolderLocalPrefs();
+      }
       saveLocal();
+      const editedIdSnap = target.id;
       closePostFolderModal();
+      if (typeof PS3D !== 'undefined') PS3D.onFolderModalClosed(editedIdSnap, isPriv, styleChanged);
       nativeHaptic('confirm');
       renderScreen();
 
-      if (!isPriv && gasUrl) {
+      if (!isPriv && gasUrl && nameChanged) {
         enqueueBgCloudJob({
           kind: 'postFolders',
           entityId: 'shared_post_folders_edit_' + target.id,
-          label: '更新資料夾',
-          doneText: '資料夾設定已同步',
+          label: '更新資料夾名稱',
+          doneText: '資料夾名稱已同步',
           timeoutMs: 20000,
           payload: { action: 'savePostFolders', postFolders: sharedPostFolders },
           onSuccess: (data) => {
+            if (data.syncRev) updateVaultSyncRev(data.syncRev, false);
             if (Array.isArray(data.postFolders) && data.postFolders.length > 0) {
-              sharedPostFolders = data.postFolders;
+              sharedPostFolders = applyLocalSharedFolderPrefs(data.postFolders);
               saveLocal();
               renderScreen();
             }
@@ -16408,6 +17171,9 @@ async function confirmSavePostFolder() {
   }
 
   sharedPostFolders.push(newFolder);
+  postFolderLocalPrefs.overrides[String(newFolder.id)] = { tone: pfNewTone, icon: icon };
+  postFolderLocalPrefs.sharedOrder = sharedPostFolders.map(f => String(f.id));
+  savePostFolderLocalPrefs();
   psTargetFolderId = newFolder.id;
   psTargetIsPrivate = false;
   saveLocal();
@@ -16425,8 +17191,9 @@ async function confirmSavePostFolder() {
       timeoutMs: 20000,
       payload: { action: 'savePostFolders', postFolders: sharedPostFolders },
       onSuccess: (data) => {
+        if (data.syncRev) updateVaultSyncRev(data.syncRev, false);
         if (Array.isArray(data.postFolders) && data.postFolders.length > 0) {
-          sharedPostFolders = data.postFolders;
+          sharedPostFolders = applyLocalSharedFolderPrefs(data.postFolders);
           saveLocal();
           renderScreen();
         }
@@ -16603,8 +17370,9 @@ async function handleIncomingNativeShare(rawJson) {
   try {
     const info = (typeof rawJson === 'string') ? JSON.parse(rawJson) : rawJson;
     if (!info || (!info.url && !info.text && !info.rawText)) return;
-    const cleanedTitle = String(info.subject || '').trim() || String(info.text || '').split('\n')[0].trim().slice(0, 60);
-    const plat = info.platform || detectPostPlatform(info.url || info.text || '');
+    const rawPlat = String(info.platform || '').trim();
+    const plat = (rawPlat && rawPlat !== '其他') ? registerDynamicPostPlatform(rawPlat) : detectPostPlatform(info.url || info.text || '', '', true);
+    const cleanedTitle = extractSmartPostTitle(info.subject || '', info.text || '', plat);
 
     // Google Maps 地點連結 → 彈出三選一快捷分流（寫日記 / 記成體驗明信片 / 存貼文）
     if (plat === 'Maps' && (info.url || /https?:\/\/[^\s]+/i.test(info.text || ''))) {
@@ -16736,7 +17504,547 @@ function getHeroPhotoImageForWebGL(onReady) {
   img.src = src;
 }
 
+// =========================================================
+// 🌊 階段一：寫實海底水族館窗景引擎（Blender Cycles 10s 無縫循環短片 ＋ 60fps 海洋生態 ＋ 波光粼粼焦散 ＋ 原生陀螺儀）
+// =========================================================
+let _homeAquaRaf = null;
+let _homeAquaCleanup = null;
+let _homeAquaNativeGyroX = 0;
+let _homeAquaNativeGyroY = 0;
+let _homeAquaNativeGyroActive = false;
+
+window.__onNativeGyro = function(nx, ny) {
+  _homeAquaNativeGyroX = Math.max(-1, Math.min(1, Number(nx) || 0));
+  _homeAquaNativeGyroY = Math.max(-1, Math.min(1, Number(ny) || 0));
+  _homeAquaNativeGyroActive = true;
+};
+
+function setNativeGyroBridge(enabled) {
+  try {
+    if (hasVaultNative() && typeof window.VaultNative.setGyroEnabled === 'function') {
+      window.VaultNative.setGyroEnabled(!!enabled);
+    }
+  } catch (e) {}
+}
+
+function pauseHomeAquariumEngine() {
+  if (_homeAquaRaf !== null) {
+    cancelAnimationFrame(_homeAquaRaf);
+    _homeAquaRaf = null;
+  }
+  const vid = document.getElementById('homeAquaVideo');
+  if (vid && !vid.paused) {
+    try { vid.pause(); } catch (e) {}
+  }
+  setNativeGyroBridge(false);
+}
+
+function resumeHomeAquariumEngine() {
+  if (activeTab !== 'home' || homeHeroStyle !== 'aquarium') return;
+  const vid = document.getElementById('homeAquaVideo');
+  if (vid) {
+    try { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  }
+  mountHomeAquariumEngine();
+}
+
+function stopHomeAquariumEngine() {
+  pauseHomeAquariumEngine();
+  if (typeof _homeAquaCleanup === 'function') {
+    try { _homeAquaCleanup(); } catch (e) {}
+    _homeAquaCleanup = null;
+  }
+}
+
+function mountHomeAquariumEngine() {
+  stopHomeAquariumEngine();
+  if (activeTab !== 'home' || homeHeroStyle !== 'aquarium') return;
+
+  const banner = document.getElementById('homeHeroBanner');
+  const backdrop = document.getElementById('homeAquaBackdrop');
+  const glassSheen = document.getElementById('homeAquaGlassSheen');
+  const canvas = document.getElementById('homeAquaCanvas');
+  const video = document.getElementById('homeAquaVideo');
+  if (!banner || !canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  if (video) {
+    const onVidReady = () => { video.classList.add('ready'); };
+    video.addEventListener('playing', onVidReady, { once: true });
+    video.addEventListener('canplay', () => {
+      try { const p = video.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    }, { once: true });
+    if (video.readyState >= 3) {
+      video.classList.add('ready');
+      try { const p = video.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    }
+  }
+
+  setNativeGyroBridge(true);
+
+  const AQUA_MOODS = {
+    day: {
+      rayColor: [188, 248, 255], rayAlpha: 0.21,
+      causticColor: [195, 250, 255], causticAlpha: 0.34,
+      surfaceGlint: [210, 252, 255],
+      jellyCore: [220, 248, 255], jellyRim: [130, 224, 246], jellyGlow: 0.34,
+      mantaColor: 'rgba(11, 56, 86, 0.56)',
+      chromisBody: '#95E3F2', chromisFin: 'rgba(210, 250, 255, 0.5)',
+      snowColor: 'rgba(220, 250, 255, 0.35)', rayAngle: 0.24
+    },
+    sunset: {
+      rayColor: [255, 206, 132], rayAlpha: 0.23,
+      causticColor: [255, 214, 148], causticAlpha: 0.30,
+      surfaceGlint: [255, 224, 168],
+      jellyCore: [255, 228, 200], jellyRim: [255, 174, 118], jellyGlow: 0.36,
+      mantaColor: 'rgba(22, 42, 68, 0.58)',
+      chromisBody: '#D4D6DC', chromisFin: 'rgba(255, 222, 186, 0.45)',
+      snowColor: 'rgba(255, 226, 188, 0.30)', rayAngle: 0.38
+    },
+    night: {
+      rayColor: [125, 195, 255], rayAlpha: 0.16,
+      causticColor: [128, 208, 255], causticAlpha: 0.26,
+      surfaceGlint: [165, 220, 255],
+      jellyCore: [188, 246, 255], jellyRim: [88, 226, 238], jellyGlow: 0.62,
+      mantaColor: 'rgba(6, 22, 44, 0.64)',
+      chromisBody: '#68B4DA', chromisFin: 'rgba(130, 220, 255, 0.36)',
+      snowColor: 'rgba(135, 225, 255, 0.42)', rayAngle: -0.18
+    }
+  };
+
+  let W = 412, H = 330, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function resizeAqua() {
+    const r = banner.getBoundingClientRect();
+    W = Math.max(280, r.width);
+    H = Math.max(240, r.height);
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resizeAqua();
+
+  let tiltX = 0, tiltY = 0;
+  const ripples = [];
+  const bubbles = [];
+  const snow = Array.from({ length: 24 }, () => ({
+    x: Math.random(), y: Math.random() * 0.88,
+    r: 0.6 + Math.random() * 1.05,
+    vx: (Math.random() - 0.5) * 0.008,
+    vy: -0.003 - Math.random() * 0.006
+  }));
+
+  function spawnBubble(x, y, burst) {
+    bubbles.push({
+      x, y,
+      r: burst ? (1.4 + Math.random() * 2.8) : (1.0 + Math.random() * 2.2),
+      vy: burst ? (-0.75 - Math.random() * 0.9) : (-0.32 - Math.random() * 0.45),
+      vx: burst ? ((Math.random() - 0.5) * 0.6) : 0,
+      wobble: Math.random() * Math.PI * 2,
+      wobbleSpd: 1.8 + Math.random() * 1.8,
+      alpha: 0.52 + Math.random() * 0.35
+    });
+  }
+  for (let i = 0; i < 14; i++) spawnBubble(Math.random() * W, Math.random() * (H * 0.85), false);
+
+  const manta = { x: W * 0.28, y: H * 0.33, vx: 0.24, dir: 1, phase: 0, scale: 0.90 };
+  const chromis = Array.from({ length: 9 }, (_, i) => ({
+    x: W * 0.32 + (i % 5) * 24 + Math.random() * 14,
+    y: H * 0.27 + Math.floor(i / 5) * 22 + (Math.random() - 0.5) * 12,
+    vx: 0.24 + Math.random() * 0.10, vy: (Math.random() - 0.5) * 0.05,
+    size: 6.0 + Math.random() * 2.2, phase: Math.random() * Math.PI * 2
+  }));
+  // 0.5x 悠閒慢速情侶小丑魚與藍倒吊
+  const clownfish = [
+    { x: W * 0.27, y: H * 0.62, vx: 0.20, vy: -0.025, homeX: W * 0.28, homeY: H * 0.61, size: 17.0, phase: 0.2, attract: null },
+    { x: W * 0.34, y: H * 0.66, vx: 0.17, vy: 0.022, homeX: W * 0.35, homeY: H * 0.65, size: 14.5, phase: 2.1, attract: null }
+  ];
+  const blueTang = { x: W * 0.72, y: H * 0.46, vx: -0.26, vy: 0.02, size: 19.5, phase: 1.0, attract: null };
+  const jellies = [
+    { x: W * 0.36, y: H * 0.31, vx: 0.10, vy: -0.045, r: 21, phase: 0.4, tilt: -0.14 },
+    { x: W * 0.70, y: H * 0.26, vx: -0.085, vy: 0.038, r: 16, phase: 3.1, tilt: 0.18 }
+  ];
+
+  // 點擊水族窗玻璃（避開頂部按鈕與文字連結）→ 折射水波紋＋氣泡＋魚群好奇游近
+  const onAquaTap = (e) => {
+    if (e.target && e.target.closest('button, .bell-btn, .user-avatar, .hero-ver-pill, .xmas-tree-inline, .xmas-sleigh-btn')) return;
+    const rect = banner.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (y > H * 0.85) return;
+    nativeHaptic('tick');
+    ripples.push({ x, y, r: 4, maxR: 60, alpha: 0.72 });
+    for (let i = 0; i < 6; i++) spawnBubble(x + (Math.random() - 0.5) * 16, y + (Math.random() - 0.5) * 10, true);
+    const ty = Math.min(y, H - 56);
+    clownfish.forEach((f, idx) => {
+      f.attract = { x: x + (idx === 0 ? -14 : 14), y: ty + (idx === 0 ? -4 : 8), ttl: 180 };
+    });
+    blueTang.attract = { x: x + 22, y: Math.max(54, ty - 14), ttl: 150 };
+  };
+  banner.addEventListener('click', onAquaTap);
+  window.addEventListener('resize', resizeAqua);
+  _homeAquaCleanup = () => {
+    banner.removeEventListener('click', onAquaTap);
+    window.removeEventListener('resize', resizeAqua);
+  };
+
+  // Offscreen 84x48 即時三波干涉焦散網格
+  const CW = 84, CH = 48;
+  const caustCanvas = document.createElement('canvas');
+  caustCanvas.width = CW; caustCanvas.height = CH;
+  const caustCtx = caustCanvas.getContext('2d');
+  const caustImg = caustCtx.createImageData(CW, CH);
+  let frameCount = 0;
+
+  function updateCausticField(t, m) {
+    const data = caustImg.data;
+    const [cr, cg, cb] = m.causticColor;
+    const t1 = t * 1.12, t2 = t * 0.86, t3 = t * 0.68;
+    let idx = 0;
+    for (let y = 0; y < CH; y++) {
+      const ny = y / (CH - 1);
+      const vFade = Math.sin(ny * Math.PI);
+      const v = ny * 4.4 + ny * ny * 2.2;
+      for (let x = 0; x < CW; x++) {
+        const nx = x / (CW - 1);
+        const hFade = Math.pow(Math.sin(nx * Math.PI), 0.65);
+        const u = nx * 5.6;
+        const w = Math.sin(u * 2.2 + t1 + Math.cos(v * 2.0 - t2))
+                + Math.sin(v * 2.5 - t2 + Math.cos(u * 1.7 + t1 * 0.85))
+                + Math.sin((u - v * 0.9) * 1.9 + t3);
+        const cusp = Math.max(0, 1.0 - Math.abs(w) * 0.78);
+        const intensity = cusp * cusp * cusp * vFade * hFade;
+        data[idx++] = cr; data[idx++] = cg; data[idx++] = cb;
+        data[idx++] = Math.min(255, (intensity * 255) | 0);
+      }
+    }
+    caustCtx.putImageData(caustImg, 0, 0);
+  }
+
+  function drawGodRays(t, m, px, py) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const [r, g, b] = m.rayColor;
+    const [sr, sg, sb] = m.surfaceGlint;
+    for (let i = 0; i < 6; i++) {
+      const yBand = 8 + i * 11 + Math.sin(t * 1.45 + i * 1.3) * 3.5 + py * 0.35;
+      const xCenter = W * (0.20 + i * 0.13) + Math.sin(t * 0.95 + i * 1.9) * 28 + px * 0.45;
+      const rw = 50 + Math.sin(t * 1.8 + i * 2.1) * 16;
+      const rh = 4.4 + Math.cos(t * 1.5 + i) * 1.5;
+      const flicker = 0.42 + 0.58 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.7), 2);
+      const sGrad = ctx.createRadialGradient(xCenter, yBand, 2, xCenter, yBand, rw);
+      sGrad.addColorStop(0, `rgba(${sr},${sg},${sb},${(m.rayAlpha * 0.92 * flicker).toFixed(3)})`);
+      sGrad.addColorStop(0.55, `rgba(${sr},${sg},${sb},${(m.rayAlpha * 0.32 * flicker).toFixed(3)})`);
+      sGrad.addColorStop(1, `rgba(${sr},${sg},${sb},0)`);
+      ctx.fillStyle = sGrad;
+      ctx.save();
+      ctx.translate(xCenter, yBand);
+      ctx.scale(1, rh / rw);
+      ctx.beginPath(); ctx.arc(0, 0, rw, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    const rays = [
+      { x: W * 0.14, w: 36, spd: 0.78, ph: 0.3, mul: 0.62, amp: 24 },
+      { x: W * 0.28, w: 58, spd: 0.64, ph: 1.2, mul: 0.90, amp: 30 },
+      { x: W * 0.40, w: 34, spd: 0.92, ph: 2.4, mul: 0.78, amp: 26 },
+      { x: W * 0.50, w: 72, spd: 0.56, ph: 3.1, mul: 1.00, amp: 34 },
+      { x: W * 0.61, w: 42, spd: 0.85, ph: 4.3, mul: 0.88, amp: 28 },
+      { x: W * 0.73, w: 60, spd: 0.68, ph: 5.1, mul: 0.82, amp: 32 },
+      { x: W * 0.86, w: 40, spd: 0.80, ph: 0.9, mul: 0.60, amp: 22 }
+    ];
+    for (let i = 0; i < rays.length; i++) {
+      const ray = rays[i];
+      const swayTop = Math.sin(t * ray.spd + ray.ph) * ray.amp + Math.cos(t * ray.spd * 1.6 + ray.ph) * (ray.amp * 0.35);
+      const angleSway = Math.sin(t * (ray.spd * 0.85) + ray.ph * 1.4) * 0.095;
+      const wPulse = 0.76 + 0.32 * Math.sin(t * 1.35 + ray.ph * 2.0);
+      const shimmer = 0.52 + 0.48 * Math.pow(0.5 + 0.5 * Math.sin(t * 1.75 + ray.ph * 1.7) * Math.cos(t * 0.95 - ray.ph), 1.4);
+      const topX = ray.x + swayTop + px * 0.58;
+      const botX = topX - Math.sin(m.rayAngle + angleSway) * H * 0.80;
+      const curW = ray.w * wPulse;
+      const grad = ctx.createLinearGradient(topX, -6, botX, H * 0.88);
+      const a = m.rayAlpha * ray.mul * shimmer;
+      grad.addColorStop(0, `rgba(${r},${g},${b},${(a * 1.22).toFixed(3)})`);
+      grad.addColorStop(0.35, `rgba(${r},${g},${b},${(a * 0.68).toFixed(3)})`);
+      grad.addColorStop(0.70, `rgba(${r},${g},${b},${(a * 0.24).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(topX - curW * 0.32, -8);
+      ctx.lineTo(topX + curW * 0.32, -8);
+      ctx.lineTo(botX + curW * 1.05, H * 0.92);
+      ctx.lineTo(botX - curW * 1.05, H * 0.92);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawAnimatedCaustics(t, m, px, py) {
+    if (frameCount % 2 === 0) updateCausticField(t, m);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = m.causticAlpha;
+    ctx.drawImage(caustCanvas, W * 0.08 + px * 0.48 + Math.sin(t * 0.65) * 6, H * 0.50 + py * 0.45, W * 0.84, H * 0.36);
+    ctx.globalAlpha = m.causticAlpha * 0.48;
+    ctx.drawImage(caustCanvas, -W * 0.04 + px * 0.38 - Math.sin(t * 0.55) * 8, H * 0.02 + py * 0.30, W * 1.08, H * 0.24);
+    ctx.restore();
+  }
+
+  function updateSwimmer(f, minX, maxX, minY, maxY, baseSpd) {
+    if (f.attract) {
+      const dx = f.attract.x - f.x, dy = f.attract.y - f.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 14) { f.vx += (dx / dist) * 0.036; f.vy += (dy / dist) * 0.032; }
+      f.attract.ttl--;
+      if (f.attract.ttl <= 0) f.attract = null;
+    } else if (f.homeX !== undefined) {
+      f.vx += (f.homeX - f.x) * 0.00024 + Math.sin(f.phase * 0.14) * 0.0065;
+      f.vy += (f.homeY - f.y) * 0.00042 + Math.cos(f.phase * 0.17) * 0.0045;
+    } else {
+      f.vy += Math.sin(f.phase * 0.11) * 0.0038;
+      if (f.x < minX) f.vx += 0.018;
+      if (f.x > maxX) f.vx -= 0.018;
+    }
+    const spd = Math.hypot(f.vx, f.vy);
+    const maxSpd = f.attract ? baseSpd * 2.0 : baseSpd;
+    if (spd > maxSpd) { f.vx = (f.vx / spd) * maxSpd; f.vy = (f.vy / spd) * maxSpd; }
+    if (spd < baseSpd * 0.35 && !f.attract) f.vx += (f.vx >= 0 ? 0.011 : -0.011);
+    f.x += f.vx;
+    f.y = Math.max(minY, Math.min(maxY, f.y + f.vy));
+    f.phase += 0.075 + spd * 0.11;
+  }
+
+  function drawClownfish(f, px, py) {
+    updateSwimmer(f, 36, W - 40, 84, H - 56, 0.35);
+    const dir = f.vx >= 0 ? 1 : -1;
+    const pitch = Math.max(-0.34, Math.min(0.34, f.vy / (Math.abs(f.vx) + 0.5) * 0.55));
+    const wag = Math.sin(f.phase) * 3.0;
+    const s = f.size;
+    ctx.save();
+    ctx.translate(f.x + px * 1.12, f.y + py * 0.95);
+    ctx.scale(dir, 1);
+    ctx.rotate(pitch);
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.72, 0);
+    ctx.quadraticCurveTo(-s * 1.25, -s * 0.52 + wag * 0.3, -s * 1.32, wag * 0.25);
+    ctx.quadraticCurveTo(-s * 1.25, s * 0.52 + wag * 0.3, -s * 0.72, 0);
+    ctx.fillStyle = '#E86320'; ctx.fill();
+    ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(20, 14, 10, 0.82)'; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(s * 0.25, -s * 0.38);
+    ctx.quadraticCurveTo(0, -s * 0.72, -s * 0.26, -s * 0.42);
+    ctx.quadraticCurveTo(-s * 0.50, -s * 0.66, -s * 0.66, -s * 0.22);
+    ctx.closePath(); ctx.fillStyle = '#EB6B24'; ctx.fill(); ctx.stroke();
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(s * 0.88, 0.5);
+    ctx.bezierCurveTo(s * 0.72, -s * 0.50, -s * 0.32, -s * 0.52, -s * 0.78, -s * 0.08);
+    ctx.lineTo(-s * 0.78, s * 0.08);
+    ctx.bezierCurveTo(-s * 0.32, s * 0.52, s * 0.72, s * 0.46, s * 0.88, 0.5);
+    ctx.closePath(); ctx.clip();
+    const bg = ctx.createLinearGradient(0, -s * 0.5, 0, s * 0.5);
+    bg.addColorStop(0, '#FF8C3A'); bg.addColorStop(0.45, '#E95B16'); bg.addColorStop(1, '#A6340C');
+    ctx.fillStyle = bg; ctx.fillRect(-s, -s, s * 2, s * 2);
+    const drawStripe = (cx, w, bulge) => {
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.5, -s * 0.6); ctx.quadraticCurveTo(cx + bulge, 0, cx - w * 0.5, s * 0.6);
+      ctx.lineTo(cx + w * 0.5, s * 0.6); ctx.quadraticCurveTo(cx + w + bulge, 0, cx + w * 0.5, -s * 0.6);
+      ctx.closePath(); ctx.fillStyle = 'rgba(252, 249, 242, 0.95)'; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(22, 16, 12, 0.86)'; ctx.stroke();
+    };
+    drawStripe(s * 0.34, s * 0.17, 1.5); drawStripe(-s * 0.06, s * 0.22, 3.2); drawStripe(-s * 0.54, s * 0.13, 0.5);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(s * 0.56, -s * 0.08, s * 0.10, 0, Math.PI * 2); ctx.fillStyle = '#D9862B'; ctx.fill();
+    ctx.beginPath(); ctx.arc(s * 0.57, -s * 0.08, s * 0.066, 0, Math.PI * 2); ctx.fillStyle = '#0A0D12'; ctx.fill();
+    ctx.beginPath(); ctx.arc(s * 0.59, -s * 0.105, s * 0.026, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBlueTang(f, px, py) {
+    updateSwimmer(f, 52, W - 52, 72, H - 96, 0.42);
+    const dir = f.vx >= 0 ? 1 : -1;
+    const pitch = Math.max(-0.3, Math.min(0.3, f.vy / (Math.abs(f.vx) + 0.5) * 0.5));
+    const wag = Math.sin(f.phase) * 2.6;
+    const s = f.size;
+    ctx.save();
+    ctx.translate(f.x + px * 0.95, f.y + py * 0.85);
+    ctx.scale(dir, 1); ctx.rotate(pitch);
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.68, 0); ctx.lineTo(-s * 1.28, -s * 0.42 + wag * 0.28);
+    ctx.lineTo(-s * 1.16, wag * 0.2); ctx.lineTo(-s * 1.28, s * 0.42 + wag * 0.28);
+    ctx.closePath(); ctx.fillStyle = '#F3C92D'; ctx.fill();
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(s * 0.92, 1);
+    ctx.bezierCurveTo(s * 0.72, -s * 0.58, -s * 0.45, -s * 0.58, -s * 0.76, -s * 0.08);
+    ctx.lineTo(-s * 0.76, s * 0.08);
+    ctx.bezierCurveTo(-s * 0.45, s * 0.58, s * 0.72, s * 0.54, s * 0.92, 1);
+    ctx.closePath(); ctx.clip();
+    const grad = ctx.createLinearGradient(0, -s * 0.58, 0, s * 0.58);
+    grad.addColorStop(0, '#1B66D8'); grad.addColorStop(0.5, '#0F46B0'); grad.addColorStop(1, '#0A2C74');
+    ctx.fillStyle = grad; ctx.fillRect(-s, -s, s * 2, s * 2);
+    ctx.fillStyle = 'rgba(9, 15, 28, 0.90)';
+    ctx.beginPath();
+    ctx.moveTo(s * 0.56, -s * 0.12); ctx.quadraticCurveTo(s * 0.05, -s * 0.54, -s * 0.65, -s * 0.24);
+    ctx.lineTo(-s * 0.72, -s * 0.05); ctx.quadraticCurveTo(-s * 0.08, -s * 0.24, s * 0.36, 0.5);
+    ctx.quadraticCurveTo(s * 0.06, s * 0.16, -s * 0.36, s * 0.14); ctx.quadraticCurveTo(-s * 0.12, s * 0.36, s * 0.26, s * 0.14);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#F4CA31';
+    ctx.beginPath(); ctx.moveTo(-s * 0.42, 0); ctx.lineTo(-s * 0.80, -s * 0.16); ctx.lineTo(-s * 0.80, s * 0.16); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(s * 0.56, -s * 0.09, s * 0.085, 0, Math.PI * 2); ctx.fillStyle = '#090D16'; ctx.fill();
+    ctx.beginPath(); ctx.arc(s * 0.585, -s * 0.115, s * 0.028, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.restore();
+  }
+
+  function drawMoonJelly(j, t, m, px, py) {
+    j.phase += 0.036;
+    const pulse = Math.sin(j.phase);
+    const thrust = Math.max(0, -Math.cos(j.phase)) * 0.22;
+    j.x += j.vx + Math.sin(t * 0.45 + j.phase * 0.2) * 0.09;
+    j.y += j.vy - thrust * 0.45 + 0.08;
+    if (j.y < 48) j.vy = Math.abs(j.vy) + 0.03;
+    if (j.y > H * 0.52) j.vy = -Math.abs(j.vy) - 0.02;
+    if (j.x < 56) j.vx = Math.abs(j.vx);
+    if (j.x > W - 56) j.vx = -Math.abs(j.vx);
+    const cx = j.x + px * 1.24, cy = j.y + py * 1.10;
+    const rx = j.r * (1.0 + pulse * 0.13), ry = j.r * (0.64 - pulse * 0.08);
+    const [cr, cg, cb] = m.jellyCore;
+    const [rr, rg, rb] = m.jellyRim;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(j.tilt + Math.sin(t * 0.6 + j.phase * 0.2) * 0.08);
+    const halo = ctx.createRadialGradient(0, -ry * 0.2, rx * 0.1, 0, 0, rx * 1.75);
+    halo.addColorStop(0, `rgba(${rr},${rg},${rb},${(m.jellyGlow * 0.42).toFixed(3)})`);
+    halo.addColorStop(1, `rgba(${rr},${rg},${rb},0)`);
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(0, 0, rx * 1.75, 0, Math.PI * 2); ctx.fill();
+    ctx.lineCap = 'round';
+    for (let i = -4; i <= 4; i++) {
+      const bx = (i / 4.5) * rx * 0.86;
+      const len = j.r * (1.5 + (Math.abs(i) % 2) * 0.42);
+      const w1 = Math.sin(t * 2.1 + i * 0.9 + j.phase) * 5.2;
+      const w2 = Math.cos(t * 1.7 + i * 1.3) * 7.5;
+      const tGrad = ctx.createLinearGradient(bx, 0, bx + w2, len);
+      tGrad.addColorStop(0, `rgba(${cr},${cg},${cb},${(0.40 * m.jellyGlow + 0.14).toFixed(3)})`);
+      tGrad.addColorStop(1, `rgba(${rr},${rg},${rb},0)`);
+      ctx.strokeStyle = tGrad; ctx.lineWidth = i % 2 === 0 ? 1.0 : 0.65;
+      ctx.beginPath(); ctx.moveTo(bx, ry * 0.14);
+      ctx.bezierCurveTo(bx + w1, len * 0.36, bx - w1 * 0.6, len * 0.70, bx + w2, len); ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(-rx, ry * 0.15);
+    ctx.bezierCurveTo(-rx * 1.02, -ry * 1.25, rx * 1.02, -ry * 1.25, rx, ry * 0.15);
+    ctx.quadraticCurveTo(rx * 0.45, ry * 0.34, 0, ry * 0.24);
+    ctx.quadraticCurveTo(-rx * 0.45, ry * 0.34, -rx, ry * 0.15);
+    ctx.closePath();
+    const bellGrad = ctx.createRadialGradient(0, -ry * 0.35, rx * 0.12, 0, -ry * 0.1, rx * 1.08);
+    bellGrad.addColorStop(0, `rgba(${cr},${cg},${cb},0.16)`);
+    bellGrad.addColorStop(0.58, `rgba(${cr},${cg},${cb},0.34)`);
+    bellGrad.addColorStop(0.88, `rgba(${rr},${rg},${rb},${(0.62 + m.jellyGlow * 0.25).toFixed(3)})`);
+    bellGrad.addColorStop(1, 'rgba(255,255,255,0.72)');
+    ctx.fillStyle = bellGrad; ctx.fill();
+    ctx.strokeStyle = `rgba(${cr},${cg},${cb},0.55)`; ctx.lineWidth = 1.2;
+    for (let k = -1; k <= 1; k += 2) {
+      ctx.beginPath(); ctx.ellipse(k * rx * 0.20, -ry * 0.28, rx * 0.13, ry * 0.15, k * 0.25, 0, Math.PI * 1.6); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  const startTs = performance.now();
+  function aquaTick(now) {
+    if (activeTab !== 'home' || homeHeroStyle !== 'aquarium' || document.hidden) {
+      _homeAquaRaf = null;
+      return;
+    }
+    const t = (now - startTs) * 0.001;
+    const m = AQUA_MOODS[getActiveAquariumMood()] || AQUA_MOODS.day;
+    const idleX = Math.sin(t * 0.36) * 0.14;
+    const idleY = Math.cos(t * 0.28) * 0.10;
+    const goalX = _homeAquaNativeGyroActive ? (_homeAquaNativeGyroX * 0.85 + idleX * 0.25) : idleX;
+    const goalY = _homeAquaNativeGyroActive ? (_homeAquaNativeGyroY * 0.85 + idleY * 0.25) : idleY;
+    tiltX += (goalX - tiltX) * 0.085;
+    tiltY += (goalY - tiltY) * 0.085;
+    const px = tiltX * 13, py = tiltY * 8;
+
+    if (backdrop) backdrop.style.transform = `translate3d(${(-px * 0.52).toFixed(2)}px, ${(-py * 0.52).toFixed(2)}px, 0) scale(1.07)`;
+    if (glassSheen) glassSheen.style.opacity = (0.76 + Math.abs(tiltX) * 0.24).toFixed(2);
+
+    frameCount++;
+    ctx.clearRect(0, 0, W, H);
+    drawGodRays(t, m, px, py);
+    drawAnimatedCaustics(t, m, px, py);
+
+    // Manta
+    manta.phase += 0.032; manta.x += manta.vx * manta.dir; manta.y = H * 0.32 + Math.sin(t * 0.42) * 10;
+    if (manta.x > W + 56) manta.dir = -1;
+    if (manta.x < -56) manta.dir = 1;
+    const flap = Math.sin(manta.phase) * 7.2, tipLag = Math.sin(manta.phase - 0.7) * 4.8;
+    ctx.save();
+    ctx.translate(manta.x + px * 0.62, manta.y + py * 0.5);
+    ctx.scale(manta.dir * manta.scale, manta.scale);
+    ctx.fillStyle = m.mantaColor;
+    ctx.beginPath();
+    ctx.moveTo(22, 0); ctx.quadraticCurveTo(8, -6, -4, -18 - flap);
+    ctx.quadraticCurveTo(-13, -12 - tipLag, -15, -3); ctx.lineTo(-42, 1.5); ctx.lineTo(-15, 3);
+    ctx.quadraticCurveTo(-12, 11 + tipLag * 0.7, -3, 15 + flap * 0.72); ctx.quadraticCurveTo(9, 5, 22, 0);
+    ctx.closePath(); ctx.fill(); ctx.restore();
+
+    // Chromis
+    for (let i = 0; i < chromis.length; i++) {
+      const f = chromis[i];
+      f.phase += 0.095; f.x += f.vx; f.y += f.vy + Math.sin(t * 1.05 + f.phase * 0.3) * 0.09;
+      if (f.x > W + 24) { f.x = -24; f.y = 72 + Math.random() * 68; }
+      const s = f.size, tw = Math.sin(f.phase) * 2.0;
+      ctx.save(); ctx.translate(f.x + px * 0.80, f.y + py * 0.65);
+      ctx.fillStyle = m.chromisFin; ctx.beginPath();
+      ctx.moveTo(-s * 0.75, 0); ctx.lineTo(-s * 1.35, -s * 0.42 + tw * 0.35);
+      ctx.lineTo(-s * 1.10, tw * 0.25); ctx.lineTo(-s * 1.35, s * 0.42 + tw * 0.35);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = m.chromisBody; ctx.globalAlpha = 0.72;
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.85, s * 0.33, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    drawBlueTang(blueTang, px, py);
+    for (let i = 0; i < clownfish.length; i++) drawClownfish(clownfish[i], px, py);
+    for (let i = 0; i < jellies.length; i++) drawMoonJelly(jellies[i], t, m, px, py);
+
+    // Snow + Bubbles + Tap Ripples
+    ctx.fillStyle = m.snowColor;
+    for (let i = 0; i < snow.length; i++) {
+      const s = snow[i];
+      s.x = (s.x + s.vx * 0.06 + 1) % 1; s.y = (s.y + s.vy * 0.06 + 0.9) % 0.9;
+      ctx.beginPath(); ctx.arc(s.x * W + px * 0.9, s.y * H + py * 0.7, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (bubbles.length < 16 && Math.random() < 0.055) spawnBubble(40 + Math.random() * (W - 80), H - 20, false);
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      b.wobble += 0.04 * b.wobbleSpd; b.x += b.vx + Math.sin(b.wobble) * 0.25; b.y += b.vy; b.vx *= 0.96;
+      if (b.y < -10) { bubbles.splice(i, 1); continue; }
+      const bx = b.x + px * 1.25, by = b.y + py * 1.1;
+      ctx.beginPath(); ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(215, 245, 255, ${(b.alpha * 0.20).toFixed(3)})`; ctx.fill();
+      ctx.strokeStyle = `rgba(235, 252, 255, ${(b.alpha * 0.75).toFixed(3)})`; ctx.lineWidth = 0.8; ctx.stroke();
+    }
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 2.3; rp.alpha *= 0.94;
+      if (rp.alpha < 0.02 || rp.r > rp.maxR) { ripples.splice(i, 1); continue; }
+      ctx.strokeStyle = `rgba(225, 250, 255, ${rp.alpha.toFixed(3)})`; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = `rgba(180, 238, 255, ${(rp.alpha * 0.45).toFixed(3)})`; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r * 0.68, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    _homeAquaRaf = requestAnimationFrame(aquaTick);
+  }
+  _homeAquaRaf = requestAnimationFrame(aquaTick);
+}
+
 function stopHomeHeroFlutedEngine() {
+  stopHomeAquariumEngine();
   if (_heroWebglRaf !== null) {
     cancelAnimationFrame(_heroWebglRaf);
     _heroWebglRaf = null;
@@ -16746,6 +18054,10 @@ function stopHomeHeroFlutedEngine() {
 function mountHomeHeroFlutedEngine() {
   stopHomeHeroFlutedEngine();
   if (activeTab !== 'home' || homeHeroStyle === 'original') return;
+  if (homeHeroStyle === 'aquarium') {
+    mountHomeAquariumEngine();
+    return;
+  }
 
   const banner = document.getElementById('homeHeroBanner');
   const canvas = document.getElementById('homeHeroWebglCanvas');
@@ -17053,13 +18365,32 @@ function renderScreen() {
     initDiaryTimeWheelsFromValue(initialTime);
   }
   else if (activeTab === 'posts') {
-    container.innerHTML = renderPostsTab();
+    const use3D = posts3DEngineEnabled
+      && typeof PS3D !== 'undefined'
+      && PS3D.isSupported()
+      && postViewMode === 'folders'
+      && ['ALL', 'shared', 'private'].includes(postFilterScope)
+      && !postSearchKeyword.trim();
+    if (use3D) {
+      container.innerHTML = '';
+      PS3D.setVisible(true);
+      PS3D.syncData();
+    } else {
+      if (typeof PS3D !== 'undefined') PS3D.setVisible(false);
+      container.innerHTML = renderPostsTab();
+    }
   }
-  else container.innerHTML = renderAllTab();
+  else {
+    if (typeof PS3D !== 'undefined') PS3D.setVisible(false);
+    container.innerHTML = renderAllTab();
+  }
+  if (activeTab !== 'posts' && typeof PS3D !== 'undefined') {
+    PS3D.setVisible(false);
+  }
 
   const openLayer = document.getElementById('psOpenLayer');
   if (openLayer) {
-    if (isPostsFolderOpen) {
+    if (isPostsFolderOpen && !(posts3DEngineEnabled && typeof PS3D !== 'undefined' && PS3D.isActive())) {
       psRenderOpenFolderLayer(true);
     } else if (!postFolderAnimatingClose) {
       openLayer.classList.remove('is-open', 'is-closing');
@@ -17068,6 +18399,1774 @@ function renderScreen() {
   }
   updateDockUnreadBadge();
 }
+
+// =========================================================================
+// ✨ 階段二：全 3D 零閃爍實體貼文引擎（PS3D Singleton — 5 條底層鐵律 ＋ 6 項物理動畫）
+// =========================================================================
+const PS3D = (() => {
+  let inited = false;
+  let supported = true;
+  let visible = false;
+  let rafId = null;
+
+  let stage, canvas, gl;
+  let hdrFolders, hdrOpen, totalSubEl, openTitleEl, openCountEl, rightDotsEl;
+  let cardBackBar, moveSheet, moveGrid, topDrawer, dropChev, gridPosPill, btnStack, btnGrid;
+
+  // WebGL programs & buffers
+  let prog, loc, blurProg, bLoc, cardMesh, fsQuadBuf, fboA, fboB;
+  const BLUR_SIZE = 192;
+  const MAX_CARD_TEX = 16;
+  const MAX_IMG_CACHE = 36;
+  const cardTexCache = new Map();
+  const backTexCache = new Map();
+  const folderTexCache = new Map();
+  const thumbImgCache = new Map(); // url -> { state:'loading'|'ok'|'err', img }
+  let addCardTex = null;
+
+  const paintCanvas = document.createElement('canvas');
+  const pctx = paintCanvas.getContext('2d');
+
+  // Dynamic live folders & posts synced from app globals
+  let folders = []; // [{ id, name, icon, tone, isPrivate, key, style }]
+  let postsMap = new Map(); // folderKey -> Post[]
+  const folderAnimMap = new Map(); // folderKey -> spring state
+
+  // View state
+  let ptrDown = false;
+  let viewState = 'folders'; // 'folders' | 'stack' | 'grid'
+  let openFolderKey = '';
+  let activeCardIdx = 0;
+  let folderOpenT = 0, targetFolderOpenT = 0;
+  let gridMorphT = 0, targetGridMorphT = 0;
+  let cardFlipT = 0, targetCardFlipT = 0;
+  let topDrawerOpen = false;
+  let movePickerOpen = false;
+  let horizSwipeOffset = 0, gridSlideX = 0, stackSwipeOffset = 0, edgeRubber = 0;
+  let folderScroll = 0, folderScrollVel = 0;
+  let gridScroll = 0, gridScrollVel = 0, gridTiltSmoothed = 0;
+  let deskTiltX = 0, deskTiltY = 0, targetTiltX = 0, targetTiltY = 0;
+
+  let relay = null;
+  const flyingOutCards = [];
+  const projectileCards = [];
+
+  // iOS Long-Press state
+  let lpTimer = null;
+  let lpFolderKey = '';
+  let lpLastFocusKey = '';
+  let lpDragging = false;
+  let lpMenuOpen = false;
+  let lpBlurT = 0;
+  let lpDragX = 0, lpDragY = 0, lpDragVx = 0, lpDragVy = 0;
+
+  let W = 412, H = 760, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const CAM_Z = 6.2, FOV = 38 * Math.PI / 180;
+  let halfH = CAM_Z * Math.tan(FOV / 2), halfW = halfH;
+  let projMat = null;
+  const FOLDER_ROW_STEP = 1.48;
+  const GRID_ROW_STEP = 1.96;
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(t) { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); }
+  function getFolderTopY() { return halfH - 1.18; }
+  function getGridTopY() { return halfH - 1.38; }
+
+  function parseHexRgb(hex) {
+    const m = String(hex || '').match(/^#([0-9a-fA-F]{6})$/);
+    if (!m) return [95, 119, 98];
+    return [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)];
+  }
+  function getFolderColorPack(f) {
+    const toneObj = resolvePostFolderToneStyle(f.tone, f.isPrivate);
+    const hex = toneObj.hex || (f.isPrivate ? '#1E3148' : '#778D7A');
+    const [r, g, b] = parseHexRgb(hex);
+    const tab = toneObj.tab || `rgb(${Math.max(0, r - 28)},${Math.max(0, g - 28)},${Math.max(0, b - 28)})`;
+    return {
+      hex,
+      tab,
+      top: `rgb(${Math.min(255, r + 18)},${Math.min(255, g + 18)},${Math.min(255, b + 18)})`,
+      bot: `rgb(${Math.max(0, r - 26)},${Math.max(0, g - 26)},${Math.max(0, b - 26)})`,
+      glass: [r / 255, g / 255, b / 255]
+    };
+  }
+
+  function getFolderAnim(key) {
+    if (!folderAnimMap.has(key)) {
+      folderAnimMap.set(key, {
+        press: 0, targetPress: 0, catchBounce: 0, catchPocketOpen: 0,
+        peekFlipT: 1, curX: 0, curY: 0, curZ: 0, init: false
+      });
+    }
+    return folderAnimMap.get(key);
+  }
+
+  function getFolderByKey(k) { return folders.find(f => f.key === k) || folders[0] || null; }
+  function getFolderIndexByKey(k) { return folders.findIndex(f => f.key === k); }
+
+  function drawRoundedRectPath(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function wrapText(c, text, x, y, maxW, lineH, maxLines) {
+    const str = String(text || '');
+    let line = '', lines = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === '\n') {
+        lines++;
+        if (lines >= maxLines) { c.fillText(line + '…', x, y); return; }
+        c.fillText(line, x, y); line = ''; y += lineH; continue;
+      }
+      const test = line + ch;
+      if (c.measureText(test).width > maxW && line.length > 0) {
+        lines++;
+        if (lines >= maxLines) { c.fillText(line.slice(0, -1) + '…', x, y); return; }
+        c.fillText(line, x, y); line = ch; y += lineH;
+      } else { line = test; }
+    }
+    if (line) c.fillText(line, x, y);
+  }
+
+  function requestThumbImage(src) {
+    if (!src) return null;
+    const hit = thumbImgCache.get(src);
+    if (hit) {
+      thumbImgCache.delete(src);
+      thumbImgCache.set(src, hit);
+      return hit.state === 'ok' ? hit.img : null;
+    }
+    while (thumbImgCache.size >= MAX_IMG_CACHE) {
+      thumbImgCache.delete(thumbImgCache.keys().next().value);
+    }
+    const entry = { state: 'loading', img: null };
+    thumbImgCache.set(src, entry);
+    const img = new Image();
+    if (!src.startsWith('data:')) img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const finish = () => {
+        entry.state = 'ok';
+        entry.img = img;
+        // Invalidate matching card textures so real decoded photo swaps in cleanly!
+        for (const [k, tex] of cardTexCache.entries()) {
+          if (k.includes('_ph0')) { gl.deleteTexture(tex); cardTexCache.delete(k); }
+        }
+      };
+      if (typeof img.decode === 'function') img.decode().then(finish).catch(finish);
+      else finish();
+    };
+    img.onerror = () => { entry.state = 'err'; };
+    img.src = src;
+    return null;
+  }
+
+  function drawCoverPhotoOrArt(c, x, y, w, h, post, folder) {
+    c.save();
+    c.beginPath(); c.rect(x, y, w, h); c.clip();
+    const src = getPostThumbSrc(post, folder.isPrivate);
+    const img = src ? requestThumbImage(src) : null;
+    if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      try {
+        const ir = img.naturalWidth / img.naturalHeight;
+        const br = w / h;
+        let dw = w, dh = h, dx = x, dy = y;
+        if (ir > br) { dw = h * ir; dx = x - (dw - w) * 0.5; }
+        else { dh = w / ir; dy = y - (dh - h) * 0.5; }
+        c.drawImage(img, dx, dy, dw, dh);
+        // Subtle editorial vignette
+        const vig = c.createRadialGradient(x + w * 0.5, y + h * 0.5, w * 0.25, x + w * 0.5, y + h * 0.5, w * 0.8);
+        vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(13,27,42,0.16)');
+        c.fillStyle = vig; c.fillRect(x, y, w, h);
+        c.restore();
+        return true;
+      } catch (e) {}
+    }
+    // Elegant Holst editorial cover fallback (when photo is loading, absent, or CORS-restricted)
+    const cp = getFolderColorPack(folder);
+    const g = c.createLinearGradient(x, y, x + w * 0.8, y + h);
+    g.addColorStop(0, cp.top); g.addColorStop(0.6, cp.bot); g.addColorStop(1, '#1B263B');
+    c.fillStyle = g; c.fillRect(x, y, w, h);
+    const orb = c.createRadialGradient(x + w * 0.72, y + h * 0.28, 8, x + w * 0.72, y + h * 0.28, w * 0.65);
+    orb.addColorStop(0, 'rgba(250,249,240,0.34)'); orb.addColorStop(1, 'rgba(250,249,240,0)');
+    c.fillStyle = orb; c.fillRect(x, y, w, h);
+    c.textAlign = 'center';
+    c.font = '72px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
+    c.fillText(folder.icon || '🔖', x + w * 0.5, y + h * 0.52);
+    c.fillStyle = 'rgba(250,249,240,0.88)';
+    c.font = '800 18px "Plus Jakarta Sans","Noto Sans TC",sans-serif';
+    c.fillText(String(post.platform || '其他').toUpperCase(), x + w * 0.5, y + h * 0.74);
+    c.textAlign = 'left';
+    c.restore();
+    return false;
+  }
+
+  function paintMagazineFront(post, idxInList, folder, totalCount) {
+    const CW = 512, CH = 640;
+    paintCanvas.width = CW; paintCanvas.height = CH;
+    const c = pctx;
+    const cp = getFolderColorPack(folder);
+    const numStr = String(idxInList + 1).padStart(2, '0');
+    const totStr = String(Math.max(1, totalCount)).padStart(2, '0');
+    const plat = String(post.platform || '其他');
+    const title = String(post.title || post.note || post.url || '未命名貼文');
+    const summary = String(post.summary || post.note || '');
+    const author = formatAuthorDisplay(post.author);
+    const dateStr = String(post.savedAt || '').slice(0, 10) || '';
+    const style = folder.style || 'kinfolk';
+
+    c.fillStyle = '#FAF9F0';
+    c.fillRect(0, 0, CW, CH);
+
+    let drewRealPhoto = false;
+    if (style === 'kinfolk') {
+      c.fillStyle = '#415A77';
+      c.font = '800 17px "Plus Jakarta Sans","Noto Sans TC",sans-serif';
+      c.fillText(`${plat.toUpperCase()} · ${folder.name}`, 32, 46);
+      c.textAlign = 'right'; c.fillStyle = '#778D7A';
+      c.fillText(`NO. ${numStr} / ${totStr}`, CW - 32, 46); c.textAlign = 'left';
+      c.strokeStyle = 'rgba(13,27,42,0.10)'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(32, 62); c.lineTo(CW - 32, 62); c.stroke();
+
+      c.save(); drawRoundedRectPath(c, 32, 80, CW - 64, 304, 16); c.clip();
+      drewRealPhoto = drawCoverPhotoOrArt(c, 32, 80, CW - 64, 304, post, folder); c.restore();
+
+      if (post.note) {
+        c.fillStyle = 'rgba(13,27,42,0.74)'; drawRoundedRectPath(c, 46, 338, Math.min(CW - 120, 220), 32, 16); c.fill();
+        c.fillStyle = '#FAF9F0'; c.font = '700 15px "Noto Sans TC",sans-serif';
+        c.fillText(`# ${String(post.note).slice(0, 11)}`, 60, 359);
+      }
+      c.fillStyle = '#0D1B2A'; c.font = '900 26px "Noto Sans TC",sans-serif';
+      wrapText(c, title, 32, 426, CW - 64, 34, 2);
+      c.fillStyle = '#415A77'; c.font = '500 18.5px "Noto Sans TC",sans-serif';
+      wrapText(c, summary, 32, 496, CW - 64, 27, 3);
+      c.strokeStyle = 'rgba(13,27,42,0.09)';
+      c.beginPath(); c.moveTo(32, 574); c.lineTo(CW - 32, 574); c.stroke();
+      c.fillStyle = '#415A77'; c.font = '700 16.5px "Noto Sans TC",sans-serif';
+      c.fillText(`${author}${dateStr ? ' · ' + dateStr.slice(5) : ''}`, 32, 610);
+      c.fillStyle = '#0D1B2A'; drawRoundedRectPath(c, CW - 166, 586, 134, 36, 18); c.fill();
+      c.fillStyle = '#FAF9F0'; c.font = '800 15.5px "Noto Sans TC",sans-serif'; c.textAlign = 'center';
+      c.fillText('前往原 App ↗', CW - 99, 610); c.textAlign = 'left';
+
+    } else if (style === 'brutus') {
+      // Casa BRUTUS 非對稱索引頁
+      c.fillStyle = '#0D1B2A'; c.fillRect(0, 0, CW, 10);
+      c.save(); drawRoundedRectPath(c, 26, 30, 286, 360, 12); c.clip();
+      drewRealPhoto = drawCoverPhotoOrArt(c, 26, 30, 286, 360, post, folder); c.restore();
+
+      c.fillStyle = '#0D1B2A'; c.font = '900 44px "Plus Jakarta Sans",sans-serif';
+      c.fillText(numStr, 330, 76);
+      c.fillStyle = cp.hex; c.fillRect(330, 90, 48, 4);
+      c.fillStyle = '#415A77'; c.font = '800 14px "Plus Jakarta Sans","Noto Sans TC",sans-serif';
+      c.fillText(plat.toUpperCase(), 330, 120);
+      c.fillText(folder.name.slice(0, 8), 330, 144);
+      c.strokeStyle = 'rgba(13,27,42,0.12)'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(330, 164); c.lineTo(CW - 26, 164); c.stroke();
+      c.fillStyle = '#B85248'; c.font = '800 15px "Noto Sans TC",sans-serif';
+      wrapText(c, post.note ? `# ${post.note}` : `# ${folder.name}`, 330, 194, 154, 24, 3);
+      c.fillStyle = '#778D7A'; c.font = '700 14px "Noto Sans TC",sans-serif';
+      c.fillText(dateStr || 'ARCHIVE', 330, 382);
+
+      c.strokeStyle = 'rgba(13,27,42,0.16)';
+      c.beginPath(); c.moveTo(26, 412); c.lineTo(CW - 26, 412); c.stroke();
+      c.fillStyle = '#0D1B2A'; c.font = '900 26px "Noto Sans TC",sans-serif';
+      wrapText(c, title, 26, 452, CW - 52, 34, 2);
+      c.fillStyle = '#415A77'; c.font = '500 18px "Noto Sans TC",sans-serif';
+      wrapText(c, summary, 26, 524, CW - 52, 26, 2);
+      c.fillStyle = '#415A77'; c.font = '700 16px "Noto Sans TC",sans-serif';
+      c.fillText(author, 26, 608);
+
+    } else if (style === 'cereal') {
+      c.strokeStyle = 'rgba(13,27,42,0.16)'; c.lineWidth = 2;
+      drawRoundedRectPath(c, 22, 22, CW - 44, CH - 44, 16); c.stroke();
+      c.textAlign = 'center'; c.fillStyle = '#778D7A';
+      c.font = '800 15.5px "Plus Jakarta Sans","Noto Sans TC",sans-serif';
+      c.fillText(`ISSUE ${numStr} · ${plat.toUpperCase()} · ${folder.name}`, CW / 2, 58);
+      c.fillStyle = '#0D1B2A'; c.font = '900 25px "Noto Sans TC",sans-serif';
+      wrapText(c, title, CW / 2, 96, CW - 96, 32, 2);
+      c.fillStyle = cp.hex; c.fillRect(CW / 2 - 28, 128, 56, 3);
+
+      c.save(); drawRoundedRectPath(c, 46, 150, CW - 92, 268, 10); c.clip();
+      drewRealPhoto = drawCoverPhotoOrArt(c, 46, 150, CW - 92, 268, post, folder); c.restore();
+
+      c.fillStyle = '#B85248'; c.font = '800 16px "Noto Sans TC",sans-serif';
+      c.fillText(post.note ? `# ${String(post.note).slice(0, 14)}` : `— ${plat} —`, CW / 2, 452);
+      c.fillStyle = '#415A77'; c.font = '500 18px "Noto Sans TC",sans-serif';
+      wrapText(c, summary, CW / 2, 488, CW - 100, 26, 2);
+      c.textAlign = 'left'; c.strokeStyle = 'rgba(13,27,42,0.10)';
+      c.beginPath(); c.moveTo(46, 558); c.lineTo(CW - 46, 558); c.stroke();
+      c.fillStyle = '#415A77'; c.font = '700 16px "Noto Sans TC",sans-serif';
+      c.fillText(`${author}${dateStr ? ' · ' + dateStr : ''}`, 46, 594);
+
+    } else {
+      // &Premium 印刷格線誌
+      c.strokeStyle = 'rgba(13,27,42,0.22)'; c.lineWidth = 2;
+      c.strokeRect(24, 24, CW - 48, CH - 48);
+      c.beginPath(); c.moveTo(24, 72); c.lineTo(CW - 24, 72);
+      c.moveTo(166, 24); c.lineTo(166, 72); c.moveTo(346, 24); c.lineTo(346, 72); c.stroke();
+      c.fillStyle = '#0D1B2A'; c.font = '900 17px "Plus Jakarta Sans",sans-serif';
+      c.fillText(`№ ${numStr}/${totStr}`, 40, 54);
+      c.textAlign = 'center'; c.font = '800 17px "Noto Sans TC",sans-serif';
+      c.fillText(folder.name.slice(0, 8), 256, 55);
+      c.font = '800 15px "Plus Jakarta Sans",sans-serif';
+      c.fillText(dateStr || 'ARCHIVE', 417, 54); c.textAlign = 'left';
+
+      drewRealPhoto = drawCoverPhotoOrArt(c, 38, 86, CW - 76, 266, post, folder);
+      c.fillStyle = '#415A77'; c.font = '800 14px "Plus Jakarta Sans",sans-serif';
+      c.fillText(`FIG. ${numStr} — ${plat.toUpperCase()}`, 38, 376);
+      c.fillStyle = cp.hex; c.beginPath(); c.arc(CW - 44, 371, 6, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(13,27,42,0.18)';
+      c.beginPath(); c.moveTo(24, 392); c.lineTo(CW - 24, 392);
+      c.moveTo(324, 392); c.lineTo(324, CH - 24); c.stroke();
+      c.fillStyle = '#0D1B2A'; c.font = '900 23px "Noto Sans TC",sans-serif';
+      wrapText(c, title, 40, 428, 268, 31, 2);
+      c.fillStyle = '#415A77'; c.font = '500 17px "Noto Sans TC",sans-serif';
+      wrapText(c, summary, 40, 498, 268, 25, 4);
+      c.fillStyle = '#778D7A'; c.font = '800 12.5px "Plus Jakarta Sans",sans-serif'; c.fillText('NOTE', 340, 420);
+      c.fillStyle = '#B85248'; c.font = '800 16px "Noto Sans TC",sans-serif';
+      wrapText(c, post.note ? `# ${post.note}` : plat, 340, 444, 132, 22, 2);
+      c.fillStyle = '#778D7A'; c.font = '800 12.5px "Plus Jakarta Sans",sans-serif'; c.fillText('CURATED', 340, 514);
+      c.fillStyle = '#0D1B2A'; c.font = '800 15px "Noto Sans TC",sans-serif';
+      wrapText(c, author, 340, 538, 132, 22, 2);
+    }
+
+    c.strokeStyle = 'rgba(13,27,42,0.08)'; c.lineWidth = 3;
+    c.strokeRect(1.5, 1.5, CW - 3, CH - 3);
+    return { canvas: paintCanvas, drewRealPhoto };
+  }
+
+  function paintMagazineBack(post, folder) {
+    const CW = 512, CH = 640;
+    paintCanvas.width = CW; paintCanvas.height = CH;
+    const c = pctx;
+    const cp = getFolderColorPack(folder);
+    const author = formatAuthorDisplay(post.author);
+    const dateStr = String(post.savedAt || '');
+
+    c.fillStyle = '#F6F2E0'; c.fillRect(0, 0, CW, CH);
+    c.strokeStyle = 'rgba(13,27,42,0.05)'; c.lineWidth = 1.5;
+    for (let y = 110; y < 560; y += 36) { c.beginPath(); c.moveTo(36, y); c.lineTo(CW - 36, y); c.stroke(); }
+    c.fillStyle = cp.hex; c.fillRect(0, 0, CW, 12);
+    c.fillStyle = '#778D7A'; c.font = '800 15.5px "Plus Jakarta Sans","Noto Sans TC",sans-serif';
+    c.fillText(`${folder.icon || '📁'} ${folder.name}`, 36, 54);
+    c.textAlign = 'right'; c.fillStyle = '#415A77';
+    c.fillText(dateStr.slice(0, 16), CW - 36, 54); c.textAlign = 'left';
+    c.strokeStyle = 'rgba(13,27,42,0.12)';
+    c.beginPath(); c.moveTo(36, 72); c.lineTo(CW - 36, 72); c.stroke();
+
+    c.fillStyle = '#0D1B2A'; c.font = '900 26px "Noto Sans TC",sans-serif';
+    wrapText(c, post.title || '未命名貼文', 36, 116, CW - 72, 36, 2);
+
+    c.fillStyle = '#E1E7E2'; drawRoundedRectPath(c, 36, 174, 134, 34, 17); c.fill();
+    c.fillStyle = '#3B543E'; c.font = '800 15.5px "Plus Jakarta Sans","Noto Sans TC",sans-serif';
+    c.fillText(String(post.platform || '其他').slice(0, 10), 54, 197);
+
+    if (post.note) {
+      c.fillStyle = '#EAD9D2'; drawRoundedRectPath(c, 182, 174, Math.min(290, CW - 218), 34, 17); c.fill();
+      c.fillStyle = '#9E3E36'; c.font = '800 15px "Noto Sans TC",sans-serif';
+      c.fillText(`# ${String(post.note).slice(0, 14)}`, 198, 197);
+    }
+
+    c.fillStyle = '#1B263B'; c.font = '500 19.5px "Noto Sans TC",sans-serif';
+    wrapText(c, post.summary || '（無內文摘要）', 36, 250, CW - 72, 30, 5);
+
+    c.fillStyle = 'rgba(250, 249, 240, 0.92)';
+    drawRoundedRectPath(c, 36, 418, CW - 72, 128, 18); c.fill();
+    c.strokeStyle = 'rgba(13,27,42,0.09)'; c.lineWidth = 1.5;
+    drawRoundedRectPath(c, 36, 418, CW - 72, 128, 18); c.stroke();
+    c.fillStyle = '#415A77'; c.font = '800 14.5px "Noto Sans TC",sans-serif';
+    c.fillText(`備註 · ${author}`, 56, 448);
+    c.fillStyle = '#0D1B2A'; c.font = '700 18.5px "Noto Sans TC",sans-serif';
+    wrapText(c, post.note || post.url || '—', 56, 486, CW - 112, 28, 2);
+
+    c.strokeStyle = 'rgba(13,27,42,0.10)'; c.lineWidth = 3;
+    c.strokeRect(1.5, 1.5, CW - 3, CH - 3);
+    return paintCanvas;
+  }
+
+  function paintFolderBack(folder) {
+    const CW = 384, CH = 320;
+    paintCanvas.width = CW; paintCanvas.height = CH;
+    const c = pctx;
+    const cp = getFolderColorPack(folder);
+    c.clearRect(0, 0, CW, CH);
+    c.fillStyle = cp.tab;
+    drawRoundedRectPath(c, 8, 8, 148, 66, 20); c.fill();
+    const grad = c.createLinearGradient(0, 38, 0, CH);
+    grad.addColorStop(0, cp.top); grad.addColorStop(1, cp.bot);
+    c.fillStyle = grad;
+    drawRoundedRectPath(c, 8, 44, CW - 16, CH - 52, 32); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.28)'; c.lineWidth = 3;
+    drawRoundedRectPath(c, 10, 46, CW - 20, CH - 56, 30); c.stroke();
+    return paintCanvas;
+  }
+
+  function paintFolderFront(folder, count) {
+    const CW = 384, CH = 240;
+    paintCanvas.width = CW; paintCanvas.height = CH;
+    const c = pctx;
+    const [tr, tg, tb] = getFolderColorPack(folder).glass;
+    c.clearRect(0, 0, CW, CH);
+    const grad = c.createLinearGradient(0, 0, CW, CH);
+    grad.addColorStop(0, `rgba(${Math.min(255,Math.round(tr*255+62))},${Math.min(255,Math.round(tg*255+62))},${Math.min(255,Math.round(tb*255+62))},0.88)`);
+    grad.addColorStop(0.5, `rgba(${Math.min(255,Math.round(tr*255+28))},${Math.min(255,Math.round(tg*255+28))},${Math.min(255,Math.round(tb*255+28))},0.82)`);
+    grad.addColorStop(1, `rgba(${Math.round(tr*255)},${Math.round(tg*255)},${Math.round(tb*255)},0.92)`);
+    c.fillStyle = grad; drawRoundedRectPath(c, 6, 6, CW - 12, CH - 12, 30); c.fill();
+    const sheen = c.createLinearGradient(0, 0, CW * 0.72, CH * 0.8);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.44)'); sheen.addColorStop(0.36, 'rgba(255,255,255,0.10)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = sheen; drawRoundedRectPath(c, 6, 6, CW - 12, CH - 12, 30); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.68)'; c.lineWidth = 3;
+    drawRoundedRectPath(c, 8, 8, CW - 16, CH - 16, 28); c.stroke();
+
+    c.fillStyle = 'rgba(13,27,42,0.24)'; drawRoundedRectPath(c, 26, 24, 68, 32, 16); c.fill();
+    c.fillStyle = '#FAF9F0'; c.font = '800 17px "Noto Sans TC",sans-serif'; c.textAlign = 'center';
+    c.fillText(folder.isPrivate ? '私藏' : '共享', 60, 46); c.textAlign = 'left';
+
+    c.fillStyle = 'rgba(255,255,255,0.22)'; drawRoundedRectPath(c, CW - 118, 24, 92, 32, 16); c.fill();
+    c.fillStyle = '#FAF9F0'; c.font = '800 18px "Plus Jakarta Sans","Noto Sans TC",sans-serif'; c.textAlign = 'center';
+    c.fillText(`${count} 篇`, CW - 72, 46); c.textAlign = 'left';
+
+    c.font = '56px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
+    c.fillText(folder.icon || '📁', 26, 152);
+    c.fillStyle = '#FAF9F0'; c.font = '900 30px "Noto Sans TC",sans-serif';
+    c.fillText(String(folder.name || '').slice(0, 8), 26, 206);
+
+    const stMeta = getPostFolderMagStyleMeta(folder.style);
+    c.textAlign = 'right'; c.fillStyle = 'rgba(250,249,240,0.82)'; c.font = '700 15.5px "Plus Jakarta Sans",sans-serif';
+    c.fillText(stMeta.short, CW - 26, 204); c.textAlign = 'left';
+    return paintCanvas;
+  }
+
+  function paintAddFolderCard() {
+    const CW = 384, CH = 300;
+    paintCanvas.width = CW; paintCanvas.height = CH;
+    const c = pctx;
+    c.clearRect(0, 0, CW, CH);
+    c.fillStyle = 'rgba(250, 249, 240, 0.72)';
+    drawRoundedRectPath(c, 12, 24, CW - 24, CH - 36, 32); c.fill();
+    c.setLineDash([12, 10]);
+    c.strokeStyle = 'rgba(13, 27, 42, 0.24)'; c.lineWidth = 4;
+    drawRoundedRectPath(c, 14, 26, CW - 28, CH - 40, 30); c.stroke();
+    c.setLineDash([]);
+    c.strokeStyle = '#415A77'; c.lineWidth = 7; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(CW * 0.5, 118); c.lineTo(CW * 0.5, 166);
+    c.moveTo(CW * 0.5 - 24, 142); c.lineTo(CW * 0.5 + 24, 142); c.stroke();
+    c.fillStyle = '#415A77'; c.font = '800 24px "Noto Sans TC",sans-serif'; c.textAlign = 'center';
+    c.fillText('新增資料夾', CW * 0.5, 224); c.textAlign = 'left';
+    return paintCanvas;
+  }
+
+  function uploadTex(srcCanvas) {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcCanvas);
+    return tex;
+  }
+
+  function getFolderTex(f) {
+    const cnt = (postsMap.get(f.key) || []).length;
+    const key = `${f.key}|${f.name}|${f.icon}|${f.tone}|${f.style}|${cnt}`;
+    if (folderTexCache.has(key)) return folderTexCache.get(key);
+    for (const [k, v] of folderTexCache.entries()) {
+      if (k.startsWith(f.key + '|')) {
+        gl.deleteTexture(v.back); gl.deleteTexture(v.front); folderTexCache.delete(k);
+      }
+    }
+    const entry = { back: uploadTex(paintFolderBack(f)), front: uploadTex(paintFolderFront(f, cnt)) };
+    folderTexCache.set(key, entry);
+    return entry;
+  }
+
+  function getCardFrontTex(post, idxInList, folder) {
+    const list = postsMap.get(folder.key) || [];
+    const src = getPostThumbSrc(post, folder.isPrivate);
+    const hasReadyImg = (src && thumbImgCache.get(src)?.state === 'ok') ? 1 : 0;
+    const key = `${post.id}|${folder.key}|${folder.style}|${folder.tone}|${idxInList}|${list.length}|${post.title}|_ph${hasReadyImg}`;
+    if (cardTexCache.has(key)) {
+      const t = cardTexCache.get(key); cardTexCache.delete(key); cardTexCache.set(key, t); return t;
+    }
+    while (cardTexCache.size >= MAX_CARD_TEX) {
+      const old = cardTexCache.keys().next().value;
+      gl.deleteTexture(cardTexCache.get(old)); cardTexCache.delete(old);
+    }
+    const painted = paintMagazineFront(post, idxInList, folder, list.length);
+    const tex = uploadTex(painted.canvas);
+    cardTexCache.set(key, tex);
+    return tex;
+  }
+
+  function getCardBackTex(post, folder) {
+    const key = `b|${post.id}|${folder.key}|${folder.tone}|${post.title}|${post.note}`;
+    if (backTexCache.has(key)) return backTexCache.get(key);
+    while (backTexCache.size >= 4) {
+      const old = backTexCache.keys().next().value;
+      gl.deleteTexture(backTexCache.get(old)); backTexCache.delete(old);
+    }
+    const tex = uploadTex(paintMagazineBack(post, folder));
+    backTexCache.set(key, tex);
+    return tex;
+  }
+
+  function mat4Perspective(fovRad, aspect, near, far) {
+    const f = 1 / Math.tan(fovRad / 2), nf = 1 / (near - far);
+    return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+  }
+  function mat4TRS(tx, ty, tz, rx, ry, rz, sx, sy, sz, pivotY = 0) {
+    const cx = Math.cos(rx), sxr = Math.sin(rx);
+    const cy = Math.cos(ry), syr = Math.sin(ry);
+    const cz = Math.cos(rz), szr = Math.sin(rz);
+    const r00 = cz*cy, r01 = cz*syr*sxr - szr*cx, r02 = cz*syr*cx + szr*sxr;
+    const r10 = szr*cy, r11 = szr*syr*sxr + cz*cx, r12 = szr*syr*cx - cz*sxr;
+    const r20 = -syr, r21 = cy*sxr, r22 = cy*cx;
+    const py = pivotY * sy;
+    return {
+      m: new Float32Array([
+        r00*sx, r10*sx, r20*sx, 0,
+        r01*sy, r11*sy, r21*sy, 0,
+        r02*sz, r12*sz, r22*sz, 0,
+        tx + r01*py, ty + (r11*py - py), tz + r21*py, 1
+      ]),
+      n: new Float32Array([r00,r10,r20, r01,r11,r21, r02,r12,r22])
+    };
+  }
+
+  function initWebGL() {
+    if (inited) return supported;
+    inited = true;
+    stage = document.getElementById('ps3dStageLayer');
+    canvas = document.getElementById('ps3dCanvas');
+    hdrFolders = document.getElementById('ps3dHdrFolders');
+    hdrOpen = document.getElementById('ps3dHdrOpen');
+    totalSubEl = document.getElementById('ps3dTotalSub');
+    openTitleEl = document.getElementById('ps3dOpenTitle');
+    openCountEl = document.getElementById('ps3dOpenCount');
+    rightDotsEl = document.getElementById('ps3dRightDots');
+    cardBackBar = document.getElementById('ps3dCardBackBar');
+    moveSheet = document.getElementById('ps3dMoveSheet');
+    moveGrid = document.getElementById('ps3dMoveGrid');
+    topDrawer = document.getElementById('ps3dTopDrawer');
+    dropChev = document.getElementById('ps3dDropChev');
+    gridPosPill = document.getElementById('ps3dGridPosPill');
+    btnStack = document.getElementById('ps3dBtnStack');
+    btnGrid = document.getElementById('ps3dBtnGrid');
+    if (!stage || !canvas) { supported = false; return false; }
+
+    gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true })
+      || canvas.getContext('experimental-webgl');
+    if (!gl) { supported = false; return false; }
+
+    const VS_SRC = `
+      attribute vec3 aPos; attribute vec3 aNorm; attribute vec2 aUV;
+      uniform mat4 uProj; uniform mat4 uModel; uniform mat3 uNormalMat; uniform float uBend;
+      varying vec2 vUV; varying vec3 vNormal; varying vec3 vWorldPos; varying float vFace;
+      void main() {
+        vec3 p = aPos; vec3 n = aNorm;
+        if (abs(uBend) > 0.001) {
+          float bm = aPos.y + 0.5;
+          p.z -= uBend * bm * bm * 0.48;
+          n = normalize(n + vec3(0.0, uBend * bm * 0.85, 0.0));
+        }
+        vec4 wp = uModel * vec4(p, 1.0);
+        vWorldPos = wp.xyz; vNormal = normalize(uNormalMat * n); vUV = aUV; vFace = aNorm.z;
+        gl_Position = uProj * wp;
+      }`;
+    const FS_SRC = `
+      precision mediump float;
+      uniform sampler2D uTex; uniform sampler2D uBackTex;
+      uniform int uMode; uniform int uHasBack;
+      uniform float uAlpha; uniform float uRadius; uniform vec2 uAspect; uniform float uGlow;
+      varying vec2 vUV; varying vec3 vNormal; varying vec3 vWorldPos; varying float vFace;
+      float sdRoundBox(vec2 p, vec2 b, float r) {
+        vec2 q = abs(p) - b + vec2(r);
+        return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+      }
+      void main() {
+        if (uMode == 0) {
+          vec2 p = (vUV - 0.5) * 2.0;
+          float d = sdRoundBox(p * uAspect, uAspect * 0.72, 0.22);
+          float sh = smoothstep(0.32, -0.18, d) * uAlpha;
+          gl_FragColor = vec4(0.05 * sh, 0.10 * sh, 0.16 * sh, sh);
+          return;
+        }
+        vec3 N = normalize(vNormal);
+        vec3 L = normalize(vec3(-0.32, 0.55, 0.85));
+        vec3 V = normalize(vec3(0.0, 0.0, 6.2) - vWorldPos);
+        vec3 H = normalize(L + V);
+        float diff = max(dot(N, L), 0.0) * 0.24 + 0.82;
+        float spec = pow(max(dot(N, H), 0.0), 32.0) * 0.20;
+        if (uMode == 1) {
+          if (vFace > 0.5) {
+            vec2 p = (vUV - 0.5) * uAspect;
+            float d = sdRoundBox(p, uAspect * 0.5, uRadius);
+            float mask = 1.0 - smoothstep(-0.008, 0.008, d);
+            if (mask < 0.01) discard;
+            vec4 tex = texture2D(uTex, vec2(vUV.x, 1.0 - vUV.y));
+            vec3 col = tex.rgb * diff + vec3(spec) + vec3(uGlow * 0.08);
+            float a = tex.a * mask * uAlpha;
+            gl_FragColor = vec4(col * a, a);
+          } else if (vFace < -0.5) {
+            vec2 p = (vUV - 0.5) * uAspect;
+            float d = sdRoundBox(p, uAspect * 0.5, uRadius);
+            float mask = 1.0 - smoothstep(-0.008, 0.008, d);
+            if (mask < 0.01) discard;
+            vec3 col = (uHasBack == 1) ? (texture2D(uBackTex, vec2(vUV.x, 1.0 - vUV.y)).rgb * diff + vec3(spec * 0.7)) : (vec3(0.92, 0.89, 0.81) * diff);
+            float a = mask * uAlpha;
+            gl_FragColor = vec4(col * a, a);
+          } else {
+            vec3 col = vec3(0.84, 0.80, 0.70) * (diff * 0.95) + vec3(spec * 0.6);
+            gl_FragColor = vec4(col * uAlpha, uAlpha);
+          }
+          return;
+        }
+        vec4 tex = texture2D(uTex, vec2(vUV.x, 1.0 - vUV.y));
+        if (tex.a < 0.01) discard;
+        vec3 col = tex.rgb * diff + vec3(spec * 1.35) + vec3(uGlow * 0.12);
+        float a = tex.a * uAlpha;
+        gl_FragColor = vec4(col * a, a);
+      }`;
+    const BLUR_VS = `attribute vec2 aPos; varying vec2 vUV; void main(){ vUV=aPos*0.5+0.5; gl_Position=vec4(aPos,0.0,1.0); }`;
+    const BLUR_FS = `
+      precision mediump float;
+      uniform sampler2D uSrc; uniform vec2 uStep; uniform float uDim;
+      varying vec2 vUV;
+      void main() {
+        vec4 sum = texture2D(uSrc, vUV) * 0.227027;
+        sum += texture2D(uSrc, vUV + uStep * 1.384615) * 0.316216;
+        sum += texture2D(uSrc, vUV - uStep * 1.384615) * 0.316216;
+        sum += texture2D(uSrc, vUV + uStep * 3.230769) * 0.070270;
+        sum += texture2D(uSrc, vUV - uStep * 3.230769) * 0.070270;
+        vec3 col = mix(sum.rgb, vec3(0.08, 0.14, 0.20), uDim);
+        gl_FragColor = vec4(col, 1.0);
+      }`;
+
+    const mkProg = (vs, fs) => {
+      const p = gl.createProgram();
+      const s1 = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(s1, vs); gl.compileShader(s1);
+      const s2 = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(s2, fs); gl.compileShader(s2);
+      gl.attachShader(p, s1); gl.attachShader(p, s2); gl.linkProgram(p);
+      return p;
+    };
+    prog = mkProg(VS_SRC, FS_SRC);
+    blurProg = mkProg(BLUR_VS, BLUR_FS);
+    loc = {
+      aPos: gl.getAttribLocation(prog, 'aPos'), aNorm: gl.getAttribLocation(prog, 'aNorm'), aUV: gl.getAttribLocation(prog, 'aUV'),
+      uProj: gl.getUniformLocation(prog, 'uProj'), uModel: gl.getUniformLocation(prog, 'uModel'), uNormalMat: gl.getUniformLocation(prog, 'uNormalMat'),
+      uBend: gl.getUniformLocation(prog, 'uBend'), uTex: gl.getUniformLocation(prog, 'uTex'), uBackTex: gl.getUniformLocation(prog, 'uBackTex'),
+      uMode: gl.getUniformLocation(prog, 'uMode'), uHasBack: gl.getUniformLocation(prog, 'uHasBack'), uAlpha: gl.getUniformLocation(prog, 'uAlpha'),
+      uRadius: gl.getUniformLocation(prog, 'uRadius'), uAspect: gl.getUniformLocation(prog, 'uAspect'), uGlow: gl.getUniformLocation(prog, 'uGlow')
+    };
+    bLoc = {
+      aPos: gl.getAttribLocation(blurProg, 'aPos'), uSrc: gl.getUniformLocation(blurProg, 'uSrc'),
+      uStep: gl.getUniformLocation(blurProg, 'uStep'), uDim: gl.getUniformLocation(blurProg, 'uDim')
+    };
+
+    // 8-strip subdivided bendable 3D card mesh
+    const segs = 8, v = [];
+    const pushV = (x,y,z, nx,ny,nz, u,vv) => v.push(x,y,z, nx,ny,nz, u,vv);
+    for (let i = 0; i < segs; i++) {
+      const y0 = -0.5 + i / segs, y1 = -0.5 + (i + 1) / segs, v0 = i / segs, v1 = (i + 1) / segs;
+      pushV(-0.5,y0,0.5,0,0,1,0,v0); pushV(0.5,y0,0.5,0,0,1,1,v0); pushV(0.5,y1,0.5,0,0,1,1,v1);
+      pushV(-0.5,y0,0.5,0,0,1,0,v0); pushV(0.5,y1,0.5,0,0,1,1,v1); pushV(-0.5,y1,0.5,0,0,1,0,v1);
+    }
+    const frontCount = segs * 6;
+    for (let i = 0; i < segs; i++) {
+      const y0 = -0.5 + i / segs, y1 = -0.5 + (i + 1) / segs, v0 = i / segs, v1 = (i + 1) / segs;
+      pushV(0.5,y0,-0.5,0,0,-1,0,v0); pushV(-0.5,y0,-0.5,0,0,-1,1,v0); pushV(-0.5,y1,-0.5,0,0,-1,1,v1);
+      pushV(0.5,y0,-0.5,0,0,-1,0,v0); pushV(-0.5,y1,-0.5,0,0,-1,1,v1); pushV(0.5,y1,-0.5,0,0,-1,0,v1);
+    }
+    for (let i = 0; i < segs; i++) {
+      const y0 = -0.45 + (i / segs) * 0.90, y1 = -0.45 + ((i + 1) / segs) * 0.90;
+      pushV(0.5,y0,0.5,1,0,0,0,0); pushV(0.5,y0,-0.5,1,0,0,1,0); pushV(0.5,y1,-0.5,1,0,0,1,1);
+      pushV(0.5,y0,0.5,1,0,0,0,0); pushV(0.5,y1,-0.5,1,0,0,1,1); pushV(0.5,y1,0.5,1,0,0,0,1);
+      pushV(-0.5,y0,-0.5,-1,0,0,0,0); pushV(-0.5,y0,0.5,-1,0,0,1,0); pushV(-0.5,y1,0.5,-1,0,0,1,1);
+      pushV(-0.5,y0,-0.5,-1,0,0,0,0); pushV(-0.5,y1,0.5,-1,0,0,1,1); pushV(-0.5,y1,-0.5,-1,0,0,0,1);
+    }
+    pushV(-0.45,0.5,0.5,0,1,0,0,0); pushV(0.45,0.5,0.5,0,1,0,1,0); pushV(0.45,0.5,-0.5,0,1,0,1,1);
+    pushV(-0.45,0.5,0.5,0,1,0,0,0); pushV(0.45,0.5,-0.5,0,1,0,1,1); pushV(-0.45,0.5,-0.5,0,1,0,0,1);
+    pushV(-0.45,-0.5,-0.5,0,-1,0,0,0); pushV(0.45,-0.5,-0.5,0,-1,0,1,0); pushV(0.45,-0.5,0.5,0,-1,0,1,1);
+    pushV(-0.45,-0.5,-0.5,0,-1,0,0,0); pushV(0.45,-0.5,0.5,0,-1,0,1,1); pushV(-0.45,-0.5,0.5,0,-1,0,0,1);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+    cardMesh = { buf, totalCount: v.length / 8, frontCount };
+
+    fsQuadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, fsQuadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, 1,1, -1,-1, 1,1, -1,1]), gl.STATIC_DRAW);
+
+    const mkFbo = () => {
+      const fbo = gl.createFramebuffer(), tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, BLUR_SIZE, BLUR_SIZE, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { fbo, tex };
+    };
+    fboA = mkFbo(); fboB = mkFbo();
+    addCardTex = uploadTex(paintAddFolderCard());
+    bindCardMeshState();
+    resize();
+    bindGestures();
+    window.addEventListener('resize', resize);
+    return true;
+  }
+
+  function bindCardMeshState() {
+    const stride = 8 * 4;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, cardMesh.buf);
+    gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(loc.aNorm); gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, stride, 3 * 4);
+    gl.enableVertexAttribArray(loc.aUV); gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, stride, 6 * 4);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+  }
+
+  function runBlurPass(srcTex, dstFbo, vpW, vpH, stepX, stepY, dim) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, dstFbo);
+    gl.viewport(0, 0, vpW, vpH);
+    gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+    gl.disableVertexAttribArray(loc.aNorm); gl.disableVertexAttribArray(loc.aUV);
+    gl.useProgram(blurProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, fsQuadBuf);
+    gl.enableVertexAttribArray(bLoc.aPos); gl.vertexAttribPointer(bLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, srcTex);
+    gl.uniform1i(bLoc.uSrc, 0); gl.uniform2f(bLoc.uStep, stepX, stepY); gl.uniform1f(bLoc.uDim, dim);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    bindCardMeshState();
+  }
+
+  function resize() {
+    if (!stage || !gl) return;
+    const r = stage.getBoundingClientRect();
+    if (r.width < 100 || r.height < 100) return;
+    W = r.width; H = r.height;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    halfH = CAM_Z * Math.tan(FOV / 2);
+    halfW = halfH * (W / H);
+    projMat = mat4Perspective(FOV, W / H, 0.5, 25);
+  }
+
+  function drawObj(opts) {
+    const { x, y, z, rx=0, ry=0, rz=0, w, h, d=0.028, tex, backTex=null, mode=1, alpha=1, radius=0.06, glow=0, pivotY=0, bend=0, frontOnly=false } = opts;
+    if (alpha <= 0.008) return;
+    const { m, n } = mat4TRS(x, y, z - CAM_Z, rx, ry, rz, w, h, d, pivotY);
+    gl.uniformMatrix4fv(loc.uProj, false, projMat);
+    gl.uniformMatrix4fv(loc.uModel, false, m);
+    gl.uniformMatrix3fv(loc.uNormalMat, false, n);
+    gl.uniform1f(loc.uBend, bend);
+    gl.uniform1i(loc.uMode, mode);
+    gl.uniform1i(loc.uHasBack, backTex ? 1 : 0);
+    gl.uniform1f(loc.uAlpha, alpha);
+    gl.uniform1f(loc.uRadius, radius);
+    gl.uniform2f(loc.uAspect, w / h, 1.0);
+    gl.uniform1f(loc.uGlow, glow);
+    if (tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc.uTex, 0); }
+    if (backTex) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, backTex); gl.uniform1i(loc.uBackTex, 1); }
+    gl.drawArrays(gl.TRIANGLES, 0, frontOnly ? cardMesh.frontCount : cardMesh.totalCount);
+  }
+
+  function getSlotHomePos(slot) {
+    const col = slot % 2, row = Math.floor(slot / 2);
+    const sx = Math.min(halfW * 0.47, 0.80);
+    return { x: col === 0 ? -sx : sx, y: getFolderTopY() - row * FOLDER_ROW_STEP + folderScroll };
+  }
+  function getFolderMaxScroll() {
+    const totalSlots = folders.length + 1; // +1 for Add Folder card
+    const rows = Math.ceil(totalSlots / 2);
+    const contentBottom = getFolderTopY() - (rows - 1) * FOLDER_ROW_STEP - 0.85;
+    const dockClearY = -halfH + 0.92;
+    return Math.max(0, dockClearY - contentBottom);
+  }
+  function getMiniShelfPos(idx, gE = 0) {
+    const openIdx = Math.max(0, getFolderIndexByKey(openFolderKey));
+    const rel = idx - openIdx;
+    const step = Math.min(halfW * 0.50, 0.68);
+    // Sits cleanly ABOVE the bottom floating pill dock in Stack mode; exits fully downward in Grid mode!
+    const y = lerp(-halfH + 1.08, -halfH - 1.20, gE);
+    return { x: rel * step, y, vis: Math.max(0, 1 - Math.max(0, Math.abs(rel) - 1.8) * 0.7) };
+  }
+
+  function syncData() {
+    if (!inited && !initWebGL()) return;
+    const nextFolders = [];
+    if (postFilterScope === 'ALL' || postFilterScope === 'shared') {
+      (sharedPostFolders || []).forEach(f => nextFolders.push({
+        id: String(f.id), name: f.name, icon: f.icon || '📁', tone: f.tone || 'sand',
+        isPrivate: false, key: 'pub:' + String(f.id), style: getPostFolderMagStyle(f.id, false)
+      }));
+    }
+    if (postFilterScope === 'ALL' || postFilterScope === 'private') {
+      (privatePostFolders || []).forEach(f => nextFolders.push({
+        id: String(f.id), name: f.name, icon: f.icon || '🔒', tone: f.tone || 'noir',
+        isPrivate: true, key: 'priv:' + String(f.id), style: getPostFolderMagStyle(f.id, true)
+      }));
+    }
+    folders = nextFolders;
+    postsMap.clear();
+    folders.forEach(f => {
+      const pool = f.isPrivate ? (privatePosts || []) : (sharedPosts || []);
+      const list = pool.filter(p => String(p.folderId) === f.id)
+        .sort((a, b) => String(b.savedAt || b.id || '').localeCompare(String(a.savedAt || a.id || '')));
+      postsMap.set(f.key, list);
+      getFolderAnim(f.key);
+    });
+    if (openFolderKey && !folders.some(f => f.key === openFolderKey)) {
+      viewState = 'folders'; targetFolderOpenT = 0; targetGridMorphT = 0; openFolderKey = '';
+    }
+    if (viewState !== 'folders' && openFolderKey) {
+      const list = postsMap.get(openFolderKey) || [];
+      if (list.length === 0) {
+        viewState = 'folders'; targetFolderOpenT = 0; targetGridMorphT = 0; targetCardFlipT = 0;
+        openFolderKey = ''; activeCardIdx = 0;
+      } else {
+        activeCardIdx = Math.max(0, Math.min(list.length - 1, activeCardIdx));
+      }
+    }
+    updateHeaderUI();
+  }
+
+  function updateHeaderUI() {
+    if (!hdrFolders) return;
+    const isOpen = (viewState !== 'folders');
+    hdrFolders.classList.toggle('hidden', isOpen);
+    hdrOpen.classList.toggle('hidden', !isOpen);
+    const totalS = (sharedPosts || []).length, totalP = (privatePosts || []).length;
+    totalSubEl.textContent = `共 ${totalS + totalP} 篇 · 共享 ${totalS} · 私藏 ${totalP}`;
+    if (isOpen) {
+      const f = getFolderByKey(openFolderKey);
+      const cnt = f ? (postsMap.get(f.key) || []).length : 0;
+      openTitleEl.textContent = f ? `${f.icon} ${f.name}` : '資料夾';
+      openCountEl.textContent = `(${cnt})`;
+      btnStack.classList.toggle('active', viewState === 'stack');
+      btnGrid.classList.toggle('active', viewState === 'grid');
+    }
+    updateRightDots();
+  }
+
+  function updateRightDots() {
+    if (!rightDotsEl) return;
+    const f = getFolderByKey(openFolderKey);
+    const len = f ? (postsMap.get(f.key) || []).length : 0;
+    const show = (viewState === 'stack' && targetFolderOpenT > 0.5 && targetGridMorphT < 0.5 && targetCardFlipT < 0.5 && len > 1);
+    rightDotsEl.classList.toggle('show', show);
+    if (!show) return;
+    const maxDots = Math.min(len, 9);
+    const activeDot = len <= maxDots ? activeCardIdx : Math.round((activeCardIdx / Math.max(1, len - 1)) * (maxDots - 1));
+    let html = '';
+    for (let i = 0; i < maxDots; i++) html += `<span class="ps3d-rdot ${i === activeDot ? 'active' : ''}"></span>`;
+    rightDotsEl.innerHTML = html;
+  }
+
+  function renderTopDrawer() {
+    if (!topDrawer) return;
+    topDrawer.innerHTML = folders.map(f => {
+      const cp = getFolderColorPack(f);
+      const cnt = (postsMap.get(f.key) || []).length;
+      const isAct = f.key === openFolderKey;
+      return `<button type="button" class="ps3d-drawer-chip ${isAct ? 'active' : ''}" onclick="PS3D.selectFolderFromDrawer('${escJsAttr(f.key)}')">
+        <span style="display:inline-flex;align-items:center;gap:5px;min-width:0;">
+          <span style="width:8px;height:8px;border-radius:999px;background:${cp.hex};flex-shrink:0;"></span>
+          <span>${escHtml(f.icon)}</span>
+          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(f.name)}</span>
+        </span>
+        <span class="tab-num" style="font-size:10.5px;opacity:${isAct ? '0.84' : '0.58'};">${cnt}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function toggleTopDrawer() {
+    topDrawerOpen = !topDrawerOpen;
+    if (topDrawerOpen) renderTopDrawer();
+    topDrawer.classList.toggle('open', topDrawerOpen);
+    dropChev.classList.toggle('open', topDrawerOpen);
+    nativeHaptic('tick');
+  }
+  function closeTopDrawer() {
+    if (!topDrawerOpen) return;
+    topDrawerOpen = false;
+    topDrawer.classList.remove('open');
+    dropChev.classList.remove('open');
+  }
+
+  function switchFolderSmoothly(dstKey, dirHint = 0) {
+    if (!dstKey || dstKey === openFolderKey || relay) return;
+    const curIdx = getFolderIndexByKey(openFolderKey);
+    const dstIdx = getFolderIndexByKey(dstKey);
+    if (dstIdx < 0) return;
+    targetCardFlipT = 0;
+    nativeHaptic('tick');
+    if (viewState === 'grid') {
+      const dir = dirHint !== 0 ? dirHint : (dstIdx > curIdx ? 1 : -1);
+      openFolderKey = dstKey;
+      activeCardIdx = 0; gridScroll = 0; gridScrollVel = 0;
+      gridSlideX = dir * 3.4;
+      updateHeaderUI();
+    } else {
+      relay = { phase: 'tucking', fromKey: openFolderKey, toKey: dstKey, t: 0 };
+    }
+  }
+
+  function openFolder(fKey) {
+    const f = getFolderByKey(fKey);
+    if (!f) return;
+    closeTopDrawer(); closeMovePicker();
+    const list = postsMap.get(f.key) || [];
+    if (list.length === 0) {
+      openPostSaveModal({ folderId: f.id, isPrivate: f.isPrivate });
+      return;
+    }
+    openFolderKey = f.key;
+    activeCardIdx = 0; stackSwipeOffset = 0; targetCardFlipT = 0; cardFlipT = 0;
+    gridScroll = 0; gridScrollVel = 0; relay = null;
+    viewState = 'stack'; targetFolderOpenT = 1; targetGridMorphT = 0;
+    nativeHaptic('light');
+    pushBackHistory('ps3dFolder');
+    updateHeaderUI();
+  }
+
+  function closeFolder() {
+    closeTopDrawer(); closeMovePicker();
+    targetCardFlipT = 0; relay = null;
+    viewState = 'folders'; targetFolderOpenT = 0; targetGridMorphT = 0;
+    nativeHaptic('tick');
+    updateHeaderUI();
+  }
+
+  function switchToGrid() {
+    if (viewState === 'folders') return;
+    closeTopDrawer(); closeMovePicker(); targetCardFlipT = 0;
+    viewState = 'grid'; targetGridMorphT = 1;
+    gridScroll = Math.max(0, Math.floor(activeCardIdx / 2) * GRID_ROW_STEP - 0.12);
+    gridScrollVel = 0;
+    nativeHaptic('tick');
+    updateHeaderUI();
+  }
+
+  function switchToStack(targetIdx = null) {
+    if (viewState === 'folders') return;
+    closeTopDrawer(); closeMovePicker();
+    const list = postsMap.get(openFolderKey) || [];
+    if (targetIdx !== null && list.length > 0) activeCardIdx = Math.max(0, Math.min(list.length - 1, targetIdx));
+    stackSwipeOffset = 0; targetCardFlipT = 0;
+    viewState = 'stack'; targetGridMorphT = 0;
+    nativeHaptic('tick');
+    updateHeaderUI();
+  }
+
+  function openMovePicker() {
+    const curF = getFolderByKey(openFolderKey);
+    if (!curF) return;
+    movePickerOpen = true;
+    moveGrid.innerHTML = folders.map(f => {
+      const cp = getFolderColorPack(f);
+      const isCur = f.key === openFolderKey;
+      return `<button type="button" ${isCur ? 'disabled' : ''} class="ps3d-drawer-chip" style="${isCur ? 'opacity:0.42;' : ''}" onclick="PS3D.confirmMoveToFolder('${escJsAttr(f.key)}')">
+        <span style="display:inline-flex;align-items:center;gap:5px;min-width:0;">
+          <span style="width:8px;height:8px;border-radius:999px;background:${cp.hex};flex-shrink:0;"></span>
+          <span>${escHtml(f.icon)}</span>
+          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(f.name)}</span>
+        </span>
+        <span style="font-size:10px;opacity:0.62;">${isCur ? '目前' : (f.isPrivate ? '私藏' : '共享')}</span>
+      </button>`;
+    }).join('');
+    moveSheet.classList.add('open');
+    nativeHaptic('tick');
+  }
+  function closeMovePicker() {
+    movePickerOpen = false;
+    if (moveSheet) moveSheet.classList.remove('open');
+  }
+
+  async function confirmMoveToFolder(dstKey) {
+    closeMovePicker();
+    const srcF = getFolderByKey(openFolderKey);
+    const dstF = getFolderByKey(dstKey);
+    if (!srcF || !dstF || srcF.key === dstF.key) return;
+    const list = postsMap.get(srcF.key) || [];
+    const post = list[activeCardIdx];
+    if (!post) return;
+
+    targetCardFlipT = 0; cardFlipT = 0;
+    const moved = { ...post, folderId: dstF.id };
+    const pid = String(post.id);
+
+    // Update real data arrays + cloud/IDB sync cleanly
+    if (srcF.isPrivate && dstF.isPrivate) {
+      const t = privatePosts.find(x => String(x.id) === pid);
+      if (t) t.folderId = dstF.id;
+    } else if (!srcF.isPrivate && !dstF.isPrivate) {
+      const t = sharedPosts.find(x => String(x.id) === pid);
+      if (t) t.folderId = dstF.id;
+      if (gasUrl && t) {
+        enqueueBgCloudJob({
+          kind: 'post', entityId: pid, label: '搬移貼文', doneText: `已移至 ${dstF.name}`, timeoutMs: 25000,
+          payload: { action: 'savePost', post: { ...t, thumb: String(t.thumb || '').startsWith('http') ? t.thumb : '' } }
+        });
+      }
+    } else if (!srcF.isPrivate && dstF.isPrivate) {
+      sharedPosts = sharedPosts.filter(x => String(x.id) !== pid);
+      privatePosts.unshift(moved);
+      if (gasUrl) {
+        fetchCloudJsonWithRetry(gasUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'deletePost', id: pid }) }).catch(() => {});
+      }
+    } else {
+      const thumbData = privateThumbCache[pid] || '';
+      privatePosts = privatePosts.filter(x => String(x.id) !== pid);
+      idbDeletePrivateThumb(pid);
+      if (thumbData) moved.thumb = thumbData;
+      sharedPosts.unshift(moved);
+      if (gasUrl) {
+        enqueueBgCloudJob({
+          kind: 'post', entityId: pid, label: '移至共享', doneText: `已移至 ${dstF.name}`, timeoutMs: 30000,
+          preparePayload: async () => ({
+            action: 'savePost',
+            post: { ...moved, thumb: String(moved.thumb || '').startsWith('http') ? moved.thumb : '' },
+            imageBase64: thumbData ? await shrinkDataUrlForUpload(thumbData, 480, 0.72) : null
+          })
+        });
+      }
+    }
+
+    saveLocal();
+    syncData();
+    if ((postsMap.get(srcF.key) || []).length === 0) closeFolder();
+
+    projectileCards.push({
+      post: moved, folderKey: dstF.key, startX: 0, startY: 0.16, startZ: 0.45,
+      t: 0, dur: 0.52, isMove: true,
+      onCatch: () => {
+        getFolderAnim(dstF.key).catchBounce = 1.0;
+        nativeHaptic('folder_catch');
+        showBgSyncPill('done', `已移至 ${dstF.icon} ${dstF.name}`, 1500);
+      }
+    });
+  }
+
+  function triggerFlyIn(post, folderId, isPrivate) {
+    if (!visible || !inited || !post) return;
+    const fKey = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
+    if (!folders.some(f => f.key === fKey)) return;
+    projectileCards.push({
+      post, folderKey: fKey, startX: (Math.random() - 0.5) * 0.8, startY: halfH + 0.5, startZ: 0.75,
+      t: 0, dur: 0.54, isMove: false,
+      onCatch: () => {
+        getFolderAnim(fKey).catchBounce = 1.0;
+        nativeHaptic('folder_catch');
+        syncData();
+      }
+    });
+  }
+
+  function persistLocalFolderOrder(isPriv) {
+    if (isPriv) {
+      const privOrder = folders.filter(f => f.isPrivate).map(f => f.id);
+      const map = new Map(privatePostFolders.map(f => [String(f.id), f]));
+      privatePostFolders = privOrder.map(id => map.get(id)).filter(Boolean);
+    } else {
+      const pubOrder = folders.filter(f => !f.isPrivate).map(f => f.id);
+      const map = new Map(sharedPostFolders.map(f => [String(f.id), f]));
+      sharedPostFolders = pubOrder.map(id => map.get(id)).filter(Boolean);
+      postFolderLocalPrefs.sharedOrder = pubOrder;
+      savePostFolderLocalPrefs();
+    }
+    saveLocal();
+  }
+
+  function bindGestures() {
+    let sx0 = 0, sy0 = 0, slx = 0, sly = 0, moved = false, vx = 0, vy = 0;
+    let pressedKey = '', swipeAxis = null;
+
+    const toWorld = (cx, cy) => {
+      const r = stage.getBoundingClientRect();
+      const sx = cx - r.left, sy = cy - r.top;
+      return { sx, sy, wx: ((sx / W) * 2 - 1) * halfW, wy: (1 - (sy / H) * 2) * halfH };
+    };
+    const hitFolder = (wx, wy) => {
+      for (let i = 0; i < folders.length; i++) {
+        const hp = getSlotHomePos(i);
+        if (Math.abs(wx - hp.x) < 0.74 && Math.abs(wy - hp.y) < 0.62) return folders[i].key;
+      }
+      const addPos = getSlotHomePos(folders.length);
+      if (Math.abs(wx - addPos.x) < 0.74 && Math.abs(wy - addPos.y) < 0.62) return '__ADD__';
+      return '';
+    };
+
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('pointerdown', e => {
+      if (!visible) return;
+      ptrDown = true; moved = false; swipeAxis = null;
+      const p = toWorld(e.clientX, e.clientY);
+      sx0 = p.sx; sy0 = p.sy; slx = p.sx; sly = p.sy;
+      vx = 0; vy = 0; gridScrollVel = 0; folderScrollVel = 0;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+
+      if (topDrawerOpen) { closeTopDrawer(); ptrDown = false; return; }
+      if (movePickerOpen) { closeMovePicker(); ptrDown = false; return; }
+
+      if (viewState === 'folders') {
+        const hit = hitFolder(p.wx, p.wy);
+        pressedKey = hit;
+        if (hit && hit !== '__ADD__') {
+          getFolderAnim(hit).targetPress = 1.0;
+          lpDragX = p.wx; lpDragY = p.wy; lpDragVx = 0; lpDragVy = 0;
+          clearTimeout(lpTimer);
+          lpTimer = setTimeout(() => {
+            if (ptrDown && !moved && pressedKey === hit) {
+              lpFolderKey = hit;
+              lpLastFocusKey = hit;
+              lpDragging = true;
+              getFolderAnim(hit).targetPress = 0;
+              nativeHaptic('float_lift');
+            }
+          }, 300);
+        }
+      }
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!ptrDown) return;
+      const p = toWorld(e.clientX, e.clientY);
+      const dx = p.sx - sx0, dy = p.sy - sy0;
+      const stepX = p.sx - slx, stepY = p.sy - sly;
+      slx = p.sx; sly = p.sy;
+      vx = vx * 0.62 + stepX * 0.38;
+      vy = vy * 0.62 + stepY * 0.38;
+      if (Math.hypot(dx, dy) > 9) {
+        moved = true;
+        if (!swipeAxis && viewState !== 'folders') {
+          swipeAxis = (Math.abs(dx) > Math.abs(dy) * 1.15) ? 'x' : 'y';
+        }
+        if (!lpDragging && pressedKey && pressedKey !== '__ADD__') {
+          clearTimeout(lpTimer);
+          getFolderAnim(pressedKey).targetPress = 0;
+        }
+      }
+
+      if (viewState === 'folders') {
+        if (lpDragging && lpFolderKey) {
+          lpDragVx = lpDragVx * 0.6 + (p.wx - lpDragX) * 0.4;
+          lpDragVy = lpDragVy * 0.6 + (p.wy - lpDragY) * 0.4;
+          lpDragX = p.wx; lpDragY = p.wy;
+          const curIdx = getFolderIndexByKey(lpFolderKey);
+          const curF = folders[curIdx];
+          if (curF) {
+            let bestSlot = -1, bestDist = 0.68;
+            for (let s = 0; s < folders.length; s++) {
+              if (folders[s].isPrivate !== curF.isPrivate) continue;
+              const sp = getSlotHomePos(s);
+              const d = Math.hypot(p.wx - sp.x, p.wy - sp.y);
+              if (d < bestDist) { bestDist = d; bestSlot = s; }
+            }
+            if (bestSlot >= 0 && bestSlot !== curIdx) {
+              const [item] = folders.splice(curIdx, 1);
+              folders.splice(bestSlot, 0, item);
+              nativeHaptic('tick');
+              persistLocalFolderOrder(curF.isPrivate);
+            }
+          }
+        } else {
+          const maxFS = getFolderMaxScroll();
+          folderScroll = Math.max(-0.32, Math.min(maxFS + 0.32, folderScroll - stepY * 0.011));
+          folderScrollVel = -stepY * 0.011;
+          targetTiltX = Math.max(-0.7, Math.min(0.7, dx / 160));
+        }
+      } else if (viewState === 'stack' && targetCardFlipT < 0.5) {
+        const curIdx = getFolderIndexByKey(openFolderKey);
+        if (swipeAxis === 'x') {
+          let rawX = dx / 170;
+          if ((curIdx === 0 && rawX > 0) || (curIdx === folders.length - 1 && rawX < 0)) rawX *= 0.28;
+          horizSwipeOffset = Math.max(-1.1, Math.min(1.1, rawX));
+        } else {
+          const len = (postsMap.get(openFolderKey) || []).length;
+          let raw = -dy / 160;
+          if ((activeCardIdx === 0 && raw < 0) || (activeCardIdx === len - 1 && raw > 0)) {
+            if (Math.abs(edgeRubber) < 0.08 && Math.abs(raw) > 0.16) nativeHaptic('rubber_band');
+            edgeRubber = Math.max(-0.4, Math.min(0.4, raw * 0.5));
+            raw *= 0.22;
+          } else { edgeRubber = 0; }
+          stackSwipeOffset = Math.max(-1.15, Math.min(1.15, raw));
+          targetTiltX = Math.max(-0.5, Math.min(0.5, dx / 220));
+        }
+      } else if (viewState === 'grid') {
+        const curIdx = getFolderIndexByKey(openFolderKey);
+        if (swipeAxis === 'x') {
+          let rawX = dx / 170;
+          if ((curIdx === 0 && rawX > 0) || (curIdx === folders.length - 1 && rawX < 0)) rawX *= 0.28;
+          horizSwipeOffset = Math.max(-1.1, Math.min(1.1, rawX));
+        } else {
+          const len = (postsMap.get(openFolderKey) || []).length;
+          const maxScroll = Math.max(0, (Math.ceil(len / 2) - 2) * GRID_ROW_STEP + 0.95);
+          gridScroll = Math.max(-0.35, Math.min(maxScroll + 0.35, gridScroll - stepY * 0.012));
+          gridScrollVel = -stepY * 0.012;
+        }
+      }
+    });
+
+    const endPtr = e => {
+      if (!ptrDown) return;
+      ptrDown = false;
+      clearTimeout(lpTimer);
+      const p = toWorld(e.clientX, e.clientY);
+      targetTiltX = 0; targetTiltY = 0; edgeRubber = 0;
+      if (pressedKey && pressedKey !== '__ADD__') getFolderAnim(pressedKey).targetPress = 0;
+
+      // iOS Long-Press Finish: release in place -> 3-pass silky WebGL blur + open existing full Edit Folder modal!
+      if (viewState === 'folders' && lpDragging && lpFolderKey) {
+        const key = lpFolderKey;
+        lpDragging = false;
+        if (Math.hypot(p.sx - sx0, p.sy - sy0) < 18) {
+          const f = getFolderByKey(key);
+          if (f) {
+            lpMenuOpen = true;
+            const modalEl = document.getElementById('postFolderModal');
+            if (modalEl) modalEl.classList.add('ps3d-webgl-blur');
+            openEditPostFolderModal(f.id, f.isPrivate);
+          }
+        } else {
+          lpFolderKey = '';
+        }
+        pressedKey = '';
+        return;
+      }
+      pressedKey = '';
+
+      if (!moved) {
+        if (viewState === 'folders') {
+          const hit = hitFolder(p.wx, p.wy);
+          if (hit === '__ADD__') openPostFolderModal();
+          else if (hit) openFolder(hit);
+          return;
+        }
+        if (viewState === 'stack') {
+          const shelfY = -halfH + 1.08;
+          if (p.wy < shelfY + 0.36 && p.wy > shelfY - 0.44) {
+            for (let i = 0; i < folders.length; i++) {
+              const mp = getMiniShelfPos(i, 0);
+              if (mp.vis > 0.25 && Math.abs(p.wx - mp.x) < 0.36) {
+                if (folders[i].key !== openFolderKey) switchFolderSmoothly(folders[i].key);
+                return;
+              }
+            }
+          }
+          if (Math.abs(p.wx) < 1.15 && p.wy > shelfY + 0.38 && p.wy < halfH - 0.45) {
+            // 正面右下角「前往原 App ↗」膠囊單擊直開原連結，點擊卡片其餘處原地 180° 實體翻牌
+            if (targetCardFlipT < 0.5 && p.wx > 0.24 && p.wy < -0.58 && p.wy > -1.06) {
+              const curList = postsMap.get(openFolderKey) || [];
+              const curP = curList[activeCardIdx];
+              if (curP && curP.url) { nativeOpenExternalUrl(curP.url); return; }
+            }
+            targetCardFlipT = targetCardFlipT > 0.5 ? 0 : 1;
+            nativeHaptic('card_flip');
+            updateRightDots();
+          }
+          return;
+        }
+        if (viewState === 'grid') {
+          const list = postsMap.get(openFolderKey) || [];
+          const gProj = (CAM_Z + 0.35) / CAM_Z;
+          const col = (p.wx * gProj) < 0 ? 0 : 1;
+          const estRow = Math.round((getGridTopY() + gridScroll - p.wy * gProj) / GRID_ROW_STEP);
+          const hitIdx = estRow * 2 + col;
+          if (hitIdx >= 0 && hitIdx < list.length) switchToStack(hitIdx);
+          return;
+        }
+        return;
+      }
+
+      if (swipeAxis === 'x' && (viewState === 'grid' || (viewState === 'stack' && targetCardFlipT < 0.5))) {
+        const curIdx = getFolderIndexByKey(openFolderKey);
+        if ((horizSwipeOffset < -0.22 || vx < -5.5) && curIdx < folders.length - 1) {
+          switchFolderSmoothly(folders[curIdx + 1].key, 1);
+        } else if ((horizSwipeOffset > 0.22 || vx > 5.5) && curIdx > 0) {
+          switchFolderSmoothly(folders[curIdx - 1].key, -1);
+        }
+        horizSwipeOffset = 0; swipeAxis = null; return;
+      }
+      swipeAxis = null;
+
+      if (viewState === 'stack' && targetCardFlipT < 0.5) {
+        const f = getFolderByKey(openFolderKey);
+        const list = f ? (postsMap.get(f.key) || []) : [];
+        if ((stackSwipeOffset > 0.24 || vy < -5.5) && activeCardIdx < list.length - 1) {
+          flyingOutCards.push({
+            post: list[activeCardIdx], folder: f, idx: activeCardIdx,
+            x: 0, y: 0.28 + Math.max(0, stackSwipeOffset) * 1.4, z: 0.35 + Math.max(0, stackSwipeOffset) * 0.4,
+            vx: (Math.random() - 0.5) * 0.015, vy: 0.15, vz: 0.05,
+            rx: -0.45, ry: 0, rz: (Math.random() - 0.5) * 0.08,
+            bend: 0.36, alpha: Math.max(0.25, 1.0 - stackSwipeOffset * 0.8)
+          });
+          activeCardIdx++;
+          stackSwipeOffset = Math.max(-0.35, stackSwipeOffset - 1.0);
+          nativeHaptic('tick');
+          updateRightDots();
+        } else if ((stackSwipeOffset < -0.24 || vy > 5.5) && activeCardIdx > 0) {
+          activeCardIdx--;
+          stackSwipeOffset += 1.0;
+          nativeHaptic('tick');
+          updateRightDots();
+        }
+      } else if (viewState === 'grid') {
+        gridScrollVel = -vy * 0.012;
+      } else if (viewState === 'folders') {
+        folderScrollVel = -vy * 0.011;
+      }
+    };
+    canvas.addEventListener('pointerup', endPtr);
+    canvas.addEventListener('pointercancel', endPtr);
+  }
+
+  let prevNow = performance.now();
+  function renderFrame(now) {
+    if (!visible || document.hidden) { rafId = null; window.__isAnimating3D = false; return; }
+    const dt = Math.min(0.05, (now - prevNow) * 0.001);
+    prevNow = now;
+    const t = now * 0.001;
+
+    folderOpenT += (targetFolderOpenT - folderOpenT) * 0.14;
+    if (Math.abs(targetFolderOpenT - folderOpenT) < 0.001) folderOpenT = targetFolderOpenT;
+    gridMorphT += (targetGridMorphT - gridMorphT) * 0.13;
+    if (Math.abs(targetGridMorphT - gridMorphT) < 0.001) gridMorphT = targetGridMorphT;
+    cardFlipT += (targetCardFlipT - cardFlipT) * 0.14;
+    if (Math.abs(targetCardFlipT - cardFlipT) < 0.001) cardFlipT = targetCardFlipT;
+
+    const animBusy = (Math.abs(targetFolderOpenT - folderOpenT) > 0.01)
+      || (Math.abs(targetGridMorphT - gridMorphT) > 0.01)
+      || (Math.abs(targetCardFlipT - cardFlipT) > 0.01)
+      || Boolean(relay) || flyingOutCards.length > 0 || projectileCards.length > 0 || lpDragging;
+    window.__isAnimating3D = animBusy;
+
+    cardBackBar.classList.toggle('show', viewState === 'stack' && cardFlipT > 0.72 && targetCardFlipT > 0.5 && !movePickerOpen);
+
+    const targetBlur = (viewState === 'folders' && lpMenuOpen) ? 1 : 0;
+    lpBlurT += (targetBlur - lpBlurT) * 0.15;
+    if (Math.abs(targetBlur - lpBlurT) < 0.002) lpBlurT = targetBlur;
+    hdrFolders.style.filter = lpBlurT > 0.02 ? `blur(${(lpBlurT * 10).toFixed(2)}px)` : '';
+    hdrFolders.style.opacity = lpBlurT > 0.02 ? (1 - lpBlurT * 0.65).toFixed(2) : '';
+
+    if (!ptrDown) {
+      horizSwipeOffset *= 0.80; if (Math.abs(horizSwipeOffset) < 0.002) horizSwipeOffset = 0;
+      stackSwipeOffset *= 0.80; if (Math.abs(stackSwipeOffset) < 0.002) stackSwipeOffset = 0;
+    }
+    gridSlideX *= 0.80; if (Math.abs(gridSlideX) < 0.004) gridSlideX = 0;
+
+    // Folder wall inertia (only when finger released!)
+    if (viewState === 'folders' && !ptrDown && !lpDragging) {
+      const maxFS = getFolderMaxScroll();
+      folderScroll += folderScrollVel; folderScrollVel *= 0.90;
+      if (folderScroll < 0) { folderScroll *= 0.78; folderScrollVel = 0; }
+      if (folderScroll > maxFS) { folderScroll += (maxFS - folderScroll) * 0.22; folderScrollVel = 0; }
+    }
+    // Grid wall inertia + velocity tilt (only when finger released!)
+    if (viewState === 'grid' && !ptrDown) {
+      const len = (postsMap.get(openFolderKey) || []).length;
+      const maxScroll = Math.max(0, (Math.ceil(len / 2) - 2) * GRID_ROW_STEP + 0.95);
+      gridScroll += gridScrollVel; gridScrollVel *= 0.90;
+      if (gridScroll < 0) { gridScroll *= 0.78; gridScrollVel = 0; }
+      if (gridScroll > maxScroll) { gridScroll += (maxScroll - gridScroll) * 0.22; gridScrollVel = 0; }
+    }
+    gridTiltSmoothed += (Math.max(-0.15, Math.min(0.15, gridScrollVel * 0.42)) - gridTiltSmoothed) * 0.18;
+    deskTiltX += (targetTiltX - deskTiltX) * 0.10;
+    deskTiltY += (targetTiltY - deskTiltY) * 0.10;
+
+    // Bidirectional cross-folder relay
+    let relayScale = 1.0, relayPocketKey = openFolderKey;
+    if (relay) {
+      relay.t += dt * 3.1;
+      if (relay.phase === 'tucking') {
+        const p = Math.min(1, relay.t);
+        relayScale = 1.0 - smoothstep(p);
+        relayPocketKey = relay.fromKey;
+        const fa = getFolderAnim(relay.fromKey);
+        fa.catchPocketOpen = Math.max(fa.catchPocketOpen, Math.sin(p * Math.PI) * 0.78);
+        if (relay.t >= 1) {
+          openFolderKey = relay.toKey; activeCardIdx = 0; stackSwipeOffset = 0; gridScroll = 0;
+          relay.phase = 'launching'; relay.t = 0; updateHeaderUI();
+        }
+      } else {
+        const p = Math.min(1, relay.t);
+        relayScale = smoothstep(p);
+        relayPocketKey = relay.toKey;
+        const fa = getFolderAnim(relay.toKey);
+        fa.catchPocketOpen = Math.max(fa.catchPocketOpen, Math.sin(p * Math.PI) * 0.85);
+        if (relay.t >= 1) relay = null;
+      }
+    }
+
+    folders.forEach(f => {
+      const fa = getFolderAnim(f.key);
+      fa.press += (fa.targetPress - fa.press) * 0.22;
+      fa.catchBounce *= 0.84;
+      fa.catchPocketOpen *= 0.86;
+      if (fa.peekFlipT < 1) fa.peekFlipT = Math.min(1, fa.peekFlipT + dt * 2.7);
+    });
+
+    if (viewState === 'grid' && gridMorphT > 0.5) {
+      const len = (postsMap.get(openFolderKey) || []).length;
+      const topItem = Math.min(len, Math.max(1, Math.floor(gridScroll / GRID_ROW_STEP) * 2 + 1));
+      gridPosPill.textContent = `#${topItem} / ${len}`;
+      gridPosPill.classList.add('show');
+    } else {
+      gridPosPill.classList.remove('show');
+    }
+
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const openE = smoothstep(folderOpenT);
+    const gridE = smoothstep(gridMorphT);
+    const flipE = smoothstep(cardFlipT);
+    const blurE = smoothstep(lpBlurT);
+
+    function drawSingleFolder(i, dimNonSelected) {
+      const f = folders[i];
+      const fa = getFolderAnim(f.key);
+      const fTex = getFolderTex(f);
+      const home = getSlotHomePos(i);
+      const mini = getMiniShelfPos(i, gridE);
+      const isActive = (f.key === openFolderKey);
+      const isLevitated = (viewState === 'folders' && f.key === lpFolderKey);
+
+      let tx = lerp(home.x, mini.x, openE);
+      let ty = lerp(home.y, mini.y + (isActive ? 0.09 * (1 - gridE) : 0.0), openE);
+      let tz = lerp(0.0, isActive ? 0.14 : -0.14, openE);
+      if (isLevitated) {
+        if (lpDragging) { tx = lpDragX; ty = lpDragY; tz = 0.56; }
+        else if (lpMenuOpen) { tx = 0.0; ty = halfH * 0.54; tz = 0.48; }
+      } else if (lpMenuOpen && viewState === 'folders') {
+        tz = -0.35;
+      }
+
+      if (!fa.init) { fa.curX = tx; fa.curY = ty; fa.curZ = tz; fa.init = true; }
+      const posSpd = (isLevitated && lpDragging) ? 0.36 : 0.26;
+      fa.curX += (tx - fa.curX) * posSpd;
+      fa.curY += (ty - fa.curY) * posSpd;
+      fa.curZ += (tz - fa.curZ) * posSpd;
+
+      const visY = (viewState === 'folders' && !isLevitated)
+        ? smoothstep((fa.curY - (-halfH - 0.55)) / 0.5) * smoothstep(((halfH + 0.55) - fa.curY) / 0.5)
+        : 1.0;
+      let folderAlpha = lerp(visY, (isActive ? 1.0 : 0.84) * mini.vis * (1.0 - smoothstep(gridE * 1.35)), openE);
+      if (dimNonSelected && !isLevitated && viewState === 'folders') folderAlpha *= (1.0 - blurE * 0.25);
+      if (folderAlpha <= 0.01) return;
+
+      const pressSink = fa.press * 0.07;
+      const bounceLift = Math.sin(fa.catchBounce * Math.PI * 2) * fa.catchBounce * 0.10;
+      const bounceNod = Math.sin(fa.catchBounce * Math.PI * 2) * fa.catchBounce * 0.16;
+      const openMiniSc = isActive ? 0.42 : 0.35;
+      let sc = lerp(0.95, openMiniSc, openE);
+      if (isLevitated) sc *= 1.10;
+      else if (fa.press > 0.01) sc *= (1.0 - fa.press * 0.035);
+      sc *= (1.0 + Math.sin(fa.catchBounce * Math.PI) * 0.06);
+
+      const fw = 1.42 * sc, fh = 1.14 * sc;
+      const fx = fa.curX, fy = fa.curY + bounceLift, fz = fa.curZ - pressSink;
+      const jiggleRz = (lpDragging && !isLevitated) ? Math.sin(t * 15.0 + i * 1.9) * 0.032 : 0;
+      const dragSwayRy = (isLevitated && lpDragging) ? Math.max(-0.35, Math.min(0.35, lpDragVx * 1.6)) : 0;
+      const dragSwayRz = (isLevitated && lpDragging) ? Math.max(-0.18, Math.min(0.18, -lpDragVx * 0.7)) : 0;
+      const idleBreath = Math.sin(t * 1.4 + i * 1.5) * 0.022 * (1 - openE);
+      const ry = (isLevitated && lpDragging) ? dragSwayRy : (deskTiltX * 0.20 * (1 - openE) + idleBreath);
+      const rx = -deskTiltY * 0.14 * (1 - openE) + 0.08 * openE + bounceNod;
+      const rz = jiggleRz + dragSwayRz;
+      const openArc = isActive ? (Math.sin(openE * Math.PI) * 0.72 + openE * 0.18) : 0;
+      const hingeOpen = openArc + fa.press * 0.26 + fa.catchPocketOpen + (isLevitated && lpMenuOpen ? 0.24 : 0);
+
+      drawObj({ x: fx + 0.04 * sc, y: fy - (isLevitated ? 0.24 : 0.10) * sc, z: fz - 0.16, w: fw * (isLevitated ? 1.28 : 1.12), h: fh * (isLevitated ? 1.08 : 0.96), mode: 0, alpha: (isLevitated ? 0.34 : 0.20) * folderAlpha, frontOnly: true });
+      drawObj({ x: fx, y: fy, z: fz - 0.05 * sc, rx, ry, rz, w: fw, h: fh, d: 0.02, tex: fTex.back, mode: 2, alpha: folderAlpha, frontOnly: true });
+
+      const fPosts = postsMap.get(f.key) || [];
+      if (fPosts.length > 0) {
+        const peekFade = isActive ? (1.0 - smoothstep(openE * 1.7)) : 1.0;
+        if (peekFade > 0.02) {
+          const p0 = fPosts[0], p1 = fPosts[Math.min(1, fPosts.length - 1)];
+          const peekLift = fa.press * 0.11 * sc + (isLevitated && lpMenuOpen ? 0.13 * sc : 0);
+          const flipRot = (1 - smoothstep(fa.peekFlipT)) * Math.PI * 2;
+          if (fPosts.length > 1) {
+            drawObj({ x: fx - 0.15 * sc, y: fy + 0.13 * sc + peekLift, z: fz - 0.014 * sc, rx, ry: ry + flipRot, rz: rz + 0.09, w: 0.74 * sc, h: 0.88 * sc, d: 0.016, tex: getCardFrontTex(p1, 1, f), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
+          }
+          drawObj({ x: fx + 0.14 * sc, y: fy + 0.15 * sc + peekLift * 1.15, z: fz + 0.012 * sc, rx, ry: ry - flipRot, rz: rz - 0.07, w: 0.76 * sc, h: 0.90 * sc, d: 0.016, tex: getCardFrontTex(p0, 0, f), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
+        }
+      }
+
+      drawObj({ x: fx, y: fy - 0.13 * sc, z: fz + 0.065 * sc, rx: rx + hingeOpen, ry, rz, w: fw * 1.01, h: fh * 0.77, d: 0.02, tex: fTex.front, mode: 2, alpha: folderAlpha, glow: (isActive && openE > 0.5) || isLevitated ? 0.32 : 0.0, pivotY: 0.5, frontOnly: true });
+    }
+
+    function drawAddSlot(alphaMul) {
+      if (openE > 0.6) return;
+      const pos = getSlotHomePos(folders.length);
+      const visY = smoothstep((pos.y - (-halfH - 0.55)) / 0.5) * smoothstep(((halfH + 0.55) - pos.y) / 0.5);
+      const a = visY * (1 - openE * 1.6) * alphaMul;
+      if (a <= 0.01) return;
+      drawObj({ x: pos.x, y: pos.y, z: 0, w: 1.32, h: 1.04, d: 0.01, tex: addCardTex, mode: 2, alpha: a, frontOnly: true });
+    }
+
+    function renderFoldersPass() {
+      const focusKey = lpFolderKey || lpLastFocusKey;
+      const focusIdx = focusKey ? getFolderIndexByKey(focusKey) : -1;
+      if (viewState === 'folders' && blurE > 0.01 && focusIdx >= 0) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fboA.fbo);
+        gl.viewport(0, 0, BLUR_SIZE, BLUR_SIZE);
+        gl.clearColor(0.957, 0.945, 0.871, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        for (let i = 0; i < folders.length; i++) if (i !== focusIdx) drawSingleFolder(i, true);
+        drawAddSlot(1.0 - blurE * 0.3);
+        const s1 = (0.85 * blurE) / BLUR_SIZE, s2 = (1.45 * blurE) / BLUR_SIZE, s3 = (2.05 * blurE) / BLUR_SIZE;
+        runBlurPass(fboA.tex, fboB.fbo, BLUR_SIZE, BLUR_SIZE, s1, 0, 0);
+        runBlurPass(fboB.tex, fboA.fbo, BLUR_SIZE, BLUR_SIZE, 0, s1, 0);
+        runBlurPass(fboA.tex, fboB.fbo, BLUR_SIZE, BLUR_SIZE, s2, 0, 0);
+        runBlurPass(fboB.tex, fboA.fbo, BLUR_SIZE, BLUR_SIZE, 0, s2, 0);
+        runBlurPass(fboA.tex, fboB.fbo, BLUR_SIZE, BLUR_SIZE, s3, 0, 0);
+        runBlurPass(fboB.tex, null, canvas.width, canvas.height, 0, s3, 0.42 * blurE);
+        drawSingleFolder(focusIdx, false);
+        return;
+      }
+      for (let i = 0; i < folders.length; i++) if (folders[i].key !== lpFolderKey) drawSingleFolder(i, false);
+      drawAddSlot(1.0);
+      if (lpFolderKey) {
+        const li = getFolderIndexByKey(lpFolderKey);
+        if (li >= 0) drawSingleFolder(li, false);
+      }
+    }
+
+    if (gridE < 0.45) renderFoldersPass();
+
+    // PASS B: O(1) Pooled 3D Magazine Cards
+    const activeFolder = getFolderByKey(openFolderKey);
+    const activeList = activeFolder ? (postsMap.get(activeFolder.key) || []) : [];
+    if (openE > 0.01 && activeFolder && activeList.length > 0) {
+      const openIdx = Math.max(0, getFolderIndexByKey(openFolderKey));
+      const home = getSlotHomePos(openIdx);
+      const colX = Math.min(halfW * 0.47, 0.82);
+      const activeIndices = new Set();
+      for (let rel = -1; rel <= 3; rel++) {
+        const idx = activeCardIdx + rel;
+        if (idx >= 0 && idx < activeList.length) activeIndices.add(idx);
+      }
+      if (gridE > 0.01) {
+        const firstRow = Math.max(0, Math.floor((gridScroll - 1.0) / GRID_ROW_STEP));
+        for (let r = firstRow; r < firstRow + 4; r++) {
+          for (let c = 0; c < 2; c++) {
+            const idx = r * 2 + c;
+            if (idx >= 0 && idx < activeList.length && activeIndices.size < 10) activeIndices.add(idx);
+          }
+        }
+      }
+
+      const cardH = Math.min(halfH * 1.06, 2.34), cardW = cardH * 0.80;
+      const gridW = Math.min(halfW * 0.82, 1.44);
+      const stackCenterY = 0.24;
+      const poolQueue = [];
+
+      for (const idx of activeIndices) {
+        const post = activeList[idx];
+        const rel = idx - activeCardIdx;
+        const isFront = (idx === activeCardIdx);
+        const effRel = rel - stackSwipeOffset;
+        const hShiftStack = (1 - gridE) * horizSwipeOffset;
+        let stX = hShiftStack * 0.85 * (isFront ? 1.0 : 0.45);
+        let stY = stackCenterY, stZ = 0.35, stRx = edgeRubber * 0.25, stRy = deskTiltX * 0.14 + hShiftStack * 0.32, stRz = -hShiftStack * 0.06;
+        let stScale = 1.0, stAlpha = 1.0, stBend = 0;
+
+        if (effRel < 0) {
+          const p = Math.min(1.2, -effRel);
+          stY = stackCenterY + p * 1.50; stZ = 0.35 + p * 0.42; stRx = -p * 0.56; stBend = p * 0.42;
+          stScale = 1.0 - p * 0.08; stAlpha = Math.max(0, 1.0 - p * 1.18);
+        } else {
+          const depth = Math.min(3.4, effRel);
+          stY = stackCenterY - depth * 0.085; stZ = 0.35 - depth * 0.34;
+          stRx = depth * 0.038 + edgeRubber * 0.22; stScale = 1.0 - depth * 0.055;
+          stAlpha = depth > 2.6 ? Math.max(0, 1.0 - (depth - 2.6) * 1.25) : 1.0;
+          if (isFront && stackSwipeOffset < 0) stBend = stackSwipeOffset * 0.24;
+        }
+        if (isFront && flipE > 0.001) {
+          stRy += flipE * Math.PI; stZ += Math.sin(flipE * Math.PI) * 0.52 + flipE * 0.14;
+          stY += flipE * 0.05; stScale += flipE * 0.03;
+        } else if (!isFront && flipE > 0.001) {
+          stZ -= flipE * 0.28; stAlpha *= (1.0 - flipE * 0.45);
+        }
+
+        const gRow = Math.floor(idx / 2), gCol = idx % 2;
+        const gHoriz = gridE * (horizSwipeOffset * 1.45 + gridSlideX);
+        const gX = (gCol === 0 ? -colX : colX) + gHoriz;
+        const gY = getGridTopY() - gRow * GRID_ROW_STEP + gridScroll;
+        const gZ = -0.35, gScale = gridW / cardW;
+        const gVis = smoothstep((gY - (-halfH - 0.6)) / 0.5) * smoothstep(((halfH + 0.5) - gY) / 0.5);
+
+        const focusBoostZ = isFront ? Math.sin(gridE * Math.PI) * 0.44 : 0;
+        const swirlTiltY = Math.sin(gridE * Math.PI) * (gCol === 0 ? 0.22 : -0.22);
+        const gridSwipeYaw = Math.max(-0.28, Math.min(0.28, gHoriz * 0.14));
+
+        const mx = lerp(stX, gX, gridE), my = lerp(stY, gY, gridE), mz = lerp(stZ, gZ, gridE) + focusBoostZ;
+        const mRx = lerp(stRx, 0.02 + gridTiltSmoothed, gridE), mRy = lerp(stRy, gridSwipeYaw, gridE) + swirlTiltY;
+        const mRz = lerp(stRz, 0, gridE), mScale = lerp(stScale, gScale, gridE), mAlpha = lerp(stAlpha, gVis, gridE), mBend = lerp(stBend, 0, gridE);
+
+        const launchT = openE * relayScale;
+        const rIdx = Math.max(0, getFolderIndexByKey(relayPocketKey));
+        const anchor = relay ? getMiniShelfPos(rIdx, gridE) : home;
+        const fx = lerp(anchor.x, mx, launchT);
+        const fy = lerp(anchor.y + 0.14, my, launchT) + Math.sin(launchT * Math.PI) * 0.42;
+        const fz = lerp(0.06, mz, launchT);
+        const fScale = lerp(0.34, mScale, launchT);
+        const fRx = lerp(-0.34, mRx, launchT);
+        const fAlpha = mAlpha * smoothstep(launchT * 1.4);
+
+        if (fAlpha > 0.01) {
+          poolQueue.push({ idx, x: fx, y: fy, z: fz, rx: fRx, ry: mRy, rz: mRz, w: cardW * fScale, h: cardH * fScale, alpha: fAlpha, bend: mBend, post, backTex: (isFront && flipE > 0.15) ? getCardBackTex(post, activeFolder) : null });
+        }
+      }
+
+      poolQueue.sort((a, b) => a.z - b.z);
+      for (let i = 0; i < poolQueue.length; i++) {
+        const c = poolQueue[i];
+        const shAlpha = c.alpha * Math.max(0.08, 0.22 - c.z * 0.06);
+        drawObj({ x: c.x + 0.05, y: c.y - 0.09, z: c.z - 0.12, w: c.w * 1.06, h: c.h * 1.04, mode: 0, alpha: shAlpha, frontOnly: true });
+        drawObj({ x: c.x, y: c.y, z: c.z, rx: c.rx, ry: c.ry, rz: c.rz, w: c.w, h: c.h, d: 0.032, bend: c.bend, tex: getCardFrontTex(c.post, c.idx, activeFolder), backTex: c.backTex, mode: 1, alpha: c.alpha, radius: 0.055 });
+      }
+    }
+
+    if (gridE >= 0.45) renderFoldersPass();
+
+    // PASS C: Fast Multi-Flick Cards + Catch & Settle Projectiles
+    for (let i = flyingOutCards.length - 1; i >= 0; i--) {
+      const fc = flyingOutCards[i];
+      fc.x += fc.vx; fc.y += fc.vy; fc.z += fc.vz; fc.rx -= 0.06; fc.alpha -= 0.065;
+      if (fc.alpha <= 0.01 || fc.y > halfH + 1.5) { flyingOutCards.splice(i, 1); continue; }
+      drawObj({ x: fc.x, y: fc.y, z: fc.z, rx: fc.rx, ry: fc.ry, rz: fc.rz, w: 1.80, h: 2.25, d: 0.03, bend: fc.bend, tex: getCardFrontTex(fc.post, fc.idx, fc.folder), mode: 1, alpha: fc.alpha, radius: 0.055 });
+    }
+    for (let i = projectileCards.length - 1; i >= 0; i--) {
+      const pr = projectileCards[i];
+      const dstIdx = getFolderIndexByKey(pr.folderKey);
+      const dstF = folders[dstIdx];
+      if (!dstF) { projectileCards.splice(i, 1); continue; }
+      pr.t += dt / pr.dur;
+      const p = Math.min(1, pr.t), pe = smoothstep(p);
+      const dstPos = (viewState === 'folders') ? getSlotHomePos(dstIdx) : getMiniShelfPos(dstIdx, gridE);
+      const dstScale = (viewState === 'folders') ? 0.56 : 0.30;
+      if (p > 0.38 && p < 0.96) {
+        const fa = getFolderAnim(pr.folderKey);
+        fa.catchPocketOpen = Math.max(fa.catchPocketOpen, Math.sin(((p - 0.38) / 0.58) * Math.PI) * 0.85);
+      }
+      const px = lerp(pr.startX, dstPos.x, pe);
+      const py = lerp(pr.startY, dstPos.y + 0.14, pe) + Math.sin(p * Math.PI) * (pr.isMove ? 0.65 : 0.35);
+      const pz = lerp(pr.startZ, 0.18, pe);
+      const sc = lerp(pr.isMove ? 0.95 : 0.82, dstScale, pe);
+      const a = p > 0.82 ? (1.0 - (p - 0.82) / 0.18) : 1.0;
+      drawObj({ x: px, y: py, z: pz, rx: lerp(-0.3, 0.25, pe), ry: (1 - pe) * 0.6, rz: Math.sin(p * Math.PI) * -0.22, w: 1.62 * sc, h: 2.02 * sc, d: 0.026, bend: Math.sin(p * Math.PI) * 0.22, tex: getCardFrontTex(pr.post, 0, dstF), mode: 1, alpha: a, radius: 0.06 });
+      if (pr.t >= 1) { pr.onCatch(); projectileCards.splice(i, 1); }
+    }
+
+    rafId = requestAnimationFrame(renderFrame);
+  }
+
+  return {
+    isSupported: () => (inited ? supported : initWebGL()),
+    isActive: () => visible,
+    setVisible(show) {
+      if (show && !initWebGL()) return;
+      visible = !!show;
+      if (stage) stage.classList.toggle('active', visible);
+      if (visible) {
+        resize();
+        syncData();
+        if (rafId === null) { prevNow = performance.now(); rafId = requestAnimationFrame(renderFrame); }
+      } else {
+        window.__isAnimating3D = false;
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+      }
+    },
+    syncData,
+    closeFolder,
+    switchToStack,
+    switchToGrid,
+    toggleTopDrawer,
+    selectFolderFromDrawer(k) { closeTopDrawer(); if (k !== openFolderKey) switchFolderSmoothly(k); },
+    openSearchAllMode() {
+      setPostViewMode('all');
+      setTimeout(() => { const el = document.getElementById('psGlobalSearchInput'); if (el) el.focus(); }, 80);
+    },
+    openAddForCurrentFolder() {
+      const f = getFolderByKey(openFolderKey);
+      if (f) openPostSaveModal({ folderId: f.id, isPrivate: f.isPrivate });
+      else openPostSaveModal();
+    },
+    flipCardFront() { closeMovePicker(); targetCardFlipT = 0; nativeHaptic('card_flip'); updateRightDots(); },
+    openActiveExternal() {
+      const list = postsMap.get(openFolderKey) || [];
+      const p = list[activeCardIdx];
+      if (p) nativeOpenExternalUrl(p.url);
+    },
+    editActivePost() {
+      const f = getFolderByKey(openFolderKey);
+      const list = f ? (postsMap.get(f.key) || []) : [];
+      const p = list[activeCardIdx];
+      if (f && p) openPostSaveModal({ editId: p.id, isPrivate: f.isPrivate });
+    },
+    openMovePicker,
+    closeMovePicker,
+    confirmMoveToFolder,
+    deleteActivePost() {
+      const f = getFolderByKey(openFolderKey);
+      const list = f ? (postsMap.get(f.key) || []) : [];
+      const p = list[activeCardIdx];
+      if (f && p) {
+        closeMovePicker();
+        targetCardFlipT = 0;
+        askDeletePost(p.id, f.isPrivate);
+      }
+    },
+    triggerFlyIn,
+    invalidatePhotoCache() {
+      if (!gl) return;
+      for (const [k, tex] of cardTexCache.entries()) {
+        if (k.includes('_ph0')) { gl.deleteTexture(tex); cardTexCache.delete(k); }
+      }
+    },
+    previewEditingFolder(folderId, isPrivate, patch) {
+      const fKey = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
+      const f = folders.find(x => x.key === fKey);
+      if (!f || !patch) return;
+      const styleChanged = patch.style && f.style !== patch.style;
+      if (patch.name) f.name = patch.name;
+      if (patch.icon) f.icon = patch.icon;
+      if (patch.tone) f.tone = patch.tone;
+      if (patch.style) f.style = patch.style;
+      if (styleChanged) getFolderAnim(fKey).peekFlipT = 0;
+    },
+    onFolderModalClosed(folderId, isPrivate, styleChanged) {
+      lpMenuOpen = false;
+      lpDragging = false;
+      lpFolderKey = '';
+      if (folderId && styleChanged) {
+        const fKey = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
+        getFolderAnim(fKey).peekFlipT = 0;
+      }
+      if (visible) syncData();
+    },
+    handleBack() {
+      if (!visible) return false;
+      if (movePickerOpen) { closeMovePicker(); return true; }
+      if (topDrawerOpen) { closeTopDrawer(); return true; }
+      if (viewState === 'stack' && targetCardFlipT > 0.5) { targetCardFlipT = 0; updateRightDots(); return true; }
+      if (viewState !== 'folders') { closeFolder(); return true; }
+      return false;
+    }
+  };
+})();
 
 function showBarDetail(dateStr, cnt, sum) { nativeHaptic('tick'); selectedBarInfo = `📅 ${dateStr.length>=10?dateStr.slice(5):dateStr} 共 ${cnt} 件 ($${sum.toLocaleString()})`; renderScreen(); }
 function setChartMode(m) { nativeHaptic('tick'); chartMode = m; selectedBarInfo = ''; renderScreen(); }
@@ -17174,8 +20273,9 @@ async function saveCollectible() {
           if (Array.isArray(data.events)) events = mergeServerListPreservingPending(normalizeServerEvents(data.events), events, getPendingBgEntityIds('event'), false);
           if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
           if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
+          if (data.syncRev) updateVaultSyncRev(data.syncRev, false);
           if (Array.isArray(data.posts)) sharedPosts = mergeServerListPreservingPending(data.posts, sharedPosts, getPendingBgEntityIds('post'), true);
-          if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
+          if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = applyLocalSharedFolderPrefs(data.postFolders);
           if (Array.isArray(data.experiences)) experiences = mergeServerListPreservingPending(data.experiences, experiences, getPendingBgEntityIds('experience'), true);
           if (Array.isArray(data.experienceCategories) && data.experienceCategories.length > 0) experienceCategories = data.experienceCategories;
           const latestSaved = items[items.length - 1];
@@ -17210,24 +20310,77 @@ function openCloudModal() {
 }
 function closeCloudModal() { document.getElementById('cloudModal').classList.remove('open'); }
 
+function applyCloudSyncPayload(data, isFullSync) {
+  let changed = false;
+  if (data.syncRev) updateVaultSyncRev(data.syncRev, !!isFullSync);
+  if (data.unchanged) return false;
+
+  if (Array.isArray(data.items)) {
+    items = normalizeServerItems(data.items);
+    changed = true;
+  }
+  if (Array.isArray(data.brands) && data.brands.length > 0) {
+    cloudBrands = data.brands;
+  }
+  if (Array.isArray(data.diaries)) {
+    diaries = data.diaries;
+    changed = true;
+  } else if (Array.isArray(data.deltaDiaries) || Array.isArray(data.deletedDiaryIds)) {
+    const delSet = new Set((data.deletedDiaryIds || []).map(String));
+    const map = new Map();
+    (diaries || []).forEach(d => { if (!delSet.has(String(d.id))) map.set(String(d.id), d); });
+    (data.deltaDiaries || []).forEach(d => map.set(String(d.id), d));
+    diaries = Array.from(map.values());
+    changed = true;
+  }
+  if (Array.isArray(data.events)) {
+    events = normalizeServerEvents(data.events);
+    changed = true;
+  }
+  if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) {
+    eventCategories = data.eventCategories;
+  }
+  if (data.milestones) {
+    milestones = normalizeServerMilestones(data.milestones);
+    changed = true;
+  }
+  if (Array.isArray(data.posts)) {
+    sharedPosts = data.posts;
+    changed = true;
+  } else if (Array.isArray(data.deltaPosts) || Array.isArray(data.deletedPostIds)) {
+    const delSet = new Set((data.deletedPostIds || []).map(String));
+    const map = new Map();
+    (sharedPosts || []).forEach(p => { if (!delSet.has(String(p.id))) map.set(String(p.id), p); });
+    (data.deltaPosts || []).forEach(p => map.set(String(p.id), p));
+    sharedPosts = Array.from(map.values()).sort((a, b) => String(b.savedAt || b.id || '').localeCompare(String(a.savedAt || a.id || '')));
+    changed = true;
+  }
+  if (Array.isArray(data.postFolders) && data.postFolders.length > 0) {
+    sharedPostFolders = applyLocalSharedFolderPrefs(data.postFolders);
+    changed = true;
+  }
+  if (Array.isArray(data.experiences)) {
+    experiences = data.experiences;
+    changed = true;
+  }
+  if (Array.isArray(data.experienceCategories) && data.experienceCategories.length > 0) {
+    experienceCategories = data.experienceCategories;
+  }
+  if (data.sharedMemo && typeof applyCloudSharedMemo === 'function') {
+    applyCloudSharedMemo(data.sharedMemo);
+    changed = true;
+  }
+  return changed;
+}
+
 async function triggerDirectSync() {
   if (!gasUrl) { showAutoPopup('❌', '資料更新失敗', '請先點選隔壁 ☁️ 貼上雲端網址', 0); return; }
   const syncBtn = document.getElementById('topSyncBtn'); if (syncBtn) syncBtn.classList.add('spinning');
   showAutoPopup('🔄', '資料更新中...', '正在同步收藏、日記與行事曆', 0);
   try {
-    const data = await fetchCloudJsonWithRetry(gasUrl + '?t=' + Date.now(), {}, 25000);
+    const data = await fetchCloudJsonWithRetry(gasUrl + '?forceFull=1&t=' + Date.now(), {}, 25000);
     if (data.status === 'success' && Array.isArray(data.items)) {
-      items = normalizeServerItems(data.items);
-      if (Array.isArray(data.brands) && data.brands.length > 0) cloudBrands = data.brands;
-      if (Array.isArray(data.diaries)) diaries = data.diaries;
-      if (Array.isArray(data.events)) events = normalizeServerEvents(data.events);
-      if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
-      if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
-      if (Array.isArray(data.posts)) sharedPosts = data.posts;
-      if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
-      if (Array.isArray(data.experiences)) experiences = data.experiences;
-      if (Array.isArray(data.experienceCategories) && data.experienceCategories.length > 0) experienceCategories = data.experienceCategories;
-      if (data.sharedMemo && typeof applyCloudSharedMemo === 'function') applyCloudSharedMemo(data.sharedMemo);
+      applyCloudSyncPayload(data, true);
       saveLocal(); renderScreen();
       nativeHaptic('confirm');
       const unreadCnt = getUnreadDiaries().length;
@@ -17243,28 +20396,23 @@ async function triggerDirectSync() {
 async function silentStartupSync() {
   if (!gasUrl || isBgCloudSyncBusy()) return;
   try {
-    const prevSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles) + '|' + JSON.stringify(sharedPosts) + '|' + JSON.stringify(sharedPostFolders) + '|' + JSON.stringify(experiences);
-    const data = await fetchCloudJsonWithRetry(gasUrl + '?t=' + Date.now(), {}, 20000, 1);
+    const useDelta = vaultSyncRev > 0 && items.length > 0 && (Date.now() - vaultLastFullSyncAt) < 12 * 3600 * 1000;
+    const reqUrl = useDelta
+      ? `${gasUrl}?since=${encodeURIComponent(vaultSyncRev)}&granular=1&t=${Date.now()}`
+      : `${gasUrl}?t=${Date.now()}`;
+    const data = await fetchCloudJsonWithRetry(reqUrl, {}, 20000, 1);
     if (isBgCloudSyncBusy()) return;
-    if (data.status === 'success' && Array.isArray(data.items)) {
-      const nextItems = normalizeServerItems(data.items);
-      const nextDiaries = Array.isArray(data.diaries) ? data.diaries : diaries;
-      const nextEvents = Array.isArray(data.events) ? normalizeServerEvents(data.events) : events;
-      if (Array.isArray(data.brands) && data.brands.length > 0) cloudBrands = data.brands;
-      if (Array.isArray(data.eventCategories) && data.eventCategories.length > 0) eventCategories = data.eventCategories;
-      if (data.milestones) milestones = normalizeServerMilestones(data.milestones);
-      if (Array.isArray(data.posts)) sharedPosts = data.posts;
-      if (Array.isArray(data.postFolders) && data.postFolders.length > 0) sharedPostFolders = data.postFolders;
-      if (Array.isArray(data.experiences)) experiences = data.experiences;
-      if (Array.isArray(data.experienceCategories) && data.experienceCategories.length > 0) experienceCategories = data.experienceCategories;
-      if (data.sharedMemo && typeof applyCloudSharedMemo === 'function') applyCloudSharedMemo(data.sharedMemo);
-      items = nextItems;
-      diaries = nextDiaries;
-      events = nextEvents;
-      saveLocal();
-      const nextSnapshot = JSON.stringify(items) + '|' + JSON.stringify(diaries) + '|' + JSON.stringify(events) + '|' + JSON.stringify(eventCategories) + '|' + JSON.stringify(milestones) + '|' + JSON.stringify(coupleProfiles) + '|' + JSON.stringify(sharedPosts) + '|' + JSON.stringify(sharedPostFolders) + '|' + JSON.stringify(experiences);
-      if (prevSnapshot !== nextSnapshot && activeTab !== 'diary' && activeTab !== 'add') {
-        renderScreen();
+    if (data && data.status === 'success') {
+      if (data.unchanged) {
+        if (data.syncRev) updateVaultSyncRev(data.syncRev, false);
+        return;
+      }
+      const didChange = applyCloudSyncPayload(data, !data.delta);
+      if (didChange) {
+        saveLocal();
+        if (!window.__isAnimating3D && activeTab !== 'diary' && activeTab !== 'add') {
+          renderScreen();
+        }
       }
     }
   } catch (e) {}
@@ -18991,7 +22139,8 @@ initDockScrubEngine();
 initHomeHeroParallax();
 window.addEventListener('resize', () => positionDockLiquidSlider(true));
 setTimeout(() => positionDockLiquidSlider(true), 60);
-idbLoadAllPrivateThumbs();
+idbHydrateVaultOnBoot();
+idbPrewarmVisiblePrivateThumbs(12);
 initNativeV4Hooks();
 setTimeout(silentStartupSync, 350);
 </script>
