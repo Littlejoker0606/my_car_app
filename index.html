@@ -4794,7 +4794,14 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 5.0.1 · 最新</span><span class="cl-date">2026/12/26</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 5.0.2 · 最新</span><span class="cl-date">2026/12/26</span></div>
+          <ul class="cl-list">
+            <li>大幅升級全 3D 貼文引擎文字與照片清晰度至旗艦 QHD+ 視網膜等級：開啟 WebGL 2.0、解除畫布 DPR 上限（支援至 3.5× 原生解析度）、主卡與背面升級 2×（1024×1280）超清離屏繪製、資料夾 2× 繪製，並導入三線性 Mipmap、8× 非等向過濾與 `highp` 著色精度</li>
+            <li>3D 雜誌卡 Google Drive 封面縮圖同步升級為 `=w1000` 高清節點，並微調紙面高光讓深藍標題字體像原生 HTML 一樣銳利紮實</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 5.0.1</span><span class="cl-date">2026/12/26</span></div>
           <ul class="cl-list">
             <li>修正全 3D 貼文舞台在長螢幕旗艦手機（S25 / S26 Ultra）上資料夾與卡片寬度過大重疊的問題，全面改採即時視角寬高比與景深透視比例自適應計算（涵蓋雙欄資料夾、層疊主卡、展開雙欄格線、底部迷你切換列與長按浮空編輯）</li>
             <li>修正 3D 雜誌卡片內 Google Drive 貼文縮圖因 WebGL 跨網域權限而顯示預設圖示的問題，自動改由支援 CORS 的直連節點載入並防汙染檢測，完整呈現真實收藏封面</li>
@@ -5170,7 +5177,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 / v4.5 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '5.0.1';
+const APP_WEB_VERSION = '5.0.2';
 let posts3DEngineEnabled = localStorage.getItem('vault_posts_3d_engine_v1') !== '0';
 function togglePosts3DEngine() {
   posts3DEngineEnabled = !posts3DEngineEnabled;
@@ -18417,13 +18424,14 @@ const PS3D = (() => {
   let rafId = null;
 
   let stage, canvas, gl;
+  let isWebGL2 = false, anisoExt = null, maxAniso = 0;
   let hdrFolders, hdrOpen, totalSubEl, openTitleEl, openCountEl, rightDotsEl;
   let cardBackBar, moveSheet, moveGrid, topDrawer, dropChev, gridPosPill, btnStack, btnGrid;
 
   // WebGL programs & buffers
   let prog, loc, blurProg, bLoc, cardMesh, fsQuadBuf, fboA, fboB;
   const BLUR_SIZE = 192;
-  const MAX_CARD_TEX = 36;
+  const MAX_CARD_TEX = 28;
   const MAX_IMG_CACHE = 64;
   const cardTexCache = new Map();
   const backTexCache = new Map();
@@ -18467,7 +18475,7 @@ const PS3D = (() => {
   let lpBlurT = 0;
   let lpDragX = 0, lpDragY = 0, lpDragVx = 0, lpDragVy = 0;
 
-  let W = 412, H = 915, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 412, H = 915, DPR = Math.min(window.devicePixelRatio || 1, 3.5);
   const CAM_Z = 6.2, FOV = 38 * Math.PI / 180;
   let halfH = CAM_Z * Math.tan(FOV / 2), halfW = halfH * (412 / 915);
   let projMat = null;
@@ -18599,8 +18607,8 @@ const PS3D = (() => {
     const mDrive = src.match(/[?&]id=([a-zA-Z0-9_-]{10,})/) || src.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
     if (mDrive && mDrive[1]) {
       const id = mDrive[1];
-      candidates.push('https://lh3.googleusercontent.com/d/' + id + '=w600');
-      candidates.push('https://lh3.googleusercontent.com/d/' + id + '=s600');
+      candidates.push('https://lh3.googleusercontent.com/d/' + id + '=w1000');
+      candidates.push('https://lh3.googleusercontent.com/d/' + id + '=s1000');
     }
     if (!candidates.includes(src)) candidates.push(src);
     return candidates;
@@ -18710,10 +18718,15 @@ const PS3D = (() => {
     return false;
   }
 
-  function paintMagazineFront(post, idxInList, folder, totalCount) {
+  function paintMagazineFront(post, idxInList, folder, totalCount, texScale = 2) {
     const CW = 512, CH = 640;
-    paintCanvas.width = CW; paintCanvas.height = CH;
+    const sc = texScale >= 2 ? 2 : 1;
+    paintCanvas.width = CW * sc; paintCanvas.height = CH * sc;
     const c = pctx;
+    c.setTransform(sc, 0, 0, sc, 0, 0);
+    c.imageSmoothingEnabled = true;
+    c.imageSmoothingQuality = 'high';
+    if ('textRendering' in c) c.textRendering = 'geometricPrecision';
     const cp = getFolderColorPack(folder);
     const numStr = String(idxInList + 1).padStart(2, '0');
     const totStr = String(Math.max(1, totalCount)).padStart(2, '0');
@@ -18845,9 +18858,13 @@ const PS3D = (() => {
   }
 
   function paintMagazineBack(post, folder) {
-    const CW = 512, CH = 640;
-    paintCanvas.width = CW; paintCanvas.height = CH;
+    const CW = 512, CH = 640, sc = 2;
+    paintCanvas.width = CW * sc; paintCanvas.height = CH * sc;
     const c = pctx;
+    c.setTransform(sc, 0, 0, sc, 0, 0);
+    c.imageSmoothingEnabled = true;
+    c.imageSmoothingQuality = 'high';
+    if ('textRendering' in c) c.textRendering = 'geometricPrecision';
     const cp = getFolderColorPack(folder);
     const author = formatAuthorDisplay(post.author);
     const dateStr = String(post.savedAt || '');
@@ -18894,9 +18911,10 @@ const PS3D = (() => {
   }
 
   function paintFolderBack(folder) {
-    const CW = 384, CH = 320;
-    paintCanvas.width = CW; paintCanvas.height = CH;
+    const CW = 384, CH = 320, sc = 2;
+    paintCanvas.width = CW * sc; paintCanvas.height = CH * sc;
     const c = pctx;
+    c.setTransform(sc, 0, 0, sc, 0, 0);
     const cp = getFolderColorPack(folder);
     c.clearRect(0, 0, CW, CH);
     c.fillStyle = cp.tab;
@@ -18911,9 +18929,13 @@ const PS3D = (() => {
   }
 
   function paintFolderFront(folder, count) {
-    const CW = 384, CH = 240;
-    paintCanvas.width = CW; paintCanvas.height = CH;
+    const CW = 384, CH = 240, sc = 2;
+    paintCanvas.width = CW * sc; paintCanvas.height = CH * sc;
     const c = pctx;
+    c.setTransform(sc, 0, 0, sc, 0, 0);
+    c.imageSmoothingEnabled = true;
+    c.imageSmoothingQuality = 'high';
+    if ('textRendering' in c) c.textRendering = 'geometricPrecision';
     const [tr, tg, tb] = getFolderColorPack(folder).glass;
     c.clearRect(0, 0, CW, CH);
     const grad = c.createLinearGradient(0, 0, CW, CH);
@@ -18950,9 +18972,11 @@ const PS3D = (() => {
   }
 
   function paintAddFolderCard() {
-    const CW = 384, CH = 300;
-    paintCanvas.width = CW; paintCanvas.height = CH;
+    const CW = 384, CH = 300, sc = 2;
+    paintCanvas.width = CW * sc; paintCanvas.height = CH * sc;
     const c = pctx;
+    c.setTransform(sc, 0, 0, sc, 0, 0);
+    if ('textRendering' in c) c.textRendering = 'geometricPrecision';
     c.clearRect(0, 0, CW, CH);
     c.fillStyle = 'rgba(250, 249, 240, 0.72)';
     drawRoundedRectPath(c, 12, 24, CW - 24, CH - 36, 32); c.fill();
@@ -18973,9 +18997,19 @@ const PS3D = (() => {
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcCanvas);
+    const w = srcCanvas.width || 0, h = srcCanvas.height || 0;
+    const isPOT = w > 0 && h > 0 && (w & (w - 1)) === 0 && (h & (h - 1)) === 0;
+    if (isWebGL2 || isPOT) {
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    } else {
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    }
+    if (anisoExt && maxAniso > 1) {
+      gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, maxAniso);
+    }
     return tex;
   }
 
@@ -18993,11 +19027,12 @@ const PS3D = (() => {
     return entry;
   }
 
-  function getCardFrontTex(post, idxInList, folder) {
+  function getCardFrontTex(post, idxInList, folder, texScale = 2) {
     const list = postsMap.get(folder.key) || [];
+    const sc = texScale >= 2 ? 2 : 1;
     const src = getPostThumbSrc(post, folder.isPrivate);
     const hasReadyImg = (src && thumbImgCache.get(src)?.state === 'ok') ? 1 : 0;
-    const key = `${post.id}|${folder.key}|${folder.style}|${folder.tone}|${idxInList}|${list.length}|${post.title}|_ph${hasReadyImg}`;
+    const key = `${post.id}|${folder.key}|${folder.style}|${folder.tone}|${idxInList}|${list.length}|${post.title}|_ph${hasReadyImg}|_s${sc}`;
     if (cardTexCache.has(key)) {
       const t = cardTexCache.get(key); cardTexCache.delete(key); cardTexCache.set(key, t); return t;
     }
@@ -19005,7 +19040,7 @@ const PS3D = (() => {
       const old = cardTexCache.keys().next().value;
       gl.deleteTexture(cardTexCache.get(old)); cardTexCache.delete(old);
     }
-    const painted = paintMagazineFront(post, idxInList, folder, list.length);
+    const painted = paintMagazineFront(post, idxInList, folder, list.length, sc);
     const tex = uploadTex(painted.canvas);
     cardTexCache.set(key, tex);
     return tex;
@@ -19067,9 +19102,17 @@ const PS3D = (() => {
     btnGrid = document.getElementById('ps3dBtnGrid');
     if (!stage || !canvas) { supported = false; return false; }
 
-    gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true })
-      || canvas.getContext('experimental-webgl');
+    gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true });
+    isWebGL2 = !!gl;
+    if (!gl) {
+      gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true })
+        || canvas.getContext('experimental-webgl');
+    }
     if (!gl) { supported = false; return false; }
+    anisoExt = gl.getExtension('EXT_texture_filter_anisotropic')
+      || gl.getExtension('MOZ_EXT_texture_filter_anisotropic')
+      || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+    maxAniso = anisoExt ? Math.min(8, gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 4) : 0;
 
     const VS_SRC = `
       attribute vec3 aPos; attribute vec3 aNorm; attribute vec2 aUV;
@@ -19087,7 +19130,7 @@ const PS3D = (() => {
         gl_Position = uProj * wp;
       }`;
     const FS_SRC = `
-      precision mediump float;
+      precision highp float;
       uniform sampler2D uTex; uniform sampler2D uBackTex;
       uniform int uMode; uniform int uHasBack;
       uniform float uAlpha; uniform float uRadius; uniform vec2 uAspect; uniform float uGlow;
@@ -19108,7 +19151,7 @@ const PS3D = (() => {
         vec3 L = normalize(vec3(-0.32, 0.55, 0.85));
         vec3 V = normalize(vec3(0.0, 0.0, 6.2) - vWorldPos);
         vec3 H = normalize(L + V);
-        float diff = max(dot(N, L), 0.0) * 0.24 + 0.82;
+        float diff = max(dot(N, L), 0.0) * 0.16 + 0.87;
         float spec = pow(max(dot(N, H), 0.0), 32.0) * 0.20;
         if (uMode == 1) {
           if (vFace > 0.5) {
@@ -19117,7 +19160,7 @@ const PS3D = (() => {
             float mask = 1.0 - smoothstep(-0.008, 0.008, d);
             if (mask < 0.01) discard;
             vec4 tex = texture2D(uTex, vec2(vUV.x, 1.0 - vUV.y));
-            vec3 col = tex.rgb * diff + vec3(spec) + vec3(uGlow * 0.08);
+            vec3 col = tex.rgb * diff + vec3(spec * 0.42) + vec3(uGlow * 0.08);
             float a = tex.a * mask * uAlpha;
             gl_FragColor = vec4(col * a, a);
           } else if (vFace < -0.5) {
@@ -19125,7 +19168,7 @@ const PS3D = (() => {
             float d = sdRoundBox(p, uAspect * 0.5, uRadius);
             float mask = 1.0 - smoothstep(-0.008, 0.008, d);
             if (mask < 0.01) discard;
-            vec3 col = (uHasBack == 1) ? (texture2D(uBackTex, vec2(vUV.x, 1.0 - vUV.y)).rgb * diff + vec3(spec * 0.7)) : (vec3(0.92, 0.89, 0.81) * diff);
+            vec3 col = (uHasBack == 1) ? (texture2D(uBackTex, vec2(vUV.x, 1.0 - vUV.y)).rgb * diff + vec3(spec * 0.42)) : (vec3(0.92, 0.89, 0.81) * diff);
             float a = mask * uAlpha;
             gl_FragColor = vec4(col * a, a);
           } else {
@@ -19262,7 +19305,7 @@ const PS3D = (() => {
     const r = stage.getBoundingClientRect();
     if (r.width < 100 || r.height < 100) return;
     W = r.width; H = r.height;
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, 3.5);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     gl.viewport(0, 0, canvas.width, canvas.height);
     halfH = CAM_Z * Math.tan(FOV / 2);
@@ -20035,9 +20078,9 @@ const PS3D = (() => {
           const pw1 = fw * 0.52, ph1 = pw1 * 1.25;
           const pw0 = fw * 0.54, ph0 = pw0 * 1.25;
           if (fPosts.length > 1) {
-            drawObj({ x: fx - fw * 0.115, y: fy + fh * 0.15 + peekLift, z: fz - fh * 0.012, rx, ry: ry + flipRot, rz: rz + 0.09, w: pw1, h: ph1, d: 0.014, tex: getCardFrontTex(p1, 1, f), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
+            drawObj({ x: fx - fw * 0.115, y: fy + fh * 0.15 + peekLift, z: fz - fh * 0.012, rx, ry: ry + flipRot, rz: rz + 0.09, w: pw1, h: ph1, d: 0.014, tex: getCardFrontTex(p1, 1, f, 1), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
           }
-          drawObj({ x: fx + fw * 0.105, y: fy + fh * 0.17 + peekLift * 1.15, z: fz + fh * 0.012, rx, ry: ry - flipRot, rz: rz - 0.07, w: pw0, h: ph0, d: 0.014, tex: getCardFrontTex(p0, 0, f), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
+          drawObj({ x: fx + fw * 0.105, y: fy + fh * 0.17 + peekLift * 1.15, z: fz + fh * 0.012, rx, ry: ry - flipRot, rz: rz - 0.07, w: pw0, h: ph0, d: 0.014, tex: getCardFrontTex(p0, 0, f, 1), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
         }
       }
 
