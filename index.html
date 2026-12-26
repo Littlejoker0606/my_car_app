@@ -2142,9 +2142,9 @@
     overflow-y: auto; scrollbar-width: none; padding-top: 8px;
   }
   .ps3d-grid-pos-pill {
-    position: absolute; right: 14px; bottom: calc(var(--sab) + 92px);
+    position: absolute; left: 16px; bottom: calc(var(--sab) + 96px);
     padding: 4px 10px; border-radius: 999px;
-    background: rgba(13, 27, 42, 0.80); color: var(--cloud-cream-pure);
+    background: rgba(13, 27, 42, 0.82); color: var(--cloud-cream-pure);
     font-size: 11px; font-weight: 800; pointer-events: none; z-index: 11;
     opacity: 0; transition: opacity 0.2s ease;
   }
@@ -4794,7 +4794,14 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 5.0.0 · 最新</span><span class="cl-date">2026/12/26</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 5.0.1 · 最新</span><span class="cl-date">2026/12/26</span></div>
+          <ul class="cl-list">
+            <li>修正全 3D 貼文舞台在長螢幕旗艦手機（S25 / S26 Ultra）上資料夾與卡片寬度過大重疊的問題，全面改採即時視角寬高比與景深透視比例自適應計算（涵蓋雙欄資料夾、層疊主卡、展開雙欄格線、底部迷你切換列與長按浮空編輯）</li>
+            <li>修正 3D 雜誌卡片內 Google Drive 貼文縮圖因 WebGL 跨網域權限而顯示預設圖示的問題，自動改由支援 CORS 的直連節點載入並防汙染檢測，完整呈現真實收藏封面</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 5.0.0</span><span class="cl-date">2026/12/26</span></div>
           <ul class="cl-list">
             <li>階段一寫實海底水族館窗景：搭載 Blender Cycles 10 秒無縫循環珊瑚礁短片、0.5 倍慢速海洋生態、波光粼粼光束焦散與原生陀螺儀 4 層視差</li>
             <li>階段二全 3D 零閃爍貼文引擎：常駐 WebGL 獨立舞台、6 項實體物理動畫、iOS 長按浮起拖曳排序與三段式高斯柔焦自訂選單、方案 A＋B 橫滑與頂部抽屜換夾</li>
@@ -5163,7 +5170,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 / v4.5 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '5.0.0';
+const APP_WEB_VERSION = '5.0.1';
 let posts3DEngineEnabled = localStorage.getItem('vault_posts_3d_engine_v1') !== '0';
 function togglePosts3DEngine() {
   posts3DEngineEnabled = !posts3DEngineEnabled;
@@ -18416,8 +18423,8 @@ const PS3D = (() => {
   // WebGL programs & buffers
   let prog, loc, blurProg, bLoc, cardMesh, fsQuadBuf, fboA, fboB;
   const BLUR_SIZE = 192;
-  const MAX_CARD_TEX = 16;
-  const MAX_IMG_CACHE = 36;
+  const MAX_CARD_TEX = 36;
+  const MAX_IMG_CACHE = 64;
   const cardTexCache = new Map();
   const backTexCache = new Map();
   const folderTexCache = new Map();
@@ -18460,17 +18467,68 @@ const PS3D = (() => {
   let lpBlurT = 0;
   let lpDragX = 0, lpDragY = 0, lpDragVx = 0, lpDragVy = 0;
 
-  let W = 412, H = 760, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 412, H = 915, DPR = Math.min(window.devicePixelRatio || 1, 2);
   const CAM_Z = 6.2, FOV = 38 * Math.PI / 180;
-  let halfH = CAM_Z * Math.tan(FOV / 2), halfW = halfH;
+  let halfH = CAM_Z * Math.tan(FOV / 2), halfW = halfH * (412 / 915);
   let projMat = null;
-  const FOLDER_ROW_STEP = 1.48;
-  const GRID_ROW_STEP = 1.96;
 
   function lerp(a, b, t) { return a + (b - a) * t; }
   function smoothstep(t) { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); }
-  function getFolderTopY() { return halfH - 1.18; }
-  function getGridTopY() { return halfH - 1.38; }
+
+  function getLayoutMetrics() {
+    const pxToWorld = (2 * halfH) / Math.max(200, H);
+    const hdrEl = hdrFolders ? hdrFolders.parentElement : null;
+    const hdrPx = hdrEl ? Math.max(60, hdrEl.offsetHeight || 72) : 72;
+    const dockPx = 92;
+
+    // 1. Folders 2-column grid (at z = 0) — aligned with 16px outer margins & 20px Nordic gutter on 412x915
+    const folderColX = Math.min(halfW * 0.485, 0.80);
+    const folderW = Math.min(halfW * 0.855, 1.32);
+    const folderH = folderW * 0.80;
+    const folderRowStep = folderH * 1.44;
+    const folderTopY = halfH - (hdrPx + 14) * pxToWorld - folderH * 0.64;
+
+    // 2. Bottom mini-shelf in Stack mode (cleanly above floating pill dock, zero neighbor overlap)
+    const miniFolderW = Math.min(halfW * 0.38, 0.50);
+    const miniActiveScale = (miniFolderW * 1.12) / Math.max(0.1, folderW);
+    const miniIdleScale = (miniFolderW * 0.88) / Math.max(0.1, folderW);
+    const miniStep = Math.min(halfW * 0.62, 0.74);
+    const shelfY = -halfH + (dockPx + 48) * pxToWorld;
+
+    // 3. Stack front card (at z = +0.35, accounting for perspective magnification)
+    const perspStack = (CAM_Z - 0.35) / CAM_Z;
+    const visHalfWStack = halfW * perspStack;
+    const availTopY = halfH - (hdrPx + 16) * pxToWorld;
+    const availBotY = shelfY + miniFolderW * 0.62;
+    const availBandH = Math.max(1.2, availTopY - availBotY);
+    const cardW = Math.min(visHalfWStack * 1.66, (availBandH * perspStack * 0.80) / 1.25, 1.88);
+    const cardH = cardW * 1.25;
+    const stackCenterY = (availTopY + availBotY) * 0.5 * perspStack + 0.08;
+
+    // 4. Grid 2-column cards (at z = -0.35, accounting for perspective minification)
+    const perspGrid = (CAM_Z + 0.35) / CAM_Z;
+    const visHalfWGrid = halfW * perspGrid;
+    const gridColX = Math.min(visHalfWGrid * 0.49, 0.84);
+    const gridW = Math.min(visHalfWGrid * 0.835, 1.40);
+    const gridH = gridW * 1.25;
+    const gridRowStep = gridH * 1.12;
+    const gridTopY = (halfH - (hdrPx + 14) * pxToWorld) * perspGrid - gridH * 0.5;
+    const gridDockClearY = (-halfH + (dockPx + 16) * pxToWorld) * perspGrid;
+
+    return {
+      pxToWorld, hdrPx, dockPx,
+      folderColX, folderW, folderH, folderRowStep, folderTopY,
+      miniFolderW, miniActiveScale, miniIdleScale, miniStep, shelfY,
+      perspStack, cardW, cardH, stackCenterY,
+      perspGrid, gridColX, gridW, gridH, gridRowStep, gridTopY, gridDockClearY
+    };
+  }
+  function getGridMaxScroll(len) {
+    const m = getLayoutMetrics();
+    const rows = Math.ceil(Math.max(1, len) / 2);
+    const contentBottom = m.gridTopY - (rows - 1) * m.gridRowStep - m.gridH * 0.5;
+    return Math.max(0, m.gridDockClearY - contentBottom);
+  }
 
   function parseHexRgb(hex) {
     const m = String(hex || '').match(/^#([0-9a-fA-F]{6})$/);
@@ -18533,6 +18591,21 @@ const PS3D = (() => {
     if (line) c.fillText(line, x, y);
   }
 
+  function buildThumbCandidates(rawSrc) {
+    const src = String(rawSrc || '').trim();
+    if (!src) return [];
+    if (src.startsWith('data:')) return [src];
+    const candidates = [];
+    const mDrive = src.match(/[?&]id=([a-zA-Z0-9_-]{10,})/) || src.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
+    if (mDrive && mDrive[1]) {
+      const id = mDrive[1];
+      candidates.push('https://lh3.googleusercontent.com/d/' + id + '=w600');
+      candidates.push('https://lh3.googleusercontent.com/d/' + id + '=s600');
+    }
+    if (!candidates.includes(src)) candidates.push(src);
+    return candidates;
+  }
+
   function requestThumbImage(src) {
     if (!src) return null;
     const hit = thumbImgCache.get(src);
@@ -18544,24 +18617,56 @@ const PS3D = (() => {
     while (thumbImgCache.size >= MAX_IMG_CACHE) {
       thumbImgCache.delete(thumbImgCache.keys().next().value);
     }
+    const candidates = buildThumbCandidates(src);
+    if (candidates.length === 0) return null;
     const entry = { state: 'loading', img: null };
     thumbImgCache.set(src, entry);
-    const img = new Image();
-    if (!src.startsWith('data:')) img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      const finish = () => {
-        entry.state = 'ok';
-        entry.img = img;
-        // Invalidate matching card textures so real decoded photo swaps in cleanly!
-        for (const [k, tex] of cardTexCache.entries()) {
-          if (k.includes('_ph0')) { gl.deleteTexture(tex); cardTexCache.delete(k); }
-        }
+
+    let idx = 0;
+    const tryNext = () => {
+      if (idx >= candidates.length) { entry.state = 'err'; return; }
+      const url = candidates[idx++];
+      const img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      if (!url.startsWith('data:')) img.crossOrigin = 'anonymous';
+      let settled = false;
+      const timer = setTimeout(() => { if (!settled) { settled = true; tryNext(); } }, 6500);
+      img.onload = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        const commit = () => {
+          try {
+            const pc = document.createElement('canvas');
+            pc.width = 2; pc.height = 2;
+            const p2 = pc.getContext('2d');
+            p2.drawImage(img, 0, 0, 2, 2);
+            p2.getImageData(0, 0, 1, 1);
+          } catch (e) {
+            tryNext();
+            return;
+          }
+          entry.state = 'ok';
+          entry.img = img;
+          // Invalidate matching card textures so real decoded photo swaps in cleanly!
+          if (gl) {
+            for (const [k, tex] of cardTexCache.entries()) {
+              if (k.includes('_ph0')) { gl.deleteTexture(tex); cardTexCache.delete(k); }
+            }
+          }
+        };
+        if (typeof img.decode === 'function') img.decode().then(commit).catch(commit);
+        else commit();
       };
-      if (typeof img.decode === 'function') img.decode().then(finish).catch(finish);
-      else finish();
+      img.onerror = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        tryNext();
+      };
+      img.src = url;
     };
-    img.onerror = () => { entry.state = 'err'; };
-    img.src = src;
+    tryNext();
     return null;
   }
 
@@ -18819,25 +18924,28 @@ const PS3D = (() => {
     const sheen = c.createLinearGradient(0, 0, CW * 0.72, CH * 0.8);
     sheen.addColorStop(0, 'rgba(255,255,255,0.44)'); sheen.addColorStop(0.36, 'rgba(255,255,255,0.10)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = sheen; drawRoundedRectPath(c, 6, 6, CW - 12, CH - 12, 30); c.fill();
+    const botScrim = c.createLinearGradient(0, CH * 0.45, 0, CH);
+    botScrim.addColorStop(0, 'rgba(13,27,42,0)'); botScrim.addColorStop(1, 'rgba(13,27,42,0.20)');
+    c.fillStyle = botScrim; drawRoundedRectPath(c, 6, 6, CW - 12, CH - 12, 30); c.fill();
     c.strokeStyle = 'rgba(255,255,255,0.68)'; c.lineWidth = 3;
     drawRoundedRectPath(c, 8, 8, CW - 16, CH - 16, 28); c.stroke();
 
-    c.fillStyle = 'rgba(13,27,42,0.24)'; drawRoundedRectPath(c, 26, 24, 68, 32, 16); c.fill();
-    c.fillStyle = '#FAF9F0'; c.font = '800 17px "Noto Sans TC",sans-serif'; c.textAlign = 'center';
-    c.fillText(folder.isPrivate ? '私藏' : '共享', 60, 46); c.textAlign = 'left';
+    c.fillStyle = 'rgba(13,27,42,0.28)'; drawRoundedRectPath(c, 24, 22, 78, 36, 18); c.fill();
+    c.fillStyle = '#FAF9F0'; c.font = '800 20px "Noto Sans TC",sans-serif'; c.textAlign = 'center';
+    c.fillText(folder.isPrivate ? '私藏' : '共享', 63, 47); c.textAlign = 'left';
 
-    c.fillStyle = 'rgba(255,255,255,0.22)'; drawRoundedRectPath(c, CW - 118, 24, 92, 32, 16); c.fill();
-    c.fillStyle = '#FAF9F0'; c.font = '800 18px "Plus Jakarta Sans","Noto Sans TC",sans-serif'; c.textAlign = 'center';
-    c.fillText(`${count} 篇`, CW - 72, 46); c.textAlign = 'left';
+    c.fillStyle = 'rgba(13,27,42,0.28)'; drawRoundedRectPath(c, CW - 126, 22, 102, 36, 18); c.fill();
+    c.fillStyle = '#FAF9F0'; c.font = '800 20px "Plus Jakarta Sans","Noto Sans TC",sans-serif'; c.textAlign = 'center';
+    c.fillText(`${count} 篇`, CW - 75, 47); c.textAlign = 'left';
 
-    c.font = '56px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
-    c.fillText(folder.icon || '📁', 26, 152);
-    c.fillStyle = '#FAF9F0'; c.font = '900 30px "Noto Sans TC",sans-serif';
-    c.fillText(String(folder.name || '').slice(0, 8), 26, 206);
+    c.font = '62px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
+    c.fillText(folder.icon || '📁', 24, 148);
+    c.fillStyle = '#FAF9F0'; c.font = '900 33px "Noto Sans TC",sans-serif';
+    c.fillText(String(folder.name || '').slice(0, 8), 24, 206, CW - 150);
 
     const stMeta = getPostFolderMagStyleMeta(folder.style);
-    c.textAlign = 'right'; c.fillStyle = 'rgba(250,249,240,0.82)'; c.font = '700 15.5px "Plus Jakarta Sans",sans-serif';
-    c.fillText(stMeta.short, CW - 26, 204); c.textAlign = 'left';
+    c.textAlign = 'right'; c.fillStyle = 'rgba(250,249,240,0.88)'; c.font = '700 18px "Plus Jakarta Sans",sans-serif';
+    c.fillText(stMeta.short, CW - 24, 205); c.textAlign = 'left';
     return paintCanvas;
   }
 
@@ -19181,25 +19289,26 @@ const PS3D = (() => {
     gl.drawArrays(gl.TRIANGLES, 0, frontOnly ? cardMesh.frontCount : cardMesh.totalCount);
   }
 
-  function getSlotHomePos(slot) {
+  function getSlotHomePos(slot, mOpt) {
+    const m = mOpt || getLayoutMetrics();
     const col = slot % 2, row = Math.floor(slot / 2);
-    const sx = Math.min(halfW * 0.47, 0.80);
-    return { x: col === 0 ? -sx : sx, y: getFolderTopY() - row * FOLDER_ROW_STEP + folderScroll };
+    return { x: col === 0 ? -m.folderColX : m.folderColX, y: m.folderTopY - row * m.folderRowStep + folderScroll };
   }
   function getFolderMaxScroll() {
+    const m = getLayoutMetrics();
     const totalSlots = folders.length + 1; // +1 for Add Folder card
     const rows = Math.ceil(totalSlots / 2);
-    const contentBottom = getFolderTopY() - (rows - 1) * FOLDER_ROW_STEP - 0.85;
-    const dockClearY = -halfH + 0.92;
+    const contentBottom = m.folderTopY - (rows - 1) * m.folderRowStep - m.folderH * 0.62;
+    const dockClearY = -halfH + (m.dockPx + 18) * m.pxToWorld;
     return Math.max(0, dockClearY - contentBottom);
   }
-  function getMiniShelfPos(idx, gE = 0) {
+  function getMiniShelfPos(idx, gE = 0, mOpt) {
+    const m = mOpt || getLayoutMetrics();
     const openIdx = Math.max(0, getFolderIndexByKey(openFolderKey));
     const rel = idx - openIdx;
-    const step = Math.min(halfW * 0.50, 0.68);
     // Sits cleanly ABOVE the bottom floating pill dock in Stack mode; exits fully downward in Grid mode!
-    const y = lerp(-halfH + 1.08, -halfH - 1.20, gE);
-    return { x: rel * step, y, vis: Math.max(0, 1 - Math.max(0, Math.abs(rel) - 1.8) * 0.7) };
+    const y = lerp(m.shelfY, -halfH - 1.20, gE);
+    return { x: rel * m.miniStep, y, vis: Math.max(0, 1 - Math.max(0, Math.abs(rel) - 1.65) * 0.75) };
   }
 
   function syncData() {
@@ -19315,7 +19424,7 @@ const PS3D = (() => {
       const dir = dirHint !== 0 ? dirHint : (dstIdx > curIdx ? 1 : -1);
       openFolderKey = dstKey;
       activeCardIdx = 0; gridScroll = 0; gridScrollVel = 0;
-      gridSlideX = dir * 3.4;
+      gridSlideX = dir * (halfW * 2.4);
       updateHeaderUI();
     } else {
       relay = { phase: 'tucking', fromKey: openFolderKey, toKey: dstKey, t: 0 };
@@ -19351,8 +19460,10 @@ const PS3D = (() => {
   function switchToGrid() {
     if (viewState === 'folders') return;
     closeTopDrawer(); closeMovePicker(); targetCardFlipT = 0;
+    const m = getLayoutMetrics();
+    const list = postsMap.get(openFolderKey) || [];
     viewState = 'grid'; targetGridMorphT = 1;
-    gridScroll = Math.max(0, Math.floor(activeCardIdx / 2) * GRID_ROW_STEP - 0.12);
+    gridScroll = Math.max(0, Math.min(getGridMaxScroll(list.length), Math.floor(activeCardIdx / 2) * m.gridRowStep - m.gridRowStep * 0.08));
     gridScrollVel = 0;
     nativeHaptic('tick');
     updateHeaderUI();
@@ -19447,8 +19558,9 @@ const PS3D = (() => {
     syncData();
     if ((postsMap.get(srcF.key) || []).length === 0) closeFolder();
 
+    const mProj = getLayoutMetrics();
     projectileCards.push({
-      post: moved, folderKey: dstF.key, startX: 0, startY: 0.16, startZ: 0.45,
+      post: moved, folderKey: dstF.key, startX: 0, startY: mProj.stackCenterY, startZ: 0.45,
       t: 0, dur: 0.52, isMove: true,
       onCatch: () => {
         getFolderAnim(dstF.key).catchBounce = 1.0;
@@ -19463,7 +19575,7 @@ const PS3D = (() => {
     const fKey = (isPrivate ? 'priv:' : 'pub:') + String(folderId);
     if (!folders.some(f => f.key === fKey)) return;
     projectileCards.push({
-      post, folderKey: fKey, startX: (Math.random() - 0.5) * 0.8, startY: halfH + 0.5, startZ: 0.75,
+      post, folderKey: fKey, startX: (Math.random() - 0.5) * halfW * 0.7, startY: halfH + 0.5, startZ: 0.75,
       t: 0, dur: 0.54, isMove: false,
       onCatch: () => {
         getFolderAnim(fKey).catchBounce = 1.0;
@@ -19498,12 +19610,14 @@ const PS3D = (() => {
       return { sx, sy, wx: ((sx / W) * 2 - 1) * halfW, wy: (1 - (sy / H) * 2) * halfH };
     };
     const hitFolder = (wx, wy) => {
+      const m = getLayoutMetrics();
+      const hw = m.folderW * 0.54, hh = m.folderH * 0.62;
       for (let i = 0; i < folders.length; i++) {
-        const hp = getSlotHomePos(i);
-        if (Math.abs(wx - hp.x) < 0.74 && Math.abs(wy - hp.y) < 0.62) return folders[i].key;
+        const hp = getSlotHomePos(i, m);
+        if (Math.abs(wx - hp.x) < hw && Math.abs(wy - hp.y) < hh) return folders[i].key;
       }
-      const addPos = getSlotHomePos(folders.length);
-      if (Math.abs(wx - addPos.x) < 0.74 && Math.abs(wy - addPos.y) < 0.62) return '__ADD__';
+      const addPos = getSlotHomePos(folders.length, m);
+      if (Math.abs(wx - addPos.x) < hw && Math.abs(wy - addPos.y) < hh) return '__ADD__';
       return '';
     };
 
@@ -19559,6 +19673,7 @@ const PS3D = (() => {
       }
 
       if (viewState === 'folders') {
+        const m = getLayoutMetrics();
         if (lpDragging && lpFolderKey) {
           lpDragVx = lpDragVx * 0.6 + (p.wx - lpDragX) * 0.4;
           lpDragVy = lpDragVy * 0.6 + (p.wy - lpDragY) * 0.4;
@@ -19566,10 +19681,10 @@ const PS3D = (() => {
           const curIdx = getFolderIndexByKey(lpFolderKey);
           const curF = folders[curIdx];
           if (curF) {
-            let bestSlot = -1, bestDist = 0.68;
+            let bestSlot = -1, bestDist = m.folderW * 0.72;
             for (let s = 0; s < folders.length; s++) {
               if (folders[s].isPrivate !== curF.isPrivate) continue;
-              const sp = getSlotHomePos(s);
+              const sp = getSlotHomePos(s, m);
               const d = Math.hypot(p.wx - sp.x, p.wy - sp.y);
               if (d < bestDist) { bestDist = d; bestSlot = s; }
             }
@@ -19582,8 +19697,9 @@ const PS3D = (() => {
           }
         } else {
           const maxFS = getFolderMaxScroll();
-          folderScroll = Math.max(-0.32, Math.min(maxFS + 0.32, folderScroll - stepY * 0.011));
-          folderScrollVel = -stepY * 0.011;
+          const deltaW = -stepY * m.pxToWorld;
+          folderScroll = Math.max(-0.32, Math.min(maxFS + 0.32, folderScroll + deltaW));
+          folderScrollVel = deltaW;
           targetTiltX = Math.max(-0.7, Math.min(0.7, dx / 160));
         }
       } else if (viewState === 'stack' && targetCardFlipT < 0.5) {
@@ -19604,6 +19720,7 @@ const PS3D = (() => {
           targetTiltX = Math.max(-0.5, Math.min(0.5, dx / 220));
         }
       } else if (viewState === 'grid') {
+        const m = getLayoutMetrics();
         const curIdx = getFolderIndexByKey(openFolderKey);
         if (swipeAxis === 'x') {
           let rawX = dx / 170;
@@ -19611,9 +19728,10 @@ const PS3D = (() => {
           horizSwipeOffset = Math.max(-1.1, Math.min(1.1, rawX));
         } else {
           const len = (postsMap.get(openFolderKey) || []).length;
-          const maxScroll = Math.max(0, (Math.ceil(len / 2) - 2) * GRID_ROW_STEP + 0.95);
-          gridScroll = Math.max(-0.35, Math.min(maxScroll + 0.35, gridScroll - stepY * 0.012));
-          gridScrollVel = -stepY * 0.012;
+          const maxScroll = getGridMaxScroll(len);
+          const deltaG = -stepY * m.pxToWorld * m.perspGrid;
+          gridScroll = Math.max(-0.35, Math.min(maxScroll + 0.35, gridScroll + deltaG));
+          gridScrollVel = deltaG;
         }
       }
     });
@@ -19654,19 +19772,26 @@ const PS3D = (() => {
           return;
         }
         if (viewState === 'stack') {
-          const shelfY = -halfH + 1.08;
-          if (p.wy < shelfY + 0.36 && p.wy > shelfY - 0.44) {
+          const m = getLayoutMetrics();
+          if (Math.abs(p.wy - m.shelfY) < m.miniFolderW * 0.62) {
             for (let i = 0; i < folders.length; i++) {
-              const mp = getMiniShelfPos(i, 0);
-              if (mp.vis > 0.25 && Math.abs(p.wx - mp.x) < 0.36) {
+              const mp = getMiniShelfPos(i, 0, m);
+              if (mp.vis > 0.25 && Math.abs(p.wx - mp.x) < m.miniStep * 0.48) {
                 if (folders[i].key !== openFolderKey) switchFolderSmoothly(folders[i].key);
                 return;
               }
             }
           }
-          if (Math.abs(p.wx) < 1.15 && p.wy > shelfY + 0.38 && p.wy < halfH - 0.45) {
+          const cardScreenHalfW = (m.cardW * 0.52) / m.perspStack;
+          const cardScreenY = m.stackCenterY / m.perspStack;
+          const cardScreenHalfH = (m.cardH * 0.52) / m.perspStack;
+          if (Math.abs(p.wx) < cardScreenHalfW && Math.abs(p.wy - cardScreenY) < cardScreenHalfH) {
             // 正面右下角「前往原 App ↗」膠囊單擊直開原連結，點擊卡片其餘處原地 180° 實體翻牌
-            if (targetCardFlipT < 0.5 && p.wx > 0.24 && p.wy < -0.58 && p.wy > -1.06) {
+            const curF = getFolderByKey(openFolderKey);
+            const pillXMin = (0.12 * m.cardW) / m.perspStack;
+            const pillYMin = (m.stackCenterY - 0.50 * m.cardH) / m.perspStack;
+            const pillYMax = (m.stackCenterY - 0.35 * m.cardH) / m.perspStack;
+            if (targetCardFlipT < 0.5 && curF && (curF.style || 'kinfolk') === 'kinfolk' && p.wx > pillXMin && p.wy >= pillYMin && p.wy <= pillYMax) {
               const curList = postsMap.get(openFolderKey) || [];
               const curP = curList[activeCardIdx];
               if (curP && curP.url) { nativeOpenExternalUrl(curP.url); return; }
@@ -19678,12 +19803,18 @@ const PS3D = (() => {
           return;
         }
         if (viewState === 'grid') {
+          const m = getLayoutMetrics();
           const list = postsMap.get(openFolderKey) || [];
-          const gProj = (CAM_Z + 0.35) / CAM_Z;
-          const col = (p.wx * gProj) < 0 ? 0 : 1;
-          const estRow = Math.round((getGridTopY() + gridScroll - p.wy * gProj) / GRID_ROW_STEP);
+          const gwx = p.wx * m.perspGrid;
+          const gwy = p.wy * m.perspGrid;
+          const col = gwx < 0 ? 0 : 1;
+          const estRow = Math.round((m.gridTopY + gridScroll - gwy) / m.gridRowStep);
+          const cx = col === 0 ? -m.gridColX : m.gridColX;
+          const cy = m.gridTopY - estRow * m.gridRowStep + gridScroll;
           const hitIdx = estRow * 2 + col;
-          if (hitIdx >= 0 && hitIdx < list.length) switchToStack(hitIdx);
+          if (hitIdx >= 0 && hitIdx < list.length && Math.abs(gwx - cx) < m.gridW * 0.55 && Math.abs(gwy - cy) < m.gridH * 0.55) {
+            switchToStack(hitIdx);
+          }
           return;
         }
         return;
@@ -19701,12 +19832,13 @@ const PS3D = (() => {
       swipeAxis = null;
 
       if (viewState === 'stack' && targetCardFlipT < 0.5) {
+        const m = getLayoutMetrics();
         const f = getFolderByKey(openFolderKey);
         const list = f ? (postsMap.get(f.key) || []) : [];
         if ((stackSwipeOffset > 0.24 || vy < -5.5) && activeCardIdx < list.length - 1) {
           flyingOutCards.push({
             post: list[activeCardIdx], folder: f, idx: activeCardIdx,
-            x: 0, y: 0.28 + Math.max(0, stackSwipeOffset) * 1.4, z: 0.35 + Math.max(0, stackSwipeOffset) * 0.4,
+            x: 0, y: m.stackCenterY + Math.max(0, stackSwipeOffset) * (m.cardH * 0.65), z: 0.35 + Math.max(0, stackSwipeOffset) * 0.4,
             vx: (Math.random() - 0.5) * 0.015, vy: 0.15, vz: 0.05,
             rx: -0.45, ry: 0, rz: (Math.random() - 0.5) * 0.08,
             bend: 0.36, alpha: Math.max(0.25, 1.0 - stackSwipeOffset * 0.8)
@@ -19722,9 +19854,11 @@ const PS3D = (() => {
           updateRightDots();
         }
       } else if (viewState === 'grid') {
-        gridScrollVel = -vy * 0.012;
+        const m = getLayoutMetrics();
+        gridScrollVel = -vy * m.pxToWorld * m.perspGrid;
       } else if (viewState === 'folders') {
-        folderScrollVel = -vy * 0.011;
+        const m = getLayoutMetrics();
+        folderScrollVel = -vy * m.pxToWorld;
       }
     };
     canvas.addEventListener('pointerup', endPtr);
@@ -19765,6 +19899,8 @@ const PS3D = (() => {
     }
     gridSlideX *= 0.80; if (Math.abs(gridSlideX) < 0.004) gridSlideX = 0;
 
+    const M = getLayoutMetrics();
+
     // Folder wall inertia (only when finger released!)
     if (viewState === 'folders' && !ptrDown && !lpDragging) {
       const maxFS = getFolderMaxScroll();
@@ -19775,7 +19911,7 @@ const PS3D = (() => {
     // Grid wall inertia + velocity tilt (only when finger released!)
     if (viewState === 'grid' && !ptrDown) {
       const len = (postsMap.get(openFolderKey) || []).length;
-      const maxScroll = Math.max(0, (Math.ceil(len / 2) - 2) * GRID_ROW_STEP + 0.95);
+      const maxScroll = getGridMaxScroll(len);
       gridScroll += gridScrollVel; gridScrollVel *= 0.90;
       if (gridScroll < 0) { gridScroll *= 0.78; gridScrollVel = 0; }
       if (gridScroll > maxScroll) { gridScroll += (maxScroll - gridScroll) * 0.22; gridScrollVel = 0; }
@@ -19818,7 +19954,7 @@ const PS3D = (() => {
 
     if (viewState === 'grid' && gridMorphT > 0.5) {
       const len = (postsMap.get(openFolderKey) || []).length;
-      const topItem = Math.min(len, Math.max(1, Math.floor(gridScroll / GRID_ROW_STEP) * 2 + 1));
+      const topItem = Math.min(len, Math.max(1, Math.floor(gridScroll / Math.max(0.1, M.gridRowStep)) * 2 + 1));
       gridPosPill.textContent = `#${topItem} / ${len}`;
       gridPosPill.classList.add('show');
     } else {
@@ -19837,17 +19973,17 @@ const PS3D = (() => {
       const f = folders[i];
       const fa = getFolderAnim(f.key);
       const fTex = getFolderTex(f);
-      const home = getSlotHomePos(i);
-      const mini = getMiniShelfPos(i, gridE);
+      const home = getSlotHomePos(i, M);
+      const mini = getMiniShelfPos(i, gridE, M);
       const isActive = (f.key === openFolderKey);
       const isLevitated = (viewState === 'folders' && f.key === lpFolderKey);
 
       let tx = lerp(home.x, mini.x, openE);
-      let ty = lerp(home.y, mini.y + (isActive ? 0.09 * (1 - gridE) : 0.0), openE);
+      let ty = lerp(home.y, mini.y + (isActive ? 0.06 * (1 - gridE) : 0.0), openE);
       let tz = lerp(0.0, isActive ? 0.14 : -0.14, openE);
       if (isLevitated) {
-        if (lpDragging) { tx = lpDragX; ty = lpDragY; tz = 0.56; }
-        else if (lpMenuOpen) { tx = 0.0; ty = halfH * 0.54; tz = 0.48; }
+        if (lpDragging) { tx = lpDragX; ty = lpDragY; tz = 0.52; }
+        else if (lpMenuOpen) { tx = 0.0; ty = halfH * 0.62; tz = 0.36; }
       } else if (lpMenuOpen && viewState === 'folders') {
         tz = -0.35;
       }
@@ -19859,22 +19995,22 @@ const PS3D = (() => {
       fa.curZ += (tz - fa.curZ) * posSpd;
 
       const visY = (viewState === 'folders' && !isLevitated)
-        ? smoothstep((fa.curY - (-halfH - 0.55)) / 0.5) * smoothstep(((halfH + 0.55) - fa.curY) / 0.5)
+        ? smoothstep((fa.curY - (-halfH - 0.55)) / 0.45) * smoothstep(((halfH + 0.55) - fa.curY) / 0.45)
         : 1.0;
       let folderAlpha = lerp(visY, (isActive ? 1.0 : 0.84) * mini.vis * (1.0 - smoothstep(gridE * 1.35)), openE);
       if (dimNonSelected && !isLevitated && viewState === 'folders') folderAlpha *= (1.0 - blurE * 0.25);
       if (folderAlpha <= 0.01) return;
 
-      const pressSink = fa.press * 0.07;
-      const bounceLift = Math.sin(fa.catchBounce * Math.PI * 2) * fa.catchBounce * 0.10;
+      const pressSink = fa.press * 0.06;
+      const bounceLift = Math.sin(fa.catchBounce * Math.PI * 2) * fa.catchBounce * (M.folderH * 0.12);
       const bounceNod = Math.sin(fa.catchBounce * Math.PI * 2) * fa.catchBounce * 0.16;
-      const openMiniSc = isActive ? 0.42 : 0.35;
-      let sc = lerp(0.95, openMiniSc, openE);
-      if (isLevitated) sc *= 1.10;
+      const openMiniSc = isActive ? M.miniActiveScale : M.miniIdleScale;
+      let sc = lerp(1.0, openMiniSc, openE);
+      if (isLevitated) sc *= 1.12;
       else if (fa.press > 0.01) sc *= (1.0 - fa.press * 0.035);
       sc *= (1.0 + Math.sin(fa.catchBounce * Math.PI) * 0.06);
 
-      const fw = 1.42 * sc, fh = 1.14 * sc;
+      const fw = M.folderW * sc, fh = M.folderH * sc;
       const fx = fa.curX, fy = fa.curY + bounceLift, fz = fa.curZ - pressSink;
       const jiggleRz = (lpDragging && !isLevitated) ? Math.sin(t * 15.0 + i * 1.9) * 0.032 : 0;
       const dragSwayRy = (isLevitated && lpDragging) ? Math.max(-0.35, Math.min(0.35, lpDragVx * 1.6)) : 0;
@@ -19886,33 +20022,35 @@ const PS3D = (() => {
       const openArc = isActive ? (Math.sin(openE * Math.PI) * 0.72 + openE * 0.18) : 0;
       const hingeOpen = openArc + fa.press * 0.26 + fa.catchPocketOpen + (isLevitated && lpMenuOpen ? 0.24 : 0);
 
-      drawObj({ x: fx + 0.04 * sc, y: fy - (isLevitated ? 0.24 : 0.10) * sc, z: fz - 0.16, w: fw * (isLevitated ? 1.28 : 1.12), h: fh * (isLevitated ? 1.08 : 0.96), mode: 0, alpha: (isLevitated ? 0.34 : 0.20) * folderAlpha, frontOnly: true });
-      drawObj({ x: fx, y: fy, z: fz - 0.05 * sc, rx, ry, rz, w: fw, h: fh, d: 0.02, tex: fTex.back, mode: 2, alpha: folderAlpha, frontOnly: true });
+      drawObj({ x: fx + fw * 0.028, y: fy - fh * (isLevitated ? 0.20 : 0.088), z: fz - 0.14, w: fw * (isLevitated ? 1.24 : 1.10), h: fh * (isLevitated ? 1.06 : 0.94), mode: 0, alpha: (isLevitated ? 0.32 : 0.18) * folderAlpha, frontOnly: true });
+      drawObj({ x: fx, y: fy, z: fz - fh * 0.044, rx, ry, rz, w: fw, h: fh, d: 0.02, tex: fTex.back, mode: 2, alpha: folderAlpha, frontOnly: true });
 
       const fPosts = postsMap.get(f.key) || [];
       if (fPosts.length > 0) {
         const peekFade = isActive ? (1.0 - smoothstep(openE * 1.7)) : 1.0;
         if (peekFade > 0.02) {
           const p0 = fPosts[0], p1 = fPosts[Math.min(1, fPosts.length - 1)];
-          const peekLift = fa.press * 0.11 * sc + (isLevitated && lpMenuOpen ? 0.13 * sc : 0);
+          const peekLift = fa.press * fh * 0.10 + (isLevitated && lpMenuOpen ? fh * 0.115 : 0);
           const flipRot = (1 - smoothstep(fa.peekFlipT)) * Math.PI * 2;
+          const pw1 = fw * 0.52, ph1 = pw1 * 1.25;
+          const pw0 = fw * 0.54, ph0 = pw0 * 1.25;
           if (fPosts.length > 1) {
-            drawObj({ x: fx - 0.15 * sc, y: fy + 0.13 * sc + peekLift, z: fz - 0.014 * sc, rx, ry: ry + flipRot, rz: rz + 0.09, w: 0.74 * sc, h: 0.88 * sc, d: 0.016, tex: getCardFrontTex(p1, 1, f), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
+            drawObj({ x: fx - fw * 0.115, y: fy + fh * 0.15 + peekLift, z: fz - fh * 0.012, rx, ry: ry + flipRot, rz: rz + 0.09, w: pw1, h: ph1, d: 0.014, tex: getCardFrontTex(p1, 1, f), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
           }
-          drawObj({ x: fx + 0.14 * sc, y: fy + 0.15 * sc + peekLift * 1.15, z: fz + 0.012 * sc, rx, ry: ry - flipRot, rz: rz - 0.07, w: 0.76 * sc, h: 0.90 * sc, d: 0.016, tex: getCardFrontTex(p0, 0, f), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
+          drawObj({ x: fx + fw * 0.105, y: fy + fh * 0.17 + peekLift * 1.15, z: fz + fh * 0.012, rx, ry: ry - flipRot, rz: rz - 0.07, w: pw0, h: ph0, d: 0.014, tex: getCardFrontTex(p0, 0, f), mode: 1, alpha: peekFade * folderAlpha, radius: 0.07 });
         }
       }
 
-      drawObj({ x: fx, y: fy - 0.13 * sc, z: fz + 0.065 * sc, rx: rx + hingeOpen, ry, rz, w: fw * 1.01, h: fh * 0.77, d: 0.02, tex: fTex.front, mode: 2, alpha: folderAlpha, glow: (isActive && openE > 0.5) || isLevitated ? 0.32 : 0.0, pivotY: 0.5, frontOnly: true });
+      drawObj({ x: fx, y: fy - fh * 0.115, z: fz + fh * 0.055, rx: rx + hingeOpen, ry, rz, w: fw * 1.01, h: fh * 0.77, d: 0.02, tex: fTex.front, mode: 2, alpha: folderAlpha, glow: (isActive && openE > 0.5) || isLevitated ? 0.32 : 0.0, pivotY: 0.5, frontOnly: true });
     }
 
     function drawAddSlot(alphaMul) {
       if (openE > 0.6) return;
-      const pos = getSlotHomePos(folders.length);
-      const visY = smoothstep((pos.y - (-halfH - 0.55)) / 0.5) * smoothstep(((halfH + 0.55) - pos.y) / 0.5);
+      const pos = getSlotHomePos(folders.length, M);
+      const visY = smoothstep((pos.y - (-halfH - 0.55)) / 0.45) * smoothstep(((halfH + 0.55) - pos.y) / 0.45);
       const a = visY * (1 - openE * 1.6) * alphaMul;
       if (a <= 0.01) return;
-      drawObj({ x: pos.x, y: pos.y, z: 0, w: 1.32, h: 1.04, d: 0.01, tex: addCardTex, mode: 2, alpha: a, frontOnly: true });
+      drawObj({ x: pos.x, y: pos.y, z: 0, w: M.folderW * 0.96, h: M.folderH * 0.94, d: 0.01, tex: addCardTex, mode: 2, alpha: a, frontOnly: true });
     }
 
     function renderFoldersPass() {
@@ -19935,8 +20073,14 @@ const PS3D = (() => {
         drawSingleFolder(focusIdx, false);
         return;
       }
-      for (let i = 0; i < folders.length; i++) if (folders[i].key !== lpFolderKey) drawSingleFolder(i, false);
+      const activeIdx = (openE > 0.15 && openFolderKey) ? getFolderIndexByKey(openFolderKey) : -1;
+      for (let i = 0; i < folders.length; i++) {
+        if (folders[i].key !== lpFolderKey && i !== activeIdx) drawSingleFolder(i, false);
+      }
       drawAddSlot(1.0);
+      if (activeIdx >= 0 && folders[activeIdx] && folders[activeIdx].key !== lpFolderKey) {
+        drawSingleFolder(activeIdx, false);
+      }
       if (lpFolderKey) {
         const li = getFolderIndexByKey(lpFolderKey);
         if (li >= 0) drawSingleFolder(li, false);
@@ -19950,26 +20094,26 @@ const PS3D = (() => {
     const activeList = activeFolder ? (postsMap.get(activeFolder.key) || []) : [];
     if (openE > 0.01 && activeFolder && activeList.length > 0) {
       const openIdx = Math.max(0, getFolderIndexByKey(openFolderKey));
-      const home = getSlotHomePos(openIdx);
-      const colX = Math.min(halfW * 0.47, 0.82);
+      const home = getSlotHomePos(openIdx, M);
+      const colX = M.gridColX;
       const activeIndices = new Set();
       for (let rel = -1; rel <= 3; rel++) {
         const idx = activeCardIdx + rel;
         if (idx >= 0 && idx < activeList.length) activeIndices.add(idx);
       }
       if (gridE > 0.01) {
-        const firstRow = Math.max(0, Math.floor((gridScroll - 1.0) / GRID_ROW_STEP));
-        for (let r = firstRow; r < firstRow + 4; r++) {
+        const firstRow = Math.max(0, Math.floor((gridScroll - M.gridRowStep * 0.8) / M.gridRowStep));
+        for (let r = firstRow; r < firstRow + 5; r++) {
           for (let c = 0; c < 2; c++) {
             const idx = r * 2 + c;
-            if (idx >= 0 && idx < activeList.length && activeIndices.size < 10) activeIndices.add(idx);
+            if (idx >= 0 && idx < activeList.length && activeIndices.size < 12) activeIndices.add(idx);
           }
         }
       }
 
-      const cardH = Math.min(halfH * 1.06, 2.34), cardW = cardH * 0.80;
-      const gridW = Math.min(halfW * 0.82, 1.44);
-      const stackCenterY = 0.24;
+      const cardW = M.cardW, cardH = M.cardH;
+      const gridW = M.gridW;
+      const stackCenterY = M.stackCenterY;
       const poolQueue = [];
 
       for (const idx of activeIndices) {
@@ -19978,34 +20122,35 @@ const PS3D = (() => {
         const isFront = (idx === activeCardIdx);
         const effRel = rel - stackSwipeOffset;
         const hShiftStack = (1 - gridE) * horizSwipeOffset;
-        let stX = hShiftStack * 0.85 * (isFront ? 1.0 : 0.45);
+        let stX = hShiftStack * (halfW * 0.72) * (isFront ? 1.0 : 0.45);
         let stY = stackCenterY, stZ = 0.35, stRx = edgeRubber * 0.25, stRy = deskTiltX * 0.14 + hShiftStack * 0.32, stRz = -hShiftStack * 0.06;
         let stScale = 1.0, stAlpha = 1.0, stBend = 0;
 
         if (effRel < 0) {
           const p = Math.min(1.2, -effRel);
-          stY = stackCenterY + p * 1.50; stZ = 0.35 + p * 0.42; stRx = -p * 0.56; stBend = p * 0.42;
+          stY = stackCenterY + p * (cardH * 0.75); stZ = 0.35 + p * 0.42; stRx = -p * 0.56; stBend = p * 0.42;
           stScale = 1.0 - p * 0.08; stAlpha = Math.max(0, 1.0 - p * 1.18);
         } else {
           const depth = Math.min(3.4, effRel);
-          stY = stackCenterY - depth * 0.085; stZ = 0.35 - depth * 0.34;
-          stRx = depth * 0.038 + edgeRubber * 0.22; stScale = 1.0 - depth * 0.055;
+          stY = stackCenterY - depth * (cardH * 0.088); stZ = 0.35 - depth * 0.28;
+          stRx = depth * 0.036 + edgeRubber * 0.22; stScale = 1.0 - depth * 0.048;
           stAlpha = depth > 2.6 ? Math.max(0, 1.0 - (depth - 2.6) * 1.25) : 1.0;
           if (isFront && stackSwipeOffset < 0) stBend = stackSwipeOffset * 0.24;
         }
         if (isFront && flipE > 0.001) {
-          stRy += flipE * Math.PI; stZ += Math.sin(flipE * Math.PI) * 0.52 + flipE * 0.14;
-          stY += flipE * 0.05; stScale += flipE * 0.03;
+          stRy += flipE * Math.PI; stZ += Math.sin(flipE * Math.PI) * 0.46 + flipE * 0.10;
+          stY += flipE * 0.04; stScale += flipE * 0.025;
         } else if (!isFront && flipE > 0.001) {
           stZ -= flipE * 0.28; stAlpha *= (1.0 - flipE * 0.45);
         }
 
         const gRow = Math.floor(idx / 2), gCol = idx % 2;
-        const gHoriz = gridE * (horizSwipeOffset * 1.45 + gridSlideX);
+        const gHoriz = gridE * (horizSwipeOffset * (halfW * 1.15) + gridSlideX);
         const gX = (gCol === 0 ? -colX : colX) + gHoriz;
-        const gY = getGridTopY() - gRow * GRID_ROW_STEP + gridScroll;
+        const gY = M.gridTopY - gRow * M.gridRowStep + gridScroll;
         const gZ = -0.35, gScale = gridW / cardW;
-        const gVis = smoothstep((gY - (-halfH - 0.6)) / 0.5) * smoothstep(((halfH + 0.5) - gY) / 0.5);
+        const gBoundH = halfH * M.perspGrid;
+        const gVis = smoothstep((gY - (-gBoundH - 0.65)) / 0.5) * smoothstep(((gBoundH + 0.65) - gY) / 0.5);
 
         const focusBoostZ = isFront ? Math.sin(gridE * Math.PI) * 0.44 : 0;
         const swirlTiltY = Math.sin(gridE * Math.PI) * (gCol === 0 ? 0.22 : -0.22);
@@ -20017,11 +20162,11 @@ const PS3D = (() => {
 
         const launchT = openE * relayScale;
         const rIdx = Math.max(0, getFolderIndexByKey(relayPocketKey));
-        const anchor = relay ? getMiniShelfPos(rIdx, gridE) : home;
+        const anchor = relay ? getMiniShelfPos(rIdx, gridE, M) : home;
         const fx = lerp(anchor.x, mx, launchT);
-        const fy = lerp(anchor.y + 0.14, my, launchT) + Math.sin(launchT * Math.PI) * 0.42;
+        const fy = lerp(anchor.y + 0.10, my, launchT) + Math.sin(launchT * Math.PI) * 0.36;
         const fz = lerp(0.06, mz, launchT);
-        const fScale = lerp(0.34, mScale, launchT);
+        const fScale = lerp(0.32, mScale, launchT);
         const fRx = lerp(-0.34, mRx, launchT);
         const fAlpha = mAlpha * smoothstep(launchT * 1.4);
 
@@ -20034,8 +20179,8 @@ const PS3D = (() => {
       for (let i = 0; i < poolQueue.length; i++) {
         const c = poolQueue[i];
         const shAlpha = c.alpha * Math.max(0.08, 0.22 - c.z * 0.06);
-        drawObj({ x: c.x + 0.05, y: c.y - 0.09, z: c.z - 0.12, w: c.w * 1.06, h: c.h * 1.04, mode: 0, alpha: shAlpha, frontOnly: true });
-        drawObj({ x: c.x, y: c.y, z: c.z, rx: c.rx, ry: c.ry, rz: c.rz, w: c.w, h: c.h, d: 0.032, bend: c.bend, tex: getCardFrontTex(c.post, c.idx, activeFolder), backTex: c.backTex, mode: 1, alpha: c.alpha, radius: 0.055 });
+        drawObj({ x: c.x + 0.04, y: c.y - 0.07, z: c.z - 0.12, w: c.w * 1.06, h: c.h * 1.04, mode: 0, alpha: shAlpha, frontOnly: true });
+        drawObj({ x: c.x, y: c.y, z: c.z, rx: c.rx, ry: c.ry, rz: c.rz, w: c.w, h: c.h, d: 0.030, bend: c.bend, tex: getCardFrontTex(c.post, c.idx, activeFolder), backTex: c.backTex, mode: 1, alpha: c.alpha, radius: 0.055 });
       }
     }
 
@@ -20046,7 +20191,7 @@ const PS3D = (() => {
       const fc = flyingOutCards[i];
       fc.x += fc.vx; fc.y += fc.vy; fc.z += fc.vz; fc.rx -= 0.06; fc.alpha -= 0.065;
       if (fc.alpha <= 0.01 || fc.y > halfH + 1.5) { flyingOutCards.splice(i, 1); continue; }
-      drawObj({ x: fc.x, y: fc.y, z: fc.z, rx: fc.rx, ry: fc.ry, rz: fc.rz, w: 1.80, h: 2.25, d: 0.03, bend: fc.bend, tex: getCardFrontTex(fc.post, fc.idx, fc.folder), mode: 1, alpha: fc.alpha, radius: 0.055 });
+      drawObj({ x: fc.x, y: fc.y, z: fc.z, rx: fc.rx, ry: fc.ry, rz: fc.rz, w: M.cardW, h: M.cardH, d: 0.028, bend: fc.bend, tex: getCardFrontTex(fc.post, fc.idx, fc.folder), mode: 1, alpha: fc.alpha, radius: 0.055 });
     }
     for (let i = projectileCards.length - 1; i >= 0; i--) {
       const pr = projectileCards[i];
@@ -20055,18 +20200,18 @@ const PS3D = (() => {
       if (!dstF) { projectileCards.splice(i, 1); continue; }
       pr.t += dt / pr.dur;
       const p = Math.min(1, pr.t), pe = smoothstep(p);
-      const dstPos = (viewState === 'folders') ? getSlotHomePos(dstIdx) : getMiniShelfPos(dstIdx, gridE);
-      const dstScale = (viewState === 'folders') ? 0.56 : 0.30;
+      const dstPos = (viewState === 'folders') ? getSlotHomePos(dstIdx, M) : getMiniShelfPos(dstIdx, gridE, M);
+      const dstScale = (viewState === 'folders') ? 0.42 : 0.24;
       if (p > 0.38 && p < 0.96) {
         const fa = getFolderAnim(pr.folderKey);
         fa.catchPocketOpen = Math.max(fa.catchPocketOpen, Math.sin(((p - 0.38) / 0.58) * Math.PI) * 0.85);
       }
       const px = lerp(pr.startX, dstPos.x, pe);
-      const py = lerp(pr.startY, dstPos.y + 0.14, pe) + Math.sin(p * Math.PI) * (pr.isMove ? 0.65 : 0.35);
+      const py = lerp(pr.startY, dstPos.y + 0.10, pe) + Math.sin(p * Math.PI) * (pr.isMove ? 0.55 : 0.32);
       const pz = lerp(pr.startZ, 0.18, pe);
-      const sc = lerp(pr.isMove ? 0.95 : 0.82, dstScale, pe);
+      const sc = lerp(pr.isMove ? 0.92 : 0.78, dstScale, pe);
       const a = p > 0.82 ? (1.0 - (p - 0.82) / 0.18) : 1.0;
-      drawObj({ x: px, y: py, z: pz, rx: lerp(-0.3, 0.25, pe), ry: (1 - pe) * 0.6, rz: Math.sin(p * Math.PI) * -0.22, w: 1.62 * sc, h: 2.02 * sc, d: 0.026, bend: Math.sin(p * Math.PI) * 0.22, tex: getCardFrontTex(pr.post, 0, dstF), mode: 1, alpha: a, radius: 0.06 });
+      drawObj({ x: px, y: py, z: pz, rx: lerp(-0.3, 0.25, pe), ry: (1 - pe) * 0.6, rz: Math.sin(p * Math.PI) * -0.22, w: M.cardW * sc, h: M.cardH * sc, d: 0.024, bend: Math.sin(p * Math.PI) * 0.22, tex: getCardFrontTex(pr.post, 0, dstF), mode: 1, alpha: a, radius: 0.06 });
       if (pr.t >= 1) { pr.onCatch(); projectileCards.splice(i, 1); }
     }
 
