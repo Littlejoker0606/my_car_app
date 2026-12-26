@@ -2788,6 +2788,7 @@ jobs:
           import android.webkit.WebView
           import android.webkit.WebViewClient
           import android.widget.Toast
+          import androidx.activity.BackEventCompat
           import androidx.activity.ComponentActivity
           import androidx.activity.OnBackPressedCallback
           import androidx.activity.result.contract.ActivityResultContracts
@@ -2818,6 +2819,7 @@ jobs:
               private var tiltSensor: Sensor? = null
               private var gyroRequested = false
               private var gyroRegistered = false
+              private var predictiveBackCallback: OnBackPressedCallback? = null
               private var lastGyroEmitMs = 0L
               private var gyroBasePitch = Float.NaN
               private var gyroBaseRoll = Float.NaN
@@ -2985,11 +2987,26 @@ jobs:
                   handleIncomingIntent(intent)
                   webView.loadUrl("https://littlejoker0606.github.io/my_car_app/?t=" + System.currentTimeMillis())
 
-                  onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-                      override fun handleOnBackPressed() {
-                          if (webView.canGoBack()) webView.goBack() else finish()
+                  // Android 14+ 原生預測側滑返回（Predictive Back 120Hz 跟手進度串流；首頁無內層時自動交還系統呈現回桌面縮放）
+                  val backCb = object : OnBackPressedCallback(false) {
+                      override fun handleOnBackStarted(backEvent: BackEventCompat) {
+                          val edge = backEvent.swipeEdge
+                          webView.evaluateJavascript("if(window.__onNativePredictiveBack){window.__onNativePredictiveBack('start',0,$edge);}", null)
                       }
-                  })
+                      override fun handleOnBackProgressed(backEvent: BackEventCompat) {
+                          val prog = String.format(java.util.Locale.US, "%.4f", backEvent.progress.coerceIn(0f, 1f))
+                          val edge = backEvent.swipeEdge
+                          webView.evaluateJavascript("if(window.__onNativePredictiveBack){window.__onNativePredictiveBack('progress',$prog,$edge);}", null)
+                      }
+                      override fun handleOnBackCancelled() {
+                          webView.evaluateJavascript("if(window.__onNativePredictiveBack){window.__onNativePredictiveBack('cancel',0,0);}", null)
+                      }
+                      override fun handleOnBackPressed() {
+                          webView.evaluateJavascript("if(window.__onNativePredictiveBack){window.__onNativePredictiveBack('commit',1,0);}", null)
+                      }
+                  }
+                  predictiveBackCallback = backCb
+                  onBackPressedDispatcher.addCallback(this, backCb)
               }
 
               private fun serveBundledAssetWithRange(fileName: String, rangeHeader: String?): WebResourceResponse? {
@@ -3077,7 +3094,7 @@ jobs:
               override fun onSensorChanged(event: SensorEvent?) {
                   if (event == null || !isWebPageLoaded) return
                   val now = System.currentTimeMillis()
-                  if (now - lastGyroEmitMs < 33L) return
+                  if (now - lastGyroEmitMs < 16L) return
                   lastGyroEmitMs = now
 
                   var pitchDeg = 0f
@@ -3370,8 +3387,20 @@ jobs:
                                           .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, scale * 0.6f, 44)
                                       true
                                   } else false
-                                  "rubber_band" -> if (vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_LOW_TICK)) {
-                                      comp.addPrimitive(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, scale * 0.55f, 0)
+                                  "rubber_band", "back_edge" -> if (vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_LOW_TICK)) {
+                                      comp.addPrimitive(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, scale * 0.58f, 0)
+                                      true
+                                  } else false
+                                  "wheel", "tick" -> if (vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_TICK)) {
+                                      comp.addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, scale * 0.52f, 0)
+                                      true
+                                  } else false
+                                  "thud", "stamp", "confirm" -> if (vibrator.areAllPrimitivesSupported(
+                                      VibrationEffect.Composition.PRIMITIVE_THUD,
+                                      VibrationEffect.Composition.PRIMITIVE_LOW_TICK
+                                  )) {
+                                      comp.addPrimitive(VibrationEffect.Composition.PRIMITIVE_THUD, scale * 0.96f, 0)
+                                          .addPrimitive(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, scale * 0.52f, 34)
                                       true
                                   } else false
                                   else -> false
@@ -3462,6 +3491,13 @@ jobs:
                       runOnUiThread {
                           gyroRequested = enabled
                           syncGyroRegistration()
+                      }
+                  }
+
+                  @JavascriptInterface
+                  fun setCanHandleBack(canHandle: Boolean) {
+                      runOnUiThread {
+                          predictiveBackCallback?.isEnabled = canHandle
                       }
                   }
 
