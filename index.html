@@ -225,6 +225,222 @@
       radial-gradient(circle at 12% 14%, rgba(6,24,38,0.22) 0%, transparent 45%),
       linear-gradient(180deg, rgba(6,24,38,0.14) 0%, rgba(244,241,222,0.0) 34%, rgba(244,241,222,0.34) 64%, rgba(244,241,222,0.88) 84%, #F4F1DE 100%);
   }
+
+  /* ====== v5.3.0 LINE-style 全 App 雙常駐主題系統（奶油水族館 ↔ 北歐極光雪夜） ====== */
+  body.theme-nordic {
+    --cloud-cream: #ECF1F2;
+    --cloud-cream-pure: #F8FAFA;
+    --frosted-blue: #C4D6DC;
+    --frosted-blue-deep: #A4BDC6;
+    --muted-jade: #1B5461;
+    --muted-jade-soft: #DCEBE9;
+    --brushed-pewter: #385164;
+    --plum-noir: #122434;
+    --plum-noir-dark: #0D1B2A;
+    --plum-noir-soft: #385164;
+  }
+  body.theme-nordic .pill-expand-dock {
+    background: linear-gradient(135deg, rgba(242, 248, 250, 0.72) 0%, rgba(220, 234, 240, 0.48) 100%);
+    border-color: rgba(255, 255, 255, 0.86);
+  }
+  body.theme-nordic .bd-fab-add {
+    background: linear-gradient(145deg, rgba(27, 84, 97, 0.94) 0%, rgba(14, 46, 56, 0.96) 100%);
+  }
+  body.theme-nordic .bd-type-btn.active-inc {
+    background: #1B5461;
+    box-shadow: 0 4px 10px rgba(27, 84, 97, 0.28);
+  }
+  body.theme-nordic .bd-tx-ico-box.is-inc {
+    background: rgba(27, 84, 97, 0.16);
+    border-color: rgba(27, 84, 97, 0.34);
+    color: #15424D;
+  }
+  body.theme-nordic .ps3d-header {
+    background: linear-gradient(180deg, rgba(236, 241, 242, 0.96) 0%, rgba(236, 241, 242, 0.72) 70%, rgba(236, 241, 242, 0) 100%);
+  }
+  body.theme-nordic .greet-title {
+    text-shadow: 0 2px 14px rgba(236, 241, 242, 0.92);
+  }
+  body.theme-nordic .home-hero-fade {
+    background:
+      radial-gradient(circle at 12% 14%, rgba(6,16,28,0.22) 0%, transparent 45%),
+      linear-gradient(180deg, rgba(6,16,28,0.16) 0%, rgba(236,241,242,0.0) 36%, rgba(236,241,242,0.34) 68%, rgba(236,241,242,0.88) 86%, #ECF1F2 100%);
+  }
+  .home-hero-banner.mode-nordic {
+    background-image: none;
+    background-color: #061420;
+  }
+  .home-nordic-backdrop {
+    position: absolute; inset: -12px; z-index: 1; pointer-events: none;
+    transform: scale(1.06); will-change: transform;
+  }
+  .home-nordic-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 42%; display: block;
+  }
+  .home-aurora-canvas,
+  .home-festival-fw-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 2; display: block;
+  }
+  .home-festival-fw-canvas { z-index: 4; }
+
+  /* 2027 跨年獨立節慶倒數徽章（編輯襯線體） */
+  .ny-countdown-pill {
+    position: relative; z-index: 6; align-self: flex-start; margin-top: 12px;
+    padding: 7px 14px 8px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(10, 24, 38, 0.54), rgba(18, 42, 56, 0.36));
+    backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(236, 206, 148, 0.38);
+    box-shadow: 0 8px 24px rgba(4, 12, 22, 0.26), inset 0 1px 0 rgba(255, 244, 218, 0.24);
+    display: inline-flex; flex-direction: column; gap: 1px;
+  }
+  .ny-cd-eyebrow {
+    font-size: 9px; font-weight: 800; letter-spacing: 1.4px;
+    color: rgba(242, 212, 152, 0.90); text-transform: uppercase;
+  }
+  .ny-cd-row { display: flex; align-items: baseline; gap: 8px; }
+  .ny-cd-year {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 23px; font-weight: 700; line-height: 1; color: #FDF7E7;
+  }
+  .ny-cd-time {
+    font-size: 13px; font-weight: 800; color: rgba(244, 248, 250, 0.95);
+    letter-spacing: 0.4px; font-variant-numeric: tabular-nums;
+  }
+
+  /* 全站零 GC 單畫布環境粒子層（智慧暫停，完全不攔截觸控） */
+  #globalAmbientCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 92; display: block;
+  }
+  body.fullscreen-mode #globalAmbientCanvas {
+    position: fixed; max-width: 480px; margin: 0 auto;
+  }
+
+  /* 底部導覽列左側 PBR 家具微景擺件（緊貼導覽列頂部，點按靜音開關燈，完全避開右側記帳＋鈕） */
+  .dock-lounge-btn {
+    position: absolute;
+    left: 16px;
+    bottom: calc(100% - 9px);
+    width: 112px;
+    height: 108px;
+    border: none; background: transparent; padding: 0;
+    cursor: pointer; z-index: 12;
+    pointer-events: auto;
+    transform-origin: 50% 100%;
+    transition: width 0.25s ease, height 0.25s ease, left 0.25s ease, bottom 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dock-lounge-btn.is-aqua-wabi {
+    left: 18px;
+    bottom: calc(100% - 6px);
+    width: 136px;
+    height: 105px;
+  }
+  .dock-lounge-btn:active { transform: scale(0.97); }
+  .lounge-orb-aura {
+    position: absolute;
+    left: 34px; top: 15px;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 206, 132, 0.54) 0%, rgba(255, 168, 86, 0.20) 48%, transparent 76%);
+    filter: blur(5px);
+    pointer-events: none; z-index: 1; opacity: 1;
+    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), left 0.25s ease, top 0.25s ease;
+  }
+  .dock-lounge-btn.is-aqua-wabi .lounge-orb-aura {
+    left: 0px; top: 4px; width: 42px; height: 38px;
+    background: radial-gradient(circle, rgba(255, 194, 108, 0.58) 0%, rgba(255, 158, 72, 0.22) 52%, transparent 78%);
+  }
+  .dock-lounge-btn.is-off .lounge-orb-aura { opacity: 0; }
+  .lounge-contact-shadow {
+    position: absolute; left: 2px; right: 2px; bottom: 6px; height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(12, 18, 26, 0.30) 0%, rgba(12, 18, 26, 0.12) 60%, transparent 92%);
+    filter: blur(1.8px); pointer-events: none; z-index: 1;
+  }
+  .dock-lounge-btn.is-aqua-wabi .lounge-contact-shadow { bottom: 3px; }
+  .lounge-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; object-position: bottom center;
+    display: block; pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(10, 16, 24, 0.14));
+  }
+  .lounge-img.off { z-index: 2; opacity: 1; }
+  .lounge-img.on {
+    z-index: 3; opacity: 1;
+    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dock-lounge-btn.is-off .lounge-img.on { opacity: 0; }
+  .dock-lounge-rim-warmth {
+    position: absolute; left: 12px; top: -2px; width: 126px; height: 15px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 48% 20%, rgba(255, 202, 128, 0.32) 0%, rgba(255, 174, 92, 0.11) 55%, transparent 82%);
+    filter: blur(3.5px); pointer-events: none; z-index: 0; opacity: 1;
+    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dock-lounge-rim-warmth.is-off { opacity: 0; }
+
+  /* 設定中心：LINE 風格雙主題色票卡 */
+  .vh-theme-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .vh-theme-card {
+    border: 1.5px solid rgba(13, 27, 42, 0.10); border-radius: 16px; padding: 9px;
+    background: var(--cloud-cream); cursor: pointer; text-align: left; font-family: inherit;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+  }
+  .vh-theme-card:active { transform: scale(0.98); }
+  .vh-theme-card.active {
+    border-color: var(--muted-jade);
+    box-shadow: 0 0 0 2px rgba(27, 84, 97, 0.16);
+  }
+  .vh-tc-swatch { height: 38px; border-radius: 10px; margin-bottom: 7px; }
+  .vh-tc-swatch.aqua { background: linear-gradient(135deg, #166B82 0%, #58A4B0 55%, #F4F1DE 100%); }
+  .vh-tc-swatch.nordic { background: linear-gradient(135deg, #071928 0%, #154B58 55%, #2D8A7B 100%); }
+  .vh-tc-name { font-size: 12px; font-weight: 900; color: var(--plum-noir-dark); }
+  .vh-tc-desc { font-size: 10px; font-weight: 700; color: var(--brushed-pewter); margin-top: 2px; }
+
+  /* 2027 跨年 00:00:00 全螢幕倒數與慶祝覆蓋層 */
+  .ny-climax-overlay {
+    position: fixed; inset: 0; z-index: 2600;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 38%, rgba(16, 48, 62, 0.56), rgba(5, 12, 22, 0.88));
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.36s ease, visibility 0.36s ease;
+  }
+  .ny-climax-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+  #nyClimaxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .ny-climax-num {
+    position: relative; z-index: 2; font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 122px; font-weight: 700; line-height: 1; color: #FDF7E7;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 42px rgba(226, 184, 107, 0.72), 0 0 80px rgba(72, 232, 188, 0.35);
+    animation: nyCountPop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ny-climax-card {
+    position: relative; z-index: 2; width: calc(100% - 48px); max-width: 332px; margin: 0 auto;
+    padding: 28px 22px 22px; border-radius: 28px; text-align: center;
+    background: linear-gradient(150deg, rgba(14, 34, 48, 0.84), rgba(10, 22, 34, 0.92));
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(232, 198, 134, 0.46);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 245, 220, 0.25);
+    animation: nyFadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ny-climax-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 2.2px; color: #E8C57B; margin-bottom: 6px; }
+  .ny-climax-year {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-size: 56px; font-weight: 700; line-height: 1;
+    color: #FDF7E7; letter-spacing: 2px; font-variant-numeric: tabular-nums;
+    text-shadow: 0 4px 24px rgba(232, 197, 123, 0.52);
+  }
+  .ny-climax-sub { font-size: 16px; font-weight: 900; color: #F8FAFA; margin: 10px 0 6px; }
+  .ny-climax-couple { font-size: 12.5px; font-weight: 700; color: rgba(232, 242, 244, 0.84); margin-bottom: 20px; }
+  .ny-climax-btn {
+    height: 42px; padding: 0 26px; border-radius: 999px; border: none;
+    background: linear-gradient(135deg, #E8C57B, #C89B54); color: #0D1B2A;
+    font-size: 13px; font-weight: 900; font-family: inherit; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(200, 155, 84, 0.35);
+  }
+  @keyframes nyFadeInUp { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes nyCountPop { 0% { opacity: 0; transform: scale(1.38); } 25% { opacity: 1; transform: scale(1.0); } 85% { opacity: 1; transform: scale(0.96); } 100% { opacity: 0.2; transform: scale(0.88); } }
   .home-hero-webgl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
   .home-hero-fade {
     position: absolute; inset: 0; pointer-events: none; z-index: 3;
@@ -3701,6 +3917,7 @@
 
 <div class="phone-frame">
   <div class="bd-alpine-backdrop" id="budgetAlpineBackdrop"></div>
+  <canvas id="globalAmbientCanvas"></canvas>
   <div class="screen-scroll home-mode" id="screenContent"></div>
   <div class="ps-open-layer" id="psOpenLayer"></div>
 
@@ -3838,6 +4055,13 @@
 
   <div class="trantor-dock-container">
     <div class="pill-expand-dock" id="pillExpandDock">
+      <button type="button" class="dock-lounge-btn is-aqua-wabi" id="dockLoungeBtn" aria-label="立燈擺件開關燈" onclick="toggleDockLoungeLamp(event)">
+        <div class="lounge-orb-aura"></div>
+        <div class="lounge-contact-shadow"></div>
+        <img class="lounge-img off" id="dockLoungeImgOff" src="aqua_wabi_off.png" alt="" decoding="async">
+        <img class="lounge-img on" id="dockLoungeImgOn" src="aqua_wabi_on.png" alt="" decoding="async">
+      </button>
+      <div class="dock-lounge-rim-warmth" id="dockLoungeRimWarmth"></div>
       <div class="xmas-dock-snowman" id="dockSnowman" onclick="tapDockSnowman(event)" title="小雪人"></div>
       <div class="dock-liquid-slider" id="dockLiquidSlider"></div>
       <button class="pill-tab-btn active" id="dockHome" data-tab="home" onclick="switchTab('home')">
@@ -4797,10 +5021,48 @@
     <!-- 分頁 1：首頁區塊自訂（排序・隱藏・1:1 透視調高度） -->
     <div id="vhPaneLayout" class="vh-pane-scroll"></div>
 
-    <!-- 分頁 2：介面與系統設定（整合外觀、聖誕裝飾、震動、桌面小工具） -->
+    <!-- 分頁 2：介面與系統設定（LINE 風格雙主題、獨立節慶層、環境粒子、背景、震動、小工具） -->
     <div id="vhPaneUi" class="vh-pane-scroll" style="display:none;">
       <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
-        <label class="f-label" style="margin-bottom:7px;">首頁動態背景</label>
+        <label class="f-label" style="margin-bottom:7px;">APP 常駐主題</label>
+        <div class="vh-theme-cards">
+          <button type="button" id="vhThemeAqua" class="vh-theme-card active" onclick="setAppTheme('aquarium')">
+            <div class="vh-tc-swatch aqua"></div>
+            <div class="vh-tc-name">奶油水族館</div>
+            <div class="vh-tc-desc">暖紙奶油 · 亞麻立燈與躺椅</div>
+          </button>
+          <button type="button" id="vhThemeNordic" class="vh-theme-card" onclick="setAppTheme('nordic_aurora')">
+            <div class="vh-tc-swatch nordic"></div>
+            <div class="vh-tc-name">北歐極光雪夜</div>
+            <div class="vh-tc-desc">峽灣極光 · 弧形立燈與沙發</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+          <label class="f-label" style="margin-bottom:0;">獨立節慶彩蛋層</label>
+          <button type="button" class="ev-leave-pill" style="padding:3px 9px;font-size:10px;background:rgba(200,155,84,0.16);color:#825B1E;border-color:rgba(200,155,84,0.40);" onclick="closeChangelogModal();triggerNewYearClimax(true);">▶ 00:00 跨年預演</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+          <button type="button" id="vhFestAuto" class="ev-leave-pill" style="padding:6px 2px;font-size:10.5px;" onclick="setFestivalMode('auto')">自動</button>
+          <button type="button" id="vhFestNY" class="ev-leave-pill" style="padding:6px 2px;font-size:10.5px;" onclick="setFestivalMode('newyear')">2027 跨年</button>
+          <button type="button" id="vhFestXmas" class="ev-leave-pill" style="padding:6px 2px;font-size:10.5px;" onclick="setFestivalMode('xmas')">北歐聖誕</button>
+          <button type="button" id="vhFestOff" class="ev-leave-pill" style="padding:6px 2px;font-size:10.5px;" onclick="setFestivalMode('off')">關閉</button>
+        </div>
+      </div>
+
+      <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
+        <label class="f-label" style="margin-bottom:7px;">全站環境粒子</label>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="vhPartSoft" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setParticleMode('soft')">柔和</button>
+          <button type="button" id="vhPartRich" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setParticleMode('rich')">豐富</button>
+          <button type="button" id="vhPartOff" class="ev-leave-pill" style="flex:1;padding:7px 4px;" onclick="setParticleMode('off')">關閉</button>
+        </div>
+      </div>
+
+      <div class="f-group" id="vhAquariumHeroCard" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
+        <label class="f-label" style="margin-bottom:7px;">水族館首頁背景</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
           <button type="button" id="vhHeroAquarium" class="ev-leave-pill" style="grid-column:1 / -1;padding:8px 6px;" onclick="setHomeHeroStyle('aquarium')">寫實海底水族窗</button>
           <button type="button" id="vhHeroFlutedPhoto" class="ev-leave-pill" style="padding:7px 4px;" onclick="setHomeHeroStyle('fluted_photo')">柔光長虹</button>
@@ -4822,11 +5084,6 @@
       <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:10px 11px;border:1px solid rgba(13,27,42,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <span style="font-size:12px;font-weight:800;color:var(--plum-noir-dark);">貼文全 3D 實體引擎</span>
         <button type="button" id="vhPosts3dToggleBtn" class="ev-leave-pill active" style="padding:5px 12px;" onclick="togglePosts3DEngine()">已開啟</button>
-      </div>
-
-      <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:10px 11px;border:1px solid rgba(13,27,42,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="font-size:12px;font-weight:800;color:var(--plum-noir-dark);">🎄 首頁北歐聖誕裝飾</span>
-        <button type="button" id="vhXmasToggleBtn" class="ev-leave-pill active" style="padding:5px 12px;" onclick="toggleXmasDecor()">已開啟</button>
       </div>
 
       <div class="f-group" style="margin-bottom:10px;background:rgba(255,255,255,0.62);border-radius:18px;padding:11px;border:1px solid rgba(13,27,42,0.08);">
@@ -4867,7 +5124,16 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 5.2.0 · 最新</span><span class="cl-date">2026/12/27</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 5.3.0 · 最新</span><span class="cl-date">2026/12/27</span></div>
+          <ul class="cl-list">
+            <li>新增 LINE 風格全 App 雙常駐主題自由切換（「奶油水族館」↔「北歐極光雪夜」），跨 5 大分頁、彈窗、記帳按鈕與 3D 貼文背景全域連動換膚（完整保留各機獨立的 3D 資料夾配色與位置）</li>
+            <li>導入兩套專屬 Blender Cycles PBR 底部導覽列擺件並緊貼首頁圖示上方（奶油水族館：雙桿霧黑圓木亞麻立燈＋柚木羊羔毛躺椅＋自然原木邊桌與滿天星陶瓶；北歐極光雪夜：弧形暖光立燈＋胡桃木皮革沙發腳蹬與邊桌），點按靜音切換開關燈真實光影，且完全避開右側記帳「＋」按鈕</li>
+            <li>北歐極光雪夜首頁實裝寫實峽灣木屋雪景、零直條紋連續極光絲帶與真實湖面水平波紋倒影，並將節慶彩蛋獨立分層（支援 2027 跨年襯線倒數、點擊天空 120fps 水波倒影煙火、12/31 23:59:50 自動跨年倒數慶祝與手動預演、以及智慧暫停的全站零 GC 環境粒子）</li>
+            <li>寫日記預設時間智慧規則升級：點選當天寫日記自動預設當下即時時間，點選其他日期則預設早上 10:00 方便手動調整</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 5.2.0</span><span class="cl-date">2026/12/27</span></div>
           <ul class="cl-list">
             <li>雙人足跡地圖全面升級為「方案 A・北歐精品畫冊風（Editorial Atlas）」並導入中華民國內政部國土測繪中心 1:10,000 官方真實台灣 22 縣市向量圖資（完整呈現台灣本島、龜山島、綠島、蘭嶼、小琉球與馬祖／金門／澎湖真實群島輪廓），同步升級首頁迷你台灣地圖</li>
             <li>導入自動防重疊細髮絲引線標示、3 階熱度配色與底部「最新實拍縮圖縣市回憶卡」，並徹底修復足跡地圖左上角返回鍵遭隱藏第二層按鈕攔截而無法退回日記頁的問題</li>
@@ -5053,6 +5319,12 @@
       <button type="button" class="submit-pill-btn" style="height: 42px; font-size: 13px; margin-bottom: 0; background: var(--unread-terra); flex: 1;" onclick="executePendingConfirm()">確定刪除</button>
     </div>
   </div>
+</div>
+
+<!-- 2027 跨年 00:00:00 全螢幕倒數與煙火慶祝層 -->
+<div class="ny-climax-overlay" id="nyClimaxOverlay" onclick="if(event.target===this)closeNewYearClimax()">
+  <canvas id="nyClimaxCanvas"></canvas>
+  <div id="nyClimaxContent"></div>
 </div>
 
 <script>
@@ -5272,8 +5544,95 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 / v4.5 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '5.2.0';
+const APP_WEB_VERSION = '5.3.0';
 let posts3DEngineEnabled = localStorage.getItem('vault_posts_3d_engine_v1') !== '0';
+let appTheme = localStorage.getItem('my_app_theme_v1') || 'aquarium';
+if (!['aquarium', 'nordic_aurora'].includes(appTheme)) appTheme = 'aquarium';
+let festivalMode = localStorage.getItem('my_festival_mode_v1') || 'auto';
+if (!['auto', 'newyear', 'xmas', 'off'].includes(festivalMode)) festivalMode = 'auto';
+let particleMode = localStorage.getItem('my_particle_mode_v1') || 'soft';
+if (!['soft', 'rich', 'off'].includes(particleMode)) particleMode = 'soft';
+let dockLampOn = localStorage.getItem('my_dock_lamp_on_v1') !== '0';
+
+function getActiveFestival() {
+  if (festivalMode !== 'auto') return festivalMode;
+  const now = new Date();
+  const m = now.getMonth() + 1;
+  const d = now.getDate();
+  if ((m === 12 && d >= 27) || (m === 1 && d <= 5)) return 'newyear';
+  if (m === 12 && d <= 26) return 'xmas';
+  return 'off';
+}
+
+function getDefaultDiaryTimeForDate(dateStr) {
+  const norm = String(dateStr || '').trim().replace(/-/g, '/');
+  const today = getLocalTodayStr();
+  if (!norm || norm === today) {
+    const now = new Date();
+    return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  }
+  return '10:00';
+}
+
+function applyAppThemeAndDockUI() {
+  const isNordic = (appTheme === 'nordic_aurora');
+  document.body.classList.toggle('theme-nordic', isNordic);
+  xmasDecorEnabled = (getActiveFestival() === 'xmas');
+  const btn = document.getElementById('dockLoungeBtn');
+  const imgOn = document.getElementById('dockLoungeImgOn');
+  const imgOff = document.getElementById('dockLoungeImgOff');
+  const rim = document.getElementById('dockLoungeRimWarmth');
+  if (btn) {
+    btn.classList.toggle('is-aqua-wabi', !isNordic);
+    btn.classList.toggle('is-off', !dockLampOn);
+  }
+  if (rim) rim.classList.toggle('is-off', !dockLampOn);
+  const srcOn = isNordic ? 'nordic_lounge_on.png' : 'aqua_wabi_on.png';
+  const srcOff = isNordic ? 'nordic_lounge_off.png' : 'aqua_wabi_off.png';
+  if (imgOn && imgOn.getAttribute('src') !== srcOn) imgOn.setAttribute('src', srcOn);
+  if (imgOff && imgOff.getAttribute('src') !== srcOff) imgOff.setAttribute('src', srcOff);
+  if (typeof syncDockSnowman === 'function') syncDockSnowman();
+  if (typeof syncHapticLevelButtons === 'function') syncHapticLevelButtons();
+}
+
+function setAppTheme(theme) {
+  const next = ['aquarium', 'nordic_aurora'].includes(theme) ? theme : 'aquarium';
+  if (next === appTheme) return;
+  appTheme = next;
+  try { localStorage.setItem('my_app_theme_v1', appTheme); } catch (e) {}
+  nativeHaptic('tick');
+  applyAppThemeAndDockUI();
+  if (activeTab === 'home') renderScreen();
+  else if (activeTab === 'posts' && typeof PS3D !== 'undefined' && PS3D.isActive && PS3D.isActive()) {
+    try { PS3D.syncData(); } catch (e) {}
+  }
+}
+
+function setFestivalMode(mode) {
+  festivalMode = ['auto', 'newyear', 'xmas', 'off'].includes(mode) ? mode : 'auto';
+  try { localStorage.setItem('my_festival_mode_v1', festivalMode); } catch (e) {}
+  nativeHaptic('tick');
+  applyAppThemeAndDockUI();
+  if (activeTab === 'home') renderScreen();
+}
+
+function setParticleMode(mode) {
+  particleMode = ['soft', 'rich', 'off'].includes(mode) ? mode : 'soft';
+  try { localStorage.setItem('my_particle_mode_v1', particleMode); } catch (e) {}
+  nativeHaptic('tick');
+  syncHapticLevelButtons();
+}
+
+function toggleDockLoungeLamp(ev) {
+  if (ev) ev.stopPropagation();
+  dockLampOn = !dockLampOn;
+  try { localStorage.setItem('my_dock_lamp_on_v1', dockLampOn ? '1' : '0'); } catch (e) {}
+  nativeHaptic('tick');
+  const btn = document.getElementById('dockLoungeBtn');
+  const rim = document.getElementById('dockLoungeRimWarmth');
+  if (btn) btn.classList.toggle('is-off', !dockLampOn);
+  if (rim) rim.classList.toggle('is-off', !dockLampOn);
+}
 function togglePosts3DEngine() {
   posts3DEngineEnabled = !posts3DEngineEnabled;
   try { localStorage.setItem('vault_posts_3d_engine_v1', posts3DEngineEnabled ? '1' : '0'); } catch (e) {}
@@ -5313,7 +5672,7 @@ function setAquariumMoodPref(m) {
   syncHapticLevelButtons();
   if (activeTab === 'home' && homeHeroStyle === 'aquarium') renderScreen();
 }
-let xmasDecorEnabled = localStorage.getItem('my_xmas_decor_v1') !== '0';
+let xmasDecorEnabled = (getActiveFestival() === 'xmas');
 let hapticLevel = localStorage.getItem('my_haptic_level_v1') || 'crisp'; // 'off' | 'soft' | 'crisp'
 if (!['off', 'soft', 'crisp'].includes(hapticLevel)) hapticLevel = 'crisp';
 
@@ -5374,11 +5733,20 @@ function syncHapticLevelButtons() {
     p3dEl.textContent = posts3DEngineEnabled ? '已開啟' : '經典版';
     p3dEl.classList.toggle('active', posts3DEngineEnabled);
   }
-  const xmasEl = document.getElementById('vhXmasToggleBtn');
-  if (xmasEl) {
-    xmasEl.textContent = xmasDecorEnabled ? '已開啟' : '已關閉';
-    xmasEl.classList.toggle('active', xmasDecorEnabled);
-  }
+  const tAqua = document.getElementById('vhThemeAqua');
+  const tNordic = document.getElementById('vhThemeNordic');
+  if (tAqua) tAqua.classList.toggle('active', appTheme === 'aquarium');
+  if (tNordic) tNordic.classList.toggle('active', appTheme === 'nordic_aurora');
+  const aqCard = document.getElementById('vhAquariumHeroCard');
+  if (aqCard) aqCard.style.display = (appTheme === 'aquarium') ? 'block' : 'none';
+  [['vhFestAuto', 'auto'], ['vhFestNY', 'newyear'], ['vhFestXmas', 'xmas'], ['vhFestOff', 'off']].forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', festivalMode === val);
+  });
+  [['vhPartSoft', 'soft'], ['vhPartRich', 'rich'], ['vhPartOff', 'off']].forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', particleMode === val);
+  });
 }
 
 // ====== 首頁區塊自訂排序・隱藏・自定義高度（各手機獨立本機記憶，支援 1:1 透視即時預覽） ======
@@ -5643,12 +6011,7 @@ function startHomeLayoutDrag(startIdx, e) {
 }
 
 function toggleXmasDecor() {
-  xmasDecorEnabled = !xmasDecorEnabled;
-  try { localStorage.setItem('my_xmas_decor_v1', xmasDecorEnabled ? '1' : '0'); } catch (e) {}
-  nativeHaptic('tick');
-  syncHapticLevelButtons();
-  syncDockSnowman();
-  if (activeTab === 'home') renderScreen();
+  setFestivalMode(getActiveFestival() === 'xmas' ? 'off' : 'xmas');
 }
 function openChangelogModal(initialTab) {
   nativeHaptic('light');
@@ -6178,6 +6541,8 @@ function findModalVisualPanel(overlay) {
 function getTopPredictiveBackTarget() {
   const lb = document.getElementById('fullPhotoLightbox');
   if (lb && lb.classList.contains('open')) return { kind: 'overlay', id: 'fullPhotoLightbox', el: lb, panel: lb };
+  const nyOv = document.getElementById('nyClimaxOverlay');
+  if (nyOv && nyOv.classList.contains('open')) return { kind: 'overlay', id: 'nyClimaxOverlay', el: nyOv, panel: nyOv };
 
   for (let i = 0; i < BACK_MODAL_PRIORITY_IDS.length; i++) {
     const id = BACK_MODAL_PRIORITY_IDS[i];
@@ -6227,6 +6592,11 @@ function executeTopBackAction() {
   // 依序關閉最上層覆蓋視窗，再退回上一頁
   if (document.getElementById('fullPhotoLightbox').classList.contains('open')) {
     document.getElementById('fullPhotoLightbox').classList.remove('open');
+    return true;
+  }
+  const nyOv = document.getElementById('nyClimaxOverlay');
+  if (nyOv && nyOv.classList.contains('open')) {
+    if (typeof closeNewYearClimax === 'function') closeNewYearClimax();
     return true;
   }
   if (document.getElementById('confirmModal').classList.contains('open')) {
@@ -7079,7 +7449,7 @@ function autoBackupTypingDiary() {
 
 function saveDiaryAsDraft() {
   const dateVal = (document.getElementById('d_date').value || '').trim() || selectedCalDate;
-  const timeVal = (document.getElementById('d_time').value || '').trim() || '19:00';
+  const timeVal = (document.getElementById('d_time').value || '').trim() || getDefaultDiaryTimeForDate(dateVal);
   const whoVal = (document.getElementById('d_who').value || '').trim() || '實實 & 寶寶';
   const titleVal = (document.getElementById('d_title')?.value || '').trim();
   const locVal = (document.getElementById('d_location').value || '').trim();
@@ -7537,12 +7907,17 @@ function drainNativeBgUploadResults() {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     if (typeof pauseHomeAquariumEngine === 'function') pauseHomeAquariumEngine();
+    if (typeof pauseHomeNordicAuroraEngine === 'function') pauseHomeNordicAuroraEngine();
     if (typeof syncNativeGyroState === 'function') syncNativeGyroState();
   } else {
     drainNativeBgUploadResults();
     if (typeof pullNativeWidgetMemoChanges === 'function') pullNativeWidgetMemoChanges();
-    if (activeTab === 'home' && homeHeroStyle === 'aquarium' && typeof resumeHomeAquariumEngine === 'function') {
-      resumeHomeAquariumEngine();
+    if (activeTab === 'home') {
+      if (appTheme === 'nordic_aurora' && typeof mountHomeNordicAuroraEngine === 'function') {
+        mountHomeNordicAuroraEngine();
+      } else if (homeHeroStyle === 'aquarium' && typeof resumeHomeAquariumEngine === 'function') {
+        resumeHomeAquariumEngine();
+      }
     }
     if (activeTab === 'posts' && typeof PS3D !== 'undefined' && PS3D.isActive()) {
       PS3D.setVisible(true);
@@ -7744,7 +8119,7 @@ function initDockScrubEngine() {
   }
 
   dock.addEventListener('pointerdown', (e) => {
-    if (e.target && e.target.closest && e.target.closest('#dockSnowman')) return;
+    if (e.target && e.target.closest && e.target.closest('#dockSnowman, #dockLoungeBtn')) return;
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     pointerDown = true;
     isScrubbing = false;
@@ -8087,7 +8462,8 @@ function tapXmasTree(ev) {
 function syncDockSnowman() {
   const sm = document.getElementById('dockSnowman');
   if (!sm) return;
-  if (xmasDecorEnabled) {
+  const showXmas = (getActiveFestival() === 'xmas') && (activeTab !== 'budget');
+  if (showXmas) {
     sm.style.display = 'block';
     if (!sm.innerHTML) sm.innerHTML = XMAS_SNOWMAN_SVG;
   } else {
@@ -8225,6 +8601,7 @@ function switchTab(tab, fromPopState = false, fromScrub = false) {
 
   // #2 自動切換原生狀態列黑白圖示（首頁／詳細頁白字，淺色奶油頁與記帳頁深黑字）
   syncNativeStatusBar(tab !== 'home' && tab !== 'detail');
+  syncDockSnowman();
 
   const scrollBox = document.getElementById('screenContent');
   scrollBox.className = 'screen-scroll';
@@ -8771,35 +9148,57 @@ function renderHomeTab() {
     : items.filter(x => x.status === '拿到了').slice(-4).reverse();
   if (recentList.length === 0) recentList = items.slice(-4).reverse();
 
-  const isAquaHero = homeHeroStyle === 'aquarium';
-  const isPureHero = homeHeroStyle === 'fluted_pure';
-  const showFluid = (!isAquaHero && homeHeroStyle !== 'original');
+  const isNordicTheme = (appTheme === 'nordic_aurora');
+  const activeFest = getActiveFestival();
+  const isXmasActive = (activeFest === 'xmas');
+  const isNewYearActive = (activeFest === 'newyear');
+  xmasDecorEnabled = isXmasActive;
+  const isAquaHero = (!isNordicTheme && homeHeroStyle === 'aquarium');
+  const isPureHero = (!isNordicTheme && homeHeroStyle === 'fluted_pure');
+  const showFluid = (!isNordicTheme && !isAquaHero && homeHeroStyle !== 'original');
   const aquaMood = isAquaHero ? getActiveAquariumMood() : 'day';
+  const heroModeCls = isNordicTheme ? 'mode-nordic' : (isAquaHero ? 'mode-aquarium' : (isPureHero ? 'mode-pure' : ''));
 
   return `
-    <div class="home-hero-banner ${isAquaHero ? 'mode-aquarium' : (isPureHero ? 'mode-pure' : '')}" id="homeHeroBanner">
-      ${isAquaHero ? `
+    <div class="home-hero-banner ${heroModeCls}" id="homeHeroBanner">
+      ${isNordicTheme ? `
+        <div class="home-nordic-backdrop" id="homeNordicBackdrop">
+          <img class="home-nordic-img" src="aurora_fjord_hero.jpg" alt="" decoding="async">
+        </div>
+        <canvas class="home-aurora-canvas" id="homeAuroraCanvas"></canvas>
+        <div class="home-aqua-glass-sheen"></div>
+      ` : (isAquaHero ? `
         <div class="home-aqua-backdrop" id="homeAquaBackdrop">
           <img class="home-aqua-poster" src="aquarium_${aquaMood}.jpg" alt="" decoding="async">
           <video class="home-aqua-video" id="homeAquaVideo" autoplay loop muted playsinline preload="auto" poster="aquarium_${aquaMood}.jpg" src="aquarium_${aquaMood}.mp4"></video>
         </div>
         <canvas class="home-aqua-canvas" id="homeAquaCanvas"></canvas>
         <div class="home-aqua-glass-sheen" id="homeAquaGlassSheen"></div>
-      ` : (showFluid ? `<canvas class="home-hero-webgl" id="homeHeroWebglCanvas"></canvas>` : '')}
+      ` : (showFluid ? `<canvas class="home-hero-webgl" id="homeHeroWebglCanvas"></canvas>` : ''))}
+      ${(!isNordicTheme && isNewYearActive) ? `<canvas class="home-festival-fw-canvas" id="homeFestivalFwCanvas"></canvas>` : ''}
       <div class="home-hero-fade"></div>
       ${renderXmasSnowHtml()}
-      ${xmasDecorEnabled ? `<div class="xmas-sleigh-sky" id="xmasSleighSky"><button type="button" class="xmas-sleigh-btn" id="xmasSleighBtn" onclick="dropGiftFromSleigh(event)" title="點一下聖誕老人掉禮物 🎁">${XMAS_SLEIGH_SVG}</button></div>` : ''}
+      ${isXmasActive ? `<div class="xmas-sleigh-sky" id="xmasSleighSky"><button type="button" class="xmas-sleigh-btn" id="xmasSleighBtn" onclick="dropGiftFromSleigh(event)" title="點一下聖誕老人掉禮物 🎁">${XMAS_SLEIGH_SVG}</button></div>` : ''}
       <div class="home-hero-top">
         <div class="hero-ver-pill" onclick="openChangelogModal()">${escHtml(getAppVersionBadgeText())} ›</div>
         <div class="header-icons">
           <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
-          <div class="bell-btn" style="position:relative;overflow:visible;" onclick="openProfileModal()">${escHtml(coupleProfiles.b.icon)}${xmasDecorEnabled ? `<span class="xmas-hat-badge xmas-hat-avatar">${XMAS_HAT_SVG}</span>` : ''}</div>
+          <div class="bell-btn" style="position:relative;overflow:visible;" onclick="openProfileModal()">${escHtml(coupleProfiles.b.icon)}${isXmasActive ? `<span class="xmas-hat-badge xmas-hat-avatar">${XMAS_HAT_SVG}</span>` : ''}</div>
           <div class="bell-btn" onclick="openCloudModal()">${UI_SVG.cloud}</div>
           <div class="user-avatar" onclick="switchTab('all')">🏎️</div>
         </div>
       </div>
+      ${isNewYearActive ? `
+        <div class="ny-countdown-pill" id="nyCountdownPill">
+          <span class="ny-cd-eyebrow">NEW YEAR EVE</span>
+          <div class="ny-cd-row">
+            <span class="ny-cd-year tab-num">2027</span>
+            <span class="ny-cd-time tab-num" id="nyCountdownClock">${escHtml(formatNewYearCountdownText())}</span>
+          </div>
+        </div>
+      ` : ''}
       <div class="home-hero-bottom">
-        <h1 class="greet-title">Hey, ${escHtml(coupleProfiles.a.name)} & ${escHtml(coupleProfiles.b.name)}!${xmasDecorEnabled ? `<span class="xmas-tree-inline" onclick="tapXmasTree(event)" title="點一下聖誕樹 🎄">${XMAS_TREE_SVG}</span>` : ''}</h1>
+        <h1 class="greet-title">Hey, ${escHtml(coupleProfiles.a.name)} & ${escHtml(coupleProfiles.b.name)}!${isXmasActive ? `<span class="xmas-tree-inline" onclick="tapXmasTree(event)" title="點一下聖誕樹 🎄">${XMAS_TREE_SVG}</span>` : ''}</h1>
         <p class="greet-sub">— KEEP BUILDING YOUR DREAM GARAGE.</p>
         <div class="val-label">Current Collection Value</div>
         <div class="val-row">
@@ -12157,7 +12556,7 @@ function renderDiaryTab() {
   const d = dr || (editingDiaryId ? diaries.find(x => String(x.id) === String(editingDiaryId)) : null);
   const pf = (!d && pendingDiaryPrefill) ? pendingDiaryPrefill : null;
   const defaultDate = d ? d.date : selectedCalDate;
-  const defaultTime = d && d.timePoint ? d.timePoint : '19:00';
+  const defaultTime = (d && d.timePoint) ? d.timePoint : ((pf && pf.timePoint) ? pf.timePoint : getDefaultDiaryTimeForDate(defaultDate));
   const defaultTitle = d ? (d.title || '') : (pf ? (pf.title || '') : '');
   const defaultLoc = d && d.location !== '（未填地點草稿）' ? (d.location || '') : (pf ? (pf.location || '') : '');
   const defaultCity = d ? (d.city || '') : (pf ? (pf.city || '') : '');
@@ -12430,7 +12829,7 @@ async function saveDiaryEntry() {
   const cityVal = (document.getElementById('d_city')?.value || '').trim();
   const newDiary = {
     id, date: dateVal,
-    timePoint: document.getElementById('d_time').value.trim() || '19:00',
+    timePoint: document.getElementById('d_time').value.trim() || getDefaultDiaryTimeForDate(dateVal),
     withWho: document.getElementById('d_who').value.trim() || '實實 & 寶寶',
     title: titleVal,
     location: locVal || (titleVal ? '' : '美好回憶'),
@@ -18010,9 +18409,9 @@ function setNativeGyroBridge(enabled) {
 }
 
 function syncNativeGyroState() {
-  const needAqua = !document.hidden && activeTab === 'home' && homeHeroStyle === 'aquarium';
+  const needHomeGyro = !document.hidden && activeTab === 'home' && (appTheme === 'nordic_aurora' || homeHeroStyle === 'aquarium');
   const needPosts3D = !document.hidden && activeTab === 'posts' && typeof PS3D !== 'undefined' && PS3D.isActive && PS3D.isActive();
-  setNativeGyroBridge(needAqua || needPosts3D);
+  setNativeGyroBridge(needHomeGyro || needPosts3D);
 }
 
 function pauseHomeAquariumEngine() {
@@ -18538,6 +18937,7 @@ function mountHomeAquariumEngine() {
 
 function stopHomeHeroFlutedEngine() {
   stopHomeAquariumEngine();
+  if (typeof stopHomeNordicAuroraEngine === 'function') stopHomeNordicAuroraEngine();
   if (_heroWebglRaf !== null) {
     cancelAnimationFrame(_heroWebglRaf);
     _heroWebglRaf = null;
@@ -18546,7 +18946,15 @@ function stopHomeHeroFlutedEngine() {
 
 function mountHomeHeroFlutedEngine() {
   stopHomeHeroFlutedEngine();
-  if (activeTab !== 'home' || homeHeroStyle === 'original') return;
+  if (activeTab !== 'home') return;
+  if (appTheme === 'nordic_aurora') {
+    if (typeof mountHomeNordicAuroraEngine === 'function') mountHomeNordicAuroraEngine();
+    return;
+  }
+  if (getActiveFestival() === 'newyear' && typeof mountHomeFestivalFireworksOnly === 'function') {
+    mountHomeFestivalFireworksOnly();
+  }
+  if (homeHeroStyle === 'original') return;
   if (homeHeroStyle === 'aquarium') {
     mountHomeAquariumEngine();
     return;
@@ -18854,7 +19262,7 @@ function renderScreen() {
   }
   else if (activeTab === 'diary') {
     container.innerHTML = renderDiaryTab();
-    const initialTime = document.getElementById('d_time') ? document.getElementById('d_time').value : '19:00';
+    const initialTime = document.getElementById('d_time') ? document.getElementById('d_time').value : getDefaultDiaryTimeForDate(selectedCalDate);
     initDiaryTimeWheelsFromValue(initialTime);
   }
   else if (activeTab === 'posts') {
@@ -20608,7 +21016,8 @@ const PS3D = (() => {
       if (viewState === 'folders' && blurE > 0.01 && focusIdx >= 0) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, fboA.fbo);
         gl.viewport(0, 0, BLUR_SIZE, BLUR_SIZE);
-        gl.clearColor(0.957, 0.945, 0.871, 1.0);
+        if (appTheme === 'nordic_aurora') gl.clearColor(0.925, 0.945, 0.949, 1.0);
+        else gl.clearColor(0.957, 0.945, 0.871, 1.0);
         gl.clear(gl.COLOR_BUFFER_BIT);
         for (let i = 0; i < folders.length; i++) if (i !== focusIdx) drawSingleFolder(i, true);
         drawAddSlot(1.0 - blurE * 0.3);
@@ -22994,9 +23403,563 @@ function openMapPinPickerForUnpinned(type, id, county) {
   });
 }
 
+// =========================================================================
+// ✨ Web 5.3.0 北歐極光雪夜實景引擎 ＋ 獨立 2027 跨年煙火／自動倒數 ＋ 全站零 GC 環境粒子層
+// =========================================================================
+const NY_TARGET_MS = new Date('2027-01-01T00:00:00+08:00').getTime();
+let _nyAuroraRaf = null;
+let _nyAuroraCleanup = null;
+let _nyClimaxActive = false;
+let _nyClimaxTimers = [];
+let _nyClimaxRaf = null;
+let _nyAuroraBoost = 0;
+
+function formatNewYearCountdownText() {
+  let diff = Math.max(0, NY_TARGET_MS - Date.now());
+  if (diff <= 0) return 'HAPPY 2027';
+  const days = Math.floor(diff / 86400000); diff %= 86400000;
+  const hrs = Math.floor(diff / 3600000); diff %= 3600000;
+  const mins = Math.floor(diff / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  const pad = n => String(n).padStart(2, '0');
+  return days > 0 ? `${pad(days)}天 ${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+}
+
+// 共享零 GC 煙火池（支援首頁天空點擊水波倒影煙火 ＋ 全螢幕 00:00:00 慶祝煙火）
+const _fwRockets = Array.from({ length: 14 }, () => ({ active: false, x: 0, y: 0, vx: 0, vy: 0, ty: 0, pal: null, pool: 'hero' }));
+const _fwSparks = Array.from({ length: 420 }, () => ({
+  active: false, x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, life: 0, maxLife: 1, r: 2, color: '#F6D89F', glitter: false, pool: 'hero'
+}));
+const _FW_PALETTES = [
+  ['#FFF6DC', '#F5CE82', '#D4A359'],
+  ['#E8FFF8', '#68F2C8', '#34C8B4'],
+  ['#FFF0F2', '#F3B8C0', '#E5989B'],
+  ['#EEF8FF', '#9BD4FF', '#62A8E8']
+];
+
+function launchFestivalFirework(tx, ty, poolName = 'hero', baseH = 340) {
+  const sx = tx + (Math.random() - 0.5) * 32;
+  const sy = poolName === 'climax' ? baseH * 0.92 : baseH * 0.58;
+  const pal = _FW_PALETTES[Math.floor(Math.random() * _FW_PALETTES.length)];
+  for (let i = 0; i < _fwRockets.length; i++) {
+    const rk = _fwRockets[i];
+    if (!rk.active) {
+      rk.active = true; rk.x = sx; rk.y = sy; rk.ty = ty;
+      const frames = 22 + Math.random() * 10;
+      rk.vx = (tx - sx) / frames; rk.vy = (ty - sy) / frames;
+      rk.pal = pal; rk.pool = poolName;
+      return;
+    }
+  }
+}
+
+function explodeFestivalFirework(x, y, pal, poolName = 'hero', count = 40) {
+  let spawned = 0;
+  for (let i = 0; i < _fwSparks.length && spawned < count; i++) {
+    const s = _fwSparks[i];
+    if (!s.active) {
+      const ang = (spawned / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.24;
+      const spd = (1.1 + Math.random() * 3.1) * (poolName === 'climax' ? 1.25 : 0.92);
+      s.active = true; s.x = x; s.y = y; s.px = x; s.py = y;
+      s.vx = Math.cos(ang) * spd; s.vy = Math.sin(ang) * spd - 0.4;
+      s.life = 0; s.maxLife = 0.85 + Math.random() * 0.65;
+      s.r = 1.2 + Math.random() * 1.4; s.color = pal[spawned % pal.length];
+      s.glitter = Math.random() < 0.35; s.pool = poolName; spawned++;
+    }
+  }
+}
+
+function stepAndDrawFestivalFireworks(ctx, poolName, dt, t, hH, withLakeGlints) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < _fwRockets.length; i++) {
+    const rk = _fwRockets[i];
+    if (!rk.active || rk.pool !== poolName) continue;
+    const ox = rk.x, oy = rk.y;
+    rk.x += rk.vx * dt * 60; rk.y += rk.vy * dt * 60;
+    ctx.strokeStyle = 'rgba(255, 232, 178, 0.85)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(rk.x, rk.y); ctx.stroke();
+    if (rk.y <= rk.ty) {
+      rk.active = false;
+      explodeFestivalFirework(rk.x, rk.y, rk.pal, poolName, poolName === 'climax' ? 54 : 38);
+    }
+  }
+  for (let i = 0; i < _fwSparks.length; i++) {
+    const s = _fwSparks[i];
+    if (!s.active || s.pool !== poolName) continue;
+    s.life += dt;
+    if (s.life >= s.maxLife) { s.active = false; continue; }
+    s.px = s.x; s.py = s.y;
+    const drag = Math.pow(0.962, dt * 60);
+    s.vx *= drag; s.vy = s.vy * drag + 0.048 * dt * 60;
+    s.x += s.vx * dt * 60; s.y += s.vy * dt * 60;
+    const alpha = (1 - s.life / s.maxLife) * (s.glitter ? (0.4 + 0.6 * Math.abs(Math.sin(s.life * 28))) : 1);
+    ctx.globalAlpha = Math.max(0, alpha); ctx.strokeStyle = s.color; ctx.lineWidth = s.r; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(s.px, s.py); ctx.lineTo(s.x, s.y); ctx.stroke();
+    if (withLakeGlints && s.y < hH * 0.50) {
+      const waterY = hH * 0.57 + (hH * 0.50 - s.y) * 0.34;
+      if (waterY < hH * 0.78) {
+        const rdx = Math.sin(waterY * 0.45 - t * 3.0) * 3.2;
+        ctx.globalAlpha = Math.max(0, alpha * 0.26);
+        ctx.fillStyle = s.color;
+        ctx.fillRect(s.x + rdx - 3.5, waterY, 7, 1.3);
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function pauseHomeNordicAuroraEngine() {
+  if (_nyAuroraRaf !== null) { cancelAnimationFrame(_nyAuroraRaf); _nyAuroraRaf = null; }
+}
+
+function stopHomeNordicAuroraEngine() {
+  pauseHomeNordicAuroraEngine();
+  if (typeof _nyAuroraCleanup === 'function') {
+    try { _nyAuroraCleanup(); } catch (e) {}
+    _nyAuroraCleanup = null;
+  }
+}
+
+function mountHomeNordicAuroraEngine() {
+  stopHomeNordicAuroraEngine();
+  if (activeTab !== 'home' || appTheme !== 'nordic_aurora') return;
+  const banner = document.getElementById('homeHeroBanner');
+  const backdrop = document.getElementById('homeNordicBackdrop');
+  const canvas = document.getElementById('homeAuroraCanvas');
+  if (!banner || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const auroraBuf = document.createElement('canvas');
+  const abCtx = auroraBuf.getContext('2d');
+  const stars = Array.from({ length: 48 }, () => ({
+    x: Math.random(), y: Math.random() * 0.46,
+    r: 0.5 + Math.random() * 1.15, phase: Math.random() * Math.PI * 2, speed: 0.8 + Math.random() * 1.8
+  }));
+
+  let hW = 412, hH = 340, abW = 206, abH = 96;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.25);
+  function resize() {
+    const r = banner.getBoundingClientRect();
+    hW = Math.max(280, Math.round(r.width));
+    hH = Math.max(240, Math.round(r.height));
+    canvas.width = Math.round(hW * dpr);
+    canvas.height = Math.round(hH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    abW = Math.max(160, Math.round(hW * 0.5));
+    abH = Math.max(80, Math.round(hH * 0.28));
+    auroraBuf.width = abW; auroraBuf.height = abH;
+  }
+  resize();
+
+  let px = 0, py = 0, tpx = 0, tpy = 0, autoFwTimer = 1.2;
+  const onDown = (e) => {
+    if (e.target && e.target.closest && e.target.closest('button, .bell-btn, .hero-ver-pill, .user-avatar, .xmas-sleigh-btn')) return;
+    if (getActiveFestival() === 'newyear') {
+      const r = banner.getBoundingClientRect();
+      launchFestivalFirework(e.clientX - r.left, Math.max(36, Math.min(e.clientY - r.top, hH * 0.44)), 'hero', hH);
+      _nyAuroraBoost = Math.min(1, _nyAuroraBoost + 0.35);
+      nativeHaptic('tick');
+    }
+  };
+  const onMove = (e) => {
+    const r = banner.getBoundingClientRect();
+    tpx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 10;
+    tpy = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 6;
+  };
+  banner.addEventListener('pointerdown', onDown);
+  banner.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('resize', resize);
+  _nyAuroraCleanup = () => {
+    banner.removeEventListener('pointerdown', onDown);
+    banner.removeEventListener('pointermove', onMove);
+    window.removeEventListener('resize', resize);
+  };
+  syncNativeGyroState();
+
+  const ribbons = [
+    { yBase: 0.44, thickness: 0.46, amp: 13, freq: 0.014, spd: 0.34, cTop: 'rgba(128,122,255,0)', cUpper: 'rgba(98,194,248,', cCore: 'rgba(56,244,184,', op: 0.44 },
+    { yBase: 0.32, thickness: 0.40, amp: 11, freq: 0.019, spd: -0.26, cTop: 'rgba(176,128,255,0)', cUpper: 'rgba(148,134,255,', cCore: 'rgba(72,224,232,', op: 0.34 },
+    { yBase: 0.56, thickness: 0.32, amp: 8,  freq: 0.023, spd: 0.42, cTop: 'rgba(84,236,200,0)', cUpper: 'rgba(108,250,196,', cCore: 'rgba(220,208,146,', op: 0.24 }
+  ];
+
+  let lastTs = performance.now();
+  function frame(now) {
+    if (activeTab !== 'home' || appTheme !== 'nordic_aurora' || !document.getElementById('homeAuroraCanvas')) {
+      _nyAuroraRaf = null;
+      return;
+    }
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    if (!document.hidden) {
+      const t = now * 0.001;
+      if (_homeAquaNativeGyroActive) {
+        tpx = _homeAquaTiltTargetX * 9;
+        tpy = _homeAquaTiltTargetY * 6;
+      }
+      px += (tpx - px) * 0.08;
+      py += (tpy - py) * 0.08;
+      if (backdrop) backdrop.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) scale(1.06)`;
+      if (_nyAuroraBoost > 0) _nyAuroraBoost = Math.max(0, _nyAuroraBoost - dt * 0.45);
+      const boost = 1 + _nyAuroraBoost * 0.65;
+
+      // 1) 零直條紋連續極光絲帶（離屏柔霧合成）
+      abCtx.clearRect(0, 0, abW, abH);
+      abCtx.save();
+      abCtx.globalCompositeOperation = 'screen';
+      abCtx.filter = 'blur(9px)';
+      for (let r = 0; r < ribbons.length; r++) {
+        const rb = ribbons[r];
+        const alpha = Math.min(0.88, rb.op * boost);
+        const yB = abH * rb.yBase, th = abH * rb.thickness;
+        const ptsTop = [], ptsBot = [];
+        const segs = 28;
+        for (let i = 0; i <= segs; i++) {
+          const u = i / segs;
+          const x = -12 + u * (abW + 24);
+          const w1 = Math.sin(x * rb.freq + t * rb.spd + r * 2.1) * rb.amp;
+          const w2 = Math.cos(x * rb.freq * 1.75 - t * rb.spd * 0.65 + r) * (rb.amp * 0.48);
+          const breathe = 0.72 + 0.28 * Math.sin(u * Math.PI * 2.4 + t * (0.55 + r * 0.18));
+          const edgePinch = 0.25 + 0.75 * Math.sin(u * Math.PI);
+          const cy = yB + w1 + w2;
+          const halfH = th * 0.5 * breathe * edgePinch;
+          ptsTop.push([x, cy - halfH]);
+          ptsBot.push([x, cy + halfH * 0.85]);
+        }
+        const g = abCtx.createLinearGradient(0, yB - th * 0.65, 0, yB + th * 0.65);
+        g.addColorStop(0.0, rb.cTop);
+        g.addColorStop(0.32, rb.cUpper + (alpha * 0.58).toFixed(3) + ')');
+        g.addColorStop(0.66, rb.cCore + alpha.toFixed(3) + ')');
+        g.addColorStop(1.0, rb.cCore + '0)');
+        abCtx.fillStyle = g;
+        abCtx.beginPath();
+        abCtx.moveTo(ptsTop[0][0], ptsTop[0][1]);
+        for (let i = 1; i < ptsTop.length; i++) abCtx.lineTo(ptsTop[i][0], ptsTop[i][1]);
+        for (let i = ptsBot.length - 1; i >= 0; i--) abCtx.lineTo(ptsBot[i][0], ptsBot[i][1]);
+        abCtx.closePath();
+        abCtx.fill();
+      }
+      for (let k = 0; k < 3; k++) {
+        const cx = abW * (0.24 + k * 0.28) + Math.sin(t * (0.32 + k * 0.11) + k * 2.2) * (abW * 0.12);
+        const cy = abH * (0.38 + (k % 2) * 0.18) + Math.cos(t * 0.4 + k) * 6;
+        const rad = abW * (0.24 + k * 0.04);
+        const rg = abCtx.createRadialGradient(cx, cy, 2, cx, cy, rad);
+        const col = k === 1 ? 'rgba(94,246,202,' : (k === 2 ? 'rgba(138,168,255,' : 'rgba(64,230,212,');
+        rg.addColorStop(0, col + (0.22 * boost).toFixed(3) + ')');
+        rg.addColorStop(1, col + '0)');
+        abCtx.fillStyle = rg;
+        abCtx.beginPath(); abCtx.arc(cx, cy, rad, 0, Math.PI * 2); abCtx.fill();
+      }
+      abCtx.restore();
+
+      // 2) 繪製星空 ＋ 天空極光 ＋ 真實水平波紋湖面倒影
+      ctx.clearRect(0, 0, hW, hH);
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+        ctx.fillStyle = `rgba(248, 250, 255, ${a.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(s.x * hW, s.y * hH, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.drawImage(auroraBuf, 0, 0, abW, abH, 0, hH * 0.03, hW, hH * 0.47);
+      const waterTop = hH * 0.565, waterH = hH * 0.245, slices = 32, sliceDstH = waterH / slices;
+      for (let i = 0; i < slices; i++) {
+        const depth = i / (slices - 1);
+        const dstY = waterTop + i * sliceDstH;
+        const srcY = Math.max(0, Math.min(abH - 2, (1.0 - depth * 0.92) * abH));
+        const srcH = Math.max(1.5, abH / slices);
+        const rippleDx = Math.sin(depth * 26.0 - t * 2.2) * (1.2 + depth * 4.8)
+                       + Math.cos(depth * 42.0 + t * 1.5) * (0.7 + depth * 1.8);
+        const crest = 0.46 + 0.54 * Math.pow(0.5 + 0.5 * Math.sin(depth * 34.0 - t * 2.6), 1.4);
+        const vFade = Math.sin(depth * Math.PI) * (0.92 - depth * 0.24);
+        ctx.globalAlpha = Math.max(0, 0.52 * crest * vFade);
+        const xInset = hW * (0.19 - depth * 0.11);
+        ctx.drawImage(auroraBuf, abW * 0.12, srcY, abW * 0.76, srcH, xInset + rippleDx, dstY, hW - xInset * 2, sliceDstH + 0.7);
+      }
+      ctx.restore();
+
+      // 3) 跨年獨立節慶煙火（含湖面水平水波反光）
+      if (getActiveFestival() === 'newyear' && !_nyClimaxActive) {
+        autoFwTimer += dt;
+        if (autoFwTimer > 3.2) {
+          autoFwTimer = 0;
+          launchFestivalFirework(hW * (0.20 + Math.random() * 0.60), hH * (0.14 + Math.random() * 0.22), 'hero', hH);
+        }
+      }
+      stepAndDrawFestivalFireworks(ctx, 'hero', dt, t, hH, true);
+    }
+    _nyAuroraRaf = requestAnimationFrame(frame);
+  }
+  _nyAuroraRaf = requestAnimationFrame(frame);
+}
+
+// 奶油水族館主題下疊加「2027 跨年」時專用透明煙火層
+function mountHomeFestivalFireworksOnly() {
+  stopHomeNordicAuroraEngine();
+  if (activeTab !== 'home' || appTheme === 'nordic_aurora' || getActiveFestival() !== 'newyear') return;
+  const banner = document.getElementById('homeHeroBanner');
+  const canvas = document.getElementById('homeFestivalFwCanvas');
+  if (!banner || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  let hW = 412, hH = 340;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    const r = banner.getBoundingClientRect();
+    hW = Math.max(280, Math.round(r.width)); hH = Math.max(240, Math.round(r.height));
+    canvas.width = Math.round(hW * dpr); canvas.height = Math.round(hH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  const onDown = (e) => {
+    if (e.target && e.target.closest && e.target.closest('button, .bell-btn, .hero-ver-pill, .user-avatar')) return;
+    const r = banner.getBoundingClientRect();
+    launchFestivalFirework(e.clientX - r.left, Math.max(36, Math.min(e.clientY - r.top, hH * 0.46)), 'hero', hH);
+  };
+  banner.addEventListener('pointerdown', onDown);
+  window.addEventListener('resize', resize);
+  _nyAuroraCleanup = () => {
+    banner.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('resize', resize);
+  };
+  let lastTs = performance.now(), autoFwTimer = 1.4;
+  function frame(now) {
+    if (activeTab !== 'home' || appTheme === 'nordic_aurora' || getActiveFestival() !== 'newyear' || !document.getElementById('homeFestivalFwCanvas')) {
+      _nyAuroraRaf = null; return;
+    }
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    if (!document.hidden) {
+      ctx.clearRect(0, 0, hW, hH);
+      if (!_nyClimaxActive) {
+        autoFwTimer += dt;
+        if (autoFwTimer > 3.6) {
+          autoFwTimer = 0;
+          launchFestivalFirework(hW * (0.20 + Math.random() * 0.60), hH * (0.14 + Math.random() * 0.24), 'hero', hH);
+        }
+      }
+      stepAndDrawFestivalFireworks(ctx, 'hero', dt, now * 0.001, hH, false);
+    }
+    _nyAuroraRaf = requestAnimationFrame(frame);
+  }
+  _nyAuroraRaf = requestAnimationFrame(frame);
+}
+
+// 2027 跨年全螢幕 00:00:00 倒數慶祝（自動 23:59:50 觸發 ＋ 設定頁手動預演）
+function triggerNewYearClimax(isManualPreview = true) {
+  _nyClimaxTimers.forEach(clearTimeout); _nyClimaxTimers = [];
+  const ov = document.getElementById('nyClimaxOverlay');
+  const content = document.getElementById('nyClimaxContent');
+  const canvas = document.getElementById('nyClimaxCanvas');
+  if (!ov || !content || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let cw = window.innerWidth, ch = window.innerHeight;
+  canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  _nyClimaxActive = true;
+  ov.classList.add('open');
+  pushBackHistory('nyClimaxOverlay');
+  if (!isManualPreview) {
+    try { localStorage.setItem('my_ny_2027_celebrated', '1'); } catch (e) {}
+  }
+
+  const nums = isManualPreview ? [5, 4, 3, 2, 1] : [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+  const stepMs = isManualPreview ? 850 : 1000;
+  nums.forEach((n, idx) => {
+    _nyClimaxTimers.push(setTimeout(() => {
+      if (!_nyClimaxActive) return;
+      content.innerHTML = `<div class="ny-climax-num tab-num">${n}</div>`;
+      nativeHaptic('tick');
+      launchFestivalFirework(cw * (0.22 + Math.random() * 0.56), ch * (0.20 + Math.random() * 0.22), 'climax', ch);
+    }, idx * stepMs));
+  });
+  _nyClimaxTimers.push(setTimeout(() => {
+    if (!_nyClimaxActive) return;
+    _nyAuroraBoost = 1.0;
+    nativeHaptic('confirm');
+    content.innerHTML = `
+      <div class="ny-climax-card">
+        <div class="ny-climax-eyebrow">HAPPY NEW YEAR</div>
+        <div class="ny-climax-year tab-num">2027</div>
+        <div class="ny-climax-sub">新年快樂</div>
+        <div class="ny-climax-couple">${escHtml(coupleProfiles.a.name)} &amp; ${escHtml(coupleProfiles.b.name)} · 繼續收藏每一個溫柔瞬間</div>
+        <button type="button" class="ny-climax-btn" onclick="closeNewYearClimax()">收下祝福</button>
+      </div>`;
+    for (let b = 0; b < 9; b++) {
+      _nyClimaxTimers.push(setTimeout(() => {
+        if (!_nyClimaxActive) return;
+        launchFestivalFirework(cw * (0.16 + Math.random() * 0.68), ch * (0.12 + Math.random() * 0.34), 'climax', ch);
+      }, b * 240));
+    }
+  }, nums.length * stepMs));
+
+  if (_nyClimaxRaf !== null) cancelAnimationFrame(_nyClimaxRaf);
+  let lastTs = performance.now();
+  function climaxTick(now) {
+    if (!_nyClimaxActive) { _nyClimaxRaf = null; return; }
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    ctx.clearRect(0, 0, cw, ch);
+    stepAndDrawFestivalFireworks(ctx, 'climax', dt, now * 0.001, ch, false);
+    _nyClimaxRaf = requestAnimationFrame(climaxTick);
+  }
+  _nyClimaxRaf = requestAnimationFrame(climaxTick);
+}
+
+function closeNewYearClimax() {
+  _nyClimaxTimers.forEach(clearTimeout); _nyClimaxTimers = [];
+  _nyClimaxActive = false;
+  if (_nyClimaxRaf !== null) { cancelAnimationFrame(_nyClimaxRaf); _nyClimaxRaf = null; }
+  const ov = document.getElementById('nyClimaxOverlay');
+  if (ov) ov.classList.remove('open');
+  const content = document.getElementById('nyClimaxContent');
+  if (content) content.innerHTML = '';
+}
+
+// 1 秒節拍：更新跨年倒數徽章 ＋ 自動偵測 2026/12/31 23:59:50 觸發跨年倒數
+setInterval(() => {
+  const clockEl = document.getElementById('nyCountdownClock');
+  if (clockEl) clockEl.textContent = formatNewYearCountdownText();
+  if (getActiveFestival() === 'newyear' && !_nyClimaxActive) {
+    const diff = NY_TARGET_MS - Date.now();
+    if (diff > 0 && diff <= 10500 && localStorage.getItem('my_ny_2027_celebrated') !== '1') {
+      triggerNewYearClimax(false);
+    }
+  }
+}, 1000);
+
+// 全站零 GC 單畫布環境粒子引擎（細雪・香檳微光・觸控星塵；3D貼文／黑板／3D街景地圖自動暫停零耗電）
+function shouldPauseGlobalAmbientParticles() {
+  if (document.hidden || particleMode === 'off') return true;
+  if (activeTab === 'posts' && typeof PS3D !== 'undefined' && PS3D.isActive && PS3D.isActive()) return true;
+  const cb = document.getElementById('chalkboardStudioModal');
+  if (cb && cb.classList.contains('open')) return true;
+  const fp = document.getElementById('footprintMapOverlay');
+  if (fp && fp.classList.contains('open')) return true;
+  const mp = document.getElementById('mapPinPickerModal');
+  if (mp && mp.classList.contains('open')) return true;
+  return false;
+}
+
+function initGlobalAmbientEngine() {
+  const canvas = document.getElementById('globalAmbientCanvas');
+  const frameEl = canvas ? canvas.parentElement : null;
+  if (!canvas || !frameEl || canvas.dataset.ambientBound === '1') return;
+  canvas.dataset.ambientBound = '1';
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let pW = 412, pH = 860;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    const r = frameEl.getBoundingClientRect();
+    pW = Math.max(320, Math.round(r.width));
+    pH = Math.max(480, Math.round(r.height));
+    canvas.width = Math.round(pW * dpr);
+    canvas.height = Math.round(pH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const MAX_AMBIENT = 72;
+  const ambPool = Array.from({ length: MAX_AMBIENT }, (_, idx) => ({
+    x: Math.random() * 440, y: Math.random() * 920, depth: idx % 3,
+    r: idx % 3 === 2 ? 2.4 + Math.random() * 1.5 : (idx % 3 === 1 ? 1.3 + Math.random() * 0.8 : 0.75 + Math.random() * 0.45),
+    vy: idx % 3 === 2 ? 0.52 + Math.random() * 0.28 : (idx % 3 === 1 ? 0.32 + Math.random() * 0.18 : 0.18 + Math.random() * 0.12),
+    drift: Math.random() * Math.PI * 2, isGold: idx % 5 === 0
+  }));
+  const MAX_TAP = 96;
+  const tapPool = Array.from({ length: MAX_TAP }, () => ({
+    active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 0.65, r: 2, color: '#F5D28B'
+  }));
+
+  frameEl.addEventListener('pointerdown', (e) => {
+    if (shouldPauseGlobalAmbientParticles()) return;
+    if (e.target && e.target.closest && e.target.closest('#dockLoungeBtn')) return;
+    const r = frameEl.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const cols = appTheme === 'nordic_aurora'
+      ? ['#FFF6DC', '#F5CE82', '#7AF5D0', '#9EDBFF']
+      : ['#FFF8E2', '#E2BC76', '#8EE3EE'];
+    let spawned = 0;
+    for (let i = 0; i < MAX_TAP && spawned < 9; i++) {
+      const tp = tapPool[i];
+      if (!tp.active) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 0.65 + Math.random() * 1.75;
+        tp.active = true; tp.x = x; tp.y = y;
+        tp.vx = Math.cos(ang) * spd; tp.vy = Math.sin(ang) * spd - 0.35;
+        tp.life = 0; tp.maxLife = 0.45 + Math.random() * 0.36;
+        tp.r = 1.2 + Math.random() * 1.5; tp.color = cols[spawned % cols.length];
+        spawned++;
+      }
+    }
+  }, { passive: true });
+
+  let wasCleared = false;
+  let lastTs = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    if (shouldPauseGlobalAmbientParticles()) {
+      if (!wasCleared) { ctx.clearRect(0, 0, pW, pH); wasCleared = true; }
+      requestAnimationFrame(tick);
+      return;
+    }
+    wasCleared = false;
+    ctx.clearRect(0, 0, pW, pH);
+    const t = now * 0.001;
+    const count = particleMode === 'rich' ? MAX_AMBIENT : 34;
+    const showSnow = (appTheme === 'nordic_aurora' || getActiveFestival() === 'newyear');
+    for (let i = 0; i < count; i++) {
+      const p = ambPool[i];
+      if (p.isGold) {
+        p.y -= p.vy * 0.72 * dt * 60;
+        p.x += Math.sin(t * 0.9 + p.drift) * 0.25 * dt * 60;
+        if (p.y < -10) { p.y = pH + 10; p.x = Math.random() * pW; }
+        const a = 0.20 + 0.26 * (0.5 + 0.5 * Math.sin(t * 2.2 + p.drift));
+        ctx.fillStyle = `rgba(232, 194, 118, ${a.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.85, 0, Math.PI * 2); ctx.fill();
+      } else if (showSnow) {
+        p.y += p.vy * dt * 60;
+        p.x += Math.sin(t * 0.7 + p.drift) * (0.20 + p.depth * 0.13) * dt * 60;
+        if (p.y > pH + 10) { p.y = -10; p.x = Math.random() * pW; }
+        if (p.x > pW + 10) p.x = -10;
+        if (p.x < -10) p.x = pW + 10;
+        const a = p.depth === 2 ? 0.40 : (p.depth === 1 ? 0.50 : 0.32);
+        ctx.fillStyle = (activeTab === 'home' && p.y < 240)
+          ? `rgba(244, 250, 255, ${(a * 1.12).toFixed(3)})`
+          : `rgba(148, 188, 200, ${(a * 0.58).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    for (let i = 0; i < MAX_TAP; i++) {
+      const tp = tapPool[i];
+      if (!tp.active) continue;
+      tp.life += dt;
+      if (tp.life >= tp.maxLife) { tp.active = false; continue; }
+      const d = Math.pow(0.94, dt * 60);
+      tp.vx *= d; tp.vy = tp.vy * d + 0.03 * dt * 60;
+      tp.x += tp.vx * dt * 60; tp.y += tp.vy * dt * 60;
+      const a = 1 - tp.life / tp.maxLife;
+      ctx.globalAlpha = a; ctx.fillStyle = tp.color;
+      ctx.beginPath(); ctx.arc(tp.x, tp.y, tp.r * (0.4 + 0.6 * a), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 syncEventLeaveLabels();
-syncDockSnowman();
+applyAppThemeAndDockUI();
 renderScreen();
+initGlobalAmbientEngine();
 initDockScrubEngine();
 initModalPullToDismiss();
 initPredictiveBackObserver();
