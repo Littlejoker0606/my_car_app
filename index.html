@@ -569,7 +569,10 @@
   .detail-extra-row strong { color: #fff; }
 
   /* ====== 日曆與雙人日記未讀＋本機草稿系統 ====== */
-  .cal-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .cal-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .cal-top-bar .header-icons { gap: 5px; flex-shrink: 0; }
+  .cal-top-bar .bell-btn { width: 34px; height: 34px; }
+  .cal-top-bar .cal-month-pill { white-space: nowrap; font-size: 13px; padding: 7px 10px; gap: 6px; }
   .cal-month-pill {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(65, 90, 119, 0.08) 100%);
     backdrop-filter: blur(20px) saturate(195%);
@@ -3877,6 +3880,529 @@
     font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
     display: inline-flex; align-items: center; gap: 3px;
   }
+
+  /* ====== Web 5.4.0 奶油北歐拍立得相機 × 自訂相紙 × Emoji 貼紙 × 足跡地圖拍立得圖層 ====== */
+  .fp-m1-head-actions {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
+  .fp-m1-ico-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(13, 27, 42, 0.10);
+    background: var(--cloud-cream-pure); color: var(--plum-noir-dark);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.06);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fp-m1-ico-btn:active { transform: scale(0.92); }
+  .fp-m1-ico-btn.dark {
+    background: var(--plum-noir-dark); color: var(--cloud-cream-pure); border-color: transparent;
+  }
+  .fp-m2-tag.polaroid {
+    background: rgba(212, 163, 89, 0.18); color: #6E501F;
+  }
+  .fp-m2-thumb.is-polaroid {
+    padding: 3px 3px 8px;
+    background: var(--mbc-pol-bg, #FAF9F0);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.16);
+  }
+  .fp-m2-thumb.is-polaroid img { border-radius: 1px; }
+
+  /* MapLibre 第二層迷你實體拍立得大頭針 */
+  .fp-pol-map-pin {
+    width: 48px; padding: 3.5px 3.5px 9px; border-radius: 3px;
+    background: var(--pin-pol-bg, #FAF9F0);
+    box-shadow: 0 10px 22px rgba(13, 27, 42, 0.22), 0 2px 4px rgba(13, 27, 42, 0.12), 0 0 0 1px rgba(13, 27, 42, 0.09);
+    cursor: pointer; position: relative;
+    transform: rotate(var(--pol-tilt, -3deg));
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s;
+  }
+  .fp-pol-map-pin.selected {
+    transform: rotate(0deg) scale(1.14);
+    box-shadow: 0 14px 28px rgba(13, 27, 42, 0.30), 0 0 0 2px var(--plum-noir-dark);
+    z-index: 9;
+  }
+  .fp-pol-map-pin::after {
+    content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--plum-noir-dark); border: 2px solid #FAF9F0;
+    box-shadow: 0 2px 5px rgba(13, 27, 42, 0.32);
+  }
+  .fp-pol-map-thumb {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 1px; overflow: hidden; background: #DCE0DC;
+  }
+  .fp-pol-map-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fp-pol-map-who {
+    position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%;
+    background: #FAF9F0; border: 1px solid rgba(13, 27, 42, 0.10);
+    display: flex; align-items: center; justify-content: center; font-size: 10px;
+    box-shadow: 0 2px 6px rgba(13, 27, 42, 0.16);
+  }
+
+  /* 全螢幕拍立得牆（#polaroidWallOverlay） */
+  .pol-wall-overlay {
+    position: absolute; inset: 0; z-index: 670;
+    background: var(--cloud-cream);
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translate3d(0, 26px, 0);
+    pointer-events: none; visibility: hidden;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 210ms ease, visibility 240ms ease;
+    overflow: hidden;
+  }
+  body.fullscreen-mode .pol-wall-overlay {
+    position: fixed; inset: 0; width: 100%; max-width: 480px; margin: 0 auto;
+  }
+  .pol-wall-overlay.open {
+    opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; visibility: visible;
+  }
+  .pol-wall-hdr {
+    padding: calc(var(--sat) + 12px) 16px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-bottom: 1px solid rgba(13, 27, 42, 0.07);
+    flex-shrink: 0;
+  }
+  .pol-wall-title { font-size: 18px; font-weight: 900; color: var(--plum-noir-dark); letter-spacing: -0.3px; }
+  .pol-wall-sub { font-size: 11px; font-weight: 700; color: var(--brushed-pewter); margin-top: 2px; }
+  .pol-wall-grid {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 16px 16px calc(36px + var(--sab));
+    display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-content: start;
+  }
+  .pol-wall-card {
+    background: var(--wp-bg, #FAF9F0); color: var(--wp-ink, #0D1B2A);
+    padding: 8px 8px 12px; border-radius: 4px;
+    box-shadow: 0 10px 24px rgba(13, 27, 42, 0.11);
+    transform: rotate(var(--wtilt, -1deg));
+    cursor: pointer; position: relative;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pol-wall-card:active { transform: rotate(0deg) scale(0.97); }
+  .pol-wall-card img { width: 100%; aspect-ratio: 1 / 1.05; object-fit: cover; border-radius: 1.5px; display: block; background: #DCE0DC; }
+  .pol-wall-loc { font-size: 10.5px; font-weight: 800; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pol-wall-cap { font-family: 'Cormorant Garamond', 'Noto Serif TC', serif; font-size: 12.5px; font-weight: 700; opacity: 0.8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pol-wall-dt { font-size: 9.5px; font-weight: 700; opacity: 0.5; margin-top: 4px; }
+  .pol-wall-st {
+    position: absolute; transform: translate(-50%, -50%) rotate(var(--srot, 0deg)) scale(var(--ssc, 1));
+    font-size: 16px; line-height: 1; pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
+  }
+
+  /* 全螢幕拍立得相機（#polaroidCamOverlay — 方案 C：加大觀景窗 + 原相機 B + 相簿 EXIF） */
+  .pol-cam-overlay {
+    position: absolute; inset: 0; z-index: 690;
+    background: #0B0F14; color: #FAF9F0;
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translate3d(0, 24px, 0);
+    pointer-events: none; visibility: hidden;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, visibility 220ms ease;
+    overflow: hidden;
+  }
+  body.fullscreen-mode .pol-cam-overlay {
+    position: fixed; inset: 0; width: 100%; max-width: 480px; margin: 0 auto; height: 100dvh;
+  }
+  .pol-cam-overlay.open {
+    opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; visibility: visible;
+  }
+  .pol-cam-top {
+    padding: calc(var(--sat) + 8px) 14px 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-shrink: 0; z-index: 15;
+  }
+  .pol-cam-ico-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(250, 249, 240, 0.15);
+    background: rgba(250, 249, 240, 0.08); color: #FAF9F0;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s;
+  }
+  .pol-cam-ico-btn:active { transform: scale(0.92); background: rgba(250, 249, 240, 0.18); }
+  .pol-cam-ico-btn.on {
+    background: rgba(212, 163, 89, 0.24); border-color: rgba(212, 163, 89, 0.68); color: #F3CF8D;
+  }
+  .pol-cam-gps-pill {
+    flex: 1; min-width: 0; max-width: 224px; height: 34px; padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(250, 249, 240, 0.08); border: 1px solid rgba(250, 249, 240, 0.14);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    cursor: pointer; color: #FAF9F0; font-family: inherit;
+  }
+  .pol-gps-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #8FB894;
+    box-shadow: 0 0 0 3px rgba(143, 184, 148, 0.24); flex-shrink: 0;
+  }
+  .pol-gps-dot.searching { background: #D4A359; box-shadow: 0 0 0 3px rgba(212, 163, 89, 0.24); }
+  .pol-gps-loc { font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pol-gps-hm { font-size: 10.5px; font-weight: 600; opacity: 0.56; flex-shrink: 0; }
+  .pol-cam-ratio-btn {
+    height: 36px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid rgba(250, 249, 240, 0.15);
+    background: rgba(250, 249, 240, 0.08); color: rgba(250, 249, 240, 0.92);
+    font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+
+  .pol-vf-wrap {
+    flex: 1; min-height: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2px 6px 4px; position: relative;
+  }
+  .pol-vf-frame {
+    width: 100%; height: 100%; max-height: 620px;
+    border-radius: 26px; overflow: hidden; position: relative;
+    background: #141A21;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(250, 249, 240, 0.14);
+    transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s;
+    user-select: none;
+  }
+  .pol-vf-frame.square { height: auto; aspect-ratio: 1 / 1; max-height: 400px; }
+  .pol-vf-frame.receded { transform: scale(0.94); opacity: 0.22; filter: blur(6px); }
+  #polVfVideo {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    transform-origin: center center; transition: transform 0.16s ease-out;
+  }
+  .pol-vf-tint { position: absolute; inset: 0; pointer-events: none; transition: background 0.2s; }
+  .pol-vf-vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(8,12,16,0.20) 0%, transparent 16%, transparent 78%, rgba(8,12,16,0.46) 100%),
+      radial-gradient(circle at 50% 48%, transparent 58%, rgba(8,12,16,0.26) 100%);
+  }
+  .pol-vf-grid {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s;
+    background-image:
+      linear-gradient(to right, rgba(250,249,240,0.18) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(250,249,240,0.18) 1px, transparent 1px);
+    background-size: 33.333% 33.333%;
+  }
+  .pol-vf-grid.show { opacity: 1; }
+  .pol-vf-corner {
+    position: absolute; width: 16px; height: 16px;
+    border-color: rgba(250, 249, 240, 0.55); border-style: solid; pointer-events: none;
+  }
+  .pol-vf-corner.tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; border-radius: 3px 0 0 0; }
+  .pol-vf-corner.tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; border-radius: 0 3px 0 0; }
+  .pol-vf-corner.bl { bottom: 54px; left: 14px; border-width: 0 0 1.5px 1.5px; border-radius: 0 0 0 3px; }
+  .pol-vf-corner.br { bottom: 54px; right: 14px; border-width: 0 1.5px 1.5px 0; border-radius: 0 0 3px 0; }
+  .pol-vf-lcd {
+    position: absolute; bottom: 62px; right: 24px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
+    color: rgba(240, 179, 98, 0.9); text-shadow: 0 1px 6px rgba(0,0,0,0.72); pointer-events: none;
+  }
+  .pol-vf-lens-pill {
+    position: absolute; bottom: 12px; left: 14px; height: 26px; padding: 0 9px; border-radius: 999px;
+    background: rgba(11, 15, 20, 0.52); backdrop-filter: blur(10px);
+    border: 1px solid rgba(250, 249, 240, 0.16); color: rgba(250, 249, 240, 0.85);
+    font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; z-index: 6; pointer-events: none;
+  }
+  .pol-vf-bottom-float {
+    position: absolute; bottom: 12px; left: 14px; right: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 6px; z-index: 6;
+  }
+  .pol-zoom-btn {
+    height: 28px; min-width: 40px; padding: 0 10px; border-radius: 999px;
+    border: 1px solid rgba(250, 249, 240, 0.22);
+    background: rgba(11, 15, 20, 0.52); backdrop-filter: blur(10px);
+    color: rgba(250, 249, 240, 0.86); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .pol-zoom-btn.active { background: rgba(250, 249, 240, 0.94); color: #0D1B2A; border-color: transparent; }
+  .pol-grid-mini {
+    margin-left: 4px; width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid rgba(250, 249, 240, 0.22);
+    background: rgba(11, 15, 20, 0.52); backdrop-filter: blur(10px); color: rgba(250, 249, 240, 0.86);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .pol-grid-mini.active { background: rgba(212, 163, 89, 0.28); border-color: rgba(212, 163, 89, 0.72); color: #F3CF8D; }
+  .pol-af-reticle {
+    position: absolute; width: 60px; height: 60px; margin-left: -30px; margin-top: -30px;
+    pointer-events: none; opacity: 0; transform: scale(1.32);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s; z-index: 8;
+  }
+  .pol-af-reticle.active { opacity: 1; transform: scale(1); }
+  .pol-af-reticle::before {
+    content: ''; position: absolute; inset: 0; border: 1.5px solid #EBC986; border-radius: 10px;
+  }
+  .pol-af-reticle::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
+    margin: -3px 0 0 -3px; border-radius: 50%; background: #EBC986;
+  }
+  .pol-shutter-curtain {
+    position: absolute; inset: 0; background: #050709; opacity: 0; pointer-events: none; z-index: 20;
+    transition: opacity 0.08s linear;
+  }
+  .pol-shutter-curtain.snap { opacity: 1; }
+  .pol-vf-fallback {
+    position: absolute; inset: 0; display: none; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; padding: 24px;
+    background: radial-gradient(circle at 50% 40%, #1B242E, #0E1319);
+    text-align: center; z-index: 4;
+  }
+  .pol-vf-fallback.show { display: flex; }
+
+  .pol-film-strip {
+    padding: 6px 12px 6px; display: flex; align-items: center; justify-content: center; gap: 5px;
+    flex-shrink: 0;
+  }
+  .pol-film-chip {
+    height: 30px; padding: 0 10px 0 7px; border-radius: 999px;
+    border: 1px solid rgba(250, 249, 240, 0.13);
+    background: rgba(250, 249, 240, 0.05); color: rgba(250, 249, 240, 0.78);
+    font-family: inherit; font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  }
+  .pol-film-chip i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); display: inline-block; }
+  .pol-film-chip.active { background: #FAF9F0; color: #0D1B2A; border-color: #FAF9F0; }
+  .pol-film-chip.active i { border-color: rgba(13, 27, 42, 0.25); }
+
+  .pol-shutter-deck {
+    padding: 6px 18px calc(18px + var(--sab));
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+  .pol-deck-left { display: flex; align-items: center; gap: 7px; }
+  .pol-deck-right { display: flex; justify-content: flex-end; align-items: center; }
+  .pol-deck-sub {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    width: 50px; height: 50px; border-radius: 15px;
+    border: 1px solid rgba(250, 249, 240, 0.14);
+    background: rgba(250, 249, 240, 0.07); color: rgba(250, 249, 240, 0.9);
+    font-family: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer;
+  }
+  .pol-deck-sub:active { transform: scale(0.93); background: rgba(250, 249, 240, 0.16); }
+  .pol-shutter-outer {
+    width: 72px; height: 72px; border-radius: 50%; padding: 5px;
+    background: linear-gradient(145deg, rgba(250,249,240,0.34), rgba(250,249,240,0.08));
+    border: 1.5px solid rgba(250, 249, 240, 0.45);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.35);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pol-shutter-outer:active { transform: scale(0.91); }
+  .pol-shutter-inner {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F4F1DE 68%, #DFD8BE 100%);
+    box-shadow: inset 0 -2px 5px rgba(13, 27, 42, 0.18); position: relative;
+  }
+  .pol-shutter-inner::after {
+    content: ''; position: absolute; inset: 7px; border-radius: 50%; border: 1px solid rgba(13,27,42,0.09);
+  }
+
+  /* 吐紙 ＋ 顯影 ＋ 自訂相紙與貼紙工作台 */
+  .pol-eject-overlay {
+    position: absolute; inset: 0; z-index: 40;
+    background: rgba(10, 14, 19, 0.90); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: calc(var(--sat) + 12px) 18px calc(18px + var(--sab));
+    opacity: 0; pointer-events: none; transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pol-eject-overlay.open { opacity: 1; pointer-events: auto; }
+  .pol-eject-stage { display: flex; flex-direction: column; align-items: center; width: 100%; margin: auto 0; }
+  .pol-eject-slot {
+    width: min(328px, 86vw); height: 15px; border-radius: 999px;
+    background: linear-gradient(180deg, #1E252D 0%, #090C10 60%, #171D24 100%);
+    border: 1px solid rgba(250, 249, 240, 0.16); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    display: flex; align-items: center; justify-content: center; position: relative; z-index: 44;
+  }
+  .pol-eject-slot i { width: 92%; height: 5px; border-radius: 999px; background: #020304; display: block; }
+  .pol-eject-chute {
+    width: min(326px, 85vw); overflow: visible; padding: 0 8px 16px; margin-top: -5px; position: relative; z-index: 42;
+  }
+  .pol-eject-chute.clipping { overflow: hidden; }
+  .pol-print-card {
+    width: 100%; border-radius: 6px; padding: 13px 13px 16px;
+    background: var(--pol-bg, #FAF9F0); color: var(--pol-ink, #0D1B2A);
+    box-shadow: 0 24px 50px rgba(0,0,0,0.48), 0 2px 6px rgba(0,0,0,0.22);
+    transform: translateY(-108%);
+    transition: transform 0.82s cubic-bezier(0.18, 0.88, 0.28, 1), background 0.2s, color 0.2s;
+    position: relative; user-select: none; touch-action: none;
+  }
+  .pol-print-card.ejected { transform: translateY(8px) rotate(-0.5deg); }
+  .pol-photo-win {
+    width: 100%; aspect-ratio: 4 / 4.25; border-radius: 2px; overflow: hidden;
+    background: #D8DDD5; position: relative; box-shadow: inset 0 0 0 1px rgba(13,27,42,0.10); cursor: pointer;
+  }
+  .pol-photo-win.square { aspect-ratio: 1 / 1; }
+  .pol-photo-img {
+    width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
+    filter: brightness(1.72) contrast(0.32) saturate(0.08) sepia(0.36) blur(10px);
+    transition: filter 1.7s cubic-bezier(0.25, 0.8, 0.35, 1);
+  }
+  .pol-photo-img.developed { filter: none; }
+  .pol-emulsion-veil {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(155deg, rgba(220,230,222,0.86), rgba(244,241,222,0.72));
+    opacity: 1; transition: opacity 1.6s ease-out;
+  }
+  .pol-emulsion-veil.cleared { opacity: 0; }
+  .pol-gloss {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(128deg, rgba(255,255,255,0.15) 0%, transparent 38%, transparent 74%, rgba(255,255,255,0.06) 100%);
+  }
+  .pol-chin { padding-top: 11px; display: flex; flex-direction: column; gap: 7px; }
+  .pol-meta-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    border-bottom: 1px solid var(--pol-hairline, rgba(13,27,42,0.10)); padding-bottom: 6px;
+  }
+  .pol-loc-wrap { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
+  .pol-loc-pin-btn {
+    border: none; background: transparent; padding: 0; color: var(--pol-accent, #778D7A);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+  }
+  .pol-loc-input {
+    border: none; background: transparent; font-family: inherit;
+    font-size: 11.5px; font-weight: 700; color: inherit; width: 100%; outline: none; padding: 0;
+  }
+  .pol-time-lbl { font-size: 10.5px; font-weight: 700; opacity: 0.6; white-space: nowrap; flex-shrink: 0; }
+  .pol-cap-input {
+    border: none; background: transparent;
+    font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+    font-size: 15px; font-weight: 700; color: inherit; width: 100%; outline: none; padding: 2px 0;
+  }
+  .pol-cap-input::placeholder { color: currentColor; opacity: 0.38; }
+
+  .pol-stickers-layer { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
+  .pol-sticker-el {
+    position: absolute; transform: translate(-50%, -50%) rotate(var(--srot, 0deg)) scale(var(--ssc, 1));
+    font-size: 32px; line-height: 1; cursor: grab; pointer-events: auto;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.24)); padding: 4px; border-radius: 10px;
+    user-select: none; touch-action: none;
+  }
+  .pol-sticker-el.readonly { cursor: default; pointer-events: none; }
+  .pol-sticker-el.selected { box-shadow: 0 0 0 1.5px rgba(212, 163, 89, 0.95); background: rgba(250, 249, 240, 0.16); }
+  .pol-st-bar { display: none; align-items: center; justify-content: center; gap: 6px; }
+  .pol-st-bar.show { display: flex; }
+  .pol-st-btn {
+    height: 28px; min-width: 34px; padding: 0 9px; border-radius: 999px;
+    border: 1px solid rgba(250,249,240,0.18); background: rgba(250,249,240,0.10);
+    color: #FAF9F0; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .pol-st-btn.del { background: rgba(184,82,72,0.38); border-color: rgba(184,82,72,0.68); color: #FFDAD6; }
+
+  .pol-eject-ctrls {
+    width: 100%; max-width: 348px; display: flex; flex-direction: column; gap: 10px;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+  }
+  .pol-eject-overlay.open .pol-eject-ctrls { opacity: 1; transform: translateY(0); }
+  .pol-cust-tabs {
+    align-self: center; display: inline-flex; padding: 3px; border-radius: 999px;
+    background: rgba(250, 249, 240, 0.08); border: 1px solid rgba(250, 249, 240, 0.13);
+  }
+  .pol-cust-tab {
+    border: none; background: transparent; color: rgba(250,249,240,0.68);
+    font-family: inherit; font-size: 11px; font-weight: 800; padding: 5px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .pol-cust-tab.active { background: #FAF9F0; color: #0D1B2A; }
+  .pol-cust-tray { min-height: 40px; display: flex; align-items: center; justify-content: center; }
+  .pol-col-row { display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .pol-col-dot {
+    width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(250,249,240,0.35);
+    cursor: pointer; padding: 0; flex-shrink: 0; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pol-col-dot.active { transform: scale(1.16); border-color: #D4A359; box-shadow: 0 0 0 2.5px rgba(212,163,89,0.42); }
+  .pol-col-wheel {
+    position: relative; width: 30px; height: 30px; border-radius: 50%;
+    background: conic-gradient(#E28C82, #E6C77A, #8AB093, #7EA8BC, #A894C4, #E28C82);
+    border: 2px solid rgba(250,249,240,0.6); display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; overflow: hidden; flex-shrink: 0;
+  }
+  .pol-col-wheel.active { transform: scale(1.16); box-shadow: 0 0 0 2.5px rgba(212,163,89,0.55); }
+  .pol-col-wheel input { position: absolute; inset: -6px; width: 44px; height: 44px; opacity: 0; cursor: pointer; border: none; }
+  .pol-col-wheel span { font-size: 13px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.65); pointer-events: none; }
+  .pol-emoji-row {
+    display: flex; align-items: center; gap: 6px; overflow-x: auto; max-width: 100%; padding: 2px 4px; scrollbar-width: none;
+  }
+  .pol-emoji-row::-webkit-scrollbar { display: none; }
+  .pol-emoji-btn {
+    width: 36px; height: 36px; border-radius: 12px;
+    border: 1px solid rgba(250,249,240,0.14); background: rgba(250,249,240,0.08);
+    font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .pol-emoji-custom {
+    height: 36px; padding: 0 10px; border-radius: 12px;
+    border: 1px dashed rgba(250,249,240,0.3); background: rgba(250,249,240,0.06);
+    color: rgba(250,249,240,0.86); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .pol-eject-cta-row { display: flex; gap: 10px; }
+  .pol-btn-retake {
+    height: 44px; padding: 0 18px; border-radius: 14px;
+    border: 1px solid rgba(250,249,240,0.2); background: rgba(250,249,240,0.10);
+    color: #FAF9F0; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .pol-btn-pin {
+    flex: 1; height: 44px; border-radius: 14px; border: none;
+    background: #FAF9F0; color: #0D1B2A; font-family: inherit; font-size: 13px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
+  }
+
+  /* 3D 翻面拍立得詳情檢視器（#polaroidViewerModal） */
+  .pol-viewer-overlay {
+    position: absolute; inset: 0; z-index: 720;
+    background: rgba(13, 27, 42, 0.58); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: calc(var(--sat) + 20px) 22px calc(22px + var(--sab));
+    opacity: 0; pointer-events: none; visibility: hidden;
+    transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
+  }
+  body.fullscreen-mode .pol-viewer-overlay {
+    position: fixed; inset: 0; width: 100%; max-width: 480px; margin: 0 auto;
+  }
+  .pol-viewer-overlay.open { opacity: 1; pointer-events: auto; visibility: visible; }
+  .pol-flip-scene { width: min(314px, 84vw); height: min(420px, 60dvh); perspective: 1200px; cursor: pointer; }
+  .pol-flip-3d {
+    width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pol-flip-3d.flipped { transform: rotateY(180deg); }
+  .pol-flip-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 6px; background: var(--pol-bg, #FAF9F0); color: var(--pol-ink, #0D1B2A);
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.44); display: flex; flex-direction: column;
+  }
+  .pol-flip-front { padding: 14px 14px 16px; }
+  .pol-flip-img-wrap { width: 100%; flex: 1; min-height: 0; border-radius: 2px; overflow: hidden; position: relative; background: #DCE0DC; }
+  .pol-flip-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pol-flip-author {
+    position: absolute; top: 10px; left: 10px; height: 26px; padding: 0 9px; border-radius: 999px;
+    background: rgba(13, 27, 42, 0.54); backdrop-filter: blur(8px); color: #FAF9F0;
+    font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .pol-flip-back { transform: rotateY(180deg); padding: 20px 18px; justify-content: space-between; }
+  .pol-back-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 1px solid var(--pol-hairline, rgba(13,27,42,0.09)); padding-bottom: 12px;
+  }
+  .pol-postmark {
+    width: 62px; height: 62px; border-radius: 50%; border: 1.5px dashed currentColor; opacity: 0.55;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font-size: 8.5px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.3; transform: rotate(-10deg); flex-shrink: 0;
+  }
+  .pol-back-notes { flex: 1; padding: 12px 0; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; }
+  .pol-back-bubble { padding: 8px 11px; border-radius: 12px; background: var(--pol-bubble, rgba(13,27,42,0.055)); font-size: 12px; line-height: 1.48; }
+  .pol-back-who { font-size: 10px; font-weight: 800; opacity: 0.65; margin-bottom: 2px; }
+  .pol-back-heart-row {
+    display: flex; align-items: center; gap: 7px; padding-top: 10px;
+    border-top: 1px solid var(--pol-hairline, rgba(13,27,42,0.09));
+  }
+  .pol-heart-btn {
+    height: 34px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid rgba(184,82,72,0.28); background: rgba(184,82,72,0.08);
+    color: #B85248; font-family: inherit; font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0;
+  }
+  .pol-heart-btn.liked { background: #B85248; color: #FAF9F0; border-color: #B85248; }
+  .pol-viewer-bar { margin-top: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .pol-vbar-btn {
+    height: 38px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid rgba(250,249,240,0.22); background: rgba(250,249,240,0.14);
+    color: #FAF9F0; font-family: inherit; font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .pol-vbar-btn.solid { background: #FAF9F0; color: #0D1B2A; border-color: transparent; }
+  .pol-vbar-btn.danger { background: rgba(184,82,72,0.32); border-color: rgba(234,217,210,0.35); color: #FFE3DF; }
 </style>
 </head>
 <body class="fullscreen-mode">
@@ -4002,10 +4528,18 @@
             <div class="fp-m1-sub-en">COUPLE ATLAS · TAIWAN</div>
           </div>
         </div>
-        <button type="button" class="fp-world-btn" id="fpWorldOpenBtn" onclick="openFootprintRegionFullMap()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-          展開全圖
-        </button>
+        <div class="fp-m1-head-actions">
+          <button type="button" class="fp-m1-ico-btn" aria-label="拍立得牆" onclick="openPolaroidWall()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="1.8"/></svg>
+          </button>
+          <button type="button" class="fp-m1-ico-btn dark" aria-label="拍立得相機" onclick="openPolaroidCamera()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 3.3 7.5 L 3.3 4.35 Q 3.3 3.35 4.3 3.35 L 7.85 3.35 Q 8.85 3.35 8.85 4.35 L 8.85 7.5" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M 3.05 7.3 L 20.95 7.3 Q 22.4 7.3 22.4 8.75 L 22.4 19.35 Q 22.4 20.8 20.95 20.8 L 3.05 20.8 Q 1.6 20.8 1.6 19.35 L 1.6 8.75 Q 1.6 7.3 3.05 7.3 Z M 16.22 10.25 L 21.15 10.25 A 0.47 0.47 0 0 1 21.15 11.20 L 16.96 11.20 A 5.85 5.85 0 1 1 7.04 11.20 L 2.85 11.20 A 0.47 0.47 0 0 1 2.85 10.25 L 7.78 10.25 A 5.85 5.85 0 0 1 16.22 10.25 Z M 7.15 14.30 A 4.85 4.85 0 1 0 16.85 14.30 A 4.85 4.85 0 1 0 7.15 14.30 Z M 8.05 14.30 A 3.95 3.95 0 1 0 15.95 14.30 A 3.95 3.95 0 1 0 8.05 14.30 Z M 8.65 14.30 A 3.35 3.35 0 1 0 15.35 14.30 A 3.35 3.35 0 1 0 8.65 14.30 Z" fill="currentColor" fill-rule="evenodd"/></svg>
+          </button>
+          <button type="button" class="fp-world-btn" id="fpWorldOpenBtn" onclick="openFootprintRegionFullMap()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+            展開全圖
+          </button>
+        </div>
       </div>
       <div class="fp-m1-canvas-card" id="fpM1CanvasCard">
         <div class="fp-m1-stat-float">
@@ -4035,10 +4569,17 @@
           <button type="button" class="active" data-fpf="all" onclick="setFootprintPinFilter('all')">全部</button>
           <button type="button" data-fpf="diary" onclick="setFootprintPinFilter('diary')">日記</button>
           <button type="button" data-fpf="exp" onclick="setFootprintPinFilter('exp')">體驗</button>
+          <button type="button" data-fpf="polaroid" onclick="setFootprintPinFilter('polaroid')">拍立得</button>
         </div>
       </div>
       <button type="button" class="fp-unpinned-pill tab-num" id="fpUnpinnedPill" onclick="toggleFpUnpinnedSheet()">📌 待釘選 0</button>
       <div class="fp-m2-side-ctrls">
+        <button type="button" class="fp-m2-ctrl-btn" style="background:var(--plum-noir-dark);color:var(--cloud-cream-pure);" aria-label="拍立得相機" onclick="openPolaroidCamera()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 3.3 7.5 L 3.3 4.35 Q 3.3 3.35 4.3 3.35 L 7.85 3.35 Q 8.85 3.35 8.85 4.35 L 8.85 7.5" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M 3.05 7.3 L 20.95 7.3 Q 22.4 7.3 22.4 8.75 L 22.4 19.35 Q 22.4 20.8 20.95 20.8 L 3.05 20.8 Q 1.6 20.8 1.6 19.35 L 1.6 8.75 Q 1.6 7.3 3.05 7.3 Z M 16.22 10.25 L 21.15 10.25 A 0.47 0.47 0 0 1 21.15 11.20 L 16.96 11.20 A 5.85 5.85 0 1 1 7.04 11.20 L 2.85 11.20 A 0.47 0.47 0 0 1 2.85 10.25 L 7.78 10.25 A 5.85 5.85 0 0 1 16.22 10.25 Z M 7.15 14.30 A 4.85 4.85 0 1 0 16.85 14.30 A 4.85 4.85 0 1 0 7.15 14.30 Z M 8.05 14.30 A 3.95 3.95 0 1 0 15.95 14.30 A 3.95 3.95 0 1 0 8.05 14.30 Z M 8.65 14.30 A 3.35 3.35 0 1 0 15.35 14.30 A 3.35 3.35 0 1 0 8.65 14.30 Z" fill="currentColor" fill-rule="evenodd"/></svg>
+        </button>
+        <button type="button" class="fp-m2-ctrl-btn" aria-label="拍立得牆" onclick="openPolaroidWall()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="1.8"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="1.8"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="1.8"/></svg>
+        </button>
         <button type="button" class="fp-m2-ctrl-btn" id="fpBtnToggle3D" onclick="toggleFootprint3D()">3D</button>
         <button type="button" class="fp-m2-ctrl-btn" aria-label="縮放至全部足跡" onclick="fitFootprintMapToPins()">◎</button>
       </div>
@@ -4050,6 +4591,254 @@
         </div>
         <div class="fp-unpinned-list" id="fpUnpinnedList"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- Web 5.4.0 雙人拍立得牆 -->
+  <div class="pol-wall-overlay" id="polaroidWallOverlay">
+    <div class="pol-wall-hdr">
+      <div>
+        <div class="pol-wall-title">雙人拍立得牆</div>
+        <div class="pol-wall-sub tab-num" id="polWallSub">共 0 張實體拍立得</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="fp-m1-ico-btn dark" aria-label="拍一張" onclick="openPolaroidCamera()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 3.3 7.5 L 3.3 4.35 Q 3.3 3.35 4.3 3.35 L 7.85 3.35 Q 8.85 3.35 8.85 4.35 L 8.85 7.5" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M 3.05 7.3 L 20.95 7.3 Q 22.4 7.3 22.4 8.75 L 22.4 19.35 Q 22.4 20.8 20.95 20.8 L 3.05 20.8 Q 1.6 20.8 1.6 19.35 L 1.6 8.75 Q 1.6 7.3 3.05 7.3 Z M 16.22 10.25 L 21.15 10.25 A 0.47 0.47 0 0 1 21.15 11.20 L 16.96 11.20 A 5.85 5.85 0 1 1 7.04 11.20 L 2.85 11.20 A 0.47 0.47 0 0 1 2.85 10.25 L 7.78 10.25 A 5.85 5.85 0 0 1 16.22 10.25 Z M 7.15 14.30 A 4.85 4.85 0 1 0 16.85 14.30 A 4.85 4.85 0 1 0 7.15 14.30 Z M 8.05 14.30 A 3.95 3.95 0 1 0 15.95 14.30 A 3.95 3.95 0 1 0 8.05 14.30 Z M 8.65 14.30 A 3.35 3.35 0 1 0 15.35 14.30 A 3.35 3.35 0 1 0 8.65 14.30 Z" fill="currentColor" fill-rule="evenodd"/></svg>
+        </button>
+        <button type="button" class="fp-m1-ico-btn" aria-label="關閉" onclick="closePolaroidWall()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pol-wall-grid" id="polWallGrid"></div>
+  </div>
+
+  <!-- Web 5.4.0 全螢幕拍立得相機（加大觀景窗 ＋ 方案 B 原相機 ＋ 相簿 EXIF ＋ 吐紙顯影 ＋ 自訂相紙與貼紙） -->
+  <div class="pol-cam-overlay" id="polaroidCamOverlay">
+    <input type="file" accept="image/*" id="polAlbumFileInput" style="display:none;" onchange="handlePolaroidAlbumPick(event)">
+    <input type="file" accept="image/*" capture="environment" id="polWebCaptureInput" style="display:none;" onchange="handlePolaroidAlbumPick(event)">
+
+    <div class="pol-cam-top">
+      <button type="button" class="pol-cam-ico-btn" aria-label="關閉" onclick="closePolaroidCamera()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <button type="button" class="pol-cam-gps-pill" onclick="refreshPolaroidGps(true)">
+        <span class="pol-gps-dot searching" id="polGpsDot"></span>
+        <span class="pol-gps-loc" id="polGpsLocText">定位中…</span>
+        <span class="pol-gps-hm tab-num" id="polGpsHmText"></span>
+      </button>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="pol-cam-ratio-btn tab-num" id="polRatioBtn" onclick="togglePolaroidRatio()">4:5</button>
+        <button type="button" class="pol-cam-ico-btn" id="polFlashBtn" aria-label="閃光燈" onclick="togglePolaroidFlash()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="pol-vf-wrap">
+      <div class="pol-vf-frame" id="polVfFrame" onclick="handlePolaroidVfTap(event)">
+        <video id="polVfVideo" autoplay playsinline muted></video>
+        <div class="pol-vf-tint" id="polVfTint"></div>
+        <div class="pol-vf-vignette"></div>
+        <div class="pol-vf-grid" id="polVfGrid"></div>
+        <div class="pol-vf-corner tl"></div>
+        <div class="pol-vf-corner tr"></div>
+        <div class="pol-vf-corner bl"></div>
+        <div class="pol-vf-corner br"></div>
+        <div class="pol-vf-lcd tab-num" id="polVfLcd"></div>
+        <div class="pol-vf-lens-pill" id="polVfLensPill">主鏡頭</div>
+        <div class="pol-vf-bottom-float" onclick="event.stopPropagation()">
+          <button type="button" class="pol-zoom-btn active tab-num" data-pz="1" onclick="setPolaroidZoom(1)">1×</button>
+          <button type="button" class="pol-zoom-btn tab-num" data-pz="1.5" onclick="setPolaroidZoom(1.5)">1.5×</button>
+          <button type="button" class="pol-zoom-btn tab-num" data-pz="2" onclick="setPolaroidZoom(2)">2×</button>
+          <button type="button" class="pol-grid-mini" id="polGridBtn" aria-label="格線" onclick="togglePolaroidGrid()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          </button>
+        </div>
+        <div class="pol-af-reticle" id="polAfReticle"></div>
+        <div class="pol-shutter-curtain" id="polShutterCurtain"></div>
+        <div class="pol-vf-fallback" id="polVfFallback">
+          <div style="opacity:0.7;font-size:13px;font-weight:700;" id="polVfFallbackText">無法開啟即時鏡頭</div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="pol-btn-retake" onclick="launchPolaroidNativeCameraB()">原相機拍攝</button>
+            <button type="button" class="pol-btn-pin" style="flex:0;padding:0 18px;" onclick="document.getElementById('polAlbumFileInput').click()">相簿選照</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pol-film-strip" id="polFilmStrip">
+      <button type="button" class="pol-film-chip" data-pf="natural" onclick="setPolaroidFilm('natural')"><i style="background:#CFD8DC"></i>原色</button>
+      <button type="button" class="pol-film-chip active" data-pf="cream" onclick="setPolaroidFilm('cream')"><i style="background:#EBD9B7"></i>奶油</button>
+      <button type="button" class="pol-film-chip" data-pf="nordic" onclick="setPolaroidFilm('nordic')"><i style="background:#8CB0BA"></i>微青</button>
+      <button type="button" class="pol-film-chip" data-pf="sunset" onclick="setPolaroidFilm('sunset')"><i style="background:#DDA073"></i>日落</button>
+      <button type="button" class="pol-film-chip" data-pf="mono" onclick="setPolaroidFilm('mono')"><i style="background:#555B62"></i>黑白</button>
+    </div>
+
+    <div class="pol-shutter-deck">
+      <div class="pol-deck-left">
+        <button type="button" class="pol-deck-sub" onclick="document.getElementById('polAlbumFileInput').click()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>相簿</span>
+        </button>
+        <button type="button" class="pol-deck-sub" onclick="launchPolaroidNativeCameraB()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 3.3 7.5 L 3.3 4.35 Q 3.3 3.35 4.3 3.35 L 7.85 3.35 Q 8.85 3.35 8.85 4.35 L 8.85 7.5" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M 3.05 7.3 L 20.95 7.3 Q 22.4 7.3 22.4 8.75 L 22.4 19.35 Q 22.4 20.8 20.95 20.8 L 3.05 20.8 Q 1.6 20.8 1.6 19.35 L 1.6 8.75 Q 1.6 7.3 3.05 7.3 Z M 16.22 10.25 L 21.15 10.25 A 0.47 0.47 0 0 1 21.15 11.20 L 16.96 11.20 A 5.85 5.85 0 1 1 7.04 11.20 L 2.85 11.20 A 0.47 0.47 0 0 1 2.85 10.25 L 7.78 10.25 A 5.85 5.85 0 0 1 16.22 10.25 Z M 7.15 14.30 A 4.85 4.85 0 1 0 16.85 14.30 A 4.85 4.85 0 1 0 7.15 14.30 Z M 8.05 14.30 A 3.95 3.95 0 1 0 15.95 14.30 A 3.95 3.95 0 1 0 8.05 14.30 Z M 8.65 14.30 A 3.35 3.35 0 1 0 15.35 14.30 A 3.35 3.35 0 1 0 8.65 14.30 Z" fill="currentColor" fill-rule="evenodd"/></svg>
+          <span>原相機</span>
+        </button>
+      </div>
+      <button type="button" class="pol-shutter-outer" aria-label="拍攝" onclick="snapPolaroidPhoto()">
+        <span class="pol-shutter-inner"></span>
+      </button>
+      <div class="pol-deck-right">
+        <button type="button" class="pol-deck-sub" onclick="flipPolaroidCameraLens()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>前/後鏡</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 吐紙顯影編輯台 -->
+    <div class="pol-eject-overlay" id="polEjectOverlay" onclick="if(event.target===this)deselectPolaroidSticker()">
+      <div class="pol-eject-stage" onclick="if(event.target===this)deselectPolaroidSticker()">
+        <div class="pol-eject-slot"><i></i></div>
+        <div class="pol-eject-chute clipping" id="polEjectChute">
+          <div class="pol-print-card" id="polPrintCard" onclick="if(event.target===this)deselectPolaroidSticker()">
+            <div class="pol-photo-win" id="polPhotoWin" onclick="instantDevelopPolaroid();deselectPolaroidSticker()">
+              <img class="pol-photo-img" id="polEjectImg" alt="">
+              <div class="pol-emulsion-veil" id="polEmulsionVeil"></div>
+              <div class="pol-gloss"></div>
+            </div>
+            <div class="pol-chin" onclick="deselectPolaroidSticker()">
+              <div class="pol-meta-row">
+                <div class="pol-loc-wrap">
+                  <button type="button" class="pol-loc-pin-btn" aria-label="地圖選點" onclick="openMapPinPickerForPolaroid()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </button>
+                  <input type="text" class="pol-loc-input" id="polEjectLocInput" placeholder="輸入地點名稱">
+                </div>
+                <span class="pol-time-lbl tab-num" id="polEjectTimeLbl"></span>
+              </div>
+              <input type="text" class="pol-cap-input" id="polEjectCapInput" maxlength="80" placeholder="此刻的一句話…">
+            </div>
+            <div class="pol-stickers-layer" id="polEjectStickersLayer"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pol-eject-ctrls">
+        <div class="pol-st-bar" id="polStEditBar">
+          <button type="button" class="pol-st-btn" onclick="adjustPolaroidSticker('scale', -0.15)">−</button>
+          <button type="button" class="pol-st-btn" onclick="adjustPolaroidSticker('scale', 0.15)">＋</button>
+          <button type="button" class="pol-st-btn" onclick="adjustPolaroidSticker('rot', -12)">↺</button>
+          <button type="button" class="pol-st-btn" onclick="adjustPolaroidSticker('rot', 12)">↻</button>
+          <button type="button" class="pol-st-btn del" onclick="deleteSelectedPolaroidSticker()">刪除</button>
+        </div>
+
+        <div class="pol-cust-tabs">
+          <button type="button" class="pol-cust-tab active" id="polCustTabColor" onclick="setPolaroidCustTab('color')">相紙顏色</button>
+          <button type="button" class="pol-cust-tab" id="polCustTabSticker" onclick="setPolaroidCustTab('sticker')">Emoji 貼紙</button>
+        </div>
+
+        <div class="pol-cust-tray">
+          <div class="pol-col-row" id="polColPaletteRow">
+            <button type="button" class="pol-col-dot active" data-hex="#FAF9F0" style="background:#FAF9F0" aria-label="奶油白" onclick="setPolaroidPaperHex('#FAF9F0', false)"></button>
+            <button type="button" class="pol-col-dot" data-hex="#17202A" style="background:#17202A" aria-label="深夜黑" onclick="setPolaroidPaperHex('#17202A', false)"></button>
+            <button type="button" class="pol-col-dot" data-hex="#EBE4D1" style="background:#EBE4D1" aria-label="燕麥亞麻" onclick="setPolaroidPaperHex('#EBE4D1', false)"></button>
+            <button type="button" class="pol-col-dot" data-hex="#DCE4DC" style="background:#DCE4DC" aria-label="鼠尾草霧綠" onclick="setPolaroidPaperHex('#DCE4DC', false)"></button>
+            <button type="button" class="pol-col-dot" data-hex="#EBDAD6" style="background:#EBDAD6" aria-label="煙燻玫瑰" onclick="setPolaroidPaperHex('#EBDAD6', false)"></button>
+            <button type="button" class="pol-col-dot" data-hex="#D7E2E8" style="background:#D7E2E8" aria-label="峽灣霧藍" onclick="setPolaroidPaperHex('#D7E2E8', false)"></button>
+            <label class="pol-col-wheel" id="polCustomColorWheel" aria-label="自訂顏色">
+              <span>＋</span>
+              <input type="color" id="polCustomHexInput" value="#C7B69E" oninput="setPolaroidPaperHex(this.value, true)">
+            </label>
+          </div>
+          <div class="pol-emoji-row" id="polEmojiTrayRow" style="display:none;">
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('✨')">✨</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('❤️')">❤️</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('🧸')">🧸</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('😎')">😎</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('☕')">☕</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('🍰')">🍰</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('🌸')">🌸</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('🎀')">🎀</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('🌙')">🌙</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('🐾')">🐾</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('🥂')">🥂</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('✈️')">✈️</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('🎵')">🎵</button>
+            <button type="button" class="pol-emoji-btn" onclick="addPolaroidSticker('💌')">💌</button>
+            <button type="button" class="pol-emoji-custom" onclick="promptCustomPolaroidEmoji()">＋ 自訂</button>
+          </div>
+        </div>
+
+        <div class="pol-eject-cta-row">
+          <button type="button" class="pol-btn-retake" onclick="closePolaroidEjectDesk()">重拍</button>
+          <button type="button" class="pol-btn-pin" id="polSavePinBtn" onclick="saveAndPinPolaroid()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>釘上足跡地圖</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Web 5.4.0 3D 翻面拍立得詳情檢視器 -->
+  <div class="pol-viewer-overlay" id="polaroidViewerModal" onclick="if(event.target===this)closePolaroidViewer()">
+    <div class="pol-flip-scene" onclick="togglePolaroidViewerFlip()">
+      <div class="pol-flip-3d" id="polFlip3d">
+        <div class="pol-flip-face pol-flip-front" id="polViewFrontFace">
+          <div class="pol-flip-img-wrap">
+            <img id="polViewImg" alt="">
+            <div class="pol-flip-author" id="polViewAuthor"></div>
+            <div class="pol-gloss"></div>
+          </div>
+          <div class="pol-chin">
+            <div class="pol-meta-row">
+              <div class="pol-loc-wrap">
+                <span class="pol-loc-pin-btn" style="pointer-events:none;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="polViewLoc"></span>
+              </div>
+              <span class="pol-time-lbl tab-num" id="polViewTime"></span>
+            </div>
+            <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:15px;font-weight:700;min-height:18px;" id="polViewCap"></div>
+          </div>
+          <div class="pol-stickers-layer" id="polViewStickersLayer"></div>
+        </div>
+
+        <div class="pol-flip-face pol-flip-back" id="polViewBackFace">
+          <div class="pol-back-top">
+            <div style="flex:1;min-width:0;padding-right:10px;">
+              <div style="font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="polBackPlace"></div>
+              <div class="tab-num" style="font-size:11px;font-weight:700;opacity:0.62;margin-top:4px;" id="polBackDt"></div>
+              <div class="tab-num" style="font-size:10.5px;font-weight:600;opacity:0.5;margin-top:3px;" id="polBackCoord"></div>
+            </div>
+            <div class="pol-postmark tab-num" id="polBackPostmark"></div>
+          </div>
+          <div class="pol-back-notes" id="polBackNotes"></div>
+          <div class="pol-back-heart-row" onclick="event.stopPropagation()">
+            <button type="button" class="pol-heart-btn" id="polBackHeartBtn" onclick="togglePolaroidHeart()">
+              <span>♥</span><span class="tab-num" id="polBackHeartCnt">0</span>
+            </button>
+            <input type="text" id="polBackWhisperInput" placeholder="在背面留一句悄悄話…" style="flex:1;min-width:0;border:none;background:var(--pol-bubble,rgba(13,27,42,0.06));border-radius:999px;padding:7px 11px;font-family:inherit;font-size:12px;color:inherit;outline:none;" onkeydown="if(event.key==='Enter')addPolaroidBackWhisper()">
+            <button type="button" onclick="addPolaroidBackWhisper()" style="height:32px;padding:0 11px;border-radius:999px;border:none;background:var(--plum-noir-dark);color:#FAF9F0;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;">送出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pol-viewer-bar">
+      <button type="button" class="pol-vbar-btn" onclick="togglePolaroidViewerFlip()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span>翻面</span>
+      </button>
+      <button type="button" class="pol-vbar-btn solid" onclick="exportViewingPolaroidPng()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>存成相紙圖</span>
+      </button>
+      <button type="button" class="pol-vbar-btn danger" onclick="confirmDeleteViewingPolaroid()">刪除</button>
+      <button type="button" class="pol-vbar-btn" onclick="closePolaroidViewer()">關閉</button>
     </div>
   </div>
 
@@ -5124,7 +5913,15 @@
       </div>
       <div class="cl-scroll">
         <div class="cl-block latest">
-          <div class="cl-head"><span class="cl-tag">Web 5.3.0 · 最新</span><span class="cl-date">2026/12/27</span></div>
+          <div class="cl-head"><span class="cl-tag">Web 5.4.0 · 最新</span><span class="cl-date">2026/12/29</span></div>
+          <ul class="cl-list">
+            <li>全新「雙人拍立得相機 × 足跡地圖」全面上線（搭配 APK v4.7 ＋ GAS v5.1）：於首頁、日曆日記、足跡地圖與 Android 長按 App 圖示選單即可一鍵開拍，採用專屬復古相機圖示與加大版即時取景窗，並同步保留三星原生相機直拍與相簿 EXIF 匯入</li>
+            <li>拍下瞬間自動擷取拍攝時間與即時 GPS 座標（經 Google 官方 Maps Geocoder 反查乾淨中文地標名），重現物理吐紙與慢速化學顯影手感，支援黑白與全彩自訂相紙色盤（自動對比墨色）以及單指自由拖曳、縮放旋轉的 Emoji 小貼紙</li>
+            <li>獨立「拍立得」圖層無縫融入雙人足跡地圖（自動點亮台灣 22 縣市畫冊、3D 純白建築地圖化身迷你傾斜拍立得大頭針、新增「拍立得」篩選與「雙人拍立得牆」），點開可 3D 翻面查看復古郵戳、座標、互點愛心留悄悄話，並可一鍵存成含貼紙的高解析相紙圖</li>
+          </ul>
+        </div>
+        <div class="cl-block">
+          <div class="cl-head"><span class="cl-tag">Web 5.3.0</span><span class="cl-date">2026/12/27</span></div>
           <ul class="cl-list">
             <li>新增 LINE 風格全 App 雙常駐主題自由切換（「奶油水族館」↔「北歐極光雪夜」），跨 5 大分頁、彈窗、記帳按鈕與 3D 貼文背景全域連動換膚（完整保留各機獨立的 3D 資料夾配色與位置）</li>
             <li>導入兩套專屬 Blender Cycles PBR 底部導覽列擺件並緊貼首頁圖示上方（奶油水族館：雙桿霧黑圓木亞麻立燈＋柚木羊羔毛躺椅＋自然原木邊桌與滿天星陶瓶；北歐極光雪夜：弧形暖光立燈＋胡桃木皮革沙發腳蹬與邊桌），點按靜音切換開關燈真實光影，且完全避開右側記帳「＋」按鈕</li>
@@ -5496,6 +6293,7 @@ let myUserIdentity = localStorage.getItem('my_diary_identity_v1') || '帥氣實�
 const DEFAULT_EXPERIENCE_CATEGORIES = ['電影影集', '遊戲', '一起做的事'];
 let experiences = JSON.parse(localStorage.getItem('my_couple_experiences_v1') || '[]');
 let experienceCategories = JSON.parse(localStorage.getItem('my_experience_categories_v1') || 'null') || DEFAULT_EXPERIENCE_CATEGORIES.slice();
+let polaroids = JSON.parse(localStorage.getItem('my_couple_polaroids_v1') || '[]');
 let allTabSubMode = 'items';     // 'items' | 'exp'
 let expStatusFilter = 'done';    // 'done' | 'wish'
 let expCatFilter = 'ALL';
@@ -5544,7 +6342,7 @@ let postFilterScope = 'ALL'; // 'ALL' | 'shared' | 'private' | 'IG' | 'Threads' 
 let postSearchKeyword = '';
 
 // ====== v4.0 / v4.1 / v4.4 / v4.5 原生 Android 橋樑工具（無縫向下相容舊版 APK 與電腦瀏覽器） ======
-const APP_WEB_VERSION = '5.3.0';
+const APP_WEB_VERSION = '5.4.0';
 let posts3DEngineEnabled = localStorage.getItem('vault_posts_3d_engine_v1') !== '0';
 let appTheme = localStorage.getItem('my_app_theme_v1') || 'aquarium';
 if (!['aquarium', 'nordic_aurora'].includes(appTheme)) appTheme = 'aquarium';
@@ -6253,7 +7051,8 @@ function scheduleVaultIdbPersist() {
       events,
       sharedPosts,
       privatePosts,
-      experiences
+      experiences,
+      polaroids
     };
     openVaultAppDataDb().then(db => {
       if (!db) return;
@@ -6266,6 +7065,7 @@ function scheduleVaultIdbPersist() {
         st.put(payload.sharedPosts, 'sharedPosts');
         st.put(payload.privatePosts, 'privatePosts');
         st.put(payload.experiences, 'experiences');
+        st.put(payload.polaroids, 'polaroids');
         st.put(payload.updatedAt, 'updatedAt');
       } catch (e) {}
     });
@@ -6278,6 +7078,7 @@ function scheduleVaultIdbPersist() {
       localStorage.setItem('my_shared_posts_v1', JSON.stringify(sharedPosts));
       localStorage.setItem('my_local_private_posts_v1', JSON.stringify(privatePosts));
       localStorage.setItem('my_couple_experiences_v1', JSON.stringify(experiences));
+      localStorage.setItem('my_couple_polaroids_v1', JSON.stringify(polaroids));
     } catch (quotaErr) {}
   };
   if (typeof requestIdleCallback === 'function') {
@@ -6290,7 +7091,7 @@ async function idbHydrateVaultOnBoot() {
   const db = await openVaultAppDataDb();
   if (!db) return;
   try {
-    const keys = ['items', 'diaries', 'events', 'sharedPosts', 'privatePosts', 'experiences'];
+    const keys = ['items', 'diaries', 'events', 'sharedPosts', 'privatePosts', 'experiences', 'polaroids'];
     const loaded = await new Promise(res => {
       const out = {};
       let done = 0;
@@ -6309,6 +7110,7 @@ async function idbHydrateVaultOnBoot() {
     if (Array.isArray(loaded.sharedPosts) && loaded.sharedPosts.length > sharedPosts.length) { sharedPosts = loaded.sharedPosts; hydrated = true; }
     if (Array.isArray(loaded.privatePosts) && loaded.privatePosts.length > privatePosts.length) { privatePosts = loaded.privatePosts; hydrated = true; }
     if (Array.isArray(loaded.experiences) && loaded.experiences.length > experiences.length) { experiences = loaded.experiences; hydrated = true; }
+    if (Array.isArray(loaded.polaroids) && loaded.polaroids.length > polaroids.length) { polaroids = loaded.polaroids; hydrated = true; }
     if (hydrated && !window.__isAnimating3D) {
       updateDockUnreadBadge();
       renderScreen();
@@ -6503,7 +7305,8 @@ const UI_SVG = {
   eyeOn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
   eyeOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.77 21.77 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
   chart: `<svg class="ui-svg sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
-  map: `<svg class="ui-svg" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`
+  map: `<svg class="ui-svg" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`,
+  polaroidCam: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 3.3 7.5 L 3.3 4.35 Q 3.3 3.35 4.3 3.35 L 7.85 3.35 Q 8.85 3.35 8.85 4.35 L 8.85 7.5" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M 3.05 7.3 L 20.95 7.3 Q 22.4 7.3 22.4 8.75 L 22.4 19.35 Q 22.4 20.8 20.95 20.8 L 3.05 20.8 Q 1.6 20.8 1.6 19.35 L 1.6 8.75 Q 1.6 7.3 3.05 7.3 Z M 16.22 10.25 L 21.15 10.25 A 0.47 0.47 0 0 1 21.15 11.20 L 16.96 11.20 A 5.85 5.85 0 1 1 7.04 11.20 L 2.85 11.20 A 0.47 0.47 0 0 1 2.85 10.25 L 7.78 10.25 A 5.85 5.85 0 0 1 16.22 10.25 Z M 7.15 14.30 A 4.85 4.85 0 1 0 16.85 14.30 A 4.85 4.85 0 1 0 7.15 14.30 Z M 8.05 14.30 A 3.95 3.95 0 1 0 15.95 14.30 A 3.95 3.95 0 1 0 8.05 14.30 Z M 8.65 14.30 A 3.35 3.35 0 1 0 15.35 14.30 A 3.35 3.35 0 1 0 8.65 14.30 Z" fill="currentColor" fill-rule="evenodd"/></svg>`
 };
 
 // ====== 三星手機「原生 120Hz 預測側滑返回 (Predictive Back) ＋ 舊版側滑相容」統一引擎 ======
@@ -6557,6 +7360,12 @@ function getTopPredictiveBackTarget() {
       return { kind: 'modal', id, el, panel: findModalVisualPanel(el) };
     }
   }
+  const polViewer = document.getElementById('polaroidViewerModal');
+  if (polViewer && polViewer.classList.contains('open')) return { kind: 'overlay', id: 'polaroidViewerModal', el: polViewer, panel: polViewer };
+  const polCam = document.getElementById('polaroidCamOverlay');
+  if (polCam && polCam.classList.contains('open')) return { kind: 'overlay', id: 'polaroidCamOverlay', el: polCam, panel: polCam };
+  const polWall = document.getElementById('polaroidWallOverlay');
+  if (polWall && polWall.classList.contains('open')) return { kind: 'overlay', id: 'polaroidWallOverlay', el: polWall, panel: polWall };
   if ((typeof bdLedgerPickerOpen !== 'undefined' && bdLedgerPickerOpen) || (typeof bdMonthPickerOpen !== 'undefined' && bdMonthPickerOpen)) {
     return { kind: 'screen', id: 'bdPicker', el: document.getElementById('screenContent') };
   }
@@ -6711,6 +7520,23 @@ function executeTopBackAction() {
   }
   if (document.getElementById('cloudModal').classList.contains('open')) {
     document.getElementById('cloudModal').classList.remove('open');
+    return true;
+  }
+  const polViewer = document.getElementById('polaroidViewerModal');
+  if (polViewer && polViewer.classList.contains('open')) {
+    closePolaroidViewer();
+    return true;
+  }
+  const polCam = document.getElementById('polaroidCamOverlay');
+  if (polCam && polCam.classList.contains('open')) {
+    const ej = document.getElementById('polEjectOverlay');
+    if (ej && ej.classList.contains('open')) closePolaroidEjectDesk();
+    else closePolaroidCamera();
+    return true;
+  }
+  const polWall = document.getElementById('polaroidWallOverlay');
+  if (polWall && polWall.classList.contains('open')) {
+    closePolaroidWall();
     return true;
   }
   if (document.getElementById('footprintMapOverlay') && document.getElementById('footprintMapOverlay').classList.contains('open')) {
@@ -6878,7 +7704,7 @@ window.__onNativePredictiveBack = function(phase, progress, edge) {
 function initPredictiveBackObserver() {
   if (typeof MutationObserver === 'undefined') return;
   const obs = new MutationObserver(() => syncNativeBackCapability());
-  const watchSelectors = '.modal-overlay, #fullPhotoLightbox, #footprintMapOverlay, #psOpenLayer';
+  const watchSelectors = '.modal-overlay, #fullPhotoLightbox, #footprintMapOverlay, #psOpenLayer, #polaroidCamOverlay, #polaroidWallOverlay, #polaroidViewerModal';
   document.querySelectorAll(watchSelectors).forEach(el => {
     obs.observe(el, { attributes: true, attributeFilter: ['class'] });
   });
@@ -9182,6 +10008,7 @@ function renderHomeTab() {
       <div class="home-hero-top">
         <div class="hero-ver-pill" onclick="openChangelogModal()">${escHtml(getAppVersionBadgeText())} ›</div>
         <div class="header-icons">
+          <div class="bell-btn" aria-label="拍立得相機" onclick="openPolaroidCamera()">${UI_SVG.polaroidCam}</div>
           <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
           <div class="bell-btn" style="position:relative;overflow:visible;" onclick="openProfileModal()">${escHtml(coupleProfiles.b.icon)}${isXmasActive ? `<span class="xmas-hat-badge xmas-hat-avatar">${XMAS_HAT_SVG}</span>` : ''}</div>
           <div class="bell-btn" onclick="openCloudModal()">${UI_SVG.cloud}</div>
@@ -11915,6 +12742,7 @@ function renderCalendarTab() {
         <div class="bell-btn" onclick="openMemoryVault('search')">${UI_SVG.search}</div>
         <div class="bell-btn" id="topSyncBtn" onclick="triggerDirectSync()">${SYNC_SVG}</div>
         <div class="bell-btn" onclick="openCloudModal()">${UI_SVG.cloud}</div>
+        <div class="bell-btn" aria-label="拍立得相機" onclick="openPolaroidCamera()">${UI_SVG.polaroidCam}</div>
         <div class="bell-btn fp-cal-map-btn" onclick="openFootprintMap()" aria-label="足跡地圖">${UI_SVG.map}</div>
       </div>
     </div>
@@ -18297,7 +19125,9 @@ async function handleIncomingNativeShare(rawJson) {
 function handleIncomingNativeShortcut(action) {
   const act = String(action || '').trim();
   if (!act) return;
-  if (act === 'budget_add') {
+  if (act === 'polaroid') {
+    openPolaroidCamera();
+  } else if (act === 'budget_add') {
     switchTab('budget', true);
     setTimeout(() => { if (typeof openBudgetEntry === 'function') openBudgetEntry(); }, 140);
   } else if (act === 'chalkboard') {
@@ -21533,6 +22363,17 @@ function applyCloudSyncPayload(data, isFullSync) {
   if (Array.isArray(data.experienceCategories) && data.experienceCategories.length > 0) {
     experienceCategories = data.experienceCategories;
   }
+  if (Array.isArray(data.polaroids)) {
+    polaroids = data.polaroids;
+    changed = true;
+  } else if (Array.isArray(data.deltaPolaroids) || Array.isArray(data.deletedPolaroidIds)) {
+    const delSet = new Set((data.deletedPolaroidIds || []).map(String));
+    const map = new Map();
+    (polaroids || []).forEach(p => { if (!delSet.has(String(p.id))) map.set(String(p.id), p); });
+    (data.deltaPolaroids || []).forEach(p => map.set(String(p.id), p));
+    polaroids = Array.from(map.values()).sort((a, b) => String(b.takenAt || b.id || '').localeCompare(String(a.takenAt || a.id || '')));
+    changed = true;
+  }
   if (data.sharedMemo && typeof applyCloudSharedMemo === 'function') {
     applyCloudSharedMemo(data.sharedMemo);
     changed = true;
@@ -22499,6 +23340,34 @@ function collectFootprintEntries() {
     });
   });
 
+  (polaroids || []).forEach(pol => {
+    if (!pol) return;
+    const rawLat = (pol.lat !== undefined && pol.lat !== null && pol.lat !== '') ? Number(pol.lat) : null;
+    const rawLng = (pol.lng !== undefined && pol.lng !== null && pol.lng !== '') ? Number(pol.lng) : null;
+    const geoFirst = detectFootprintGeo(pol.city, pol.place, pol.caption, null, null);
+    const expCity = geoFirst ? (geoFirst.region === 'tw' ? geoFirst.county : (geoFirst.region === 'jp' ? '日本' : '海外')) : (pol.city || '');
+    const hasCoord = rawLat !== null && rawLng !== null && isValidFootprintCoord(rawLat, rawLng, expCity);
+    const geo = geoFirst || detectFootprintGeo(pol.city, pol.place, pol.caption, hasCoord ? rawLat : null, hasCoord ? rawLng : null);
+    if (!geo && !hasCoord) return;
+    entries.push({
+      uid: 'polaroid_' + pol.id,
+      id: String(pol.id),
+      type: 'polaroid',
+      paperHex: pol.paperHex || '#FAF9F0',
+      authorRole: pol.authorRole || (getProfile(pol.author) === coupleProfiles.b ? 'b' : 'a'),
+      region: geo ? geo.region : 'tw',
+      county: geo ? geo.county : '台北市',
+      title: String(pol.caption || '').trim() || String(pol.place || '雙人拍立得'),
+      loc: String(pol.place || pol.city || '').trim() || (geo ? geo.county : ''),
+      date: String(pol.date || String(pol.takenAt || '').slice(0, 10).replace(/\./g, '/')),
+      takenAt: String(pol.takenAt || ''),
+      thumb: String(pol.photo || ''),
+      hasCoord,
+      lat: hasCoord ? rawLat : null,
+      lng: hasCoord ? rawLng : null
+    });
+  });
+
   entries.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   return entries;
 }
@@ -23081,7 +23950,7 @@ function toggleFootprint3D() {
 }
 
 function setFootprintPinFilter(f) {
-  fpPinFilter = ['all', 'diary', 'exp'].includes(f) ? f : 'all';
+  fpPinFilter = ['all', 'diary', 'exp', 'polaroid'].includes(f) ? f : 'all';
   nativeHaptic('tick');
   document.querySelectorAll('.fp-m2-filter-seg button').forEach(b => b.classList.toggle('active', b.dataset.fpf === fpPinFilter));
   hideFootprintPinPreview();
@@ -23126,19 +23995,36 @@ function renderFootprintMapPins() {
       dispLng += Math.cos(ang) * rad;
     }
 
-    const fallbackIco = p.type === 'diary' ? '📖' : (p.carrier === 'gamebox' ? '🎮' : (p.carrier === 'ticket' ? '🎬' : '📮'));
     const el = document.createElement('div');
-    el.className = 'fp-photo-pin' + (fpSelectedUid === p.uid ? ' selected' : '');
-    el.dataset.fpuid = p.uid;
-    el.innerHTML = `
-      <div class="fp-photo-pin-inner">
-        ${p.thumb ? `<img src="${escHtml(p.thumb)}" loading="lazy" decoding="async" alt="">` : fallbackIco}
-      </div>
-      <span class="fp-photo-pin-dot ${p.type}"></span>
-    `;
+    if (p.type === 'polaroid') {
+      const hashTilt = ((String(p.id).split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 9) - 4) * 0.95;
+      const whoIcon = getProfileIcon(p.authorRole === 'b' ? 'b' : 'a');
+      el.className = 'fp-pol-map-pin' + (fpSelectedUid === p.uid ? ' selected' : '');
+      el.dataset.fpuid = p.uid;
+      el.style.setProperty('--pin-pol-bg', p.paperHex || '#FAF9F0');
+      el.style.setProperty('--pol-tilt', hashTilt.toFixed(1) + 'deg');
+      el.innerHTML = `
+        <div class="fp-pol-map-thumb">
+          ${p.thumb ? `<img src="${escHtml(p.thumb)}" loading="lazy" decoding="async" alt="">` : ''}
+        </div>
+        <span class="fp-pol-map-who">${escHtml(whoIcon)}</span>
+      `;
+    } else {
+      const fallbackIco = p.type === 'diary' ? '📖' : (p.carrier === 'gamebox' ? '🎮' : (p.carrier === 'ticket' ? '🎬' : '📮'));
+      el.className = 'fp-photo-pin' + (fpSelectedUid === p.uid ? ' selected' : '');
+      el.dataset.fpuid = p.uid;
+      el.innerHTML = `
+        <div class="fp-photo-pin-inner">
+          ${p.thumb ? `<img src="${escHtml(p.thumb)}" loading="lazy" decoding="async" alt="">` : fallbackIco}
+        </div>
+        <span class="fp-photo-pin-dot ${p.type}"></span>
+      `;
+    }
     el.onclick = (ev) => {
       ev.stopPropagation();
+      const alreadySel = (fpSelectedUid === p.uid);
       selectFootprintPin(p, dispLat, dispLng);
+      if (alreadySel && p.type === 'polaroid') openPolaroidViewer(p.id);
     };
     const mk = new window.maplibregl.Marker({ element: el, anchor: 'bottom' })
       .setLngLat([dispLng, dispLat])
@@ -23151,7 +24037,7 @@ function selectFootprintPin(p, focusLat, focusLng) {
   fpSelectedUid = p.uid;
   nativeHaptic('tick');
   closeFpUnpinnedSheet();
-  document.querySelectorAll('.fp-photo-pin').forEach(el => el.classList.toggle('selected', el.dataset.fpuid === p.uid));
+  document.querySelectorAll('.fp-photo-pin, .fp-pol-map-pin').forEach(el => el.classList.toggle('selected', el.dataset.fpuid === p.uid));
   if (fpMlMap) {
     fpMlMap.easeTo({
       center: [focusLng ?? p.lng, focusLat ?? p.lat],
@@ -23159,16 +24045,21 @@ function selectFootprintPin(p, focusLat, focusLng) {
       duration: 460
     });
   }
-  const fallbackIco = p.type === 'diary' ? '📖' : (p.carrier === 'gamebox' ? '🎮' : (p.carrier === 'ticket' ? '🎬' : '📮'));
+  const fallbackIco = p.type === 'polaroid' ? '📷' : (p.type === 'diary' ? '📖' : (p.carrier === 'gamebox' ? '🎮' : (p.carrier === 'ticket' ? '🎬' : '📮')));
+  const tagTxt = p.type === 'polaroid'
+    ? `拍立得${p.takenAt ? ' · ' + escHtml(p.takenAt) : (p.date ? ' · ' + escHtml(p.date) : '')}`
+    : `${p.type === 'diary' ? '📖 日記' : '📮 體驗誌'}${p.date ? ' · ' + escHtml(p.date) : ''}`;
+  const thumbCls = p.type === 'polaroid' ? 'fp-m2-thumb is-polaroid' : 'fp-m2-thumb';
+  const thumbStyle = p.type === 'polaroid' ? ` style="--mbc-pol-bg:${escHtml(p.paperHex || '#FAF9F0')};"` : '';
   const card = document.getElementById('fpM2PreviewCard');
   if (!card) return;
   card.innerHTML = `
-    <div class="fp-m2-thumb">${p.thumb ? `<img src="${escHtml(p.thumb)}" alt="">` : fallbackIco}</div>
+    <div class="${thumbCls}"${thumbStyle}>${p.thumb ? `<img src="${escHtml(p.thumb)}" alt="">` : fallbackIco}</div>
     <div style="flex:1;min-width:0;">
-      <span class="fp-m2-tag ${p.type} tab-num">${p.type === 'diary' ? '📖 日記' : '📮 體驗誌'}${p.date ? ' · ' + escHtml(p.date) : ''}</span>
+      <span class="fp-m2-tag ${p.type} tab-num">${tagTxt}</span>
       <div class="fp-m2-title">${escHtml(p.title)}</div>
       <div class="fp-m2-loc">${escHtml(p.loc || p.county)}</div>
-      <button type="button" class="fp-m2-cta" onclick="openFootprintEntryModal('${escJsAttr(p.type)}','${escJsAttr(p.id)}')">查看回憶 ›</button>
+      <button type="button" class="fp-m2-cta" onclick="openFootprintEntryModal('${escJsAttr(p.type)}','${escJsAttr(p.id)}')">${p.type === 'polaroid' ? '查看拍立得 ›' : '查看回憶 ›'}</button>
     </div>
   `;
   card.classList.add('show');
@@ -23176,13 +24067,14 @@ function selectFootprintPin(p, focusLat, focusLng) {
 
 function hideFootprintPinPreview() {
   fpSelectedUid = null;
-  document.querySelectorAll('.fp-photo-pin').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.fp-photo-pin, .fp-pol-map-pin').forEach(el => el.classList.remove('selected'));
   const card = document.getElementById('fpM2PreviewCard');
   if (card) card.classList.remove('show');
 }
 
 function openFootprintEntryModal(type, id) {
-  if (type === 'exp') openExpDetailModal(id);
+  if (type === 'polaroid') openPolaroidViewer(id);
+  else if (type === 'exp') openExpDetailModal(id);
   else openDiaryViewModal(id);
 }
 
@@ -23385,6 +24277,14 @@ function openMapPinPickerForUnpinned(type, id, county) {
           payload: { action: 'saveDiary', diary: cleanDiary, photosList: getDiaryPhotos(d) }
         });
       }
+    } else if (type === 'polaroid') {
+      const pol = polaroids.find(x => String(x.id) === String(id));
+      if (!pol) return;
+      pol.lat = res.lat;
+      pol.lng = res.lng;
+      if (!pol.city && res.city) pol.city = res.city;
+      saveLocal();
+      syncPolaroidToCloud(pol, '');
     } else {
       const it = experiences.find(x => String(x.id) === String(id));
       if (!it) return;
@@ -23842,6 +24742,10 @@ function shouldPauseGlobalAmbientParticles() {
   if (fp && fp.classList.contains('open')) return true;
   const mp = document.getElementById('mapPinPickerModal');
   if (mp && mp.classList.contains('open')) return true;
+  const pc = document.getElementById('polaroidCamOverlay');
+  if (pc && pc.classList.contains('open')) return true;
+  const pw = document.getElementById('polaroidWallOverlay');
+  if (pw && pw.classList.contains('open')) return true;
   return false;
 }
 
@@ -23955,6 +24859,1111 @@ function initGlobalAmbientEngine() {
   }
   requestAnimationFrame(tick);
 }
+
+// =========================================================================
+// 📷 Web 5.4.0 雙人拍立得相機 × GPS 地標反查 × EXIF 解析 × 自訂相紙與 Emoji 貼紙 × 3D 翻面牆
+// =========================================================================
+const POL_FILMS = {
+  natural: { css: 'none', tint: 'transparent' },
+  cream:   { css: 'contrast(1.03) saturate(0.92) sepia(0.14) brightness(1.04)', tint: 'rgba(244, 232, 204, 0.10)' },
+  nordic:  { css: 'contrast(1.08) saturate(0.84) hue-rotate(-8deg) brightness(0.99)', tint: 'rgba(130, 178, 190, 0.12)' },
+  sunset:  { css: 'contrast(1.06) saturate(1.15) sepia(0.24) brightness(1.02)', tint: 'rgba(230, 152, 92, 0.13)' },
+  mono:    { css: 'grayscale(1) contrast(1.22) brightness(1.02)', tint: 'rgba(230, 224, 210, 0.06)' }
+};
+
+let _polStream = null;
+let _polFacing = 'environment';
+let _polZoom = 1;
+let _polFilm = 'cream';
+let _polSquare = false;
+let _polFlash = false;
+let _polGrid = false;
+let _polClockTimer = null;
+let _polPaperHex = '#FAF9F0';
+let _polPendingPhoto = '';
+let _polPendingStickers = [];
+let _polSelStickerId = null;
+let _polDraftGeo = { lat: null, lng: null, city: '', place: '', takenAt: '' };
+let _polViewingId = null;
+let _polNativeLocCb = {};
+let _polNativeCamCb = {};
+
+function getMyCoupleRoleKey() {
+  return (getProfile(myUserIdentity) === coupleProfiles.b) ? 'b' : 'a';
+}
+
+function getPolaroidPaperVars(hex) {
+  const clean = String(hex || '#FAF9F0').replace('#', '').trim();
+  const full = (clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean).padEnd(6, 'F').slice(0, 6);
+  const r = parseInt(full.slice(0, 2), 16);
+  const g = parseInt(full.slice(2, 4), 16);
+  const b = parseInt(full.slice(4, 6), 16);
+  const lum = (0.299 * (isNaN(r) ? 250 : r) + 0.587 * (isNaN(g) ? 249 : g) + 0.114 * (isNaN(b) ? 240 : b)) / 255;
+  const isDark = lum < 0.52;
+  return {
+    bg: '#' + full.toUpperCase(),
+    ink: isDark ? '#FAF9F0' : '#0D1B2A',
+    hairline: isDark ? 'rgba(250, 249, 240, 0.16)' : 'rgba(13, 27, 42, 0.09)',
+    accent: isDark ? '#A5CFA9' : '#657C68',
+    bubble: isDark ? 'rgba(250, 249, 240, 0.10)' : 'rgba(13, 27, 42, 0.055)'
+  };
+}
+
+function applyPolaroidPaperVars(el, hex) {
+  if (!el) return;
+  const t = getPolaroidPaperVars(hex);
+  el.style.setProperty('--pol-bg', t.bg);
+  el.style.setProperty('--pol-ink', t.ink);
+  el.style.setProperty('--pol-hairline', t.hairline);
+  el.style.setProperty('--pol-accent', t.accent);
+  el.style.setProperty('--pol-bubble', t.bubble);
+}
+
+function formatPolaroidDateTime(dObj) {
+  const d = dObj instanceof Date && !isNaN(dObj.getTime()) ? dObj : new Date();
+  const p = n => String(n).padStart(2, '0');
+  return {
+    full: `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`,
+    date: `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())}`,
+    hm: `${p(d.getHours())}:${p(d.getMinutes())}`,
+    lcd: `'${String(d.getFullYear()).slice(-2)} ${p(d.getMonth() + 1)} ${p(d.getDate())}`,
+    md: `${p(d.getMonth() + 1)}·${p(d.getDate())}`
+  };
+}
+
+function updatePolaroidCameraClock() {
+  const t = formatPolaroidDateTime(new Date());
+  const hmEl = document.getElementById('polGpsHmText');
+  const lcdEl = document.getElementById('polVfLcd');
+  if (hmEl) hmEl.textContent = t.hm;
+  if (lcdEl) lcdEl.textContent = t.lcd;
+}
+
+window.__onNativeLocationResult = function(reqId, jsonStr) {
+  const cb = _polNativeLocCb[reqId];
+  delete _polNativeLocCb[reqId];
+  if (!cb) return;
+  try { cb(JSON.parse(jsonStr || '{}')); } catch (e) { cb({ ok: false }); }
+};
+
+window.__onNativeCameraResult = function(reqId, jsonStr) {
+  const cb = _polNativeCamCb[reqId];
+  delete _polNativeCamCb[reqId];
+  if (!cb) return;
+  try { cb(JSON.parse(jsonStr || '{}')); } catch (e) { cb({ ok: false }); }
+};
+
+function requestDeviceLocationOnce() {
+  return new Promise(resolve => {
+    if (hasVaultNative() && typeof window.VaultNative.getCurrentLocation === 'function') {
+      const reqId = 'loc_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+      let done = false;
+      const finish = (v) => { if (done) return; done = true; delete _polNativeLocCb[reqId]; resolve(v); };
+      _polNativeLocCb[reqId] = finish;
+      setTimeout(() => finish({ ok: false, error: 'timeout' }), 7500);
+      try { window.VaultNative.getCurrentLocation(reqId); } catch (e) { finish({ ok: false }); }
+      return;
+    }
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => resolve({ ok: true, lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy }),
+        () => resolve({ ok: false }),
+        { enableHighAccuracy: true, timeout: 7000, maximumAge: 35000 }
+      );
+      return;
+    }
+    resolve({ ok: false });
+  });
+}
+
+async function reverseGeocodePolaroidCoords(lat, lng) {
+  if (lat === null || lng === null || isNaN(Number(lat)) || isNaN(Number(lng))) return null;
+  const nLat = Number(lat), nLng = Number(lng);
+  if (!isValidFootprintCoord(nLat, nLng, '')) return null;
+
+  if (gasUrl) {
+    try {
+      const data = await fetchCloudJsonWithRetry(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'reverseGeocodeCoords', lat: nLat, lng: nLng })
+      }, 10000);
+      if (data && data.status === 'success' && (data.placeName || data.city)) {
+        return { city: data.city || '', place: data.placeName || data.city || '' };
+      }
+    } catch (e) {}
+  }
+  const g = detectFootprintGeo('', '', '', nLat, nLng);
+  if (g) {
+    const c = g.region === 'tw' ? g.county : (g.region === 'jp' ? '日本' : '海外');
+    return { city: c, place: c };
+  }
+  return { city: '', place: `${nLat.toFixed(4)}, ${nLng.toFixed(4)}` };
+}
+
+async function refreshPolaroidGps(showManualFeedback) {
+  const dot = document.getElementById('polGpsDot');
+  const txt = document.getElementById('polGpsLocText');
+  if (dot) dot.classList.add('searching');
+  if (txt && !_polDraftGeo.place) txt.textContent = '定位中…';
+
+  const loc = await requestDeviceLocationOnce();
+  if (loc && loc.ok && isValidFootprintCoord(loc.lat, loc.lng, '')) {
+    _polDraftGeo.lat = Number(Number(loc.lat).toFixed(6));
+    _polDraftGeo.lng = Number(Number(loc.lng).toFixed(6));
+    const rev = await reverseGeocodePolaroidCoords(_polDraftGeo.lat, _polDraftGeo.lng);
+    if (rev) {
+      _polDraftGeo.city = rev.city || '';
+      _polDraftGeo.place = rev.place || rev.city || '';
+    }
+    if (dot) dot.classList.remove('searching');
+    if (txt) txt.textContent = _polDraftGeo.place || '已取得座標';
+    const locInp = document.getElementById('polEjectLocInput');
+    if (locInp && !locInp.value.trim() && _polDraftGeo.place) locInp.value = _polDraftGeo.place;
+    if (showManualFeedback) nativeHaptic('tick');
+  } else {
+    if (dot) dot.classList.add('searching');
+    if (txt) txt.textContent = _polDraftGeo.place || '未開啟定位';
+  }
+}
+
+function applyPolaroidVfVisuals() {
+  const vid = document.getElementById('polVfVideo');
+  const tint = document.getElementById('polVfTint');
+  if (!vid) return;
+  const f = POL_FILMS[_polFilm] || POL_FILMS.natural;
+  vid.style.filter = f.css;
+  if (tint) tint.style.background = f.tint;
+  const scaleX = (_polFacing === 'user') ? -_polZoom : _polZoom;
+  vid.style.transform = `scale(${scaleX}, ${_polZoom})`;
+  const lensPill = document.getElementById('polVfLensPill');
+  if (lensPill) lensPill.textContent = (_polFacing === 'user') ? '前鏡頭' : '主鏡頭';
+}
+
+function stopPolaroidLiveStream() {
+  if (_polStream) {
+    try { _polStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    _polStream = null;
+  }
+  const vid = document.getElementById('polVfVideo');
+  if (vid) {
+    try { vid.pause(); vid.srcObject = null; } catch (e) {}
+  }
+}
+
+async function startPolaroidLiveStream() {
+  stopPolaroidLiveStream();
+  const fb = document.getElementById('polVfFallback');
+  const fbTxt = document.getElementById('polVfFallbackText');
+  const vid = document.getElementById('polVfVideo');
+  if (fb) fb.classList.remove('show');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (fbTxt) fbTxt.textContent = '目前瀏覽器不支援內建取景，請使用原相機或相簿';
+    if (fb) fb.classList.add('show');
+    return;
+  }
+  try {
+    let stream = null;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: _polFacing }, width: { ideal: 1920 }, height: { ideal: 1440 } },
+        audio: false
+      });
+    } catch (e1) {
+      stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    }
+    const ov = document.getElementById('polaroidCamOverlay');
+    if (!ov || !ov.classList.contains('open')) {
+      stream.getTracks().forEach(t => t.stop());
+      return;
+    }
+    _polStream = stream;
+    if (vid) {
+      vid.srcObject = stream;
+      await vid.play().catch(() => {});
+    }
+    applyPolaroidVfVisuals();
+    applyPolaroidTorchState();
+  } catch (err) {
+    if (fbTxt) fbTxt.textContent = '尚未授權鏡頭，可點下方開啟原相機或相簿';
+    if (fb) fb.classList.add('show');
+  }
+}
+
+function applyPolaroidTorchState() {
+  if (!_polStream || _polFacing === 'user') return;
+  try {
+    const track = _polStream.getVideoTracks()[0];
+    if (!track || typeof track.getCapabilities !== 'function') return;
+    const caps = track.getCapabilities();
+    if (caps && caps.torch) {
+      track.applyConstraints({ advanced: [{ torch: _polFlash }] }).catch(() => {});
+    }
+  } catch (e) {}
+}
+
+function openPolaroidCamera() {
+  nativeHaptic('light');
+  const ov = document.getElementById('polaroidCamOverlay');
+  if (!ov) return;
+  closePolaroidEjectDesk();
+  _polDraftGeo = { lat: null, lng: null, city: '', place: '', takenAt: '' };
+  ov.classList.add('open');
+  pushBackHistory('polaroidCam');
+  syncNativeStatusBar(false);
+  updatePolaroidCameraClock();
+  clearInterval(_polClockTimer);
+  _polClockTimer = setInterval(updatePolaroidCameraClock, 15000);
+  startPolaroidLiveStream();
+  refreshPolaroidGps(false);
+  syncNativeBackCapability();
+}
+
+function closePolaroidCamera() {
+  stopPolaroidLiveStream();
+  clearInterval(_polClockTimer);
+  _polClockTimer = null;
+  closePolaroidEjectDesk();
+  const ov = document.getElementById('polaroidCamOverlay');
+  if (ov) ov.classList.remove('open');
+  const fpOpen = document.getElementById('footprintMapOverlay') && document.getElementById('footprintMapOverlay').classList.contains('open');
+  syncNativeStatusBar(fpOpen || (activeTab !== 'home' && activeTab !== 'detail'));
+  syncNativeBackCapability();
+}
+
+function setPolaroidFilm(f) {
+  if (!POL_FILMS[f]) return;
+  _polFilm = f;
+  nativeHaptic('tick');
+  document.querySelectorAll('#polFilmStrip .pol-film-chip').forEach(b => b.classList.toggle('active', b.dataset.pf === f));
+  applyPolaroidVfVisuals();
+}
+
+function setPolaroidZoom(z) {
+  _polZoom = z;
+  nativeHaptic('tick');
+  document.querySelectorAll('#polaroidCamOverlay .pol-zoom-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.pz) === z));
+  applyPolaroidVfVisuals();
+}
+
+function togglePolaroidRatio() {
+  _polSquare = !_polSquare;
+  nativeHaptic('tick');
+  const vf = document.getElementById('polVfFrame');
+  const win = document.getElementById('polPhotoWin');
+  const btn = document.getElementById('polRatioBtn');
+  if (vf) vf.classList.toggle('square', _polSquare);
+  if (win) win.classList.toggle('square', _polSquare);
+  if (btn) btn.textContent = _polSquare ? '1:1' : '4:5';
+}
+
+function togglePolaroidFlash() {
+  _polFlash = !_polFlash;
+  nativeHaptic('tick');
+  const btn = document.getElementById('polFlashBtn');
+  if (btn) btn.classList.toggle('on', _polFlash);
+  applyPolaroidTorchState();
+}
+
+function togglePolaroidGrid() {
+  _polGrid = !_polGrid;
+  nativeHaptic('tick');
+  const g = document.getElementById('polVfGrid');
+  const b = document.getElementById('polGridBtn');
+  if (g) g.classList.toggle('show', _polGrid);
+  if (b) b.classList.toggle('active', _polGrid);
+}
+
+function flipPolaroidCameraLens() {
+  nativeHaptic('tick');
+  _polFacing = (_polFacing === 'environment') ? 'user' : 'environment';
+  if (_polFacing === 'user') _polFlash = false;
+  const fBtn = document.getElementById('polFlashBtn');
+  if (fBtn) fBtn.classList.toggle('on', _polFlash);
+  startPolaroidLiveStream();
+}
+
+function handlePolaroidVfTap(ev) {
+  const fr = document.getElementById('polVfFrame');
+  const af = document.getElementById('polAfReticle');
+  if (!fr || !af) return;
+  const rect = fr.getBoundingClientRect();
+  const x = Math.max(36, Math.min(rect.width - 36, ev.clientX - rect.left));
+  const y = Math.max(36, Math.min(rect.height - 64, ev.clientY - rect.top));
+  af.style.left = x + 'px';
+  af.style.top = y + 'px';
+  af.classList.remove('active');
+  void af.offsetWidth;
+  af.classList.add('active');
+  nativeHaptic('tick');
+  clearTimeout(af._t);
+  af._t = setTimeout(() => af.classList.remove('active'), 1050);
+}
+
+function snapPolaroidPhoto() {
+  const vid = document.getElementById('polVfVideo');
+  if (!_polStream || !vid || vid.readyState < 2 || !vid.videoWidth) {
+    launchPolaroidNativeCameraB();
+    return;
+  }
+  nativeHaptic('confirm');
+  const curtain = document.getElementById('polShutterCurtain');
+  if (curtain) {
+    curtain.style.background = _polFlash ? '#FAF9F0' : '#050709';
+    curtain.classList.add('snap');
+  }
+  const out = document.createElement('canvas');
+  const targetW = 1080;
+  const targetH = _polSquare ? 1080 : 1148;
+  out.width = targetW;
+  out.height = targetH;
+  const ctx = out.getContext('2d');
+  const vw = vid.videoWidth;
+  const vh = vid.videoHeight;
+  const tRatio = targetW / targetH;
+  const vRatio = vw / vh;
+  let cropW = vw, cropH = vh;
+  if (vRatio > tRatio) { cropW = vh * tRatio; } else { cropH = vw / tRatio; }
+  cropW = cropW / _polZoom;
+  cropH = cropH / _polZoom;
+  const sx = (vw - cropW) / 2;
+  const sy = (vh - cropH) / 2;
+
+  const f = POL_FILMS[_polFilm] || POL_FILMS.natural;
+  ctx.save();
+  ctx.filter = f.css;
+  if (_polFacing === 'user') {
+    ctx.translate(targetW, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.drawImage(vid, sx, sy, cropW, cropH, 0, 0, targetW, targetH);
+  ctx.restore();
+  if (f.tint && f.tint !== 'transparent') {
+    ctx.fillStyle = f.tint;
+    ctx.fillRect(0, 0, targetW, targetH);
+  }
+  const dataUrl = out.toDataURL('image/jpeg', 0.88);
+  const nowF = formatPolaroidDateTime(new Date());
+  _polDraftGeo.takenAt = nowF.full;
+
+  setTimeout(() => {
+    if (curtain) curtain.classList.remove('snap');
+    openPolaroidEjectDesk(dataUrl, nowF.full, _polDraftGeo.place);
+  }, _polFlash ? 130 : 85);
+}
+
+// 方案 B：呼叫三星原生相機（APK v4.7 直開 MediaStore 相機 ＋ EXIF 自動歸正與座標）
+function launchPolaroidNativeCameraB() {
+  nativeHaptic('light');
+  stopPolaroidLiveStream();
+  if (hasVaultNative() && typeof window.VaultNative.launchNativeCamera === 'function') {
+    const reqId = 'cam_' + Date.now();
+    _polNativeCamCb[reqId] = async (res) => {
+      if (!res || !res.ok || !res.dataUrl) {
+        startPolaroidLiveStream();
+        return;
+      }
+      const takenStr = parseExifDateStr(res.exifTime) || formatPolaroidDateTime(new Date()).full;
+      _polDraftGeo.takenAt = takenStr;
+      if (res.lat !== undefined && res.lng !== undefined && isValidFootprintCoord(res.lat, res.lng, '')) {
+        _polDraftGeo.lat = Number(Number(res.lat).toFixed(6));
+        _polDraftGeo.lng = Number(Number(res.lng).toFixed(6));
+        const rev = await reverseGeocodePolaroidCoords(_polDraftGeo.lat, _polDraftGeo.lng);
+        if (rev) { _polDraftGeo.city = rev.city; _polDraftGeo.place = rev.place; }
+      }
+      openPolaroidEjectDesk(res.dataUrl, takenStr, _polDraftGeo.place);
+    };
+    try { window.VaultNative.launchNativeCamera(reqId); } catch (e) { startPolaroidLiveStream(); }
+    return;
+  }
+  const inp = document.getElementById('polWebCaptureInput');
+  if (inp) inp.click();
+}
+
+function parseExifDateStr(raw) {
+  const m = String(raw || '').match(/(\d{4}):(\d{2}):(\d{2})\s+(\d{2}):(\d{2})/);
+  if (!m) return '';
+  return `${m[1]}.${m[2]}.${m[3]} ${m[4]}:${m[5]}`;
+}
+
+// 零依賴純前端 JPEG EXIF 解析（擷取原拍攝時間 DateTimeOriginal 與 GPS 經緯度）
+function parseJpegExifMeta(arrayBuffer) {
+  const out = { takenAt: '', lat: null, lng: null };
+  try {
+    const view = new DataView(arrayBuffer);
+    if (view.byteLength < 12 || view.getUint16(0, false) !== 0xFFD8) return out;
+    let offset = 2;
+    while (offset + 4 < view.byteLength) {
+      const marker = view.getUint16(offset, false);
+      offset += 2;
+      if (marker === 0xFFE1) {
+        if (view.getUint32(offset + 2, false) !== 0x45786966) break;
+        const tiff = offset + 8;
+        const little = view.getUint16(tiff, false) === 0x4949;
+        const get16 = o => view.getUint16(o, little);
+        const get32 = o => view.getUint32(o, little);
+        const readStr = (o, len) => {
+          let s = '';
+          for (let i = 0; i < len && o + i < view.byteLength; i++) {
+            const c = view.getUint8(o + i);
+            if (!c) break;
+            s += String.fromCharCode(c);
+          }
+          return s.trim();
+        };
+        const readRat = o => {
+          const num = get32(o), den = get32(o + 4);
+          return den ? (num / den) : 0;
+        };
+        const ifd0 = tiff + get32(tiff + 4);
+        let exifOff = 0, gpsOff = 0;
+        const cnt0 = get16(ifd0);
+        for (let i = 0; i < cnt0; i++) {
+          const e = ifd0 + 2 + i * 12;
+          const tag = get16(e);
+          if (tag === 0x8769) exifOff = tiff + get32(e + 8);
+          else if (tag === 0x8825) gpsOff = tiff + get32(e + 8);
+          else if (tag === 0x0132 && !out.takenAt) {
+            out.takenAt = parseExifDateStr(readStr(tiff + get32(e + 8), get32(e + 4)));
+          }
+        }
+        if (exifOff > tiff && exifOff + 2 < view.byteLength) {
+          const cntE = get16(exifOff);
+          for (let i = 0; i < cntE; i++) {
+            const e = exifOff + 2 + i * 12;
+            const tag = get16(e);
+            if (tag === 0x9003 || tag === 0x9004) {
+              const s = parseExifDateStr(readStr(tiff + get32(e + 8), get32(e + 4)));
+              if (s) { out.takenAt = s; break; }
+            }
+          }
+        }
+        if (gpsOff > tiff && gpsOff + 2 < view.byteLength) {
+          let latRef = '', lngRef = '', latArr = null, lngArr = null;
+          const cntG = get16(gpsOff);
+          for (let i = 0; i < cntG; i++) {
+            const e = gpsOff + 2 + i * 12;
+            const tag = get16(e);
+            if (tag === 0x0001) latRef = String.fromCharCode(view.getUint8(e + 8));
+            else if (tag === 0x0003) lngRef = String.fromCharCode(view.getUint8(e + 8));
+            else if (tag === 0x0002) {
+              const off = tiff + get32(e + 8);
+              latArr = [readRat(off), readRat(off + 8), readRat(off + 16)];
+            } else if (tag === 0x0004) {
+              const off = tiff + get32(e + 8);
+              lngArr = [readRat(off), readRat(off + 8), readRat(off + 16)];
+            }
+          }
+          if (latArr && lngArr) {
+            let lat = latArr[0] + latArr[1] / 60 + latArr[2] / 3600;
+            let lng = lngArr[0] + lngArr[1] / 60 + lngArr[2] / 3600;
+            if (latRef === 'S') lat = -lat;
+            if (lngRef === 'W') lng = -lng;
+            if (isValidFootprintCoord(lat, lng, '')) {
+              out.lat = Number(lat.toFixed(6));
+              out.lng = Number(lng.toFixed(6));
+            }
+          }
+        }
+        break;
+      } else if ((marker & 0xFF00) !== 0xFF00) {
+        break;
+      } else {
+        offset += view.getUint16(offset, false);
+      }
+    }
+  } catch (e) {}
+  return out;
+}
+
+async function handlePolaroidAlbumPick(ev) {
+  const file = ev.target && ev.target.files && ev.target.files[0];
+  if (ev.target) ev.target.value = '';
+  if (!file) return;
+
+  let exif = { takenAt: '', lat: null, lng: null };
+  try {
+    const ab = await file.arrayBuffer();
+    exif = parseJpegExifMeta(ab);
+  } catch (e) {}
+
+  const takenStr = exif.takenAt || formatPolaroidDateTime(file.lastModified ? new Date(file.lastModified) : new Date()).full;
+  _polDraftGeo.takenAt = takenStr;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = async () => {
+      const maxS = 1280;
+      const sc = Math.min(1, maxS / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * sc));
+      c.height = Math.max(1, Math.round(img.height * sc));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const dataUrl = c.toDataURL('image/jpeg', 0.88);
+      if (exif.lat !== null && exif.lng !== null) {
+        _polDraftGeo.lat = exif.lat;
+        _polDraftGeo.lng = exif.lng;
+        openPolaroidEjectDesk(dataUrl, takenStr, '定位解析中…');
+        const rev = await reverseGeocodePolaroidCoords(exif.lat, exif.lng);
+        if (rev) {
+          _polDraftGeo.city = rev.city;
+          _polDraftGeo.place = rev.place;
+          const locInp = document.getElementById('polEjectLocInput');
+          if (locInp) locInp.value = rev.place;
+        }
+      } else {
+        openPolaroidEjectDesk(dataUrl, takenStr, _polDraftGeo.place);
+      }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openPolaroidEjectDesk(dataUrl, takenAtStr, placeStr) {
+  _polPendingPhoto = dataUrl;
+  _polPendingStickers = [];
+  _polSelStickerId = null;
+  renderPolaroidEjectStickers();
+
+  const card = document.getElementById('polPrintCard');
+  const imgEl = document.getElementById('polEjectImg');
+  const veil = document.getElementById('polEmulsionVeil');
+  const chute = document.getElementById('polEjectChute');
+  const ov = document.getElementById('polEjectOverlay');
+  const vf = document.getElementById('polVfFrame');
+  const locInp = document.getElementById('polEjectLocInput');
+  const capInp = document.getElementById('polEjectCapInput');
+  const timeLbl = document.getElementById('polEjectTimeLbl');
+
+  applyPolaroidPaperVars(card, _polPaperHex);
+  if (locInp) locInp.value = placeStr || '';
+  if (capInp) capInp.value = '';
+  if (timeLbl) timeLbl.textContent = takenAtStr || formatPolaroidDateTime(new Date()).full;
+
+  if (imgEl) { imgEl.classList.remove('developed'); imgEl.src = dataUrl; }
+  if (veil) veil.classList.remove('cleared');
+  if (card) card.classList.remove('ejected');
+  if (chute) chute.classList.add('clipping');
+  if (vf) vf.classList.add('receded');
+  if (ov) ov.classList.add('open');
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (card) card.classList.add('ejected');
+  }));
+  clearTimeout(window._polClipT);
+  window._polClipT = setTimeout(() => { if (chute) chute.classList.remove('clipping'); }, 860);
+  clearTimeout(window._polDevT);
+  window._polDevT = setTimeout(() => {
+    if (imgEl) imgEl.classList.add('developed');
+    if (veil) veil.classList.add('cleared');
+  }, 360);
+}
+
+function instantDevelopPolaroid() {
+  const imgEl = document.getElementById('polEjectImg');
+  const veil = document.getElementById('polEmulsionVeil');
+  if (imgEl) imgEl.classList.add('developed');
+  if (veil) veil.classList.add('cleared');
+}
+
+function closePolaroidEjectDesk() {
+  const ov = document.getElementById('polEjectOverlay');
+  const vf = document.getElementById('polVfFrame');
+  const card = document.getElementById('polPrintCard');
+  if (ov) ov.classList.remove('open');
+  if (vf) vf.classList.remove('receded');
+  if (card) card.classList.remove('ejected');
+  deselectPolaroidSticker();
+  const camOv = document.getElementById('polaroidCamOverlay');
+  if (camOv && camOv.classList.contains('open') && !_polStream) {
+    startPolaroidLiveStream();
+  }
+}
+
+function openMapPinPickerForPolaroid() {
+  const initLat = _polDraftGeo.lat !== null ? _polDraftGeo.lat : 25.0338;
+  const initLng = _polDraftGeo.lng !== null ? _polDraftGeo.lng : 121.5645;
+  openMapPinPicker(initLat, initLng, _polDraftGeo.lat !== null ? 15.0 : 12.2, async (res) => {
+    _polDraftGeo.lat = res.lat;
+    _polDraftGeo.lng = res.lng;
+    if (res.city) _polDraftGeo.city = res.city;
+    const rev = await reverseGeocodePolaroidCoords(res.lat, res.lng);
+    if (rev) {
+      _polDraftGeo.city = rev.city || _polDraftGeo.city;
+      _polDraftGeo.place = rev.place || _polDraftGeo.place;
+      const locInp = document.getElementById('polEjectLocInput');
+      if (locInp) locInp.value = _polDraftGeo.place;
+    }
+  });
+}
+
+function setPolaroidCustTab(tab) {
+  nativeHaptic('tick');
+  document.getElementById('polCustTabColor').classList.toggle('active', tab === 'color');
+  document.getElementById('polCustTabSticker').classList.toggle('active', tab === 'sticker');
+  document.getElementById('polColPaletteRow').style.display = (tab === 'color') ? 'flex' : 'none';
+  document.getElementById('polEmojiTrayRow').style.display = (tab === 'sticker') ? 'flex' : 'none';
+}
+
+function setPolaroidPaperHex(hex, isCustom) {
+  _polPaperHex = String(hex || '#FAF9F0').toUpperCase();
+  nativeHaptic('tick');
+  applyPolaroidPaperVars(document.getElementById('polPrintCard'), _polPaperHex);
+  document.querySelectorAll('#polColPaletteRow .pol-col-dot').forEach(b => {
+    b.classList.toggle('active', !isCustom && String(b.dataset.hex || '').toUpperCase() === _polPaperHex);
+  });
+  const cw = document.getElementById('polCustomColorWheel');
+  if (cw) {
+    cw.classList.toggle('active', !!isCustom);
+    cw.style.background = isCustom ? _polPaperHex : 'conic-gradient(#E28C82, #E6C77A, #8AB093, #7EA8BC, #A894C4, #E28C82)';
+  }
+}
+
+function addPolaroidSticker(emoji) {
+  if (!emoji) return;
+  nativeHaptic('tick');
+  const id = 'st_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+  const slots = [
+    { x: 84, y: 14, rot: 12 },
+    { x: 16, y: 65, rot: -10 },
+    { x: 84, y: 86, rot: 8 },
+    { x: 18, y: 16, rot: -12 },
+    { x: 50, y: 44, rot: 0 }
+  ];
+  const slot = slots[_polPendingStickers.length % slots.length];
+  _polPendingStickers.push({ id, emoji, x: slot.x, y: slot.y, scale: 1.0, rot: slot.rot });
+  _polSelStickerId = id;
+  renderPolaroidEjectStickers();
+}
+
+function promptCustomPolaroidEmoji() {
+  const val = prompt('輸入想貼上的 Emoji 貼紙：', '🍓');
+  if (val && val.trim()) {
+    const first = Array.from(val.trim())[0];
+    if (first) addPolaroidSticker(first);
+  }
+}
+
+function deselectPolaroidSticker() {
+  if (!_polSelStickerId) return;
+  _polSelStickerId = null;
+  renderPolaroidEjectStickers();
+}
+
+function adjustPolaroidSticker(prop, delta) {
+  const st = _polPendingStickers.find(s => s.id === _polSelStickerId);
+  if (!st) return;
+  nativeHaptic('tick');
+  if (prop === 'scale') st.scale = Math.max(0.55, Math.min(2.1, +(st.scale + delta).toFixed(2)));
+  if (prop === 'rot') st.rot = (st.rot + delta) % 360;
+  renderPolaroidEjectStickers();
+}
+
+function deleteSelectedPolaroidSticker() {
+  nativeHaptic('tick');
+  _polPendingStickers = _polPendingStickers.filter(s => s.id !== _polSelStickerId);
+  _polSelStickerId = null;
+  renderPolaroidEjectStickers();
+}
+
+function renderPolaroidEjectStickers() {
+  const layer = document.getElementById('polEjectStickersLayer');
+  const bar = document.getElementById('polStEditBar');
+  if (bar) bar.classList.toggle('show', !!_polSelStickerId);
+  if (!layer) return;
+  layer.innerHTML = '';
+  _polPendingStickers.forEach(st => {
+    const el = document.createElement('div');
+    el.className = 'pol-sticker-el' + (st.id === _polSelStickerId ? ' selected' : '');
+    el.textContent = st.emoji;
+    el.style.left = st.x + '%';
+    el.style.top = st.y + '%';
+    el.style.setProperty('--srot', st.rot + 'deg');
+    el.style.setProperty('--ssc', st.scale);
+    el.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      _polSelStickerId = st.id;
+      layer.querySelectorAll('.pol-sticker-el').forEach(n => n.classList.remove('selected'));
+      el.classList.add('selected');
+      if (bar) bar.classList.add('show');
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      const rect = document.getElementById('polPrintCard').getBoundingClientRect();
+      const sx = e.clientX, sy = e.clientY, ox = st.x, oy = st.y;
+      const onMove = mv => {
+        st.x = Math.max(6, Math.min(94, ox + ((mv.clientX - sx) / rect.width) * 100));
+        st.y = Math.max(5, Math.min(95, oy + ((mv.clientY - sy) / rect.height) * 100));
+        el.style.left = st.x + '%';
+        el.style.top = st.y + '%';
+      };
+      const onUp = () => {
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerup', onUp);
+        el.removeEventListener('pointercancel', onUp);
+      };
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerup', onUp);
+      el.addEventListener('pointercancel', onUp);
+    });
+    layer.appendChild(el);
+  });
+}
+
+function syncPolaroidToCloud(polObj, imageBase64) {
+  if (!gasUrl || !polObj) return;
+  const cleanPol = { ...polObj };
+  if (String(cleanPol.photo || '').startsWith('data:image')) cleanPol.photo = '';
+  enqueueBgCloudJob({
+    kind: 'polaroid',
+    entityId: String(polObj.id),
+    label: `拍立得：${polObj.place || '雙人瞬間'}`,
+    doneText: `拍立得已同步：${polObj.place || '雙人足跡'}`,
+    timeoutMs: 32000,
+    payload: {
+      action: 'savePolaroid',
+      polaroid: cleanPol,
+      imageBase64: imageBase64 || ''
+    },
+    onSuccess: (data) => {
+      if (data && data.polaroid && data.polaroid.id) {
+        const idx = polaroids.findIndex(x => String(x.id) === String(data.polaroid.id));
+        if (idx > -1) polaroids[idx] = data.polaroid;
+        else polaroids.unshift(data.polaroid);
+        saveLocal();
+        if (document.getElementById('footprintMapOverlay') && document.getElementById('footprintMapOverlay').classList.contains('open')) {
+          renderFootprintLayer1();
+          renderFootprintMapPins();
+        }
+        if (document.getElementById('polaroidWallOverlay') && document.getElementById('polaroidWallOverlay').classList.contains('open')) {
+          renderPolaroidWallGrid();
+        }
+      }
+    }
+  });
+}
+
+function saveAndPinPolaroid() {
+  if (!_polPendingPhoto) return;
+  nativeHaptic('confirm');
+  const placeVal = String((document.getElementById('polEjectLocInput') || {}).value || _polDraftGeo.place || '').trim();
+  const capVal = String((document.getElementById('polEjectCapInput') || {}).value || '').trim();
+  const takenAt = _polDraftGeo.takenAt || formatPolaroidDateTime(new Date()).full;
+  const dateOnly = takenAt.slice(0, 10).replace(/\./g, '/');
+  const geoDet = detectFootprintGeo(_polDraftGeo.city, placeVal, capVal, _polDraftGeo.lat, _polDraftGeo.lng);
+  const cityVal = _polDraftGeo.city || (geoDet ? (geoDet.region === 'tw' ? geoDet.county : (geoDet.region === 'jp' ? '日本' : '海外')) : '');
+  const myRole = getMyCoupleRoleKey();
+  const myProf = getProfile(myRole);
+
+  const newPol = {
+    id: 'pol_' + Date.now(),
+    photo: _polPendingPhoto,
+    paperHex: _polPaperHex || '#FAF9F0',
+    aspect: _polSquare ? '1:1' : '4:5',
+    film: _polFilm || 'cream',
+    place: placeVal || cityVal || '此刻位置',
+    city: cityVal,
+    lat: _polDraftGeo.lat,
+    lng: _polDraftGeo.lng,
+    takenAt,
+    date: dateOnly,
+    caption: capVal,
+    author: myProf.name,
+    authorRole: myRole,
+    stickers: _polPendingStickers.map(s => ({ ...s })),
+    hearts: { a: false, b: false },
+    notes: [],
+    createdAt: takenAt,
+    updatedAt: takenAt
+  };
+
+  polaroids.unshift(newPol);
+  saveLocal();
+  syncPolaroidToCloud(newPol, _polPendingPhoto);
+
+  closePolaroidCamera();
+  if (activeTab === 'home') renderScreen();
+  openFootprintMap();
+  if (newPol.lat !== null && newPol.lng !== null) {
+    openFootprintLayer2(newPol.lat, newPol.lng, 15.2, newPol.city || newPol.place, false, newPol.city || '', 'polaroid_' + newPol.id);
+  } else {
+    renderFootprintLayer1();
+  }
+}
+
+/* ==================== 雙人拍立得牆 & 3D 翻面詳情檢視器 ==================== */
+function openPolaroidWall() {
+  nativeHaptic('light');
+  renderPolaroidWallGrid();
+  const ov = document.getElementById('polaroidWallOverlay');
+  if (ov) ov.classList.add('open');
+  pushBackHistory('polaroidWall');
+  syncNativeBackCapability();
+}
+
+function closePolaroidWall() {
+  const ov = document.getElementById('polaroidWallOverlay');
+  if (ov) ov.classList.remove('open');
+  syncNativeBackCapability();
+}
+
+function renderPolaroidWallGrid() {
+  const sub = document.getElementById('polWallSub');
+  const grid = document.getElementById('polWallGrid');
+  if (sub) sub.textContent = `共 ${polaroids.length} 張實體拍立得`;
+  if (!grid) return;
+  if (!polaroids.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:64px 16px;color:var(--brushed-pewter);font-size:13px;font-weight:700;">尚未拍攝拍立得</div>`;
+    return;
+  }
+  grid.innerHTML = polaroids.map((it, idx) => {
+    const t = getPolaroidPaperVars(it.paperHex || '#FAF9F0');
+    const tilt = (idx % 2 === 0) ? -1.1 : 1.2;
+    const stHtml = (it.stickers || []).map(s =>
+      `<span class="pol-wall-st" style="left:${s.x}%;top:${s.y}%;--srot:${s.rot || 0}deg;--ssc:${s.scale || 1};">${escHtml(s.emoji)}</span>`
+    ).join('');
+    return `
+      <div class="pol-wall-card" style="--wtilt:${tilt}deg;--wp-bg:${t.bg};--wp-ink:${t.ink};" onclick="openPolaroidViewer('${escJsAttr(it.id)}')">
+        <img src="${escHtml(it.photo || '')}" loading="lazy" decoding="async" alt="">
+        <div class="pol-wall-loc">${escHtml(it.place || it.city || '足跡瞬間')}</div>
+        <div class="pol-wall-cap">${escHtml(it.caption || '—')}</div>
+        <div class="pol-wall-dt tab-num">${escHtml(it.takenAt || it.date || '')}</div>
+        ${stHtml}
+      </div>`;
+  }).join('');
+}
+
+function openPolaroidViewer(id) {
+  const it = polaroids.find(x => String(x.id) === String(id));
+  if (!it) return;
+  _polViewingId = String(it.id);
+  nativeHaptic('light');
+  const card3d = document.getElementById('polFlip3d');
+  if (card3d) card3d.classList.remove('flipped');
+
+  applyPolaroidPaperVars(document.getElementById('polViewFrontFace'), it.paperHex || '#FAF9F0');
+  applyPolaroidPaperVars(document.getElementById('polViewBackFace'), it.paperHex || '#FAF9F0');
+  const roleKey = it.authorRole === 'b' ? 'b' : (getProfile(it.author) === coupleProfiles.b ? 'b' : 'a');
+
+  document.getElementById('polViewImg').src = it.photo || '';
+  document.getElementById('polViewAuthor').textContent = getProfileFull(roleKey);
+  document.getElementById('polViewLoc').textContent = it.place || it.city || '足跡瞬間';
+  document.getElementById('polViewTime').textContent = it.takenAt || it.date || '';
+  document.getElementById('polViewCap').textContent = it.caption || '';
+
+  const stLayer = document.getElementById('polViewStickersLayer');
+  stLayer.innerHTML = (it.stickers || []).map(s =>
+    `<div class="pol-sticker-el readonly" style="left:${s.x}%;top:${s.y}%;--srot:${s.rot || 0}deg;--ssc:${s.scale || 1};">${escHtml(s.emoji)}</div>`
+  ).join('');
+
+  document.getElementById('polBackPlace').textContent = it.place || it.city || '雙人足跡';
+  document.getElementById('polBackDt').textContent = String(it.takenAt || it.date || '').replace(/\./g, '/');
+  document.getElementById('polBackCoord').textContent = (it.lat !== null && it.lat !== undefined && it.lng !== null && it.lng !== undefined)
+    ? `${Number(it.lat).toFixed(4)}° N, ${Number(it.lng).toFixed(4)}° E`
+    : '未定錨座標';
+  const yStr = String(it.takenAt || it.date || '2026').slice(0, 4);
+  const mdStr = String(it.takenAt || it.date || '12.29').slice(5, 10).replace(/[./-]/g, '·');
+  const pmCity = (it.city || 'TAIWAN').replace(/[市縣]/g, '').slice(0, 6);
+  document.getElementById('polBackPostmark').innerHTML = `<span>${escHtml(pmCity)}</span><span>${escHtml(yStr)}</span><span>${escHtml(mdStr)}</span>`;
+
+  renderPolaroidBackNotes(it);
+  document.getElementById('polaroidViewerModal').classList.add('open');
+  pushBackHistory('polaroidViewer');
+  syncNativeBackCapability();
+}
+
+function renderPolaroidBackNotes(it) {
+  const box = document.getElementById('polBackNotes');
+  const notes = Array.isArray(it.notes) ? it.notes : [];
+  if (box) {
+    box.innerHTML = notes.length
+      ? notes.map(n => `
+          <div class="pol-back-bubble">
+            <div class="pol-back-who">${escHtml(n.who || getProfileFull(n.role || 'a'))}</div>
+            <div>${escHtml(n.text)}</div>
+          </div>`).join('')
+      : `<div style="opacity:0.42;font-size:12px;margin:auto 0;text-align:center;">背面尚無悄悄話</div>`;
+  }
+  const hearts = (it.hearts && typeof it.hearts === 'object') ? it.hearts : { a: false, b: false };
+  const myRole = getMyCoupleRoleKey();
+  const cnt = (hearts.a ? 1 : 0) + (hearts.b ? 1 : 0);
+  const hb = document.getElementById('polBackHeartBtn');
+  if (hb) hb.classList.toggle('liked', !!hearts[myRole]);
+  const hc = document.getElementById('polBackHeartCnt');
+  if (hc) hc.textContent = String(cnt);
+}
+
+function togglePolaroidViewerFlip() {
+  nativeHaptic('tick');
+  const card3d = document.getElementById('polFlip3d');
+  if (card3d) card3d.classList.toggle('flipped');
+}
+
+function closePolaroidViewer() {
+  const m = document.getElementById('polaroidViewerModal');
+  if (m) m.classList.remove('open');
+  _polViewingId = null;
+  syncNativeBackCapability();
+}
+
+function syncPolaroidInteraction(it) {
+  if (!gasUrl || !it) return;
+  enqueueBgCloudJob({
+    kind: 'polaroid_inter',
+    entityId: String(it.id),
+    label: '同步拍立得互動',
+    doneText: '',
+    silent: true,
+    timeoutMs: 20000,
+    payload: {
+      action: 'updatePolaroidInteraction',
+      id: it.id,
+      hearts: it.hearts || { a: false, b: false },
+      notes: it.notes || []
+    }
+  });
+}
+
+function togglePolaroidHeart() {
+  const it = polaroids.find(x => String(x.id) === String(_polViewingId));
+  if (!it) return;
+  nativeHaptic('confirm');
+  const myRole = getMyCoupleRoleKey();
+  if (!it.hearts || typeof it.hearts !== 'object') it.hearts = { a: false, b: false };
+  it.hearts[myRole] = !it.hearts[myRole];
+  saveLocal();
+  renderPolaroidBackNotes(it);
+  syncPolaroidInteraction(it);
+}
+
+function addPolaroidBackWhisper() {
+  const inp = document.getElementById('polBackWhisperInput');
+  const txt = String((inp && inp.value) || '').trim();
+  if (!txt) return;
+  const it = polaroids.find(x => String(x.id) === String(_polViewingId));
+  if (!it) return;
+  nativeHaptic('confirm');
+  const myRole = getMyCoupleRoleKey();
+  if (!Array.isArray(it.notes)) it.notes = [];
+  it.notes.push({
+    id: 'pn_' + Date.now(),
+    who: getProfileFull(myRole),
+    role: myRole,
+    text: txt,
+    time: formatPolaroidDateTime(new Date()).hm
+  });
+  inp.value = '';
+  saveLocal();
+  renderPolaroidBackNotes(it);
+  syncPolaroidInteraction(it);
+}
+
+function confirmDeleteViewingPolaroid() {
+  const id = _polViewingId;
+  if (!id) return;
+  openConfirmModal('刪除這張拍立得？', '刪除後將同步自足跡地圖移除。', () => {
+    polaroids = polaroids.filter(x => String(x.id) !== String(id));
+    saveLocal();
+    closePolaroidViewer();
+    if (document.getElementById('polaroidWallOverlay').classList.contains('open')) renderPolaroidWallGrid();
+    if (document.getElementById('footprintMapOverlay').classList.contains('open')) {
+      renderFootprintLayer1();
+      renderFootprintMapPins();
+      hideFootprintPinPreview();
+      refreshFootprintUnpinnedUI();
+    }
+    if (activeTab === 'home') renderScreen();
+    if (gasUrl) {
+      enqueueBgCloudJob({
+        kind: 'polaroid_del',
+        entityId: String(id),
+        label: '刪除拍立得',
+        doneText: '已移除拍立得',
+        timeoutMs: 20000,
+        payload: { action: 'deletePolaroid', id }
+      });
+    }
+  });
+}
+
+function loadPolaroidCorsImage(src) {
+  return new Promise((resolve, reject) => {
+    const clean = String(src || '').trim();
+    if (!clean) { reject(new Error('empty')); return; }
+    let url = clean;
+    if (!clean.startsWith('data:image')) {
+      const m = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/) || clean.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) url = `https://lh3.googleusercontent.com/d/${m[1]}=w1200`;
+    }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('load_failed'));
+    img.src = url;
+  });
+}
+
+async function exportViewingPolaroidPng() {
+  const it = polaroids.find(x => String(x.id) === String(_polViewingId));
+  if (!it) return;
+  nativeHaptic('confirm');
+  try {
+    const im = await loadPolaroidCorsImage(it.photo);
+    const theme = getPolaroidPaperVars(it.paperHex || '#FAF9F0');
+    const c = document.createElement('canvas');
+    c.width = 900; c.height = 1160;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, c.width, c.height);
+    const pad = 44, pw = c.width - pad * 2, ph = 840;
+    const sc = Math.max(pw / im.width, ph / im.height);
+    const dw = im.width * sc, dh = im.height * sc;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(pad, pad, pw, ph); ctx.clip();
+    ctx.drawImage(im, pad + (pw - dw) / 2, pad + (ph - dh) / 2, dw, dh);
+    ctx.restore();
+    ctx.fillStyle = theme.ink;
+    ctx.font = '700 30px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+    ctx.fillText(it.place || it.city || '', pad, 956);
+    ctx.globalAlpha = 0.58;
+    ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+    const dtTxt = it.takenAt || it.date || '';
+    const tw = ctx.measureText(dtTxt).width;
+    ctx.fillText(dtTxt, c.width - pad - tw, 956);
+    ctx.globalAlpha = 0.9;
+    ctx.font = '700 36px "Cormorant Garamond", "Noto Serif TC", serif';
+    ctx.fillText(it.caption || '', pad, 1034);
+    ctx.globalAlpha = 1;
+    (it.stickers || []).forEach(s => {
+      ctx.save();
+      ctx.translate((s.x / 100) * c.width, (s.y / 100) * c.height);
+      ctx.rotate((s.rot || 0) * Math.PI / 180);
+      ctx.scale(s.scale || 1, s.scale || 1);
+      ctx.font = '92px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0,0,0,0.22)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 6;
+      ctx.fillText(s.emoji, 0, 0);
+      ctx.restore();
+    });
+    const dataUrl = c.toDataURL('image/jpeg', 0.92);
+    const fname = `polaroid_${String(it.takenAt || Date.now()).replace(/[^0-9]/g, '')}.jpg`;
+    if (hasVaultNative() && typeof window.VaultNative.saveImageToGallery === 'function') {
+      window.VaultNative.saveImageToGallery(dataUrl, fname);
+    } else {
+      const a = document.createElement('a');
+      a.download = fname;
+      a.href = dataUrl;
+      a.click();
+      showAutoPopup('✅', '已匯出拍立得相紙圖', '', 1400);
+    }
+  } catch (e) {
+    showAutoPopup('⚠️', '相紙匯出失敗', '請確認網路連線後再試', 1600);
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && _polStream) stopPolaroidLiveStream();
+});
 
 syncEventLeaveLabels();
 applyAppThemeAndDockUI();
