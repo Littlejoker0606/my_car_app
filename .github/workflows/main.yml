@@ -1,4 +1,4 @@
-name: Build Android APK (v4.4)
+name: Build Android APK (v4.7)
 
 on:
   push:
@@ -27,7 +27,7 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 4. 自動生成 v4.6 全能旗艦 Android 原生專案（水族館本機無縫影音 + 60Hz原生陀螺儀 + X軸全套複合震動 + 120Hz真預測側滑返回 + 桌面小工具）
+      - name: 4. 自動生成 v4.7 全能旗艦 Android 原生專案（拍立得相機與原生GPS定位 + 水族館本機無縫影音 + 60Hz原生陀螺儀 + X軸全套複合震動 + 120Hz真預測側滑返回 + 桌面小工具）
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/drawable
@@ -47,6 +47,11 @@ jobs:
           cp aquarium_day.mp4 app/src/main/assets/aquarium_day.mp4 || true
           cp aquarium_sunset.mp4 app/src/main/assets/aquarium_sunset.mp4 || true
           cp aquarium_night.mp4 app/src/main/assets/aquarium_night.mp4 || true
+          cp aurora_fjord_hero.jpg app/src/main/assets/aurora_fjord_hero.jpg || true
+          cp nordic_lounge_on.png app/src/main/assets/nordic_lounge_on.png || true
+          cp nordic_lounge_off.png app/src/main/assets/nordic_lounge_off.png || true
+          cp aqua_wabi_on.png app/src/main/assets/aqua_wabi_on.png || true
+          cp aqua_wabi_off.png app/src/main/assets/aqua_wabi_off.png || true
 
           cat << 'EOF' > settings.gradle
           pluginManagement {
@@ -100,8 +105,8 @@ jobs:
                   applicationId "com.collection.vault"
                   minSdk 26
                   targetSdk 34
-                  versionCode 10
-                  versionName "4.6"
+                  versionCode 11
+                  versionName "4.7"
               }
               androidResources {
                   noCompress += ["mp4"]
@@ -127,6 +132,7 @@ jobs:
               implementation 'androidx.activity:activity-ktx:1.8.2'
               implementation 'androidx.core:core-ktx:1.12.0'
               implementation 'androidx.browser:browser:1.8.0'
+              implementation 'androidx.exifinterface:exifinterface:1.3.7'
           }
           EOF
 
@@ -202,6 +208,27 @@ jobs:
           </vector>
           EOF
 
+          cat << 'EOF' > app/src/main/res/drawable/ic_shortcut_camera.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp"
+              android:height="24dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path android:fillColor="#0D1B2A" android:pathData="M12,1.5 A10.5,10.5 0 1,1 11.99,1.5 Z"/>
+              <group android:scaleX="0.62" android:scaleY="0.62" android:translateX="4.56" android:translateY="4.56">
+                  <path
+                      android:pathData="M3.3,7.5 L3.3,4.35 Q3.3,3.35 4.3,3.35 L7.85,3.35 Q8.85,3.35 8.85,4.35 L8.85,7.5"
+                      android:strokeColor="#FAF9F0"
+                      android:strokeWidth="1.55"
+                      android:strokeLineJoin="round" />
+                  <path
+                      android:fillColor="#FAF9F0"
+                      android:fillType="evenOdd"
+                      android:pathData="M3.05,7.3 L20.95,7.3 Q22.4,7.3 22.4,8.75 L22.4,19.35 Q22.4,20.8 20.95,20.8 L3.05,20.8 Q1.6,20.8 1.6,19.35 L1.6,8.75 Q1.6,7.3 3.05,7.3 Z M16.22,10.25 L21.15,10.25 A0.47,0.47 0 0,1 21.15,11.20 L16.96,11.20 A5.85,5.85 0 1,1 7.04,11.20 L2.85,11.20 A0.47,0.47 0 0,1 2.85,10.25 L7.78,10.25 A5.85,5.85 0 0,1 16.22,10.25 Z M7.15,14.3 A4.85,4.85 0 1,0 16.85,14.3 A4.85,4.85 0 1,0 7.15,14.3 Z M8.05,14.3 A3.95,3.95 0 1,0 15.95,14.3 A3.95,3.95 0 1,0 8.05,14.3 Z M8.65,14.3 A3.35,3.35 0 1,0 15.35,14.3 A3.35,3.35 0 1,0 8.65,14.3 Z" />
+              </group>
+          </vector>
+          EOF
+
           cat << 'EOF' > app/src/main/res/drawable/ic_sync_cloud.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="24dp"
@@ -218,6 +245,8 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
               <string name="app_name">實實與寶寶收藏庫</string>
+              <string name="sc_polaroid_short">拍立得</string>
+              <string name="sc_polaroid_long">拍一張拍立得</string>
               <string name="sc_budget_short">記一筆</string>
               <string name="sc_budget_long">💳 個人記帳：立即記一筆</string>
               <string name="sc_board_short">畫黑板</string>
@@ -1369,6 +1398,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <paths>
               <cache-path name="shared_exports" path="exports/" />
+              <cache-path name="polaroid_shots" path="polaroid/" />
           </paths>
           EOF
 
@@ -1376,14 +1406,26 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
               <shortcut
-                  android:shortcutId="sc_budget"
+                  android:shortcutId="sc_polaroid"
                   android:enabled="true"
-                  android:icon="@drawable/ic_shortcut_dot"
-                  android:shortcutShortLabel="@string/sc_budget_short"
-                  android:shortcutLongLabel="@string/sc_budget_long">
+                  android:icon="@drawable/ic_shortcut_camera"
+                  android:shortcutShortLabel="@string/sc_polaroid_short"
+                  android:shortcutLongLabel="@string/sc_polaroid_long">
                   <intent
                       android:action="android.intent.action.VIEW"
-                      android:data="vault://shortcut/budget_add"
+                      android:data="vault://shortcut/polaroid"
+                      android:targetPackage="com.collection.vault"
+                      android:targetClass="com.collection.vault.MainActivity" />
+              </shortcut>
+              <shortcut
+                  android:shortcutId="sc_diary"
+                  android:enabled="true"
+                  android:icon="@drawable/ic_shortcut_dot"
+                  android:shortcutShortLabel="@string/sc_diary_short"
+                  android:shortcutLongLabel="@string/sc_diary_long">
+                  <intent
+                      android:action="android.intent.action.VIEW"
+                      android:data="vault://shortcut/diary"
                       android:targetPackage="com.collection.vault"
                       android:targetClass="com.collection.vault.MainActivity" />
               </shortcut>
@@ -1400,26 +1442,14 @@ jobs:
                       android:targetClass="com.collection.vault.MainActivity" />
               </shortcut>
               <shortcut
-                  android:shortcutId="sc_posts"
+                  android:shortcutId="sc_budget"
                   android:enabled="true"
                   android:icon="@drawable/ic_shortcut_dot"
-                  android:shortcutShortLabel="@string/sc_posts_short"
-                  android:shortcutLongLabel="@string/sc_posts_long">
+                  android:shortcutShortLabel="@string/sc_budget_short"
+                  android:shortcutLongLabel="@string/sc_budget_long">
                   <intent
                       android:action="android.intent.action.VIEW"
-                      android:data="vault://shortcut/posts"
-                      android:targetPackage="com.collection.vault"
-                      android:targetClass="com.collection.vault.MainActivity" />
-              </shortcut>
-              <shortcut
-                  android:shortcutId="sc_diary"
-                  android:enabled="true"
-                  android:icon="@drawable/ic_shortcut_dot"
-                  android:shortcutShortLabel="@string/sc_diary_short"
-                  android:shortcutLongLabel="@string/sc_diary_long">
-                  <intent
-                      android:action="android.intent.action.VIEW"
-                      android:data="vault://shortcut/diary"
+                      android:data="vault://shortcut/budget_add"
                       android:targetPackage="com.collection.vault"
                       android:targetClass="com.collection.vault.MainActivity" />
               </shortcut>
@@ -1431,10 +1461,15 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.VIBRATE" />
+              <uses-permission android:name="android.permission.CAMERA" />
+              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
               <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
               <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
               <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
               <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+              <uses-feature android:name="android.hardware.camera" android:required="false" />
+              <uses-feature android:name="android.hardware.location.gps" android:required="false" />
               <application
                   android:allowBackup="true"
                   android:enableOnBackInvokedCallback="true"
@@ -2761,14 +2796,21 @@ jobs:
           import android.graphics.Bitmap
           import android.graphics.BitmapFactory
           import android.graphics.Color
+          import android.graphics.Matrix
           import android.hardware.Sensor
           import android.hardware.SensorEvent
           import android.hardware.SensorEventListener
           import android.hardware.SensorManager
+          import android.location.Location
+          import android.location.LocationListener
+          import android.location.LocationManager
           import android.net.Uri
           import android.os.Build
           import android.os.Bundle
+          import android.os.CancellationSignal
           import android.os.Environment
+          import android.os.Handler
+          import android.os.Looper
           import android.os.VibrationAttributes
           import android.os.VibrationEffect
           import android.os.Vibrator
@@ -2778,7 +2820,9 @@ jobs:
           import android.util.Base64
           import android.view.HapticFeedbackConstants
           import android.view.WindowManager
+          import android.webkit.GeolocationPermissions
           import android.webkit.JavascriptInterface
+          import android.webkit.PermissionRequest
           import android.webkit.ValueCallback
           import android.webkit.WebChromeClient
           import android.webkit.WebResourceError
@@ -2798,6 +2842,7 @@ jobs:
           import androidx.core.content.FileProvider
           import androidx.core.view.WindowCompat
           import androidx.core.view.WindowInsetsControllerCompat
+          import androidx.exifinterface.media.ExifInterface
           import org.json.JSONObject
           import java.io.ByteArrayOutputStream
           import java.io.File
@@ -2830,9 +2875,158 @@ jobs:
                   "aquarium_day.jpg", "aquarium_sunset.jpg", "aquarium_night.jpg"
               )
 
+              // v4.7 拍立得原生相機、WebRTC 鏡頭權限與即時 GPS 定位狀態
+              private var pendingWebPermRequest: PermissionRequest? = null
+              private var pendingGeoOrigin: String? = null
+              private var pendingGeoCallback: GeolocationPermissions.Callback? = null
+              private var pendingNativeCamReqId: String? = null
+              private var pendingNativeCamFile: File? = null
+              private var pendingLocationReqId: String? = null
+
               private val notifPermLauncher = registerForActivityResult(
                   ActivityResultContracts.RequestPermission()
               ) { _ -> }
+
+              private val polaroidPermLauncher = registerForActivityResult(
+                  ActivityResultContracts.RequestMultiplePermissions()
+              ) { grants ->
+                  val camOk = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
+                      PackageManager.PERMISSION_GRANTED
+                  val locOk = hasAnyLocationPermission()
+
+                  pendingWebPermRequest?.let { req ->
+                      val wantVideo = req.resources.contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)
+                      if (camOk && wantVideo) {
+                          try { req.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) } catch (_: Exception) {}
+                      } else {
+                          try { req.deny() } catch (_: Exception) {}
+                      }
+                      pendingWebPermRequest = null
+                  }
+
+                  pendingGeoCallback?.let { cb ->
+                      try { cb.invoke(pendingGeoOrigin, locOk, false) } catch (_: Exception) {}
+                      pendingGeoOrigin = null
+                      pendingGeoCallback = null
+                  }
+
+                  pendingNativeCamReqId?.let { reqId ->
+                      pendingNativeCamReqId = null
+                      if (camOk) {
+                          launchNativeCameraInternal(reqId)
+                      } else {
+                          emitNativeCameraError(reqId, "camera_permission_denied", false)
+                      }
+                  }
+
+                  pendingLocationReqId?.let { reqId ->
+                      pendingLocationReqId = null
+                      if (locOk) {
+                          fetchNativeCurrentLocation(reqId)
+                      } else {
+                          emitNativeLocationError(reqId, "location_permission_denied")
+                      }
+                  }
+
+                  val res = JSONObject().apply {
+                      put("camera", camOk)
+                      put("location", locOk)
+                  }
+                  if (isWebPageLoaded) {
+                      val arg = JSONObject.quote(res.toString())
+                      webView.evaluateJavascript(
+                          "if(window.__onNativePolaroidPerms){window.__onNativePolaroidPerms($arg);}",
+                          null
+                      )
+                  }
+              }
+
+              // v4.7 呼叫三星原生相機拍照（支援 200MP 安全降採樣、EXIF 自動旋轉修正與 EXIF 時間/座標回傳）
+              private val nativeCameraLauncher = registerForActivityResult(
+                  ActivityResultContracts.StartActivityForResult()
+              ) { result ->
+                  val reqId = pendingNativeCamReqId ?: ""
+                  val outFile = pendingNativeCamFile
+                  pendingNativeCamReqId = null
+                  pendingNativeCamFile = null
+                  if (result.resultCode != Activity.RESULT_OK || outFile == null || !outFile.exists() || outFile.length() <= 0L) {
+                      try { outFile?.delete() } catch (_: Exception) {}
+                      if (reqId.isNotBlank()) emitNativeCameraError(reqId, "cancelled", true)
+                      return@registerForActivityResult
+                  }
+                  Thread {
+                      try {
+                          val exif = ExifInterface(outFile.absolutePath)
+                          val orient = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+                          val exifTime = exif.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL)
+                              ?: exif.getAttribute(ExifInterface.TAG_DATETIME)
+                              ?: ""
+                          val exifLatLng = exif.latLong
+
+                          val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                          BitmapFactory.decodeFile(outFile.absolutePath, bounds)
+                          var sample = 1
+                          val maxRaw = maxOf(bounds.outWidth, bounds.outHeight)
+                          while (maxRaw / sample > 2400) sample *= 2
+                          val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
+                          val rawBmp = BitmapFactory.decodeFile(outFile.absolutePath, decodeOpts)
+                              ?: throw IllegalStateException("decode_failed")
+
+                          val matrix = Matrix()
+                          when (orient) {
+                              ExifInterface.ORIENTATION_ROTATE_90 -> matrix.postRotate(90f)
+                              ExifInterface.ORIENTATION_ROTATE_180 -> matrix.postRotate(180f)
+                              ExifInterface.ORIENTATION_ROTATE_270 -> matrix.postRotate(270f)
+                              ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.postScale(-1f, 1f)
+                              ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.postScale(1f, -1f)
+                              ExifInterface.ORIENTATION_TRANSPOSE -> { matrix.postRotate(90f); matrix.postScale(-1f, 1f) }
+                              ExifInterface.ORIENTATION_TRANSVERSE -> { matrix.postRotate(270f); matrix.postScale(-1f, 1f) }
+                          }
+                          val orientedBmp = if (!matrix.isIdentity) {
+                              val b = Bitmap.createBitmap(rawBmp, 0, 0, rawBmp.width, rawBmp.height, matrix, true)
+                              if (b != rawBmp) rawBmp.recycle()
+                              b
+                          } else rawBmp
+
+                          val maxSide = 1440
+                          val finalBmp = if (maxOf(orientedBmp.width, orientedBmp.height) > maxSide) {
+                              val sc = maxSide.toFloat() / maxOf(orientedBmp.width, orientedBmp.height).toFloat()
+                              val nw = (orientedBmp.width * sc).toInt().coerceAtLeast(1)
+                              val nh = (orientedBmp.height * sc).toInt().coerceAtLeast(1)
+                              val b = Bitmap.createScaledBitmap(orientedBmp, nw, nh, true)
+                              if (b != orientedBmp) orientedBmp.recycle()
+                              b
+                          } else orientedBmp
+
+                          val baos = ByteArrayOutputStream()
+                          finalBmp.compress(Bitmap.CompressFormat.JPEG, 88, baos)
+                          finalBmp.recycle()
+                          try { outFile.delete() } catch (_: Exception) {}
+
+                          val dataUrl = "data:image/jpeg;base64," + Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP)
+                          val res = JSONObject().apply {
+                              put("ok", true)
+                              put("dataUrl", dataUrl)
+                              put("exifTime", exifTime)
+                              if (exifLatLng != null && exifLatLng.size >= 2) {
+                                  put("lat", exifLatLng[0])
+                                  put("lng", exifLatLng[1])
+                              }
+                          }
+                          val rArg = JSONObject.quote(reqId)
+                          val pArg = JSONObject.quote(res.toString())
+                          runOnUiThread {
+                              webView.evaluateJavascript(
+                                  "if(window.__onNativeCameraResult){window.__onNativeCameraResult($rArg, $pArg);}",
+                                  null
+                              )
+                          }
+                      } catch (e: Exception) {
+                          try { outFile.delete() } catch (_: Exception) {}
+                          emitNativeCameraError(reqId, e.message ?: "camera_decode_error", false)
+                      }
+                  }.start()
+              }
 
               // 支援三星相簿「一次勾選多張照片 (clipData)」與單張照片／JSON 備份檔回傳
               private val fileChooserLauncher = registerForActivityResult(
@@ -2878,6 +3072,7 @@ jobs:
                       databaseEnabled = true
                       allowFileAccess = true
                       allowContentAccess = true
+                      setGeolocationEnabled(true)
                       cacheMode = WebSettings.LOAD_DEFAULT
                       mediaPlaybackRequiresUserGesture = false
                   }
@@ -2915,6 +3110,49 @@ jobs:
                   }
 
                   webView.webChromeClient = object : WebChromeClient() {
+                      override fun onPermissionRequest(request: PermissionRequest?) {
+                          if (request == null) return
+                          val wantVideo = request.resources.contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)
+                          if (!wantVideo) {
+                              runOnUiThread { try { request.deny() } catch (_: Exception) {} }
+                              return
+                          }
+                          runOnUiThread {
+                              val camOk = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.CAMERA) ==
+                                  PackageManager.PERMISSION_GRANTED
+                              if (camOk) {
+                                  try { request.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) } catch (_: Exception) {}
+                              } else {
+                                  pendingWebPermRequest?.let { try { it.deny() } catch (_: Exception) {} }
+                                  pendingWebPermRequest = request
+                                  polaroidPermLauncher.launch(arrayOf(
+                                      Manifest.permission.CAMERA,
+                                      Manifest.permission.ACCESS_FINE_LOCATION,
+                                      Manifest.permission.ACCESS_COARSE_LOCATION
+                                  ))
+                              }
+                          }
+                      }
+
+                      override fun onGeolocationPermissionsShowPrompt(
+                          origin: String?,
+                          callback: GeolocationPermissions.Callback?
+                      ) {
+                          if (callback == null) return
+                          runOnUiThread {
+                              if (hasAnyLocationPermission()) {
+                                  callback.invoke(origin, true, false)
+                              } else {
+                                  pendingGeoOrigin = origin
+                                  pendingGeoCallback = callback
+                                  polaroidPermLauncher.launch(arrayOf(
+                                      Manifest.permission.ACCESS_FINE_LOCATION,
+                                      Manifest.permission.ACCESS_COARSE_LOCATION
+                                  ))
+                              }
+                          }
+                      }
+
                       override fun onShowFileChooser(
                           webView: WebView?,
                           filePathCallback: ValueCallback<Array<Uri>>?,
@@ -3010,7 +3248,11 @@ jobs:
               }
 
               private fun serveBundledAssetWithRange(fileName: String, rangeHeader: String?): WebResourceResponse? {
-                  val mime = if (fileName.endsWith(".mp4")) "video/mp4" else "image/jpeg"
+                  val mime = when {
+                      fileName.endsWith(".mp4") -> "video/mp4"
+                      fileName.endsWith(".png") -> "image/png"
+                      else -> "image/jpeg"
+                  }
                   val headers = HashMap<String, String>()
                   headers["Access-Control-Allow-Origin"] = "*"
                   headers["Accept-Ranges"] = "bytes"
@@ -3482,9 +3724,225 @@ jobs:
                   }
               }
 
+              private fun hasAnyLocationPermission(): Boolean {
+                  return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+                      ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+              }
+
+              private fun emitNativeCameraError(reqId: String, err: String, cancelled: Boolean) {
+                  val res = JSONObject().apply {
+                      put("ok", false)
+                      put("error", err)
+                      put("cancelled", cancelled)
+                  }
+                  val rArg = JSONObject.quote(reqId)
+                  val pArg = JSONObject.quote(res.toString())
+                  runOnUiThread {
+                      webView.evaluateJavascript(
+                          "if(window.__onNativeCameraResult){window.__onNativeCameraResult($rArg, $pArg);}",
+                          null
+                      )
+                  }
+              }
+
+              private fun launchNativeCameraInternal(reqId: String) {
+                  runOnUiThread {
+                      try {
+                          val dir = File(cacheDir, "polaroid").apply { mkdirs() }
+                          val outFile = File(dir, "shot_${System.currentTimeMillis()}.jpg")
+                          val photoUri = FileProvider.getUriForFile(
+                              this@MainActivity,
+                              "com.collection.vault.fileprovider",
+                              outFile
+                          )
+                          pendingNativeCamReqId = reqId
+                          pendingNativeCamFile = outFile
+                          val camIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
+                              putExtra(MediaStore.EXTRA_OUTPUT, photoUri)
+                              addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+                              addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                          }
+                          nativeCameraLauncher.launch(camIntent)
+                      } catch (e: Exception) {
+                          pendingNativeCamReqId = null
+                          pendingNativeCamFile = null
+                          emitNativeCameraError(reqId, e.message ?: "launch_camera_failed", false)
+                      }
+                  }
+              }
+
+              private fun emitNativeLocationSuccess(reqId: String, loc: Location) {
+                  val res = JSONObject().apply {
+                      put("ok", true)
+                      put("lat", loc.latitude)
+                      put("lng", loc.longitude)
+                      put("accuracy", loc.accuracy.toDouble())
+                      put("timestamp", loc.time)
+                  }
+                  val rArg = JSONObject.quote(reqId)
+                  val pArg = JSONObject.quote(res.toString())
+                  runOnUiThread {
+                      webView.evaluateJavascript(
+                          "if(window.__onNativeLocationResult){window.__onNativeLocationResult($rArg, $pArg);}",
+                          null
+                      )
+                  }
+              }
+
+              private fun emitNativeLocationError(reqId: String, err: String) {
+                  val res = JSONObject().apply {
+                      put("ok", false)
+                      put("error", err)
+                  }
+                  val rArg = JSONObject.quote(reqId)
+                  val pArg = JSONObject.quote(res.toString())
+                  runOnUiThread {
+                      webView.evaluateJavascript(
+                          "if(window.__onNativeLocationResult){window.__onNativeLocationResult($rArg, $pArg);}",
+                          null
+                      )
+                  }
+              }
+
+              @Suppress("MissingPermission")
+              private fun fetchNativeCurrentLocation(reqId: String) {
+                  runOnUiThread {
+                      if (!hasAnyLocationPermission()) {
+                          pendingLocationReqId = reqId
+                          polaroidPermLauncher.launch(arrayOf(
+                              Manifest.permission.ACCESS_FINE_LOCATION,
+                              Manifest.permission.ACCESS_COARSE_LOCATION
+                          ))
+                          return@runOnUiThread
+                      }
+                      try {
+                          val lm = getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+                          if (lm == null) {
+                              emitNativeLocationError(reqId, "no_location_manager")
+                              return@runOnUiThread
+                          }
+                          val candidates = mutableListOf<String>()
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                              candidates.add(LocationManager.FUSED_PROVIDER)
+                          }
+                          candidates.add(LocationManager.GPS_PROVIDER)
+                          candidates.add(LocationManager.NETWORK_PROVIDER)
+
+                          var bestLast: Location? = null
+                          for (p in candidates) {
+                              try {
+                                  val l = lm.getLastKnownLocation(p) ?: continue
+                                  if (bestLast == null || l.time > bestLast!!.time) bestLast = l
+                              } catch (_: Exception) {}
+                          }
+                          val now = System.currentTimeMillis()
+                          if (bestLast != null && (now - bestLast!!.time) < 45_000L && bestLast!!.accuracy <= 85f) {
+                              emitNativeLocationSuccess(reqId, bestLast!!)
+                              return@runOnUiThread
+                          }
+
+                          val activeProvider = candidates.firstOrNull { p ->
+                              try { lm.isProviderEnabled(p) } catch (_: Exception) { false }
+                          }
+                          if (activeProvider == null) {
+                              if (bestLast != null) emitNativeLocationSuccess(reqId, bestLast!!)
+                              else emitNativeLocationError(reqId, "location_disabled")
+                              return@runOnUiThread
+                          }
+
+                          var settled = false
+                          val handler = Handler(Looper.getMainLooper())
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                              val cancelSignal = CancellationSignal()
+                              handler.postDelayed({
+                                  if (!settled) {
+                                      settled = true
+                                      try { cancelSignal.cancel() } catch (_: Exception) {}
+                                      if (bestLast != null) emitNativeLocationSuccess(reqId, bestLast!!)
+                                      else emitNativeLocationError(reqId, "location_timeout")
+                                  }
+                              }, 6000L)
+                              lm.getCurrentLocation(activeProvider, cancelSignal, mainExecutor) { loc ->
+                                  if (settled) return@getCurrentLocation
+                                  settled = true
+                                  if (loc != null) emitNativeLocationSuccess(reqId, loc)
+                                  else if (bestLast != null) emitNativeLocationSuccess(reqId, bestLast!!)
+                                  else emitNativeLocationError(reqId, "location_unavailable")
+                              }
+                          } else {
+                              val listener = object : LocationListener {
+                                  override fun onLocationChanged(loc: Location) {
+                                      if (settled) return
+                                      settled = true
+                                      try { lm.removeUpdates(this) } catch (_: Exception) {}
+                                      emitNativeLocationSuccess(reqId, loc)
+                                  }
+                                  override fun onProviderDisabled(provider: String) {}
+                                  override fun onProviderEnabled(provider: String) {}
+                                  @Deprecated("Deprecated in Java")
+                                  override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+                              }
+                              handler.postDelayed({
+                                  if (!settled) {
+                                      settled = true
+                                      try { lm.removeUpdates(listener) } catch (_: Exception) {}
+                                      if (bestLast != null) emitNativeLocationSuccess(reqId, bestLast!!)
+                                      else emitNativeLocationError(reqId, "location_timeout")
+                                  }
+                              }, 6000L)
+                              lm.requestLocationUpdates(activeProvider, 0L, 0f, listener, Looper.getMainLooper())
+                          }
+                      } catch (e: Exception) {
+                          emitNativeLocationError(reqId, e.message ?: "location_error")
+                      }
+                  }
+              }
+
               inner class VaultNativeBridge {
                   @JavascriptInterface
-                  fun getAppVersion(): String = "4.6"
+                  fun getAppVersion(): String = "4.7"
+
+                  // #19 v4.7 拍立得原生權限、三星原相機 (方案B) 與原生即時 GPS 定位橋樑
+                  @JavascriptInterface
+                  fun hasCameraPermission(): Boolean {
+                      return ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.CAMERA) ==
+                          PackageManager.PERMISSION_GRANTED
+                  }
+
+                  @JavascriptInterface
+                  fun hasLocationPermission(): Boolean = hasAnyLocationPermission()
+
+                  @JavascriptInterface
+                  fun requestPolaroidPermissions() {
+                      runOnUiThread {
+                          polaroidPermLauncher.launch(arrayOf(
+                              Manifest.permission.CAMERA,
+                              Manifest.permission.ACCESS_FINE_LOCATION,
+                              Manifest.permission.ACCESS_COARSE_LOCATION
+                          ))
+                      }
+                  }
+
+                  @JavascriptInterface
+                  fun getCurrentLocation(reqId: String) {
+                      fetchNativeCurrentLocation(reqId)
+                  }
+
+                  @JavascriptInterface
+                  fun launchNativeCamera(reqId: String) {
+                      runOnUiThread {
+                          if (hasCameraPermission()) {
+                              launchNativeCameraInternal(reqId)
+                          } else {
+                              pendingNativeCamReqId = reqId
+                              polaroidPermLauncher.launch(arrayOf(
+                                  Manifest.permission.CAMERA,
+                                  Manifest.permission.ACCESS_FINE_LOCATION,
+                                  Manifest.permission.ACCESS_COARSE_LOCATION
+                              ))
+                          }
+                      }
+                  }
 
                   @JavascriptInterface
                   fun setGyroEnabled(enabled: Boolean) {
@@ -3914,13 +4372,13 @@ jobs:
             echo "ℹ️ 首次建立固定簽章金鑰完成，已匯出供您存進 GitHub Secrets！"
           fi
 
-      - name: 6. 雲端編譯打包固定簽章 APK (v4.6)
+      - name: 6. 雲端編譯打包固定簽章 APK (v4.7)
         run: gradle assembleRelease
 
       - name: 7. 輸出 APK 安裝檔供下載
         uses: actions/upload-artifact@v4
         with:
-          name: 實實與寶寶收藏庫-v4.6-APK
+          name: 實實與寶寶收藏庫-v4.7-APK
           path: app/build/outputs/apk/release/app-release.apk
 
       - name: 8. 首次匯出固定簽章金鑰（請複製存進 GitHub Secrets 後刪除此暫存檔）
